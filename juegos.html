@@ -74,13 +74,34 @@ h1 span{color:var(--sky)}
 .bd-m{display:none}
 .bd-d span+span:before{content:'· '}
 .bd-d span{margin-right:4px}
-.rkt tr.more{display:none}
-.rank.all .rkt tr.more{display:table-row}
+.rkt td.md{font-size:20px}
+.rkt tr.top1 td,.rkt tr.top2 td,.rkt tr.top3 td{font-weight:600}
+.rkt tr.yo td:first-child{color:var(--royal);box-shadow:inset 4px 0 var(--gold)}
+.rk-yo{display:flex;align-items:center;gap:10px;background:#fff4d6;border:1px solid #f0dc9c;border-radius:12px;padding:8px 12px;margin:2px 0 8px;font-size:14px}
+.rk-yo b.n{font:800 24px/1 'Barlow Condensed';color:var(--royal)}
+.rk-yo small{color:var(--muted)}
+.rk-all{display:block;width:100%;margin:10px 0 2px;border:1.5px solid var(--royal);background:transparent;color:var(--royal);border-radius:12px;font:800 17px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase;padding:10px;cursor:pointer}
+.rk-all:hover{background:var(--royal);color:#fff}
+/* pop-up con el ranking completo */
+.rkpop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,10,30,.72);backdrop-filter:blur(3px)}
+.rkpop.on{display:flex}
+.rkpop .box{background:var(--card);border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;animation:popIn .25s ease-out}
+.rkpop .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.rkpop .hd h3{margin:0;font:800 24px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
+.rkpop .hd small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px}
+.rkpop .x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--royal);font-size:18px;cursor:pointer}
+.rkpop .tools{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.rkpop .tools input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:500 14.5px Inter,system-ui,sans-serif;color:var(--night);background:#fff}
+.rkpop .tools input:focus{outline:none;border-color:var(--sky)}
+.rkpop .tools button{flex:none;border:0;border-radius:10px;background:var(--gold);color:#2b1f00;font:700 13.5px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
+.rkpop .lst{overflow-y:auto;padding:0 16px 10px;-webkit-overflow-scrolling:touch}
+.rkpop .lst .rkt td{padding:9px 4px}
+.rkpop .lst .rkt thead td{position:sticky;top:0;background:var(--card);font:700 12px Inter,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 4px 6px;border-bottom:1.5px solid var(--line)}
+.rkpop .none{margin:16px 0;text-align:center;color:var(--muted);font-size:14px}
 .ck{color:var(--ok);font-weight:800}
 .rank .empty{margin:10px 0;color:var(--muted);font-size:14px}
 .rank .hint{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}
 .linkish{background:none;border:0;padding:0;color:var(--royal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.rank .tog{display:block;margin:8px auto 2px}
 .mio{display:none;align-items:center;gap:14px;background:linear-gradient(135deg,#f6d36b,#d9a521);color:#2b1f00;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(217,165,33,.28)}
 .mio.on{display:flex}
 .mio .md{font-size:42px;line-height:1}
@@ -235,6 +256,13 @@ h1 span{color:var(--sky)}
     <button class="b wa" id="popWa" type="button" style="width:100%">💬 Contalo en el grupo</button>
   </div>
 </div>
+<div class="rkpop" id="rkPop" role="dialog" aria-modal="true" aria-labelledby="rkPopT">
+  <div class="box">
+    <div class="hd"><div><h3 id="rkPopT">🏅 Ranking general</h3><small id="rkPopSub"></small></div><button class="x" id="rkPopX" type="button" aria-label="Cerrar">✕</button></div>
+    <div class="tools"><input id="rkQ" type="search" placeholder="Buscar un apodo…" aria-label="Buscar un apodo" autocomplete="off"><button id="rkIr" type="button" hidden>📍 Ir a mi puesto</button></div>
+    <div class="lst" id="rkLst"></div>
+  </div>
+</div>
 <canvas class="confeti" id="confeti" hidden></canvas>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -286,32 +314,65 @@ function tick(){
 }
 // Ranking general de la semana
 const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const RK_TOP = 10;
+let rkRows = [];
+const rkMed = p => p===1 ? '🥇' : p===2 ? '🥈' : p===3 ? '🥉' : p;
+const rkFila = r => {
+  const bd = [['🕵️',r.quien],['🏆',r.copa],['🔲',r.grilla],['📅',r.anio||0]].map(x=>'<span>'+x[0]+' '+x[1]+'</span>').join('');
+  const cls = [r.yo?'yo':'', r.puesto<=3?'top'+r.puesto:''].join(' ').trim();
+  return '<tr'+(cls?' class="'+cls+'"':'')+(r.yo?' data-yo':'')+'><td'+(r.puesto<=3?' class="md"':'')+'>'+rkMed(r.puesto)+'</td><td>'+esc(r.apodo||'—')+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' <small>(vos)</small>':'')+'<small class="bd bd-m">'+bd+'</small></td><td class="r"><b>'+r.puntos+'</b> pts <small class="bd bd-d">'+bd+'</small></td></tr>';
+};
 async function cargarRanking(){
-  const el = $('rkBody'), box = $('rank');
+  const el = $('rkBody');
   if(!window.Cuenta){ el.innerHTML = '<p class="empty">No se pudo cargar el ranking.</p>'; return; }
   try{
     await Cuenta.ready;
     const rows = await Cuenta.rpc('general_ranking_semana', {p_device:Cuenta.device()});
-    if(!rows || !rows.length){ el.innerHTML = '<p class="empty">Todavía no hay resultados esta semana. ¡Jugá y arrancá primero!</p>'; return; }
-    const SHOW = 5;
-    let h = '<table class="rkt">', last = 0, hidden = 0;
-    rows.forEach((r, i)=>{
-      const more = i >= SHOW && !r.yo;
-      const bd = [['🕵️',r.quien],['🏆',r.copa],['🔲',r.grilla],['📅',r.anio||0]].map(x=>'<span>'+x[0]+' '+x[1]+'</span>').join('');
-      if(more) hidden++;
-      if(r.puesto > last+1 && last>=20) h += '<tr class="sep"><td colspan="3">⋯</td></tr>';
-      h += '<tr class="'+[r.yo?'yo':'', more?'more':'', r.puesto===1?'top1':''].join(' ').trim()+'"><td>'+r.puesto+'</td><td>'+esc(r.apodo||'—')+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' <small>(vos)</small>':'')+'<small class="bd bd-m">'+bd+'</small></td><td class="r"><b>'+r.puntos+'</b> pts <small class="bd bd-d">'+bd+'</small></td></tr>';
-      last = r.puesto;
-    });
+    rkRows = rows || [];
+    if(!rkRows.length){ el.innerHTML = '<p class="empty">Todavía no hay resultados esta semana. ¡Jugá y arrancá primero!</p>'; return; }
+    // en la página: los 10 primeros y, si estás más abajo, tu fila aparte
+    const top = rkRows.slice(0, RK_TOP), yo = rkRows.find(r=>r.yo), yoFuera = yo && !top.includes(yo);
+    let h = '';
+    if(yo) h += '<div class="rk-yo">Tu puesto: <b class="n">'+yo.puesto+'°</b> <span>de '+rkRows.length+' · <b>'+yo.puntos+'</b> pts</span>'+
+      (yo.puesto>1 ? '<small>· a '+(rkRows[0].puntos-yo.puntos)+' del 1°</small>' : '<small>· ¡vas primero!</small>')+'</div>';
+    h += '<table class="rkt">'+top.map(rkFila).join('');
+    if(yoFuera) h += '<tr class="sep"><td colspan="3">⋯</td></tr>'+rkFila(yo);
     h += '</table>';
-    if(hidden) h += '<button class="linkish tog" id="rkTog" type="button">Ver todo el ranking</button>';
+    if(rkRows.length > RK_TOP) h += '<button class="rk-all" id="rkAll" type="button">Ver todo el ranking · '+rkRows.length+' hinchas</button>';
     el.innerHTML = h;
-    if(hidden) $('rkTog').onclick = ()=>{ const all = box.classList.toggle('all'); $('rkTog').textContent = all ? 'Ver menos' : 'Ver todo el ranking'; };
+    if($('rkAll')) $('rkAll').onclick = abrirRanking;
+    if($('rkPop').classList.contains('on')) pintarRanking();
   }catch(e){
     el.innerHTML = '<p class="empty">No se pudo cargar el ranking. <button class="linkish" id="rkRetry" type="button">Reintentar</button></p>';
     $('rkRetry').onclick = ()=>{ el.innerHTML = '<p class="empty">Cargando…</p>'; cargarRanking(); };
   }
 }
+function pintarRanking(){
+  const q = $('rkQ').value.trim().toLowerCase();
+  const rows = q ? rkRows.filter(r=>String(r.apodo||'').toLowerCase().includes(q)) : rkRows;
+  $('rkPopSub').textContent = 'de la semana · '+rkRows.length+' hinchas';
+  $('rkIr').hidden = !rkRows.some(r=>r.yo);
+  $('rkLst').innerHTML = rows.length
+    ? '<table class="rkt"><thead><tr><td>#</td><td>Hincha</td><td class="r">Puntos</td></tr></thead><tbody>'+rows.map(rkFila).join('')+'</tbody></table>'
+    : '<p class="none">Nadie con ese apodo esta semana.</p>';
+}
+function irAMiPuesto(){
+  if($('rkQ').value){ $('rkQ').value = ''; pintarRanking(); }
+  const tr = $('rkLst').querySelector('tr[data-yo]'); if(!tr) return;
+  const lst = $('rkLst'); lst.scrollTop = tr.offsetTop - lst.clientHeight/2 + tr.offsetHeight/2;
+}
+function abrirRanking(){
+  $('rkQ').value = ''; pintarRanking();
+  $('rkPop').classList.add('on'); document.body.style.overflow = 'hidden';
+  $('rkLst').scrollTop = 0;
+  // si estás más abajo de lo que se ve, te lleva a tu puesto
+  const yo = rkRows.find(r=>r.yo); if(yo && yo.puesto > RK_TOP) irAMiPuesto();
+}
+function cerrarRanking(){ $('rkPop').classList.remove('on'); document.body.style.overflow = ''; }
+$('rkPopX').onclick = cerrarRanking;
+$('rkPop').addEventListener('click', e=>{ if(e.target.id==='rkPop') cerrarRanking(); });
+$('rkQ').addEventListener('input', pintarRanking);
+$('rkIr').onclick = irAMiPuesto;
 // Campeones: el podio de cada semana cerrada (y el tuyo, si estuviste)
 const MED = ['','🥇','🥈','🥉'];
 const INICIO = '2026-12-14';
@@ -482,7 +543,7 @@ async function abrirPodio(r, auto){
 function cerrarPodio(){ $('pop').classList.remove('on'); }
 $('popClose').onclick = cerrarPodio;
 $('pop').addEventListener('click', e=>{ if(e.target.id==='pop') cerrarPodio(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') cerrarPodio(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ cerrarPodio(); cerrarRanking(); } });
 $('popShare').onclick = async ()=>{
   const st = podio; if(!st || !st.url) return;
   if(!inApp && st.file && navigator.canShare && navigator.canShare({files:[st.file]})){
