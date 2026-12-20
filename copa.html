@@ -668,6 +668,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/cuenta.js"></script>
+<script src="js/ranking.js"></script>
 <script src="copa-datos.js"></script>
 <script>
 (function(){
@@ -1541,15 +1542,8 @@ async function openRank(tab){
     box.innerHTML = head+'<p class="empty">No se pudo cargar el ranking. Revisá la conexión y probá de nuevo.</p>'+foot; wire();
   }
 }
-function table(rows, mid, right){
-  let h = '<table class="rkt">', last = 0;
-  for(const r of rows){
-    if(r.puesto > last+1 && last>=20) h += '<tr class="sep"><td colspan="4">⋯</td></tr>';
-    h += '<tr'+(r.yo?' class="yo"':'')+'><td>'+r.puesto+'</td><td>'+esc(r.apodo)+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' <small>(vos)</small>':'')+'</td><td class="r">'+mid(r)+'</td><td class="r">'+right(r)+'</td></tr>';
-    last = r.puesto;
-  }
-  return h+'</table>';
-}
+// top 10 + tu puesto y "Ver todo el ranking" (js/ranking.js)
+function table(rows, mid, right){ return RkTabla(rows, [mid, right]); }
 function closeRank(){ $('rank').classList.remove('on'); }
 
 // ---------- mis números ----------
