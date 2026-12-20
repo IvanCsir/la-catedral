@@ -10,6 +10,7 @@
 
 create table public.campeones_cerradas (
   lunes date primary key,
+  jugadores int not null default 0,
   created_at timestamptz not null default now()
 );
 
@@ -83,7 +84,7 @@ $$;
 -- ---------- campeones ----------
 create function public.campeones(p_device uuid default null)
 returns table (lunes date, puesto smallint, apodo text, puntos int, quien int, copa int, grilla int, anio int, dias smallint,
-               cuenta boolean, yo boolean, jugador text, provisorio boolean)
+               cuenta boolean, yo boolean, jugador text, provisorio boolean, jugadores int)
 language plpgsql volatile security definer set search_path = '' as $$
 #variable_conflict use_column
 declare
@@ -93,7 +94,8 @@ begin
   -- guarda las semanas que ya cerraron del todo (domingo + 1 día para resultados atrasados)
   for w in select generate_series(date '2026-12-14', esta - 7, interval '7 days')::date loop
     if w + 6 <= public.hoy_ar() - 2 and not exists (select 1 from public.campeones_cerradas c where c.lunes = w) then
-      insert into public.campeones_cerradas (lunes) values (w) on conflict do nothing;
+      insert into public.campeones_cerradas (lunes, jugadores)
+      values (w, (select count(*) from public.general_puntos_semana(w))) on conflict do nothing;
       if found then
         insert into public.campeones_semana (lunes, puesto, apodo, puntos, quien, copa, grilla, anio, dias, cuenta, user_id, device)
         select w, r.puesto, coalesce(r.apodo, '—'), r.puntos, r.quien, r.copa, r.grilla, r.anio, r.dias, r.uid is not null, r.uid, r.device
@@ -107,15 +109,15 @@ begin
   return query
     select c.lunes, c.puesto, c.apodo, c.puntos, c.quien, c.copa, c.grilla, c.anio, c.dias, c.cuenta,
            coalesce(c.user_id = auth.uid(), false) or coalesce(c.device = p_device, false),
-           md5('campeon:' || coalesce(c.user_id::text, c.device::text)), false
-    from public.campeones_semana c
+           md5('campeon:' || coalesce(c.user_id::text, c.device::text)), false, x.jugadores
+    from public.campeones_semana c join public.campeones_cerradas x on x.lunes = c.lunes
     union all
     -- el lunes: la semana pasada todavía sin guardar, calculada en vivo
     select r.lunes, r.puesto::smallint, coalesce(r.apodo, '—'), r.puntos::int, r.quien::int, r.copa::int, r.grilla::int, r.anio::int, r.dias::smallint,
            r.uid is not null,
            coalesce(r.uid = auth.uid(), false) or coalesce(r.device = p_device, false),
-           md5('campeon:' || r.k), true
-    from (select esta - 7 as lunes, s.*, rank() over (order by s.puntos desc, s.dias desc) as puesto
+           md5('campeon:' || r.k), true, r.n::int
+    from (select esta - 7 as lunes, s.*, rank() over (order by s.puntos desc, s.dias desc) as puesto, count(*) over () as n
           from public.general_puntos_semana(esta - 7) s) r
     where r.puesto <= 3 and esta - 7 >= date '2026-12-14'
       and not exists (select 1 from public.campeones_cerradas x where x.lunes = esta - 7)
