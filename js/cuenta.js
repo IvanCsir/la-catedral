@@ -214,7 +214,8 @@ function formApodo(titulo, texto, sug, guardar){
       try{ cerrar(await guardar(a)); }
       catch(ex){
         b.disabled = false;
-        err.textContent = /apodo/.test(ex.message) ? 'Ese apodo no se puede usar. Probá con otro.' : 'No se pudo guardar. Revisá la conexión.';
+        err.textContent = /fijo/.test(ex.message) ? 'Tu apodo ya está elegido y no se puede cambiar.'
+          : /apodo/.test(ex.message) ? 'Ese apodo no se puede usar. Probá con otro.' : 'No se pudo guardar. Revisá la conexión.';
       }
     };
     box.querySelector('[data-x]').onclick = ()=>cerrar(null);
@@ -223,12 +224,12 @@ function formApodo(titulo, texto, sug, guardar){
 }
 function pedirApodo(titulo){
   return formApodo(titulo || 'Elegí tu apodo',
-    'Es el nombre que se ve en los rankings de la Copa del Día y de ¿Quién es?. Lo podés cambiar cuando quieras.',
+    'Es el nombre que se ve en los rankings. Elegilo bien: una vez guardado no se puede cambiar.',
     apodo || ls.get('apodo') || nombreGoogle(), guardarApodo);
 }
 function pedirApodoLocal(){
   return formApodo('Jugá con apodo',
-    'Es el nombre que se ve en el ranking. Sin cuenta, tu lugar queda guardado solo en este navegador.',
+    'Es el nombre que se ve en el ranking. Elegilo bien: una vez guardado no se puede cambiar. Sin cuenta, tu lugar queda guardado solo en este navegador.',
     ls.get('apodo') || '', async a=>{ ls.set('apodo', a); emit(); return a; });
 }
 
@@ -238,9 +239,9 @@ function abrir(){
   abrirCon('<h3>Tu cuenta</h3>'+
     '<div class="cta-me">'+(m.avatar_url ? '<img src="'+esc(m.avatar_url)+'" alt="" referrerpolicy="no-referrer">' : '')+
       '<div><b>'+(apodo ? esc(apodo)+' ✓' : 'Sin apodo todavía')+'</b><span>'+esc(user.email || '')+'</span></div></div>'+
-    '<button class="cta-btn" data-a>'+(apodo ? 'Cambiar apodo' : 'Elegir apodo')+'</button>'+
+    (apodo ? '' : '<button class="cta-btn" data-a>Elegir apodo</button>')+
     '<button class="cta-btn ghost" data-s>Cerrar sesión</button><button class="cta-btn ghost" data-x>Listo</button>');
-  box.querySelector('[data-a]').onclick = ()=>pedirApodo();
+  if(!apodo) box.querySelector('[data-a]').onclick = ()=>pedirApodo();
   box.querySelector('[data-s]').onclick = async ()=>{ await salir(); cerrar(null); };
   box.querySelector('[data-x]').onclick = ()=>cerrar(null);
 }
