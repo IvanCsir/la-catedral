@@ -4,7 +4,7 @@ Estadio Bautista Gargantini en 3D (HTML + Three.js, sin build). Se sirve la carp
 
 ## Estructura
 
-- `index.html`: la portada "La Catedral", con dos cajas: Juegos (`juegos.html`, con el ranking general de la semana; la caja muestra el estado de ¿Quién es?, la Copa y la grilla) y La Catedral en 3D.
+- `index.html`: la portada "La Catedral", con dos cajas: Juegos (`juegos.html`, con el ranking general de la semana, el campeón de la semana pasada, tu podio si estuviste y la tabla de campeones (`supabase/campeones.sql`); la caja muestra el estado de ¿Quién es?, la Copa y la grilla) y La Catedral en 3D.
 - `estadio.html`: la página del estadio en 3D; carga `css/estilo.css` y `js/main.js`.
 - `js/main.js`: importa los módulos en orden; cada uno arma su parte de la escena al cargarse.
   - `nucleo.js` (renderer, escena, cámara, utilidades), `materiales.js`, `escudo.js` (imagen embebida)

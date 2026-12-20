@@ -80,7 +80,25 @@ h1 span{color:var(--sky)}
 .rank .empty{margin:10px 0;color:var(--muted);font-size:14px}
 .rank .hint{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}
 .linkish{background:none;border:0;padding:0;color:var(--royal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.rank .tog{display:block;margin:8px auto 2px}.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
+.rank .tog{display:block;margin:8px auto 2px}
+.mio{display:none;align-items:center;gap:14px;background:linear-gradient(135deg,#f6d36b,#d9a521);color:#2b1f00;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(217,165,33,.28)}
+.mio.on{display:flex}
+.mio .md{font-size:42px;line-height:1}
+.mio b{display:block;font:800 25px/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.4px}
+.mio span{font-size:13.5px;font-weight:600}
+.mio.plata{background:linear-gradient(135deg,#eef1f6,#c3cad6);color:#1d2433;box-shadow:0 8px 22px rgba(60,70,90,.18)}
+.mio.bronce{background:linear-gradient(135deg,#f0c49a,#c98a52);color:#2e1702;box-shadow:0 8px 22px rgba(160,95,40,.22)}
+.camp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff7dd;border:1px solid #f0dc9c;border-radius:12px;padding:9px 12px;margin:4px 0 10px;font-size:14px}
+.camp .t{font:800 16px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:#8a6500}
+.camp small{color:var(--muted)}
+.hof{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin-top:24px}
+.hof .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.hof .rh h2{margin:0;font:800 26px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
+.hof .rh small{color:var(--muted);font-size:13px}
+.hof h3{margin:14px 0 4px;font:800 17px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
+.hof h3 small{font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.hof .rkt td:first-child{font-size:20px;width:34px}
+.hof .empty{margin:10px 0;color:var(--muted);font-size:14px}.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
 .legal p{max-width:760px;margin:0 auto}
 .legal .by{margin-top:8px;color:#8fa0c4;font-size:12px}
 .legal .by strong{color:#fff;font-weight:600}
@@ -111,8 +129,11 @@ h1 span{color:var(--sky)}
   <p class="lead">Todos los días hay un jugador misterioso, una grilla, un plantel y una Copa nuevos, iguales para todos. Jugá, mantené la racha y compartí el resultado con el grupo.</p>
   <p class="clock">Juegos nuevos en <b id="cd">–</b> (0 h, hora argentina)</p>
 
+  <div class="mio" id="mio" aria-live="polite"></div>
+
   <section class="rank" id="rank" aria-live="polite">
     <div class="rh"><h2>🏅 Ranking general</h2><small>de la semana · ¿Quién es? + Copa del Día + Grilla + ¿De qué año es?</small></div>
+    <div id="campUlt"></div>
     <div id="rkBody"><p class="empty">Cargando…</p></div>
     <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás. <span class="ck">✓</span> entró con su cuenta de Google.</p>
   </section>
@@ -169,6 +190,10 @@ h1 span{color:var(--sky)}
       <p>Recorré el estadio Bautista Gargantini tribuna por tribuna.</p>
     </a>
   </div>
+  <section class="hof" id="hof" hidden>
+    <div class="rh"><h2>🏆 Campeones</h2><small>el podio del ranking general de cada semana</small></div>
+    <div id="hofBody"></div>
+  </section>
 </main>
 
 <footer class="legal">
@@ -251,8 +276,75 @@ async function cargarRanking(){
     $('rkRetry').onclick = ()=>{ el.innerHTML = '<p class="empty">Cargando…</p>'; cargarRanking(); };
   }
 }
-cargarRanking();
-if(window.Cuenta) Cuenta.onChange(cargarRanking);
+// Campeones: el podio de cada semana cerrada (y el tuyo, si estuviste)
+const MED = ['','🥇','🥈','🥉'];
+const INICIO = '2026-12-14';
+const semNum = l => Math.round((keyUTC(l) - keyUTC(INICIO)) / (7*864e5)) + 1;
+const fmt = (k, o) => new Date(keyUTC(k)).toLocaleDateString('es-AR', Object.assign({timeZone:'UTC'}, o));
+// la primera semana arrancó el viernes 18, cuando salieron los rankings
+const semFechas = l => { const d = l===INICIO ? '2026-12-18' : l, h = addDays(l, 6);
+  const dd = k => fmt(k,{weekday:'short'}).replace('.','')+' '+fmt(k,{day:'numeric'});
+  return dd(d)+' al '+dd(h)+' de '+fmt(h,{month:'long'}); };
+async function cargarCampeones(){
+  if(!window.Cuenta) return;
+  let rows;
+  try{ await Cuenta.ready; rows = await Cuenta.rpc('campeones', {p_device:Cuenta.device()}) || []; }catch(e){ return; }
+  const mio = $('mio'), ult = $('campUlt'), hof = $('hof');
+  mio.className = 'mio'; mio.innerHTML = ''; ult.innerHTML = ''; hof.hidden = true;
+  if(!rows.length) return;
+  const semanas = [];
+  rows.forEach(r=>{ let s = semanas.find(x=>x.lunes===r.lunes); if(!s) semanas.push(s = {lunes:r.lunes, prov:r.provisorio, rows:[]}); s.rows.push(r); });
+  semanas.sort((a,b)=>a.lunes < b.lunes ? 1 : -1);
+  const pasada = semanas[0], pasadaEsLaUltima = pasada.lunes === addDays(today, -7 - ((new Date(keyUTC(today)).getUTCDay()+6)%7));
+  const nombre = r => esc(r.apodo)+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'');
+
+  // tu podio: el de la semana pasada (durante toda la semana siguiente) y tu palmarés
+  const yo = rows.filter(r=>r.yo);
+  if(yo.length){
+    const enUlt = pasadaEsLaUltima && pasada.rows.find(r=>r.yo);
+    const t = [1,2,3].map(p=>[p, yo.filter(r=>r.puesto===p && !r.provisorio).length]).filter(x=>x[1]);
+    const palm = t.map(x=>MED[x[0]]+(x[1]>1?'×'+x[1]:'')).join(' ');
+    if(enUlt){
+      const p = enUlt.puesto, sn = 'la Semana '+semNum(pasada.lunes);
+      mio.classList.add(p===2?'plata':p===3?'bronce':'oro');
+      mio.innerHTML = '<div class="md">'+MED[p]+'</div><div><b>'+(p===1 ? '¡Saliste campeón de '+sn+'!' : '¡Terminaste '+p+'° en '+sn+'!')+'</b>'+
+        '<span>'+enUlt.puntos+' pts en el ranking general'+(pasada.prov ? ' · se confirma el martes' : '')+(t.length && (t.length>1 || t[0][1]>1) ? ' · Tus podios: '+palm : '')+'</span></div>';
+    }else if(t.length){
+      mio.classList.add(t[0][0]===1?'oro':t[0][0]===2?'plata':'bronce');
+      mio.innerHTML = '<div class="md">'+MED[t[0][0]]+'</div><div><b>Tus podios: '+palm+'</b><span>Mirá la tabla de campeones más abajo.</span></div>';
+    }
+    if(mio.innerHTML) mio.classList.add('on');
+  }
+
+  // el campeón de la semana pasada, arriba del ranking
+  if(pasadaEsLaUltima){
+    const c = pasada.rows.filter(r=>r.puesto===1);
+    ult.innerHTML = '<div class="camp"><span class="t">🏆 Campeón'+(c.length>1?'es':'')+' de la Semana '+semNum(pasada.lunes)+'</span><span>'+
+      c.map(r=>'<b>'+nombre(r)+'</b>').join(', ')+' · '+c[0].puntos+' pts</span>'+(pasada.prov?'<small>(se confirma el martes)</small>':'')+'</div>';
+  }
+
+  // tabla de campeones
+  let h = '';
+  semanas.forEach(s=>{
+    h += '<h3>Semana '+semNum(s.lunes)+'<small>'+semFechas(s.lunes)+(s.prov?' · se confirma el martes':'')+'</small></h3><table class="rkt">';
+    s.rows.forEach(r=>{
+      h += '<tr class="'+(r.yo?'yo':'')+'"><td>'+MED[r.puesto]+'</td><td>'+nombre(r)+(r.yo?' <small>(vos)</small>':'')+'</td><td class="r"><b>'+r.puntos+'</b> pts</td></tr>';
+    });
+    h += '</table>';
+  });
+  // más títulos (cuando ya hay varias semanas)
+  if(semanas.length > 1){
+    const tit = {};
+    rows.filter(r=>r.puesto===1 && !r.provisorio).forEach(r=>{ const t = tit[r.jugador] || (tit[r.jugador] = {r, n:0}); t.n++; if(r.lunes > t.r.lunes) t.r = r; });
+    const lista = Object.values(tit).sort((a,b)=>b.n-a.n).slice(0,10);
+    if(lista.length){
+      h += '<h3>Más títulos</h3><table class="rkt">' + lista.map(t=>'<tr class="'+(rows.some(r=>r.yo && r.jugador===t.r.jugador)?'yo':'')+'"><td>🏆</td><td>'+nombre(t.r)+'</td><td class="r"><b>'+t.n+'</b> '+(t.n===1?'título':'títulos')+'</td></tr>').join('') + '</table>';
+    }
+  }
+  $('hofBody').innerHTML = h; hof.hidden = false;
+}
+cargarRanking(); cargarCampeones();
+if(window.Cuenta) Cuenta.onChange(()=>{ cargarRanking(); cargarCampeones(); });
 tick(); setInterval(tick, 1000);
 })();
 </script>
