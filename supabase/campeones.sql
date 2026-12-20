@@ -3,8 +3,10 @@
 -- - general_puntos_semana(p_lunes): los puntos del ranking general de la semana que empieza ese lunes (interna).
 --   general_ranking_semana pasa a usarla, así la semana en curso y el podio guardado se calculan igual.
 -- - campeones(p_device): todas las semanas cerradas con su podio (puesto <= 3; con empate entran todos).
---   Una semana se guarda desde el martes siguiente (el lunes todavía se aceptan resultados del domingo):
---   el lunes se devuelve calculada en vivo, con provisorio = true. La primera llamada del martes la guarda.
+--   La semana cierra el domingo a la medianoche (hora argentina), con 15 minutos de gracia para las partidas
+--   empezadas el domingo a la noche: desde el lunes a las 00:15 la primera llamada guarda el podio. Entre las 00:00
+--   y las 00:15 se devuelve calculada en vivo, con provisorio = true. Un resultado del domingo que llegue después
+--   (las páginas aceptan el día anterior) cuenta para el ranking de ese día, pero ya no cambia el podio.
 --   jugador: identificador opaco para contar títulos (no sirve para jugar en nombre de nadie).
 -- - vincular_dispositivo: además ata a la cuenta los podios ganados con apodo en ese navegador.
 
@@ -91,9 +93,9 @@ declare
   w date;
   esta date := date_trunc('week', public.hoy_ar())::date;
 begin
-  -- guarda las semanas que ya cerraron del todo (domingo + 1 día para resultados atrasados)
+  -- guarda las semanas que ya cerraron (lunes 00:15, hora argentina)
   for w in select generate_series(date '2026-12-14', esta - 7, interval '7 days')::date loop
-    if w + 6 <= public.hoy_ar() - 2 and not exists (select 1 from public.campeones_cerradas c where c.lunes = w) then
+    if (now() at time zone 'America/Argentina/Buenos_Aires') >= (w + 7) + interval '15 minutes' and not exists (select 1 from public.campeones_cerradas c where c.lunes = w) then
       insert into public.campeones_cerradas (lunes, jugadores)
       values (w, (select count(*) from public.general_puntos_semana(w))) on conflict do nothing;
       if found then
@@ -112,7 +114,7 @@ begin
            md5('campeon:' || coalesce(c.user_id::text, c.device::text)), false, x.jugadores
     from public.campeones_semana c join public.campeones_cerradas x on x.lunes = c.lunes
     union all
-    -- el lunes: la semana pasada todavía sin guardar, calculada en vivo
+    -- lunes de 00:00 a 00:15: la semana pasada todavía sin guardar, calculada en vivo
     select r.lunes, r.puesto::smallint, coalesce(r.apodo, '—'), r.puntos::int, r.quien::int, r.copa::int, r.grilla::int, r.anio::int, r.dias::smallint,
            r.uid is not null,
            coalesce(r.uid = auth.uid(), false) or coalesce(r.device = p_device, false),

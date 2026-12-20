@@ -344,7 +344,7 @@ async function cargarCampeones(){
       const p = enUlt.puesto, sn = 'la Semana '+semNum(pasada.lunes);
       mio.classList.add(p===2?'plata':p===3?'bronce':'oro');
       mio.innerHTML = '<div class="md">'+MED[p]+'</div><div><b>'+(p===1 ? '¡Saliste campeón de '+sn+'!' : '¡Terminaste '+p+'° en '+sn+'!')+'</b>'+
-        '<span>'+enUlt.puntos+' pts en el ranking general'+(pasada.prov ? ' · se confirma el martes' : '')+(t.length && (t.length>1 || t[0][1]>1) ? ' · Tus podios: '+palm : '')+'</span></div>'+
+        '<span>'+enUlt.puntos+' pts en el ranking general'+(pasada.prov ? ' · se confirma a las 00:15' : '')+(t.length && (t.length>1 || t[0][1]>1) ? ' · Tus podios: '+palm : '')+'</span></div>'+
         (pasada.prov ? '' : '<button class="ver" type="button" id="mioVer">📸 Compartir</button>');
       if(!pasada.prov){
         $('mioVer').onclick = ()=>abrirPodio(enUlt, false);
@@ -363,13 +363,13 @@ async function cargarCampeones(){
   if(pasadaEsLaUltima){
     const c = pasada.rows.filter(r=>r.puesto===1);
     ult.innerHTML = '<div class="camp"><span class="t">🏆 Campeón'+(c.length>1?'es':'')+' de la Semana '+semNum(pasada.lunes)+'</span><span>'+
-      c.map(r=>'<b>'+nombre(r)+'</b>').join(', ')+' · '+c[0].puntos+' pts</span>'+(pasada.prov?'<small>(se confirma el martes)</small>':'')+'</div>';
+      c.map(r=>'<b>'+nombre(r)+'</b>').join(', ')+' · '+c[0].puntos+' pts</span>'+(pasada.prov?'<small>(se confirma a las 00:15)</small>':'')+'</div>';
   }
 
   // tabla de campeones
   let h = '';
   semanas.forEach(s=>{
-    h += '<h3>Semana '+semNum(s.lunes)+'<small>'+semFechas(s.lunes)+(s.prov?' · se confirma el martes':'')+'</small></h3><table class="rkt">';
+    h += '<h3>Semana '+semNum(s.lunes)+'<small>'+semFechas(s.lunes)+(s.prov?' · se confirma a las 00:15':'')+'</small></h3><table class="rkt">';
     s.rows.forEach(r=>{
       const sh = r.yo && !r.provisorio ? '<button class="shr" type="button" data-l="'+r.lunes+'" title="Compartir tu podio" aria-label="Compartir tu podio">📤</button>' : '';
       h += '<tr class="'+(r.yo?'yo':'')+'"><td>'+MED[r.puesto]+'</td><td>'+nombre(r)+(r.yo?' <small>(vos)</small>':'')+sh+'</td><td class="r"><b>'+r.puntos+'</b> pts</td></tr>';
