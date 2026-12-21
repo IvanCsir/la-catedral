@@ -1,0 +1,885 @@
+{
+ "ligas": {
+  "ARGC": "Primera División",
+  "ARG2": "Primera Nacional",
+  "FEDA": "Torneo Federal A",
+  "BMET": "Primera B Metropolitana"
+ },
+ "clubes": [
+  {
+   "id": "1030",
+   "n": "AA Argentinos Juniors",
+   "liga": "ARGC",
+   "archivo": "escudos/1030.png",
+   "c": "Argentinos Juniors"
+  },
+  {
+   "id": "14602",
+   "n": "AA Estudiantes (Río Cuarto)",
+   "liga": "ARGC",
+   "archivo": "escudos/14602.png",
+   "c": "Estudiantes (Río Cuarto)"
+  },
+  {
+   "id": "12301",
+   "n": "CA Aldosivi",
+   "liga": "ARGC",
+   "archivo": "escudos/12301.png",
+   "c": "Aldosivi"
+  },
+  {
+   "id": "830",
+   "n": "CA Banfield",
+   "liga": "ARGC",
+   "archivo": "escudos/830.png",
+   "c": "Banfield"
+  },
+  {
+   "id": "25184",
+   "n": "CA Barracas Central",
+   "liga": "ARGC",
+   "archivo": "escudos/25184.png",
+   "c": "Barracas Central"
+  },
+  {
+   "id": "189",
+   "n": "CA Boca Juniors",
+   "liga": "ARGC",
+   "archivo": "escudos/189.png",
+   "c": "Boca Juniors"
+  },
+  {
+   "id": "31284",
+   "n": "CA Central Córdoba (SdE)",
+   "liga": "ARGC",
+   "archivo": "escudos/31284.png",
+   "c": "Central Córdoba (Santiago del Estero)"
+  },
+  {
+   "id": "2063",
+   "n": "CA Huracán",
+   "liga": "ARGC",
+   "archivo": "escudos/2063.png",
+   "c": "Huracán"
+  },
+  {
+   "id": "1234",
+   "n": "CA Independiente",
+   "liga": "ARGC",
+   "archivo": "escudos/1234.png",
+   "c": "Independiente"
+  },
+  {
+   "id": "333",
+   "n": "CA Lanús",
+   "liga": "ARGC",
+   "archivo": "escudos/333.png",
+   "c": "Lanús"
+  },
+  {
+   "id": "1286",
+   "n": "CA Newell's Old Boys",
+   "liga": "ARGC",
+   "archivo": "escudos/1286.png",
+   "c": "Newell's Old Boys"
+  },
+  {
+   "id": "209",
+   "n": "CA River Plate",
+   "liga": "ARGC",
+   "archivo": "escudos/209.png",
+   "c": "River Plate"
+  },
+  {
+   "id": "1418",
+   "n": "CA Rosario Central",
+   "liga": "ARGC",
+   "archivo": "escudos/1418.png",
+   "c": "Rosario Central"
+  },
+  {
+   "id": "1775",
+   "n": "CA San Lorenzo de Almagro",
+   "liga": "ARGC",
+   "archivo": "escudos/1775.png",
+   "c": "San Lorenzo"
+  },
+  {
+   "id": "12454",
+   "n": "CA Sarmiento (Junin)",
+   "liga": "ARGC",
+   "archivo": "escudos/12454.png",
+   "c": "Sarmiento (Junín)"
+  },
+  {
+   "id": "3938",
+   "n": "CA Talleres",
+   "liga": "ARGC",
+   "archivo": "escudos/3938.png",
+   "c": "Talleres (Córdoba)"
+  },
+  {
+   "id": "7097",
+   "n": "CA Unión (Santa Fe)",
+   "liga": "ARGC",
+   "archivo": "escudos/7097.png",
+   "c": "Unión (Santa Fe)"
+  },
+  {
+   "id": "1029",
+   "n": "CA Vélez Sarsfield",
+   "liga": "ARGC",
+   "archivo": "escudos/1029.png",
+   "c": "Vélez Sarsfield"
+  },
+  {
+   "id": "2417",
+   "n": "Club Atlético Belgrano",
+   "liga": "ARGC",
+   "archivo": "escudos/2417.png",
+   "c": "Belgrano (Córdoba)"
+  },
+  {
+   "id": "928",
+   "n": "Club Atlético Platense",
+   "liga": "ARGC",
+   "archivo": "escudos/928.png",
+   "c": "Platense"
+  },
+  {
+   "id": "11831",
+   "n": "Club Atlético Tigre",
+   "liga": "ARGC",
+   "archivo": "escudos/11831.png",
+   "c": "Tigre"
+  },
+  {
+   "id": "14554",
+   "n": "Club Atlético Tucumán",
+   "liga": "ARGC",
+   "archivo": "escudos/14554.png",
+   "c": "Atlético Tucumán"
+  },
+  {
+   "id": "1106",
+   "n": "Club de Gimnasia y Esgrima La Plata",
+   "liga": "ARGC",
+   "archivo": "escudos/1106.png",
+   "c": "Gimnasia y Esgrima La Plata"
+  },
+  {
+   "id": "19775",
+   "n": "Club Deportivo Riestra",
+   "liga": "ARGC",
+   "archivo": "escudos/19775.png",
+   "c": "Deportivo Riestra"
+  },
+  {
+   "id": "288",
+   "n": "Club Estudiantes de La Plata",
+   "liga": "ARGC",
+   "archivo": "escudos/288.png",
+   "c": "Estudiantes de La Plata"
+  },
+  {
+   "id": "12179",
+   "n": "CS Independiente Rivadavia",
+   "liga": "ARGC",
+   "archivo": "escudos/12179.png",
+   "c": "Independiente Rivadavia"
+  },
+  {
+   "id": "2402",
+   "n": "Defensa y Justicia",
+   "liga": "ARGC",
+   "archivo": "escudos/2402.png",
+   "c": "Defensa y Justicia"
+  },
+  {
+   "id": "14687",
+   "n": "Gimnasia y Esgrima de Mendoza",
+   "liga": "ARGC",
+   "archivo": "escudos/14687.png",
+   "c": "Gimnasia y Esgrima (Mendoza)"
+  },
+  {
+   "id": "1829",
+   "n": "Instituto ACC",
+   "liga": "ARGC",
+   "archivo": "escudos/1829.png",
+   "c": "Instituto"
+  },
+  {
+   "id": "1444",
+   "n": "Racing Club",
+   "liga": "ARGC",
+   "archivo": "escudos/1444.png",
+   "c": "Racing Club"
+  },
+  {
+   "id": "10233",
+   "n": "AMSD Atlético de Rafaela",
+   "liga": "ARG2",
+   "archivo": "escudos/10233.png",
+   "c": "Atlético de Rafaela"
+  },
+  {
+   "id": "12677",
+   "n": "CA Acassuso",
+   "liga": "ARG2",
+   "archivo": "escudos/12677.png",
+   "c": "Acassuso"
+  },
+  {
+   "id": "38545",
+   "n": "CA Agropecuario",
+   "liga": "ARG2",
+   "archivo": "escudos/38545.png",
+   "c": "Agropecuario (Carlos Casares)"
+  },
+  {
+   "id": "12100",
+   "n": "CA All Boys",
+   "liga": "ARG2",
+   "archivo": "escudos/12100.png",
+   "c": "All Boys"
+  },
+  {
+   "id": "8057",
+   "n": "CA Atlanta",
+   "liga": "ARG2",
+   "archivo": "escudos/8057.png",
+   "c": "Atlanta"
+  },
+  {
+   "id": "14670",
+   "n": "CA Central Norte",
+   "liga": "ARG2",
+   "archivo": "escudos/14670.png",
+   "c": "Central Norte (Salta)"
+  },
+  {
+   "id": "2154",
+   "n": "CA Chacarita Juniors",
+   "liga": "ARG2",
+   "archivo": "escudos/2154.png",
+   "c": "Chacarita Juniors"
+  },
+  {
+   "id": "12681",
+   "n": "CA Chaco For Ever",
+   "liga": "ARG2",
+   "archivo": "escudos/12681.png",
+   "c": "Chaco For Ever"
+  },
+  {
+   "id": "13339",
+   "n": "CA Colegiales",
+   "liga": "ARG2",
+   "archivo": "escudos/13339.png",
+   "c": "Colegiales"
+  },
+  {
+   "id": "1070",
+   "n": "CA Colón",
+   "liga": "ARG2",
+   "archivo": "escudos/1070.png",
+   "c": "Colón (Santa Fe)"
+  },
+  {
+   "id": "6062",
+   "n": "CA Defensores de Belgrano",
+   "liga": "ARG2",
+   "archivo": "escudos/6062.png",
+   "c": "Defensores de Belgrano"
+  },
+  {
+   "id": "14312",
+   "n": "CA Estudiantes",
+   "liga": "ARG2",
+   "archivo": "escudos/14312.png",
+   "c": "Estudiantes de Buenos Aires"
+  },
+  {
+   "id": "14686",
+   "n": "CA Ferrocarril Midland",
+   "liga": "ARG2",
+   "archivo": "escudos/14686.png",
+   "c": "Ferrocarril Midland"
+  },
+  {
+   "id": "58188",
+   "n": "CA Güemes",
+   "liga": "ARG2",
+   "archivo": "escudos/58188.png",
+   "c": "Güemes (Santiago del Estero)"
+  },
+  {
+   "id": "5208",
+   "n": "CA Los Andes",
+   "liga": "ARG2",
+   "archivo": "escudos/5208.png",
+   "c": "Los Andes"
+  },
+  {
+   "id": "30038",
+   "n": "CA Mitre",
+   "liga": "ARG2",
+   "archivo": "escudos/30038.png",
+   "c": "Mitre (Santiago del Estero)"
+  },
+  {
+   "id": "10534",
+   "n": "CA Nueva Chicago",
+   "liga": "ARG2",
+   "archivo": "escudos/10534.png",
+   "c": "Nueva Chicago"
+  },
+  {
+   "id": "19806",
+   "n": "CA Patronato",
+   "liga": "ARG2",
+   "archivo": "escudos/19806.png",
+   "c": "Patronato"
+  },
+  {
+   "id": "10403",
+   "n": "CA Racing (Córdoba)",
+   "liga": "ARG2",
+   "archivo": "escudos/10403.png",
+   "c": "Racing (Córdoba)"
+  },
+  {
+   "id": "10511",
+   "n": "CA San Martín (San Juan)",
+   "liga": "ARG2",
+   "archivo": "escudos/10511.png",
+   "c": "San Martín (San Juan)"
+  },
+  {
+   "id": "19634",
+   "n": "CA San Miguel",
+   "liga": "ARG2",
+   "archivo": "escudos/19634.png",
+   "c": "San Miguel"
+  },
+  {
+   "id": "13651",
+   "n": "CA San Telmo",
+   "liga": "ARG2",
+   "archivo": "escudos/13651.png",
+   "c": "San Telmo"
+  },
+  {
+   "id": "14542",
+   "n": "CA Temperley",
+   "liga": "ARG2",
+   "archivo": "escudos/14542.png",
+   "c": "Temperley"
+  },
+  {
+   "id": "12574",
+   "n": "CD Godoy Cruz Antonio Tomba",
+   "liga": "ARG2",
+   "archivo": "escudos/12574.png",
+   "c": "Godoy Cruz"
+  },
+  {
+   "id": "14977",
+   "n": "Club Almagro",
+   "liga": "ARG2",
+   "archivo": "escudos/14977.png",
+   "c": "Almagro"
+  },
+  {
+   "id": "12672",
+   "n": "Club Almirante Brown",
+   "liga": "ARG2",
+   "archivo": "escudos/12672.png",
+   "c": "Almirante Brown"
+  },
+  {
+   "id": "10885",
+   "n": "Club Atlético Gimnasia y Esgrima (Jujuy)",
+   "liga": "ARG2",
+   "archivo": "escudos/10885.png",
+   "c": "Gimnasia y Esgrima (Jujuy)"
+  },
+  {
+   "id": "12709",
+   "n": "Club Atlético San Martín (Tucumán)",
+   "liga": "ARG2",
+   "archivo": "escudos/12709.png",
+   "c": "San Martín (Tucumán)"
+  },
+  {
+   "id": "91422",
+   "n": "Club Ciudad de Bolivar",
+   "liga": "ARG2",
+   "archivo": "escudos/91422.png",
+   "c": "Ciudad de Bolívar"
+  },
+  {
+   "id": "14688",
+   "n": "Club de Gimnasia y Tiro",
+   "liga": "ARG2",
+   "archivo": "escudos/14688.png",
+   "c": "Gimnasia y Tiro (Salta)"
+  },
+  {
+   "id": "19523",
+   "n": "Club Deportivo Maipú",
+   "liga": "ARG2",
+   "archivo": "escudos/19523.png",
+   "c": "Deportivo Maipú"
+  },
+  {
+   "id": "12458",
+   "n": "Club Deportivo Morón",
+   "liga": "ARG2",
+   "archivo": "escudos/12458.png",
+   "c": "Deportivo Morón"
+  },
+  {
+   "id": "4557",
+   "n": "Club Ferro Carril Oeste",
+   "liga": "ARG2",
+   "archivo": "escudos/4557.png",
+   "c": "Ferro Carril Oeste"
+  },
+  {
+   "id": "1771",
+   "n": "Club Tristán Suárez",
+   "liga": "ARG2",
+   "archivo": "escudos/1771.png",
+   "c": "Tristán Suárez"
+  },
+  {
+   "id": "14318",
+   "n": "CS Deportivo Madryn",
+   "liga": "ARG2",
+   "archivo": "escudos/14318.png",
+   "c": "Deportivo Madryn"
+  },
+  {
+   "id": "1826",
+   "n": "Quilmes AC",
+   "liga": "ARG2",
+   "archivo": "escudos/1826.png",
+   "c": "Quilmes"
+  },
+  {
+   "id": "8413",
+   "n": "AC San Martín (Mendoza)",
+   "liga": "FEDA",
+   "archivo": "escudos/8413.png",
+   "c": "San Martín (Mendoza)"
+  },
+  {
+   "id": "135792",
+   "n": "Atlético Escobar FC",
+   "liga": "FEDA",
+   "archivo": "escudos/135792.png",
+   "c": "Atlético Escobar"
+  },
+  {
+   "id": "12487",
+   "n": "CA 9 de Julio (Rafaela)",
+   "liga": "FEDA",
+   "archivo": "escudos/12487.png",
+   "c": "9 de Julio (Rafaela)"
+  },
+  {
+   "id": "12563",
+   "n": "CA Alvarado",
+   "liga": "FEDA",
+   "archivo": "escudos/12563.png",
+   "c": "Alvarado (Mar del Plata)"
+  },
+  {
+   "id": "117574",
+   "n": "CA Bartolomé Mitre (Posadas)",
+   "liga": "FEDA",
+   "archivo": "escudos/117574.png",
+   "c": "Bartolomé Mitre (Posadas)"
+  },
+  {
+   "id": "13549",
+   "n": "CA Boca Unidos",
+   "liga": "FEDA",
+   "archivo": "escudos/13549.png",
+   "c": "Boca Unidos (Corrientes)"
+  },
+  {
+   "id": "79503",
+   "n": "CA Costa Brava",
+   "liga": "FEDA",
+   "archivo": "escudos/79503.png",
+   "c": "Costa Brava (General Pico)"
+  },
+  {
+   "id": "107445",
+   "n": "CA Defensores de Vilelas",
+   "liga": "FEDA",
+   "archivo": "escudos/107445.png",
+   "c": "Defensores de Vilelas (Chaco)"
+  },
+  {
+   "id": "14718",
+   "n": "CA Douglas Haig",
+   "liga": "FEDA",
+   "archivo": "escudos/14718.png",
+   "c": "Douglas Haig (Pergamino)"
+  },
+  {
+   "id": "18534",
+   "n": "CA El Linqueño",
+   "liga": "FEDA",
+   "archivo": "escudos/18534.png",
+   "c": "El Linqueño (Lincoln)"
+  },
+  {
+   "id": "14316",
+   "n": "CA Germinal",
+   "liga": "FEDA",
+   "archivo": "escudos/14316.png",
+   "c": "Germinal (Rawson)"
+  },
+  {
+   "id": "17591",
+   "n": "CA Huracán Las Heras",
+   "liga": "FEDA",
+   "archivo": "escudos/17591.png",
+   "c": "Huracán Las Heras"
+  },
+  {
+   "id": "29680",
+   "n": "CA Independiente (Chivilcoy)",
+   "liga": "FEDA",
+   "archivo": "escudos/29680.png",
+   "c": "Independiente (Chivilcoy)"
+  },
+  {
+   "id": "18911",
+   "n": "CA Juventud Unida Universitario",
+   "liga": "FEDA",
+   "archivo": "escudos/18911.png",
+   "c": "Juventud Unida Universitario (San Luis)"
+  },
+  {
+   "id": "28619",
+   "n": "CA Kimberley",
+   "liga": "FEDA",
+   "archivo": "escudos/28619.png",
+   "c": "Kimberley (Mar del Plata)"
+  },
+  {
+   "id": "30079",
+   "n": "CA Sarmiento (La Banda)",
+   "liga": "FEDA",
+   "archivo": "escudos/30079.png",
+   "c": "Sarmiento (La Banda)"
+  },
+  {
+   "id": "30838",
+   "n": "CA Sarmiento (Resistencia)",
+   "liga": "FEDA",
+   "archivo": "escudos/30838.png",
+   "c": "Sarmiento (Resistencia)"
+  },
+  {
+   "id": "128105",
+   "n": "CA Tucumán Central",
+   "liga": "FEDA",
+   "archivo": "escudos/128105.png",
+   "c": "Tucumán Central"
+  },
+  {
+   "id": "25348",
+   "n": "CAS Defensores de Belgrano (Villa Ramallo)",
+   "liga": "FEDA",
+   "archivo": "escudos/25348.png",
+   "c": "Defensores de Belgrano (Villa Ramallo)"
+  },
+  {
+   "id": "9638",
+   "n": "CB Ramón Santamarina",
+   "liga": "FEDA",
+   "archivo": "escudos/9638.png",
+   "c": "Santamarina (Tandil)"
+  },
+  {
+   "id": "97822",
+   "n": "CD Argentino (Monte Maíz)",
+   "liga": "FEDA",
+   "archivo": "escudos/97822.png",
+   "c": "Argentino (Monte Maíz)"
+  },
+  {
+   "id": "10129",
+   "n": "Centro Juventud Antoniana",
+   "liga": "FEDA",
+   "archivo": "escudos/10129.png",
+   "c": "Juventud Antoniana"
+  },
+  {
+   "id": "78072",
+   "n": "Círculo Deportivo",
+   "liga": "FEDA",
+   "archivo": "escudos/78072.png",
+   "c": "Círculo Deportivo (Otamendi)"
+  },
+  {
+   "id": "19870",
+   "n": "Club Cipolletti",
+   "liga": "FEDA",
+   "archivo": "escudos/19870.png",
+   "c": "Cipolletti"
+  },
+  {
+   "id": "83668",
+   "n": "Club Deportivo Rincón",
+   "liga": "FEDA",
+   "archivo": "escudos/83668.png",
+   "c": "Deportivo Rincón (Rincón de los Sauces)"
+  },
+  {
+   "id": "14561",
+   "n": "Club Gimnasia y Esgrima (Conc. del Uruguay)",
+   "liga": "FEDA",
+   "archivo": "escudos/14561.png",
+   "c": "Gimnasia y Esgrima (Concepción del Uruguay)"
+  },
+  {
+   "id": "7468",
+   "n": "Club Olimpo",
+   "liga": "FEDA",
+   "archivo": "escudos/7468.png",
+   "c": "Olimpo (Bahía Blanca)"
+  },
+  {
+   "id": "23173",
+   "n": "Club Sol de América (Formosa)",
+   "liga": "FEDA",
+   "archivo": "escudos/23173.png",
+   "c": "Sol de América (Formosa)"
+  },
+  {
+   "id": "63109",
+   "n": "Club Sol de Mayo",
+   "liga": "FEDA",
+   "archivo": "escudos/63109.png",
+   "c": "Sol de Mayo (Viedma)"
+  },
+  {
+   "id": "15414",
+   "n": "Club Sportivo Belgrano (San Francisco)",
+   "liga": "FEDA",
+   "archivo": "escudos/15414.png",
+   "c": "Sportivo Belgrano (San Francisco)"
+  },
+  {
+   "id": "12741",
+   "n": "Club Villa Mitre",
+   "liga": "FEDA",
+   "archivo": "escudos/12741.png",
+   "c": "Villa Mitre (Bahía Blanca)"
+  },
+  {
+   "id": "58993",
+   "n": "CS General San Martín (Formosa)",
+   "liga": "FEDA",
+   "archivo": "escudos/58993.png",
+   "c": "General San Martín (Formosa)"
+  },
+  {
+   "id": "14683",
+   "n": "CSA Guillermo Brown",
+   "liga": "FEDA",
+   "archivo": "escudos/14683.png",
+   "c": "Guillermo Brown (Puerto Madryn)"
+  },
+  {
+   "id": "30084",
+   "n": "CSB Atenas (Río Cuarto)",
+   "liga": "FEDA",
+   "archivo": "escudos/30084.png",
+   "c": "Atenas (Río Cuarto)"
+  },
+  {
+   "id": "123665",
+   "n": "CSCD Gimnasia y Esgrima (Chivilcoy)",
+   "liga": "FEDA",
+   "archivo": "escudos/123665.png",
+   "c": "Gimnasia y Esgrima (Chivilcoy)"
+  },
+  {
+   "id": "92982",
+   "n": "FADEP (Mendoza)",
+   "liga": "FEDA",
+   "archivo": "escudos/92982.png",
+   "c": "FADEP (Mendoza)"
+  },
+  {
+   "id": "14597",
+   "n": "Sportivo AC (Las Parejas)",
+   "liga": "FEDA",
+   "archivo": "escudos/14597.png",
+   "c": "Sportivo Las Parejas"
+  },
+  {
+   "id": "4673",
+   "n": "Arsenal FC",
+   "liga": "BMET",
+   "archivo": "escudos/4673.png",
+   "c": "Arsenal"
+  },
+  {
+   "id": "17486",
+   "n": "CA Argentino (Merlo)",
+   "liga": "BMET",
+   "archivo": "escudos/17486.png",
+   "c": "Argentino (Merlo)"
+  },
+  {
+   "id": "22603",
+   "n": "CA Argentino de Quilmes",
+   "liga": "BMET",
+   "archivo": "escudos/22603.png",
+   "c": "Argentino de Quilmes"
+  },
+  {
+   "id": "14681",
+   "n": "CA Brown (Adrogué)",
+   "liga": "BMET",
+   "archivo": "escudos/14681.png",
+   "c": "Brown (Adrogué)"
+  },
+  {
+   "id": "24749",
+   "n": "CA Defensores Unidos (Zárate)",
+   "liga": "BMET",
+   "archivo": "escudos/24749.png",
+   "c": "Defensores Unidos (Zárate)"
+  },
+  {
+   "id": "19632",
+   "n": "CA Excursionistas",
+   "liga": "BMET",
+   "archivo": "escudos/19632.png",
+   "c": "Excursionistas"
+  },
+  {
+   "id": "22501",
+   "n": "CA Ituzaingó",
+   "liga": "BMET",
+   "archivo": "escudos/22501.png",
+   "c": "Ituzaingó"
+  },
+  {
+   "id": "14519",
+   "n": "CA Talleres (Remedios de Escalada)",
+   "liga": "BMET",
+   "archivo": "escudos/14519.png",
+   "c": "Talleres (Remedios de Escalada)"
+  },
+  {
+   "id": "19517",
+   "n": "CA Villa San Carlos",
+   "liga": "BMET",
+   "archivo": "escudos/19517.png",
+   "c": "Villa San Carlos"
+  },
+  {
+   "id": "52852",
+   "n": "CASD Camioneros",
+   "liga": "BMET",
+   "archivo": "escudos/52852.png",
+   "c": "Camioneros"
+  },
+  {
+   "id": "45560",
+   "n": "CD UAI Urquiza",
+   "liga": "BMET",
+   "archivo": "escudos/45560.png",
+   "c": "UAI Urquiza"
+  },
+  {
+   "id": "15377",
+   "n": "Club Comunicaciones",
+   "liga": "BMET",
+   "archivo": "escudos/15377.png",
+   "c": "Comunicaciones"
+  },
+  {
+   "id": "13264",
+   "n": "Club Deportivo Armenio",
+   "liga": "BMET",
+   "archivo": "escudos/13264.png",
+   "c": "Deportivo Armenio"
+  },
+  {
+   "id": "15378",
+   "n": "Club Sportivo Italiano",
+   "liga": "BMET",
+   "archivo": "escudos/15378.png",
+   "c": "Sportivo Italiano"
+  },
+  {
+   "id": "8356",
+   "n": "Club Villa Dálmine",
+   "liga": "BMET",
+   "archivo": "escudos/8356.png",
+   "c": "Villa Dálmine"
+  },
+  {
+   "id": "19529",
+   "n": "CS Deportivo Merlo",
+   "liga": "BMET",
+   "archivo": "escudos/19529.png",
+   "c": "Deportivo Merlo"
+  },
+  {
+   "id": "14675",
+   "n": "CS Dock Sud",
+   "liga": "BMET",
+   "archivo": "escudos/14675.png",
+   "c": "Dock Sud"
+  },
+  {
+   "id": "19636",
+   "n": "CSC Deportivo Laferrere",
+   "liga": "BMET",
+   "archivo": "escudos/19636.png",
+   "c": "Deportivo Laferrere"
+  },
+  {
+   "id": "13341",
+   "n": "CSD Flandria",
+   "liga": "BMET",
+   "archivo": "escudos/13341.png",
+   "c": "Flandria"
+  },
+  {
+   "id": "98564",
+   "n": "CSD Liniers",
+   "liga": "BMET",
+   "archivo": "escudos/98564.png",
+   "c": "Liniers"
+  },
+  {
+   "id": "28142",
+   "n": "CSD San Martín (Burzaco)",
+   "liga": "BMET",
+   "archivo": "escudos/28142.png",
+   "c": "San Martín (Burzaco)"
+  },
+  {
+   "id": "75858",
+   "n": "Real Pilar FC",
+   "liga": "BMET",
+   "archivo": "escudos/75858.png",
+   "c": "Real Pilar"
+  }
+ ]
+}

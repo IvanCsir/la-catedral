@@ -1024,12 +1024,16 @@ function scorers(n){
   return out.sort((a,b)=>a.m-b.m);
 }
 
+// escudos guardados en escudos/<id>.png (scripts/bajar-escudos.mjs); el link de Transfermarkt queda de respaldo
+const escudoLocal = u => { const m = u && u.match(/wappen\/\w+\/(\d+)\.png/); return m ? 'escudos/'+m[1]+'.png' : u; };
+const clubImg = t => '<img alt="" referrerpolicy="no-referrer" src="'+t.img+'"'+(t.imgTM?' data-tm="'+t.imgTM+'"':'')+
+  ' onerror="var u=this.dataset.tm;if(u){this.removeAttribute(\'data-tm\');this.src=u}else this.remove()">';
 function buildTourney(){
   const mine = {name:'Independiente Rivadavia', me:true, img:null, st:null};
   const st = teamStats(); mine.A=st.A; mine.D=st.D; mine.st=(st.A+st.D)/2;
   const lpf = D.clubes.filter(c=>c.liga==='ARGC' && !/Independiente Rivadavia/i.test(c.n));
   const pn = shuffle(D.clubes.filter(c=>c.liga==='ARG2'), RNG).slice(0, 64-1-lpf.length);
-  const rivals = [...lpf,...pn].map(c=>{ const s=clubStrength(c); return {name:c.n, img:c.img, liga:c.liga, A:s, D:s, st:s}; });
+  const rivals = [...lpf,...pn].map(c=>{ const s=clubStrength(c); return {name:c.n, img:escudoLocal(c.img), imgTM:c.img, liga:c.liga, A:s, D:s, st:s}; });
   const all = shuffle([mine, ...rivals], RNG);
   // cuadro: br[ronda][partido] = {a,b,ga,gb,pens,w}
   const br = [];
@@ -1064,7 +1068,7 @@ const RSHORT = ['32avos','16avos','Octavos','Cuartos','Semis','Final'];
 // nombre corto y legible: "Club Atlético Lanús" → "Lanús"
 const tName = t => t.me ? 'Ind. Rivadavia' : sname(oppShort(t.name)).replace(/^(Atlético|Deportivo|Social y Deportivo) (?=\S{4,})/,'').replace(/^Gimnasia y Esgrima\b/,'Gimnasia')
   .replace(/\(([^)]+)\)/, (all, p) => { const w = p.split(/\s+/); return w.length>1 ? '('+w.filter(x=>/^\p{Lu}/u.test(x)).map(x=>x[0]).join('')+')' : all; });
-const tLogo = t => !t ? '' : (t.me ? '<img alt="" src="escudo.png">' : (t.img?'<img alt="" referrerpolicy="no-referrer" src="'+t.img+'" onerror="this.remove()">':''));
+const tLogo = t => !t ? '' : (t.me ? '<img alt="" src="escudo.png">' : (t.img?clubImg(t):''));
 const isMine = m => !!((m.a&&m.a.me)||(m.b&&m.b.me));
 function bTeam(t, m, idx){
   const played = m.w!==null;
@@ -1193,7 +1197,7 @@ function buildCard(m, roundName){
   const pens = m.r.pens ? (m.mineFirst ? [m.r.pens[0], m.r.pens[1]] : [m.r.pens[1], m.r.pens[0]]) : null;
   // secuencia de penales vista desde la Lepra: me = true si patea la Lepra
   const penSeq = m.r.pens && m.r.pens.seq ? m.r.pens.seq.map(k=>({me:(k.t===0)===m.mineFirst, g:k.g})) : null;
-  const lg = opp.img ? '<img alt="" referrerpolicy="no-referrer" src="'+opp.img+'" onerror="this.remove()">' : '';
+  const lg = opp.img ? clubImg(opp) : '';
   const card = document.createElement('div'); card.className = 'm';
   card.innerHTML = '<div class="rd"><span>'+roundName+'</span><span class="st">Por jugar</span></div>'+
     '<div class="vs"><div class="tm"><span class="lg"><img alt="" src="escudo.png"></span>Independiente Rivadavia</div><div class="sc">0 – 0</div>'+
@@ -1543,8 +1547,8 @@ async function openRank(tab){
       body += '<p class="hint" style="margin:0">Primero quién llegó más lejos, después la media del once y, si siguen empatados, quién terminó antes.</p>';
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint" style="margin:0">Suma 🏆 la Copa del Día, 🕵️ ¿Quién es?, 🔲 la grilla y 📅 ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás.</p>';
+      body += rows.length ? table(rows, r=>'🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+' · 🛡️ '+(r.escudo||0), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint" style="margin:0">Suma 🏆 la Copa del Día, 🕵️ ¿Quién es?, 🔲 la grilla, 📅 ¿De qué año es? y 🛡️ el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
     } else {
       const rows = await rpc('copa_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>r.dias+(r.dias==1?' día':' días'), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
@@ -1751,7 +1755,7 @@ async function drawBracketStory(T){
   try{ await Promise.all(['800 60px '+BC,'700 24px '+BC,'600 28px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
   const [esc, cup] = await Promise.all([loadImg('escudo.png'), loadImg('copa-argentina.png')]);
   const logos = new Map();
-  await Promise.all(T.teams.filter(t=>!t.me && t.img).map(t=>loadCors(t.img).then(i=>{ if(i) logos.set(t, i); })));
+  await Promise.all(T.teams.filter(t=>!t.me && t.img).map(t=>loadCors(t.img).then(i=> i || (t.imgTM ? loadCors(t.imgTM) : null)).then(i=>{ if(i) logos.set(t, i); })));
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), champ = T.myAlive, gold = '#e8b931', sky = '#4fa3e0';
   let g = c.createLinearGradient(0,0,0,H);
