@@ -179,7 +179,7 @@ h1 span{color:#2576b8}
 .act .i{font-size:20px;line-height:1}
 .act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar{margin-bottom:8px}
-@media (max-width:420px){ .act{font-size:11.5px;padding:8px 2px} .act .i{font-size:18px} }
+@media (max-width:420px){ .act{font-size:11.5px;padding:8px 1px} .act .i{font-size:18px} nav[class^=acts]{gap:6px} .act .l{white-space:normal;text-align:center;line-height:1.15} }
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:200;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .pract{background:#fff4d6;border:1px solid #ecd9a0;border-radius:11px;padding:9px 12px;font-size:13.5px;margin-bottom:12px;display:none;color:#5c4500}
@@ -196,6 +196,14 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   .t{min-height:48px}.t b{font-size:18px}.t span{font-size:9px}
   .heads{font-size:9px;letter-spacing:0}
   .end .facts b{font-size:22px}
+  .lead .mas{display:none}
+  /* las pistas sin destapar van en una sola fila, para que el buscador se vea sin bajar */
+  .hints{display:flex;flex-wrap:wrap}
+  .hn{flex:0 0 100%}
+  .hn.lock{flex:1 1 16%;min-width:0;flex-direction:column;gap:3px;border-top:1px solid #efede6}
+  .hn.lock .ic{width:28px;height:28px;font-size:14px}
+  .hn.lock .lb{font-size:10px;letter-spacing:0;white-space:nowrap}
+  .hn.lock .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 </style>
 <script src="js/movimiento.js"></script>
@@ -211,7 +219,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · 2008 – 2026</p>
   <h1>¿Quién es <span>el de hoy?</span></h1>
-  <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. Arrancás con una pista: en qué años jugó. Cada vez que le errás se destapa una pista nueva y la foto se aclara un poco más. Tenés <b>6 intentos</b>.</p>
+  <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. <span class="mas">Arrancás con una pista: en qué años jugó. Cada vez que le errás se destapa una pista nueva y la foto se aclara un poco más. </span>Tenés <b>6 intentos</b>.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts4" aria-label="Opciones">

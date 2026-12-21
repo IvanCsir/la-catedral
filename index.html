@@ -41,7 +41,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .hero .crest{height:84px;width:auto;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
 
 .wrap{max-width:1000px;width:100%;margin:-86px auto 0;padding:0 20px 56px;position:relative;z-index:1;flex:1}
-.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:18px}
 .box{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;text-decoration:none;color:inherit;overflow:hidden;box-shadow:0 14px 36px rgba(10,18,51,.14);transition:transform .14s,box-shadow .14s}
 .box:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(10,18,51,.2)}
 .box .art{height:200px;display:flex;align-items:center;justify-content:center;position:relative}
@@ -104,6 +104,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
   .wrap{padding:0 12px 40px}
   .boxes{grid-template-columns:1fr;gap:14px}
   .box .art{height:130px}
+  .box.games .art{height:86px}
   .box h2{font-size:34px}
   .box.album{flex-direction:column}
   .box.album .art{flex:none;min-height:0;height:auto;padding:16px}
@@ -134,19 +135,6 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 
 <main class="wrap">
   <nav class="boxes" aria-label="Secciones de La Catedral">
-    <a class="box album" href="album.html">
-      <div class="art" aria-hidden="true">
-        <div class="mini"><div class="hj" id="aIzq"></div><div class="hj" id="aDer"></div></div>
-      </div>
-      <div class="body">
-        <span class="nuevo">Nuevo</span>
-        <h2>Álbum de camisetas</h2>
-        <p>Las camisetas de la Lepra de 1913 a hoy, en figuritas 3D. Cada día sale una en el juego de la camiseta y, cuando la terminás, se pega en el álbum. ¿Llegás a llenarlo?</p>
-        <div class="prog"><div class="barra"><i id="aBarra"></i></div><span id="aCnt">— de — figuritas</span></div>
-        <span class="cta">Abrir el álbum <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </div>
-    </a>
-
     <a class="box games" href="juegos.html">
       <div class="art"><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-detective-d"/></svg></span><span class="em"><svg class="ico" aria-hidden="true"><use href="#i-trofeo-d"/></svg></span><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-medalla-d"/></svg></span></div>
       <div class="body">
@@ -164,7 +152,18 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
       </div>
     </a>
 
-    <a class="box stadium" href="estadio.html">
+    <a class="box album" href="album.html">
+      <div class="art" aria-hidden="true">
+        <div class="mini"><div class="hj" id="aIzq"></div><div class="hj" id="aDer"></div></div>
+      </div>
+      <div class="body">
+        <span class="nuevo">Nuevo</span>
+        <h2>Álbum de camisetas</h2>
+        <p>Las camisetas de la Lepra de 1913 a hoy, en figuritas 3D. Cada día sale una en el juego de la camiseta y, cuando la terminás, se pega en el álbum. ¿Llegás a llenarlo?</p>
+        <div class="prog"><div class="barra"><i id="aBarra"></i></div><span id="aCnt">— de — figuritas</span></div>
+        <span class="cta">Abrir el álbum <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </div>
+    " href="estadio.html">
       <div class="art">
         <img src="estadio-3d.jpg" width="870" height="598" alt="El estadio Bautista Gargantini en el modelo 3D" loading="lazy"><span class="tag">3D interactivo</span>
       </div>

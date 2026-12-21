@@ -65,7 +65,7 @@ h1 span{color:#2576b8}
 .card:not(.daily) .pill.streak{background:var(--sky2);color:var(--royal)}
 .card .em{letter-spacing:1px}
 .card .go{position:absolute;right:16px;top:16px;font:800 15px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;opacity:.75}
-.rank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin-bottom:6px}
+.rank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin:22px 0 6px}
 .rank .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
 .rank .rh h2{margin:0;font:800 26px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
 .rank .rh small{color:var(--muted);font-size:13px}
@@ -182,12 +182,6 @@ h1 span{color:#2576b8}
 
   <div class="mio" id="mio" aria-live="polite"></div>
 
-  <section class="rank" id="rank" aria-live="polite">
-    <div class="rh"><h2><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg> Ranking general</h2><small>de la semana · <svg class="ico" aria-hidden="true"><use href="#i-detective"/></svg> ¿Quién es? + <svg class="ico" aria-hidden="true"><use href="#i-trofeo"/></svg> Copa del Día + <svg class="ico" aria-hidden="true"><use href="#i-grilla"/></svg> Grilla + <svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> ¿De qué año es? + <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg> El escudo + <svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> La camiseta</small></div>
-    <div id="campUlt"></div>
-    <div id="rkBody"><p class="empty">Cargando…</p></div>
-    <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la camiseta, 10 al primer intento, 8, 6, 4 y 2 al quinto. <span class="ck">✓</span> entró con su cuenta de Google.</p>
-  </section>
 
   <div class="sec">Del día</div>  <div class="grid">
     <a class="card daily" href="quien.html">
@@ -239,6 +233,13 @@ h1 span{color:#2576b8}
       <div class="st" id="stCopa"></div>
     </a>
   </div>
+
+  <section class="rank" id="rank" aria-live="polite">
+    <div class="rh"><h2><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg> Ranking general</h2><small>de la semana · <svg class="ico" aria-hidden="true"><use href="#i-detective"/></svg> ¿Quién es? + <svg class="ico" aria-hidden="true"><use href="#i-trofeo"/></svg> Copa del Día + <svg class="ico" aria-hidden="true"><use href="#i-grilla"/></svg> Grilla + <svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> ¿De qué año es? + <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg> El escudo + <svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> La camiseta</small></div>
+    <div id="campUlt"></div>
+    <div id="rkBody"><p class="empty">Cargando…</p></div>
+    <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la camiseta, 10 al primer intento, 8, 6, 4 y 2 al quinto. <span class="ck">✓</span> entró con su cuenta de Google.</p>
+  </section>
 
   <div class="sec">Cuando quieras</div>
   <div class="grid">
