@@ -203,7 +203,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · de 1919 a hoy</p>
   <h1>¿De qué año es <span>la camiseta?</span></h1>
-  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es; en cada error te decimos si es <b>más nueva o más vieja</b> y se destapa una pista. Hay una por día, igual para todos.</p>
+  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es; en cada error te decimos si es <b>más nueva o más vieja</b>. Hay una por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
@@ -250,7 +250,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <ul>
     <li>Tenés <b>5 intentos</b>. Si le errás, te decimos si la camiseta es <b>más nueva o más vieja</b> y tachamos las temporadas que ya no pueden ser.</li>
     <li>Si quedaste a 2 años o menos, te avisamos que estás <b>cerca</b>.</li>
-    <li>Al primer error se destapa <b>en qué torneo jugaba</b> la Lepra; al tercero, <b>la marca</b> de la camiseta.</li>
+    <li>Si errás los primeros 4, antes del último intento se destapa <b>en qué torneo jugaba</b> la Lepra esa temporada.</li>
     <li>Puntos: <b>10</b> al primer intento, 8, 6, 4 y 2 al quinto. Suman al ranking general de la semana.</li>
   </ul>
   <p>Hay una camiseta nueva todos los días a las 0 h (hora argentina), igual para todos. Al final aparece la foto de la camiseta de verdad.</p>
@@ -344,8 +344,7 @@ function pistas(){
   const k = kit(), e = errores(), fin = G.done;
   const L = [
     {ic:'camiseta', at:0, lb:'Camiseta', vl:esc(fin ? k.tipo : tipoVisible(k.tipo))},
-    {ic:'liga', at:1, lb:'Torneo', vl:esc(k.torneo)},
-    {ic:'pelota', at:3, lb:'Marca', vl:esc(k.marca)},
+    {ic:'liga', at:4, lb:'Torneo', vl:esc(k.torneo)},
   ];
   return L.map(h=> (fin || e >= h.at)
     ? '<div class="hn'+(!fin && h.at && e===h.at ? ' new' : '')+'"><span class="ic">'+ic(h.ic)+'</span><span>'+h.lb+': <b>'+h.vl+'</b></span></div>'
