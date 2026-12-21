@@ -1,0 +1,948 @@
+{
+ "fuente": "Football Kit Archive",
+ "temporadas": [
+  "1919",
+  "1975",
+  "1976",
+  "1980",
+  "1986",
+  "1988",
+  "1989",
+  "1991",
+  "1992",
+  "1992-93",
+  "1993-94",
+  "1995-96",
+  "1996-97",
+  "1997-98",
+  "1998-99",
+  "1999-00",
+  "2000-01",
+  "2001-02",
+  "2002-03",
+  "2003-04",
+  "2004-05",
+  "2005-06",
+  "2006-07",
+  "2007-08",
+  "2008-09",
+  "2010-11",
+  "2012-13",
+  "2014",
+  "2015",
+  "2016",
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "camisetas": [
+  {
+   "id": 232626,
+   "t": "1919",
+   "tipo": "Titular",
+   "marca": "Sin marca (hecha por el club)",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/232626.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1919-232626/"
+  },
+  {
+   "id": 236442,
+   "t": "1975",
+   "tipo": "Titular",
+   "marca": "Sin marca (hecha por el club)",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/236442.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1975-236442/"
+  },
+  {
+   "id": 455659,
+   "t": "1975",
+   "tipo": "Titular alternativa",
+   "marca": "Sin marca (hecha por el club)",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/455659.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-2-independiente-rivadavia-1975-455659/"
+  },
+  {
+   "id": 236441,
+   "t": "1976",
+   "tipo": "Titular",
+   "marca": "Sin marca (hecha por el club)",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/236441.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1976-236441/",
+   "fuera": "la foto dice «Campeón 1976»"
+  },
+  {
+   "id": 455660,
+   "t": "1980",
+   "tipo": "Titular",
+   "marca": "adidas",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/455660.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1980-455660/"
+  },
+  {
+   "id": 455642,
+   "t": "1986",
+   "tipo": "Titular",
+   "marca": "adidas",
+   "torneo": "Torneo del Interior",
+   "img": "camisetas/455642.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1986-455642/"
+  },
+  {
+   "id": 232624,
+   "t": "1988",
+   "tipo": "Titular",
+   "marca": "Guerreiro Deportes",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/232624.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1988-232624/"
+  },
+  {
+   "id": 232625,
+   "t": "1989",
+   "tipo": "Suplente",
+   "marca": "Guerreiro Deportes",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/232625.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1989-232625/"
+  },
+  {
+   "id": 537042,
+   "t": "1991",
+   "tipo": "Titular",
+   "marca": "Guerreiro Deportes",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/537042.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1991-537042/"
+  },
+  {
+   "id": 537043,
+   "t": "1991",
+   "tipo": "Suplente",
+   "marca": "Guerreiro Deportes",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/537043.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1991-537043/"
+  },
+  {
+   "id": 537480,
+   "t": "1992",
+   "tipo": "Titular",
+   "marca": "Guerreiro Deportes",
+   "torneo": "Liga Mendocina de Fútbol",
+   "img": "camisetas/537480.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1992-537480/"
+  },
+  {
+   "id": 536601,
+   "t": "1992-93",
+   "tipo": "Suplente",
+   "marca": "Topper",
+   "torneo": "Torneo del Interior",
+   "img": "camisetas/536601.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1992-93-536601/"
+  },
+  {
+   "id": 536570,
+   "t": "1993-94",
+   "tipo": "Suplente",
+   "marca": "Topper",
+   "torneo": "Torneo del Interior",
+   "img": "camisetas/536570.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1993-94-536570/"
+  },
+  {
+   "id": 536597,
+   "t": "1995-96",
+   "tipo": "Titular alternativa",
+   "marca": "Dimen",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/536597.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-2-independiente-rivadavia-1995-96-536597/"
+  },
+  {
+   "id": 536598,
+   "t": "1995-96",
+   "tipo": "Titular",
+   "marca": "Dimen",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/536598.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1995-96-536598/"
+  },
+  {
+   "id": 537046,
+   "t": "1996-97",
+   "tipo": "Titular",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/537046.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1996-97-537046/"
+  },
+  {
+   "id": 537044,
+   "t": "1997-98",
+   "tipo": "Suplente",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/537044.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1997-98-537044/"
+  },
+  {
+   "id": 537045,
+   "t": "1997-98",
+   "tipo": "Titular",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/537045.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1997-98-537045/"
+  },
+  {
+   "id": 310304,
+   "t": "1998-99",
+   "tipo": "Precalentamiento",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-1998-99-310304/"
+  },
+  {
+   "id": 310305,
+   "t": "1998-99",
+   "tipo": "Suplente",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/310305.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1998-99-310305/"
+  },
+  {
+   "id": 310306,
+   "t": "1998-99",
+   "tipo": "Titular",
+   "marca": "adidas",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1998-99-310306/"
+  },
+  {
+   "id": 536572,
+   "t": "1999-00",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-1999-00-536572/"
+  },
+  {
+   "id": 536573,
+   "t": "1999-00",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-1999-00-536573/"
+  },
+  {
+   "id": 235130,
+   "t": "2000-01",
+   "tipo": "Titular alternativa",
+   "marca": "Olan",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-2-independiente-rivadavia-2000-01-235130/"
+  },
+  {
+   "id": 463496,
+   "t": "2000-01",
+   "tipo": "Titular",
+   "marca": "Olan",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2000-01-463496/"
+  },
+  {
+   "id": 467185,
+   "t": "2000-01",
+   "tipo": "Suplente",
+   "marca": "Olan",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2000-01-467185/"
+  },
+  {
+   "id": 487812,
+   "t": "2001-02",
+   "tipo": "Tercera",
+   "marca": "Dana",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2001-02-487812/"
+  },
+  {
+   "id": 487813,
+   "t": "2001-02",
+   "tipo": "Suplente",
+   "marca": "Dana",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2001-02-487813/"
+  },
+  {
+   "id": 487814,
+   "t": "2001-02",
+   "tipo": "Titular",
+   "marca": "Dana",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2001-02-487814/"
+  },
+  {
+   "id": 463495,
+   "t": "2002-03",
+   "tipo": "Titular",
+   "marca": "Acrom",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2002-03-463495/"
+  },
+  {
+   "id": 535319,
+   "t": "2002-03",
+   "tipo": "Suplente alternativa",
+   "marca": "Acrom",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-2-independiente-rivadavia-2002-03-535319/"
+  },
+  {
+   "id": 535320,
+   "t": "2002-03",
+   "tipo": "Suplente",
+   "marca": "Acrom",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2002-03-535320/"
+  },
+  {
+   "id": 463494,
+   "t": "2003-04",
+   "tipo": "Titular",
+   "marca": "Reusch",
+   "torneo": "Torneo Argentino A",
+   "img": "camisetas/463494.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2003-04-463494/"
+  },
+  {
+   "id": 535316,
+   "t": "2003-04",
+   "tipo": "Suplente",
+   "marca": "Reusch",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2003-04-535316/"
+  },
+  {
+   "id": 235131,
+   "t": "2004-05",
+   "tipo": "Titular",
+   "marca": "Sport 2000",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2004-05-235131/"
+  },
+  {
+   "id": 168078,
+   "t": "2005-06",
+   "tipo": "Titular",
+   "marca": "Sport 2000",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2005-06-168078/"
+  },
+  {
+   "id": 544336,
+   "t": "2005-06",
+   "tipo": "Suplente",
+   "marca": "Sport 2000",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2005-06-544336/"
+  },
+  {
+   "id": 53164,
+   "t": "2006-07",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2006-07-53164/"
+  },
+  {
+   "id": 53165,
+   "t": "2006-07",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Torneo Argentino A",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2006-07-53165/"
+  },
+  {
+   "id": 500446,
+   "t": "2007-08",
+   "tipo": "Titular",
+   "marca": "Puma",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/500446.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2007-08-500446/"
+  },
+  {
+   "id": 168079,
+   "t": "2008-09",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/168079.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2008-09-168079/"
+  },
+  {
+   "id": 232629,
+   "t": "2008-09",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232629.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2008-09-232629/"
+  },
+  {
+   "id": 232627,
+   "t": "2010-11",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232627.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2010-11-232627/"
+  },
+  {
+   "id": 232628,
+   "t": "2010-11",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232628.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2010-11-232628/"
+  },
+  {
+   "id": 458635,
+   "t": "2010-11",
+   "tipo": "Tercera",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/458635.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2010-11-458635/"
+  },
+  {
+   "id": 462907,
+   "t": "2010-11",
+   "tipo": "Entrenamiento",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/462907.webp",
+   "url": "https://www.footballkitarchive.com/es/shirt-entrenamiento-independiente-rivadavia-2010-11-462907/"
+  },
+  {
+   "id": 475463,
+   "t": "2012-13",
+   "tipo": "Precalentamiento",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/475463.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2012-13-475463/"
+  },
+  {
+   "id": 475464,
+   "t": "2012-13",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/475464.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2012-13-475464/"
+  },
+  {
+   "id": 475465,
+   "t": "2012-13",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/475465.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2012-13-475465/"
+  },
+  {
+   "id": 235128,
+   "t": "2014",
+   "tipo": "Suplente",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/235128.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2014-235128/"
+  },
+  {
+   "id": 235129,
+   "t": "2014",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/235129.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2014-235129/"
+  },
+  {
+   "id": 532731,
+   "t": "2014",
+   "tipo": "Arquero",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/532731.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-de-portero-independiente-rivadavia-2014-532731/"
+  },
+  {
+   "id": 232641,
+   "t": "2015",
+   "tipo": "Tercera",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232641.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2015-232641/"
+  },
+  {
+   "id": 232642,
+   "t": "2015",
+   "tipo": "Suplente alternativa",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232642.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-2-independiente-rivadavia-2015-232642/"
+  },
+  {
+   "id": 232643,
+   "t": "2015",
+   "tipo": "Titular",
+   "marca": "Kappa",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232643.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2015-232643/"
+  },
+  {
+   "id": 168080,
+   "t": "2016",
+   "tipo": "Suplente",
+   "marca": "Culmen",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2016-168080/"
+  },
+  {
+   "id": 235132,
+   "t": "2016",
+   "tipo": "Tercera",
+   "marca": "Culmen",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2016-235132/"
+  },
+  {
+   "id": 235133,
+   "t": "2016",
+   "tipo": "Titular",
+   "marca": "Culmen",
+   "torneo": "Primera B Nacional",
+   "img": null,
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2016-235133/"
+  },
+  {
+   "id": 57359,
+   "t": "2017-18",
+   "tipo": "Titular",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/57359.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2017-18-57359/"
+  },
+  {
+   "id": 232630,
+   "t": "2017-18",
+   "tipo": "Tercera",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232630.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2017-18-232630/"
+  },
+  {
+   "id": 232634,
+   "t": "2017-18",
+   "tipo": "Suplente",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232634.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2017-18-232634/"
+  },
+  {
+   "id": 232635,
+   "t": "2018-19",
+   "tipo": "Precalentamiento 2",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232635.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-2-independiente-rivadavia-2018-19-232635/"
+  },
+  {
+   "id": 232636,
+   "t": "2018-19",
+   "tipo": "Precalentamiento",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232636.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2018-19-232636/"
+  },
+  {
+   "id": 232637,
+   "t": "2018-19",
+   "tipo": "Suplente",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232637.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2018-19-232637/"
+  },
+  {
+   "id": 232638,
+   "t": "2018-19",
+   "tipo": "Titular",
+   "marca": "Lyon",
+   "torneo": "Primera B Nacional",
+   "img": "camisetas/232638.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2018-19-232638/"
+  },
+  {
+   "id": 232623,
+   "t": "2019-20",
+   "tipo": "Tercera",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232623.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2019-20-232623/"
+  },
+  {
+   "id": 232632,
+   "t": "2019-20",
+   "tipo": "Titular",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232632.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2019-20-232632/"
+  },
+  {
+   "id": 232633,
+   "t": "2019-20",
+   "tipo": "Suplente",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232633.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2019-20-232633/"
+  },
+  {
+   "id": 71701,
+   "t": "2021",
+   "tipo": "Titular",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/71701.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2021-71701/"
+  },
+  {
+   "id": 132406,
+   "t": "2021",
+   "tipo": "Suplente",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/132406.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2021-132406/"
+  },
+  {
+   "id": 232631,
+   "t": "2021",
+   "tipo": "Tercera",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232631.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2021-232631/"
+  },
+  {
+   "id": 475460,
+   "t": "2021",
+   "tipo": "Precalentamiento 3",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/475460.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-3-independiente-rivadavia-2021-475460/"
+  },
+  {
+   "id": 475461,
+   "t": "2021",
+   "tipo": "Precalentamiento 2",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/475461.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-2-independiente-rivadavia-2021-475461/"
+  },
+  {
+   "id": 475462,
+   "t": "2021",
+   "tipo": "Precalentamiento",
+   "marca": "Mitre",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/475462.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2021-475462/"
+  },
+  {
+   "id": 167038,
+   "t": "2022",
+   "tipo": "Arquero",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/167038.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-de-portero-independiente-rivadavia-2022-167038/"
+  },
+  {
+   "id": 167039,
+   "t": "2022",
+   "tipo": "Precalentamiento 2",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/167039.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-2-independiente-rivadavia-2022-167039/"
+  },
+  {
+   "id": 167040,
+   "t": "2022",
+   "tipo": "Tercera",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/167040.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2022-167040/"
+  },
+  {
+   "id": 232639,
+   "t": "2022",
+   "tipo": "Titular",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232639.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2022-232639/"
+  },
+  {
+   "id": 232640,
+   "t": "2022",
+   "tipo": "Suplente",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/232640.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2022-232640/"
+  },
+  {
+   "id": 475459,
+   "t": "2022",
+   "tipo": "Precalentamiento 3",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/475459.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-3-independiente-rivadavia-2022-475459/"
+  },
+  {
+   "id": 167041,
+   "t": "2023",
+   "tipo": "Suplente",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/167041.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2023-167041/"
+  },
+  {
+   "id": 167042,
+   "t": "2023",
+   "tipo": "Titular",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/167042.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2023-167042/"
+  },
+  {
+   "id": 193170,
+   "t": "2023",
+   "tipo": "Tercera",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/193170.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2023-193170/"
+  },
+  {
+   "id": 462888,
+   "t": "2023",
+   "tipo": "Remera de viaje",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/462888.webp",
+   "url": "https://www.footballkitarchive.com/es/viaje-shirt-especial-independiente-rivadavia-2023-462888/",
+   "fuera": "la remera dice «2023 Campeones»"
+  },
+  {
+   "id": 475458,
+   "t": "2023",
+   "tipo": "Precalentamiento",
+   "marca": "Il Ossso Sports",
+   "torneo": "Primera Nacional",
+   "img": "camisetas/475458.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2023-475458/"
+  },
+  {
+   "id": 227590,
+   "t": "2024",
+   "tipo": "Titular",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/227590.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2024-227590/"
+  },
+  {
+   "id": 232644,
+   "t": "2024",
+   "tipo": "Suplente",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/232644.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2024-232644/"
+  },
+  {
+   "id": 234327,
+   "t": "2024",
+   "tipo": "Precalentamiento",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/234327.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2024-234327/"
+  },
+  {
+   "id": 298254,
+   "t": "2024",
+   "tipo": "Especial · Octubre Rosa",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/298254.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-rosa-october-independiente-rivadavia-2024-298254/"
+  },
+  {
+   "id": 329133,
+   "t": "2024",
+   "tipo": "Entrenamiento",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/329133.webp",
+   "url": "https://www.footballkitarchive.com/es/shirt-entrenamiento-independiente-rivadavia-2024-329133/"
+  },
+  {
+   "id": 341454,
+   "t": "2025",
+   "tipo": "Titular alternativa",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/341454.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-2-independiente-rivadavia-2025-341454/"
+  },
+  {
+   "id": 362792,
+   "t": "2025",
+   "tipo": "Titular",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/362792.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2025-362792/"
+  },
+  {
+   "id": 362793,
+   "t": "2025",
+   "tipo": "Suplente",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/362793.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2025-362793/"
+  },
+  {
+   "id": 362794,
+   "t": "2025",
+   "tipo": "Tercera",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/362794.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2025-362794/"
+  },
+  {
+   "id": 428412,
+   "t": "2025",
+   "tipo": "Especial · final de la Copa Argentina",
+   "marca": "Lyon",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/428412.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-copa-argentina-final-independiente-rivadavia-2025-428412/"
+  },
+  {
+   "id": 447581,
+   "t": "2026",
+   "tipo": "Titular",
+   "marca": "OneFit",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/447581.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-local-independiente-rivadavia-2026-447581/"
+  },
+  {
+   "id": 447717,
+   "t": "2026",
+   "tipo": "Suplente",
+   "marca": "OneFit",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/447717.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-visitante-independiente-rivadavia-2026-447717/"
+  },
+  {
+   "id": 449387,
+   "t": "2026",
+   "tipo": "Precalentamiento",
+   "marca": "OneFit",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/449387.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-pt-1-independiente-rivadavia-2026-449387/"
+  },
+  {
+   "id": 479084,
+   "t": "2026",
+   "tipo": "Tercera",
+   "marca": "OneFit",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/479084.webp",
+   "url": "https://www.footballkitarchive.com/es/tercera-camiseta-independiente-rivadavia-2026-479084/"
+  },
+  {
+   "id": 537624,
+   "t": "2026",
+   "tipo": "Especial · Supercopa Argentina",
+   "marca": "OneFit",
+   "torneo": "Primera División Argentina",
+   "img": "camisetas/537624.webp",
+   "url": "https://www.footballkitarchive.com/es/camiseta-supercopa-argentina-independiente-rivadavia-2026-537624/"
+  }
+ ]
+}
