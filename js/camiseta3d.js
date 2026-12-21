@@ -355,6 +355,15 @@ const SPONSORS = {
   centromed(c, s){ texto(c, 'CENTROMED', s.x, s.y, s.ancho||0.36, {c:s.c || '#fff', alto:(s.ancho||0.36)*0.17, fuente:'Inter, sans-serif', peso:800, estirar:true}); },
   guerreiro(c, s){ const col = s.c || '#fff', w = s.ancho||0.4; texto(c, 'GUERREIRO', s.x, s.y+w*0.1, w, {c:col, alto:w*0.17, fuente:'Georgia, serif', peso:700, estirar:true});
     texto(c, 'DEPORTES', s.x, s.y-w*0.1, w*0.8, {c:col, alto:w*0.17, fuente:'Georgia, serif', peso:700, estirar:true}); },
+  farmacias(c, s){ const col = s.c || '#fff', w = s.ancho||0.4; // Mitre, cadena de farmacias
+    texto(c, 'mitre', s.x, s.y+w*0.05, w*0.8, {c:col, alto:w*0.3, fuente:'Georgia, serif', peso:700, italica:true, inclinar:0.15});
+    c.save(); c.fillStyle = col; c.translate(px(s.x+w*0.05), py(s.y+w*0.26)); c.beginPath();
+    for(let i=0;i<10;i++){ const r = U(w*(i%2 ? 0.025 : 0.06)), a = -Math.PI/2+i*Math.PI/5; c.lineTo(Math.cos(a)*r, Math.sin(a)*r); } c.fill(); c.restore();
+    texto(c, 'CADENA DE FARMACIAS', s.x, s.y-w*0.17, w*0.8, {c:col, alto:w*0.07, fuente:'Inter, sans-serif', peso:700}); },
+  telekino(c, s){ const w = s.ancho||0.3; texto(c, 'Tele', s.x-w*0.12, s.y+w*0.13, w*0.5, {c:'#e8a020', alto:w*0.26, fuente:'Inter, sans-serif', peso:800, borde:'#c02a26', bordeW:0.004});
+    texto(c, 'Kino', s.x+w*0.05, s.y-w*0.1, w*0.6, {c:'#3aa84a', alto:w*0.3, fuente:'Inter, sans-serif', peso:800, borde:'#2a5fd0', bordeW:0.004}); },
+  casino(c, s){ const col = s.c || '#fff', w = s.ancho||0.34; texto(c, 'CASINO', s.x, s.y+w*0.1, w*0.75, {c:col, alto:w*0.18, fuente:'Georgia, serif', peso:400, esp:0.006});
+    texto(c, 'MENDOZA', s.x, s.y-w*0.1, w, {c:col, alto:w*0.2, fuente:'Georgia, serif', peso:400}); },
   campeones(c, s){ const col = s.c || '#d9b54a'; texto(c, s.n || 'CAMPEONES', s.x, s.y, s.ancho||0.3, {c:col, alto:0.05, peso:700, italica:true}); },
 };
 // en las mangas (de costado, a lo largo de la manga) o en los hombros (cerca del cuello, a los dos lados)
