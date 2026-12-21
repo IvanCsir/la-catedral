@@ -2,17 +2,19 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
-import { FOSA_E, box, flat, grounds } from './entorno.js';
+import { FOSA_E, PIT, box, flat, grounds } from './entorno.js';
+import { ANCHO_TEX, briznas, desgastar, granular } from './cesped.js';
 
 // ---------- Cancha ----------
 // Césped de unos 78 × 106 m (OpenStreetMap), con el campo de juego marcado adentro
 // Del lado este el césped llega hasta la fosa de la Platea Este
 const PX0 = -39, PX1 = FOSA_E.x0, SW = PX1 - PX0, SL = 106;
-const pitchTex = canvasTex(1024, Math.round(1024 * SL / SW), (g, w, h) => {
+const pitchTex = canvasTex(ANCHO_TEX, Math.round(ANCHO_TEX * SL / SW), (g, w, h) => {
   const s = w / SW;
   for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? '#3d8a3a' : '#4a9a44'; g.fillRect(0, i * h / 18, w, h / 18 + 1); }
-  for (let i = 0; i < 26000; i++) { const k = rnd(); g.fillStyle = `rgba(${k < .5 ? 20 : 120},${k < .5 ? 60 : 160},20,${rnd() * .07})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+  for (let i = 0; i < 26000; i++) { const k = rnd(); g.fillStyle = `rgba(${k < .5 ? 20 : 120},${k < .5 ? 60 : 160},20,${rnd() * .07})`; g.fillRect(rnd() * w, rnd() * h, w / 512, w / 512); }
   const X = m => (m - PX0) * s, Z = m => (m + SL / 2) * s;
+  desgastar(g, X, Z, s);
   g.strokeStyle = 'rgba(255,255,255,.93)'; g.fillStyle = 'rgba(255,255,255,.93)'; g.lineWidth = .12 * s;
   g.strokeRect(X(-35), Z(-50), 70 * s, 100 * s);
   g.beginPath(); g.moveTo(X(-35), Z(0)); g.lineTo(X(35), Z(0)); g.stroke();
@@ -32,6 +34,8 @@ const pitchTex = canvasTex(1024, Math.round(1024 * SL / SW), (g, w, h) => {
 });
 const pitch = flat(SW, SL, new THREE.MeshStandardMaterial({ map: pitchTex, roughness: .95 }), (PX0 + PX1) / 2, 0, 0.03, 0, true);
 pitch.userData.field = true;
+granular(pitch.material, SW, SL);
+briznas(pitchTex, { x0: PX0, x1: PX1, z0: -SL / 2, z1: SL / 2, huecos: PIT.holes.map(([a, b]) => [PIT.x1, a, b]) });
 
 // Arcos
 const netTex = canvasTex(128, 128, (g, w, h) => {

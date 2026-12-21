@@ -4,6 +4,7 @@ import { hemi, skyU, stars, sun } from './cielo.js';
 import { adMats } from './cancha.js';
 import { V } from './tribunas.js';
 import { lampMat, spots } from './paisaje.js';
+import { setCityLights } from './edificios.js';
 
 // ---------- Hora del día ----------
 const cDay = [new THREE.Color(0x3f82d4), new THREE.Color(0xcfe4f4)];
@@ -34,6 +35,7 @@ function setTime(min) {
   const lights = 1 - smooth(.03, .2, el);
   spots.forEach(s => s.intensity = 1.7 * lights);
   lampMat.emissiveIntensity = 2.6 * lights;
+  setCityLights(lights);
   adMats.forEach(m => m.emissiveIntensity = .2 + .9 * (1 - day));
   renderer.toneMappingExposure = 1;
   const hh = String(Math.floor(min / 60)).padStart(2, '0'), mm = String(Math.round(min % 60)).padStart(2, '0');

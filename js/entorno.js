@@ -1,6 +1,8 @@
 import * as THREE from 'three';
 import { TILT, rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { buildBuildings } from './edificios.js';
+import { acequiasEnCurva, armarAcequias } from './acequias.js';
 
 // ---------- Suelo y entorno ----------
 const grassTex = canvasTex(256, 256, (g, w, h) => {
@@ -107,6 +109,8 @@ const sCurve = new THREE.CatmullRomCurve3([[-100, 110], [-55, 110], [-22, 112], 
   m.receiveShadow = true; scene.add(m);
 }
 const sPts = sCurve.getSpacedPoints(60);
+acequiasEnCurva(sPts.map(p => [p.x, p.z]), 4.8);
+armarAcequias();
 // Calle Comandante Giachino, al norte de la ciclovía: bulevar con cantero central arbolado y una calle a cada lado
 const GIA = { z: -230, x0: -92, x1: 83, road: 9, med: 8 };   // entre los bordes de asfalto de las dos Boulogne Sur Mer: ahí terminan la calle y el bulevar
 {
@@ -163,19 +167,17 @@ for (let x = GIA.x0 + 6; x <= GIA.x1 - 6; x += 12) for (const dz of [-16, 0, 16]
       lots.push([bx0 + (a + .5) * sx, bz0 + (b + .5) * sz, sx - 2.5, h, sz - 2.5]);
     }
   }
-  const cityFacade = canvasTex(128, 128, (g, w, h) => {
-    g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#5b6b7e';
-    for (let y = 0; y < 3; y++) for (let x = 0; x < 4; x++) g.fillRect(10 + x * 30, 14 + y * 38, 17, 22);
-  }, [1, 1]);
-  const bm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0), new THREE.MeshStandardMaterial({ map: cityFacade, roughness: .9 }), lots.length);
-  const tmpB = new THREE.Object3D(), tint = new THREE.Color();
   const pal = [0xe8dcc4, 0xd8c9ab, 0xcfd3d6, 0xe2b99a, 0xc9a98b, 0xdcdcd2, 0xb9c4cf];
-  lots.forEach(([x, z, w, h, d], i) => {
-    tmpB.position.set(x, 0, z); tmpB.scale.set(w, h, d); tmpB.updateMatrix(); bm.setMatrixAt(i, tmpB.matrix);
-    bm.setColorAt(i, tint.setHex(pal[Math.floor(rnd() * pal.length)]));
-  });
-  bm.receiveShadow = false; bm.castShadow = false; scene.add(bm);
+  const casas = lots.map(([x, z, w, h, d]) => ({ x, z, w, h, d, tono: pal[Math.floor(rnd() * pal.length)] }));
+  // Detrás de la Platea Este, del lado derecho (sur) de Aristides Villanueva mirando hacia el este, hay
+  // tres edificios seguidos en lugar de casas
+  const enEsquina = c => c.x < 175 && c.z > 0 && c.z < 35;
+  const edificios = [
+    { x: 122.4, h: 27, estilo: 1, tono: 0xe8dcc4 },
+    { x: 143.3, h: 33, estilo: 0, tono: 0xdcdcd2 },
+    { x: 164.2, h: 24, estilo: 1, tono: 0xe2b99a },
+  ].map(e => ({ ...e, z: 24.4, w: 17, d: 18 }));
+  buildBuildings([...casas.filter(c => !enEsquina(c)), ...edificios]);
 }
 // Canchas de tenis
 const clay = canvasTex(128, 256, (g, w, h) => {

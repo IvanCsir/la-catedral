@@ -3,28 +3,30 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { box, giaTrees, sPts } from './entorno.js';
+import { buildBuildings } from './edificios.js';
+import { plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
 
 // Edificios altos y una grúa al sudeste (se ven detrás de la Popular Sur)
 {
-  const aptTex = canvasTex(128, 256, (g, w, h) => {
-    g.fillStyle = '#d8cdb8'; g.fillRect(0, 0, w, h);
-    for (let y = 6; y < h; y += 16) {
-      g.fillStyle = '#4c5866'; for (let x = 6; x < w; x += 20) g.fillRect(x, y, 14, 9);
-      g.fillStyle = '#efeae0'; g.fillRect(0, y + 10, w, 3);
-    }
-  }, [1, 1]);
-  const aptMat = new THREE.MeshStandardMaterial({ map: aptTex, roughness: .85 });
-  [[118, 170, 26, 46, 20], [152, 196, 22, 60, 22], [98, 228, 30, 34, 18], [175, 150, 18, 40, 18]].forEach(([x, z, w, h, d]) => {
-    const t = aptTex.clone(); t.repeat.set(w / 14, h / 28); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true;
-    const m = aptMat.clone(); m.map = t;
-    box(w, h, d, m, x, h / 2, z);
-    box(w + .6, .6, d + .6, M.white, x, h + .3, z, scene, false);
-  });
-  const crane = std(0xe39b2c, { roughness: .6 });
-  box(1.4, 70, 1.4, crane, 132, 35, 212);
-  box(48, 1.1, 1.1, crane, 120, 69, 212);
-  box(4, 3, 3, M.concreteDark, 138, 67.5, 212);
+  buildBuildings([[118, 170, 26, 46, 20, 1, 0xe8dcc4], [152, 196, 22, 60, 22, 2, 0xdfe6ee], [98, 228, 30, 34, 18, 0, 0xd8c9ab], [175, 150, 18, 40, 18, 1, 0xe2b99a]]
+    .map(([x, z, w, h, d, estilo, tono]) => ({ x, z, w, h, d, estilo, tono })), true);
+  // grúa torre: mástil y pluma reticulados, contrapluma con contrapeso y tensores
+  const crane = std(0xe39b2c, { roughness: .6 }), grua = [], Z = 212, P = (x, y, z) => V(x, y, z);
+  const tramo = (a, b, r = .09) => grua.push(beam(a, b, r));
+  for (const i of [-.7, .7]) for (const j of [-.7, .7]) tramo(P(132 + i, 0, Z + j), P(132 + i, 69, Z + j), .12);
+  for (let y = 0, k = 0; y < 68; y += 2.3, k++) {
+    const s = k % 2 ? .7 : -.7;
+    for (const t of [-.7, .7]) { tramo(P(132 - s, y, Z + t), P(132 + s, y + 2.3, Z + t)); tramo(P(132 + t, y, Z - s), P(132 + t, y + 2.3, Z + s)); }
+  }
+  for (const j of [-.6, .6]) tramo(P(96, 69, Z + j), P(144, 69, Z + j), .12);
+  tramo(P(96, 70.3, Z), P(132, 70.3, Z), .12);
+  for (let x = 96, k = 0; x < 132; x += 2, k++) for (const j of [-.6, .6]) tramo(P(x, k % 2 ? 70.3 : 69, Z + (k % 2 ? 0 : j)), P(x + 2, k % 2 ? 69 : 70.3, Z + (k % 2 ? j : 0)), .06);
+  tramo(P(132, 69, Z), P(132, 76, Z), .2);
+  for (const x of [104, 144]) tramo(P(132, 76, Z), P(x, 69.5, Z), .05);
+  tramo(P(108, 69, Z), P(108, 52, Z), .03);   // cable del gancho
+  const gm = new THREE.Mesh(mergeGeometries(grua), crane); gm.castShadow = true; scene.add(gm);
+  box(1.6, 1.8, 1.6, M.white, 133.4, 68, Z);                       // cabina  box(4, 3, 3, M.concreteDark, 138, 67.5, 212);
 }
 
 // ---------- Torres de iluminación ----------
@@ -93,34 +95,28 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [
 
 // ---------- Árboles del parque ----------
 {
-  const N = 1100;
-  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(.22, .34, 1, 6).translate(0, .5, 0), M.trunk, N);
-  const leaves = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), M.leaf, N);
-  const tmp = new THREE.Object3D(), c = new THREE.Color();
+  const N = 1100, lista = [];
   const blocked = (x, z) =>
     (Math.abs(x) < 80 && z > -92 && z < 101) || Math.abs(x + 102) < 26 || Math.abs(x - 93) < 26 || (x > -128 && x < 119 && z > -104 && z < -84) || (x > -128 && x < 119 && z > -252 && z < -208) || (x > 100 && x < 460 && z > -16 && z < 16) || x > 100 || (x > -410 && x < -240 && z > -170) ||
     (x > -42 && x < 80 && z > 194 && z < 236) || sPts.some(p => Math.hypot(p.x - x, p.z - z) < 9) ||
     (x > 128 && x < 222 && z > -50 && z < 108) || (x > 80 && x < 195 && z > 130 && z < 250);
-  let k = 0, tries = 0;
-  const place = (x, z, s, fixed = false) => {
-    if (k >= N || (!fixed && blocked(x, z))) return;
-    const th = fixed ? 5.5 : 3 + rnd() * 3 * s, cr = fixed ? 3.8 : (2.6 + rnd() * 2.4) * s;
-    tmp.position.set(x, 0, z); tmp.rotation.set(0, 0, 0); tmp.scale.set(1, th, 1); tmp.updateMatrix(); trunks.setMatrixAt(k, tmp.matrix);
-    tmp.position.set(x, th + cr * .7, z); tmp.rotation.set(rnd(), rnd() * 6, 0); tmp.scale.set(cr, cr * (.85 + rnd() * .3), cr); tmp.updateMatrix(); leaves.setMatrixAt(k, tmp.matrix);
-    c.setHSL(.22 + rnd() * .1, .35 + rnd() * .2, .26 + rnd() * .12); leaves.setColorAt(k, c);
-    k++;
+  let tries = 0;
+  const place = (x, z, s, fixed = false, hacia = 0) => {
+    if (lista.length >= N || (!fixed && blocked(x, z))) return;
+    const alto = fixed ? 6.3 : (3 + rnd() * 3 * s) * 1.3, radio = fixed ? 4.5 : (2.6 + rnd() * 2.4) * s * 1.35;
+    rnd();
+    const giro = rnd() * 6, achate = .85 + rnd() * .3;
+    const color = new THREE.Color().setHSL(.22 + rnd() * .1, .35 + rnd() * .2, .32 + rnd() * .13);
+    lista.push({ x, z, alto, radio, achate, giro, color, hacia });
   };
-  // Hileras de plátanos sobre Boulogne Sur Mer
-  // perfectamente alineados: misma separación, mismo tamaño, sin variación
-  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, z, 1, true); place(-115, z, 1, true); if (!(z > 130 && z < 154)) place(80, z, 1, true); if (!nearAri) place(106, z, 1, true); }
+  // Hileras de tipas sobre Boulogne Sur Mer: grandes, con las copas formando un túnel sobre la calle
+  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
   giaTrees.forEach(([x, z]) => place(x, z, 1, true));          // árboles del bulevar, alineados en el cantero
-  while (k < N && tries++ < 20000) {
+  while (lista.length < N && tries++ < 20000) {
     const a = rnd() * Math.PI * 2, r = 85 + Math.pow(rnd(), .8) * 520;
     place(Math.cos(a) * r, Math.sin(a) * r, .9 + rnd() * .5);
   }
-  trunks.count = leaves.count = k;
-  trunks.castShadow = leaves.castShadow = true; leaves.receiveShadow = true;
-  scene.add(trunks, leaves);
+  plantTrees(lista);
 }
 
 // ---------- Cordillera al oeste ----------
