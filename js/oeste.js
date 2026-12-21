@@ -115,7 +115,8 @@ const OESTE = buildStand({
     // Palcos: bloque largo arriba, con zócalo azul y ventanales
     const pr = 18, pb = st.stepH(pr - 1), pv0 = st.v0 + pr * st.tread;
     const [u0, u1] = st.palco, len = u1 - u0, uc = (u0 + u1) / 2;
-    const ph = st.top + 3.3 - pb, pd = st.vEnd + .7 - pv0;
+    // el fondo sobresale 3 cm del de la tribuna: en el mismo plano las dos paredes titilaban
+    const ph = st.top + 3.3 - pb, pd = st.vEnd + .73 - pv0;
     box(len, ph, pd, M.white, uc, pb + ph / 2, pv0 + pd / 2, g);
     const ft = palcoTex.clone(); ft.repeat.set(len / 4.1, 1); ft.needsUpdate = true;
     const fac = new THREE.Mesh(new THREE.PlaneGeometry(len, ph), new THREE.MeshStandardMaterial({ map: ft, roughness: .35, metalness: .1 }));
