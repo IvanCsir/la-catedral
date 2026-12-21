@@ -1,7 +1,7 @@
 {
  "fuente": "Football Kit Archive",
  "temporadas": [
-  "1919",
+  "1913",
   "1975",
   "1976",
   "1980",
@@ -44,7 +44,7 @@
  "camisetas": [
   {
    "id": 232626,
-   "t": "1919",
+   "t": "1913",
    "tipo": "Titular",
    "marca": "Sin marca (hecha por el club)",
    "torneo": "Liga Mendocina de Fútbol",

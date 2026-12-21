@@ -201,7 +201,7 @@ export default {
     escudo:{v:'color', c:'#1a2148', x:0, y:1.06, h:0.12}, sponsor:{n:'xerox', c:'#1d3c8f', y:0.78, ancho:0.46}, numero:{c:'#1a2148'}},
   232624: {base:'#1a2148', cuello:{tipo:'redondo', c:'#cfd2d8', w:0.05}, punos:'#cfd2d8', escudo:{v:'no'}, sponsor:{n:'guerreiro', c:'#cfd2d8', y:0.8, ancho:0.5}},
   455642: {base:'#465170', cuello:{tipo:'redondo', c:'#f0f0f0'}, punos:'#f0f0f0', escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:1.0}, numero:false},
-  // ---- 1980 / 1975 / 1919
+  // ---- 1980 / 1975 / 1913
   455660: {base:'#3a4a80', cuello:{tipo:'redondo', c:'#1c2550', w:0.05}, punos:'#1c2550', anchoPuno:0.06,
     escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:false},
   455659: {base:'#1c2550', cuello:{tipo:'polo', c:'#f4f4f4', botones:'#f4f4f4'}, punos:'#f4f4f4', anchoPuno:0.06,

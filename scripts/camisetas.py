@@ -33,6 +33,11 @@ TIPOS = {
 }
 MARCAS = {'In-House': 'Sin marca (hecha por el club)'}
 
+# temporadas que corregimos: el archivo la fecha por la foto, pero se usaba desde antes
+TEMPORADA = {
+    232626: '1913',   # la primera camiseta, a rayas: se usó desde la fundación (la foto es de 1919)
+}
+
 
 def tipo(t):
     if t in TIPOS: return TIPOS[t]
@@ -79,6 +84,9 @@ def main(src):
             if kid in FUERA: kit['fuera'] = FUERA[kid]
             kits.append(kit)
 
+    for k in kits:
+        if k['id'] in TEMPORADA: k['t'] = TEMPORADA[k['id']]
+    temporadas = list({k['t']: 1 for k in kits})
     # de la más vieja a la más nueva (la página viene al revés)
     orden = lambda t: int(t[:4]) + (0.5 if '-' in t else 0)
     temporadas.sort(key=orden)
