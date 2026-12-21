@@ -82,7 +82,9 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .mini .hj:last-child{border-radius:0 5px 5px 0;box-shadow:inset 12px 0 14px -10px rgba(0,0,0,.3)}
 .mini .h{aspect-ratio:3/4;border-radius:4px;background:#ece7d8;border:1px solid #ddd5c0;display:grid;place-items:center;font:800 15px 'Barlow Condensed';color:#c8bea2;position:relative}
 .mini .h.hoy{background:#e6f1fb;border:1.5px dashed #2576b8;color:#2576b8}
-.mini .h img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;border:3px solid #fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.25);background:#fff}
+.mini .h.fig{border:3px solid #fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.25);transform:rotate(-1.5deg);
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 5px,transparent 5px 11px),linear-gradient(165deg,#e4effa,#a9c8ea)}
+.mini .h.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .box.album .nuevo{align-self:flex-start;background:var(--gold);color:#3a2a00;font:800 13px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px}
 .box.album .prog{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--royal)}
 .box.album .barra{flex:1;max-width:220px;height:9px;border-radius:99px;background:#e6e2d6;overflow:hidden}
@@ -108,6 +110,12 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 }
 @media (min-width:721px){.top .apoyo .sht{display:none}}
 </style>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.min.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
 <script src="js/movimiento.js"></script>
 <script src="js/iconos.js"></script>
 </head>
@@ -242,10 +250,23 @@ try{
   const pag = Math.max(0, Math.floor((Math.min(dayNum(today), ORDEN.length)-1)/12));
   const h = i => { const n = pag*12 + i + 1; if(n > ORDEN.length) return '<div class="h"></div>';
     const id = ORDEN[n-1];
-    if(n <= N) return '<div class="h"><img src="'+POR_ID[id].img+'" alt="" loading="lazy"></div>';
+    if(n <= N) return '<div class="h fig" data-id="'+id+'"></div>';
     return '<div class="h'+(addDays(DAY0, n-1)===today ? ' hoy' : '')+'">'+n+'</div>'; };
   $('aIzq').innerHTML = [0,1,2,3,4,5].map(h).join('');
   $('aDer').innerHTML = [6,7,8,9,10,11].map(h).join('');
+  // las pegadas, como en el álbum: el frente del modelo 3D, sacado con un visor fuera de la pantalla
+  const figs = [...document.querySelectorAll('.mini .fig')];
+  if(figs.length){
+    const { crearVisor } = await import('./js/camiseta3d.js');
+    const taller = document.createElement('div');
+    taller.style.cssText = 'position:fixed;left:-4000px;top:0;width:300px;height:400px';
+    document.body.appendChild(taller);
+    const cap = crearVisor(taller, {captura:true, quieta:true});
+    for(const el of figs){
+      try{ await cap.mostrar(DISENOS[el.dataset.id]); cap.frente(); el.innerHTML = '<img src="'+cap.captura()+'" alt="">'; }catch(e){}
+    }
+    cap.destruir(); taller.remove();
+  }
 }catch(e){ $('aCnt').textContent = '98 figuritas para llenar'; }
 </script>
 </body>
