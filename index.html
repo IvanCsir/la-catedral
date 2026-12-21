@@ -71,6 +71,23 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .box.stadium .art{overflow:hidden}
 .box.stadium .art .tag{position:absolute;left:12px;top:12px;background:rgba(10,18,51,.78);color:#fff;font:700 13px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:5px 10px;border-radius:999px}
 
+/* álbum: un libro abierto con las figuritas */
+.box.album{grid-column:1/-1;flex-direction:row}
+.box.album .art{flex:0 0 46%;height:auto;min-height:250px;background:radial-gradient(circle at 30% 20%,#2a49b5,#112063 75%);padding:22px}
+.box.album .body{justify-content:center}
+.mini{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:400px;padding:7px;border-radius:10px;background:linear-gradient(135deg,#1d3590,#0a1440);box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-2.5deg);transition:transform .3s}
+.box.album:hover .mini{transform:rotate(0) scale(1.03)}
+.mini .hj{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 9px;background:#fbf8ef}
+.mini .hj:first-child{border-radius:5px 0 0 5px;box-shadow:inset -12px 0 14px -10px rgba(0,0,0,.3)}
+.mini .hj:last-child{border-radius:0 5px 5px 0;box-shadow:inset 12px 0 14px -10px rgba(0,0,0,.3)}
+.mini .h{aspect-ratio:3/4;border-radius:4px;background:#ece7d8;border:1px solid #ddd5c0;display:grid;place-items:center;font:800 15px 'Barlow Condensed';color:#c8bea2;position:relative}
+.mini .h.hoy{background:#e6f1fb;border:1.5px dashed #2576b8;color:#2576b8}
+.mini .h img{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);object-fit:cover;border:3px solid #fff;border-radius:4px;box-shadow:0 2px 5px rgba(0,0,0,.25);background:#fff}
+.box.album .nuevo{align-self:flex-start;background:var(--gold);color:#3a2a00;font:800 13px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.box.album .prog{display:flex;align-items:center;gap:10px;margin-top:4px;font-size:13.5px;font-weight:700;color:var(--royal)}
+.box.album .barra{flex:1;max-width:220px;height:9px;border-radius:99px;background:#e6e2d6;overflow:hidden}
+.box.album .barra i{display:block;height:100%;width:0;min-width:4px;border-radius:99px;background:linear-gradient(90deg,#2576b8,var(--sky))}
+
 .legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
 .legal p{max-width:760px;margin:0 auto}
 .legal .by{margin-top:8px;color:#8fa0c4;font-size:12px;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -86,6 +103,8 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
   .boxes{grid-template-columns:1fr;gap:14px}
   .box .art{height:130px}
   .box h2{font-size:34px}
+  .box.album{flex-direction:column}
+  .box.album .art{flex:none;min-height:0;height:auto;padding:16px}
 }
 @media (min-width:721px){.top .apoyo .sht{display:none}}
 </style>
@@ -102,11 +121,24 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 <section class="hero">
   <p class="kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Parque General San Martín · Mendoza</p>
   <div class="title"><img class="crest" src="escudo.png" alt=""><h1>La <span>Catedral</span></h1></div>
-  <p class="sub">El rincón de los hinchas de la Lepra: los juegos de todos los días y el estadio Bautista Gargantini para recorrer en 3D.</p>
+  <p class="sub">El rincón de los hinchas de la Lepra: los juegos de todos los días, el álbum de camisetas y el estadio Bautista Gargantini para recorrer en 3D.</p>
 </section>
 
 <main class="wrap">
   <nav class="boxes" aria-label="Secciones de La Catedral">
+    <a class="box album" href="album.html">
+      <div class="art" aria-hidden="true">
+        <div class="mini"><div class="hj" id="aIzq"></div><div class="hj" id="aDer"></div></div>
+      </div>
+      <div class="body">
+        <span class="nuevo">Nuevo</span>
+        <h2>Álbum de camisetas</h2>
+        <p>Las camisetas de la Lepra de 1919 a hoy, en figuritas 3D. Cada día sale una en el juego de la camiseta y, cuando la terminás, se pega en el álbum. ¿Llegás a llenarlo?</p>
+        <div class="prog"><div class="barra"><i id="aBarra"></i></div><span id="aCnt">— de — figuritas</span></div>
+        <span class="cta">Abrir el álbum <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      </div>
+    </a>
+
     <a class="box games" href="juegos.html">
       <div class="art"><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-detective-d"/></svg></span><span class="em"><svg class="ico" aria-hidden="true"><use href="#i-trofeo-d"/></svg></span><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-medalla-d"/></svg></span></div>
       <div class="body">
@@ -191,6 +223,30 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
         : ka && ka.day===today && ka.guesses && ka.guesses.length ? '<span class="pill todo">En juego · '+ka.guesses.length+'/5</span>'
         : '<span class="pill todo">Te falta</span>') + streak(live(k.ult, k.racha||0));
 })();
+</script>
+<script type="module">
+// el álbum de camisetas: cuántas figuritas tenés y las primeras pegadas en el librito
+import DISENOS from './camisetas/disenos.js';
+import { dayKey, dayNum, addDays, DAY0, jugables, ordenDias, destapadas } from './js/camiseta-dias.js';
+const $ = id => document.getElementById(id);
+const get = k => { try{ const v = localStorage.getItem('lepra.'+k); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
+try{
+  const DATA = await (await fetch('camisetas/camisetas.json')).json();
+  const KITS = jugables(DATA, DISENOS), POR_ID = Object.fromEntries(KITS.map(k=>[k.id, k]));
+  const ORDEN = ordenDias(KITS), today = dayKey();
+  const arm = get('camisetaarm'), hist = (get('camiseta') || {}).hist || {};
+  const N = destapadas(ORDEN, today, !!(arm && arm.day===today && arm.done) || !!hist[today]);
+  $('aCnt').textContent = N+' de '+ORDEN.length+' figuritas';
+  $('aBarra').style.width = (100*N/ORDEN.length)+'%';
+  // las 12 de las dos primeras páginas que se ven: la tapa del álbum muestra la página de hoy
+  const pag = Math.max(0, Math.floor((Math.min(dayNum(today), ORDEN.length)-1)/12));
+  const h = i => { const n = pag*12 + i + 1; if(n > ORDEN.length) return '<div class="h"></div>';
+    const id = ORDEN[n-1];
+    if(n <= N) return '<div class="h"><img src="'+POR_ID[id].img+'" alt="" loading="lazy"></div>';
+    return '<div class="h'+(addDays(DAY0, n-1)===today ? ' hoy' : '')+'">'+n+'</div>'; };
+  $('aIzq').innerHTML = [0,1,2,3,4,5].map(h).join('');
+  $('aDer').innerHTML = [6,7,8,9,10,11].map(h).join('');
+}catch(e){ $('aCnt').textContent = '98 figuritas para llenar'; }
 </script>
 </body>
 </html>
