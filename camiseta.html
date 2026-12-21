@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
 <link rel="canonical" href="https://ivancsir.github.io/la-catedral/camiseta.html">
-<meta name="description" content="Una camiseta de Independiente Rivadavia en 3D por día, de 1919 a hoy. Tenés 5 intentos para adivinar la temporada; si quedás a 2 años o menos, te avisamos que estás cerca.">
+<meta name="description" content="Una camiseta de Independiente Rivadavia en 3D por día, de 1919 a hoy. Tenés 5 intentos para adivinar la temporada, con la pista del torneo antes del último.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral en 3D">
@@ -92,14 +92,11 @@ h1 span{color:#2576b8}
 .chip.sel{background:var(--royal);border-color:var(--royal);color:#fff}
 .chip:disabled{opacity:.35;text-decoration:line-through;cursor:default}
 .chip.prob{background:#fbeeec;border-color:#e6c6c1;color:#9a5b54;opacity:1;text-decoration:none}
-.chip.prob.cerca{background:#fff4d6;border-color:#ecd9a0;color:#7a5a00}
 .chip.prob.ok{background:var(--okbg);border-color:#9fd3b3;color:var(--ok)}
 .probar{width:100%;margin-top:10px}
 .probar:disabled{opacity:.45;cursor:default;transform:none}
 /* intentos */
 .gr .ar{font:800 15px 'Barlow Condensed';letter-spacing:.3px;margin-left:auto;white-space:nowrap;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
-.gr.cerca{background:#fff7e0;border-color:#ecd9a0}
-.gr.cerca .ar{border-color:#ecd9a0;background:#fff4d6;color:#7a5a00}
 .gr .det{font-size:12px;color:var(--muted)}
 /* final: la foto de verdad */
 .real{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.08);border-radius:12px;padding:10px;margin:12px 0 0;text-align:left}
@@ -203,7 +200,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · de 1919 a hoy</p>
   <h1>¿De qué año es <span>la camiseta?</span></h1>
-  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es; si quedás a 2 años o menos, te avisamos que estás <b>cerca</b>. Hay una por día, igual para todos.</p>
+  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es: te decimos solo si le pegaste o no. Hay una por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
@@ -249,7 +246,6 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <p>Hay una camiseta de Independiente Rivadavia en 3D. Girala con el dedo o el mouse, elegí la temporada y tocá <b>Probar</b>.</p>
   <ul>
     <li>Tenés <b>5 intentos</b>. No te decimos si es más nueva o más vieja: solo si le pegaste.</li>
-    <li>Si quedaste a 2 años o menos, te avisamos que estás <b>cerca</b>.</li>
     <li>Si errás los primeros 4, antes del último intento se destapa <b>en qué torneo jugaba</b> la Lepra esa temporada.</li>
     <li>Puntos: <b>10</b> al primer intento, 8, 6, 4 y 2 al quinto. Suman al ranking general de la semana.</li>
   </ul>
@@ -310,7 +306,6 @@ let G; // {day, id, guesses:[temporada], done, ok}
 let SEL = null;
 const kit = () => POR_ID[G.id];
 const errores = () => G.guesses.filter(t=>t!==kit().t).length;
-const cerca = t => t!==kit().t && Math.abs(anio(t)-anio(kit().t)) <= 2;
 
 let VISOR = null;
 function start(){
@@ -371,7 +366,7 @@ function adivinar(t){
   const k = kit();
   if(t===k.t){ G.ok = true; finish(); toast('✅ ¡Es de '+k.t+'! +'+puntos()+' pts'); }
   else if(G.guesses.length>=MAX){ finish(); toast('❌ Era de '+k.t, true); }
-  else { save(); toast(cerca(t) ? '🟨 '+t+' no es, pero estás cerca' : '❌ '+t+' no es', !cerca(t)); }
+  else { save(); toast('❌ '+t+' no es', true); }
   render();
 }
 
@@ -380,7 +375,7 @@ function render(){
   const k = kit();
   $('lvl').textContent = G.done ? (G.ok ? 'La sacaste' : 'No salió') : 'Intento '+(G.guesses.length+1)+' de '+MAX;
   $('big').textContent = G.done ? 'Temporada '+k.t : PUNTOS[G.guesses.length]+' pts en juego';
-  $('pips').innerHTML = Array.from({length:MAX}, (_, i)=>{ const t = G.guesses[i]; return '<i class="'+(t==null ? '' : t===k.t ? 'w' : cerca(t) ? 'c' : 'u')+'"></i>'; }).join('');
+  $('pips').innerHTML = Array.from({length:MAX}, (_, i)=>{ const t = G.guesses[i]; return '<i class="'+(t==null ? '' : t===k.t ? 'w' : 'u')+'"></i>'; }).join('');
   $('hints').innerHTML = pistas();
   $('kit').setAttribute('aria-label', G.done ? 'Camiseta '+k.tipo+' de '+k.t+' en 3D' : 'Camiseta misteriosa en 3D');
   // temporadas por década
@@ -388,7 +383,7 @@ function render(){
   TEMPS.forEach(t=>{ const d = Math.floor(anio(t)/10)*10; (dec[d] = dec[d] || []).push(t); });
   $('chips').innerHTML = Object.keys(dec).map(d=>'<div class="dec"><span class="d">'+d+'s</span><div class="ch">'+dec[d].map(t=>{
     const prob = G.guesses.includes(t);
-    const cls = 'chip'+(prob ? ' prob'+(t===k.t ? ' ok' : cerca(t) ? ' cerca' : '') : '')+(SEL===t ? ' sel' : '');
+    const cls = 'chip'+(prob ? ' prob'+(t===k.t ? ' ok' : '') : '')+(SEL===t ? ' sel' : '');
     return '<button type="button" class="'+cls+'" data-t="'+t+'"'+(prob || G.done ? ' disabled' : '')+(prob ? ' aria-label="'+t+', ya probada"' : '')+'>'+t+'</button>';
   }).join('')+'</div></div>').join('');
   $('rng').innerHTML = G.done ? '' : 'Elegí la temporada ('+TEMPS.length+' en el archivo, de '+TEMPS[0]+' a '+TEMPS[TEMPS.length-1]+').';
@@ -396,9 +391,9 @@ function render(){
   $('probar').disabled = !SEL;
   $('probar').textContent = SEL ? 'Probar '+SEL : 'Elegí una temporada';
   $('rows').innerHTML = G.guesses.map((t,i)=>{
-    const ok = t===k.t, c = cerca(t);
-    return '<div class="gr'+(ok ? ' ok' : c ? ' cerca' : '')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(t)+'</span>'+
-      (ok ? '<span class="lg si">✓ Es esta</span>' : '<span class="ar">'+(c ? '🟨 Cerca' : '✗ No')+'</span>')+'</div>';
+    const ok = t===k.t;
+    return '<div class="gr'+(ok ? ' ok' : '')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(t)+'</span>'+
+      (ok ? '<span class="lg si">✓ Es esta</span>' : '<span class="ar">✗ No</span>')+'</div>';
   }).reverse().join('');
   $('giveup').style.display = G.done || !G.guesses.length ? 'none' : '';
   renderEnd();
@@ -448,7 +443,7 @@ const link = ()=>{
   return location.origin + location.pathname;
 };
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-function cuadritos(){ const k = kit(); return G.guesses.map(t=>t===k.t ? '🟩' : cerca(t) ? '🟨' : '🟥').join(''); }
+function cuadritos(){ const k = kit(); return G.guesses.map(t=>t===k.t ? '🟩' : '🟥').join(''); }
 function share(){
   const text = '👕 ¿De qué año es la camiseta? · #'+dayNum(today)+' · '+(G.ok ? G.guesses.length+'/5' : 'X/5')+'\n'+cuadritos()+'\n¿La reconocés? '+link();
   if(navigator.share && !inApp){
