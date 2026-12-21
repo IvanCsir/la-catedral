@@ -471,7 +471,8 @@ body.daydone .game,body.daydone #copa{display:none!important}
 .dist i.on{background:var(--royal)}
 .dist i.gold{background:var(--gold)}
 .week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10.5px;color:var(--muted);font-weight:600}
-.week span{display:block;font-size:20px;line-height:1.3}
+.week span{display:block;font-size:20px;line-height:1.3;color:var(--muted)}
+.week .ico.g{color:var(--gold)}.week .ico.v{color:#1f8a4c}
 .bestxi{width:100%;border-collapse:collapse;font-size:13px}
 .bestxi td{padding:4px 5px;border-bottom:1px solid var(--line)}
 .bestxi td:first-child{width:40px;font-weight:700;color:var(--muted);font-size:11.5px}
@@ -508,7 +509,8 @@ body.daydone .game,body.daydone #copa{display:none!important}
 .acts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;max-width:620px}
 .act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--royal);min-width:0;cursor:pointer;transition:border-color .12s,background .12s}
 .act:hover{border-color:var(--sky);background:var(--sky2)}
-.act .i{font-size:20px;line-height:1}
+.act .i{font-size:20px;line-height:1;color:var(--royal)}
+.act .i .ico{display:block}
 .act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .help ul{margin:0;padding-left:18px}
 .help li{font-size:14px;line-height:1.5;margin:0 0 6px;color:var(--night)}
@@ -524,12 +526,13 @@ body.daydone .game,body.daydone #copa{display:none!important}
 }
 </style>
 <script src="js/movimiento.js"></script>
+<script src="js/iconos.js"></script>
 </head>
 <body>
 <header class="top">
   <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
   <div class="brand">Copa de la Lepra<span>armá · simulá · campeón</span></div>
-  <a class="back" href="juegos.html"><span class="lng">🎮 Más juegos</span><span class="sht">🎮 Juegos</span></a>
+  <a class="back" href="juegos.html"><span class="lng"><svg class="ico" aria-hidden="true"><use href="#i-juegos"/></svg> Más juegos</span><span class="sht"><svg class="ico" aria-hidden="true"><use href="#i-juegos"/></svg> Juegos</span></a>
   <a class="back" href="index.html"><span class="lng">← La Catedral</span><span class="sht">← Inicio</span></a>
 </header>
 
@@ -539,13 +542,13 @@ body.daydone .game,body.daydone #copa{display:none!important}
   <p class="lead">Tirá el dado: te toca el plantel de un año al azar. Elegí un jugador de ese plantel y ponelo en la cancha. Completá los once y jugá la Copa Argentina (64 equipos, eliminación directa) a ver si sos campeón.</p>
 
   <div class="modes">
-    <div class="seg" id="modes"><button data-m="libre">🎲 Libre</button><button data-m="dia">📅 Copa del Día</button></div>
+    <div class="seg" id="modes"><button data-m="libre"><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> Libre</button><button data-m="dia"><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> Copa del Día</button></div>
   </div>
   <nav class="acts4" aria-label="Opciones">
-    <button class="act" id="btnHelp" type="button"><span class="i">❓</span><span class="l">Cómo jugar</span></button>
-    <button class="act" id="btnRank" type="button"><span class="i">🏅</span><span class="l">Ranking</span></button>
-    <button class="act" id="btnStats" type="button"><span class="i">📊</span><span class="l">Mis números</span></button>
-    <button class="act" id="btnCuenta" type="button"><span class="i">👤</span><span class="l">Entrar</span></button>
+    <button class="act" id="btnHelp" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg></span><span class="l">Cómo jugar</span></button>
+    <button class="act" id="btnRank" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span class="l">Ranking</span></button>
+    <button class="act" id="btnStats" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg></span><span class="l">Mis números</span></button>
+    <button class="act" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
   </nav>
   <div class="minfo" id="minfo"></div>
   <div class="done" id="done"></div>
@@ -554,7 +557,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
     <div class="panel roll">
       <h2>Sorteo de plantel</h2>
       <div class="rollbox" id="rollbox">Tirá el dado para sortear un plantel</div>
-      <button class="btn" id="btnRoll">🎲 Tirar</button>
+      <button class="btn" id="btnRoll"><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> Tirar</button>
       <div class="row2">
         <button class="btn ghost" id="btnReroll" disabled>↺ Otro plantel · <span id="rr">3</span></button>
       </div>
@@ -608,7 +611,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
           <div class="rlist" id="rlist"></div>
         </div>
         <div class="vtree-only">
-          <div class="treechips"><button class="chip" id="goMe">📍 Mi cruce</button><button class="chip" id="goFinal">🏆 Final y trofeo</button></div>
+          <div class="treechips"><button class="chip" id="goMe"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Mi cruce</button><button class="chip" id="goFinal"><svg class="ico" aria-hidden="true"><use href="#i-trofeo"/></svg> Final y trofeo</button></div>
           <div class="bracketwrap" id="bwrap"><div class="bracket" id="bracket"></div></div>
         </div>
       </div>
@@ -644,7 +647,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
       <button class="btn share" id="storyShare">Compartir</button>
       <button class="btn ghost" id="storyClose" style="flex:none">Cerrar</button>
     </div>
-    <button class="btn dare" id="storyDare">💬 Desafiá a un amigo</button>
+    <button class="btn dare" id="storyDare"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Desafiá a un amigo</button>
   </div>
 </div>
 
@@ -654,14 +657,14 @@ body.daydone .game,body.daydone #copa{display:none!important}
 <div class="sheet nums help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li>🎲 <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 1999 y 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
-    <li>👆 <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces.</li>
-    <li>⚽ <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 1999 y 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
   <h4>Los modos</h4>
   <ul>
-    <li><b>🎲 Libre</b>: jugá todas las veces que quieras, en Normal o en Difícil (en Difícil no ves la fuerza de los jugadores).</li>
-    <li><b>📅 Copa del Día</b>: una sola por día, con los mismos planteles y la misma Copa para todos, siempre en Difícil. Es la que cuenta para el ranking y la racha.</li>
+    <li><b><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> Libre</b>: jugá todas las veces que quieras, en Normal o en Difícil (en Difícil no ves la fuerza de los jugadores).</li>
+    <li><b><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> Copa del Día</b>: una sola por día, con los mismos planteles y la misma Copa para todos, siempre en Difícil. Es la que cuenta para el ranking y la racha.</li>
   </ul>
   <h4>Ranking</h4>
   <p>Hoy: primero quién llegó más lejos y después la media del once. Semana: 1 punto por ronda superada y 10 por salir campeón.</p>
@@ -950,7 +953,7 @@ function syncMobile(){
       h = '<button class="btn" id="m1"'+(busy?' disabled':'')+'>Siguiente partido →</button><button class="btn ghost" id="m2"'+(busy?' disabled':'')+'>Simular todo</button>';
       a = ()=>$('btnNext').click(); c = ()=>$('btnAll').click();
     } else {
-      h = '<button class="btn share" id="m1">📸 Compartir historia</button><button class="btn ghost" id="m2">'+(MODE.kind==='libre' ? '↻ Otra Copa' : 'Modo libre')+'</button>';
+      h = '<button class="btn share" id="m1">'+ic('camara')+' Compartir historia</button><button class="btn ghost" id="m2">'+(MODE.kind==='libre' ? '↻ Otra Copa' : 'Modo libre')+'</button>';
       a = ()=>openStory(); c = MODE.kind==='libre' ? ()=>startCopa() : ()=>setMode('libre');
     }
   } else if(S.sel){
@@ -963,8 +966,8 @@ function syncMobile(){
       const eff = SLOTS.map(s=>S.team[s.k]).filter(Boolean);
       const avg = hidden() ? '?' : eff.length ? Math.round(eff.reduce((x,y)=>x+y.eff,0)/eff.length) : '–';
       h = n===0
-        ? '<div class="mi how"><b>Armá tu once</b><small>Sorteá un año, elegí y ubicá en la cancha</small></div><button class="btn" id="m1" style="flex:none;padding:12px 18px">🎲 Tirar</button>'
-        : '<div class="mi big"><b>'+n+'/11</b><small>media '+avg+'</small></div><button class="btn" id="m1">🎲 Tirar</button>';
+        ? '<div class="mi how"><b>Armá tu once</b><small>Sorteá un año, elegí y ubicá en la cancha</small></div><button class="btn" id="m1" style="flex:none;padding:12px 18px">'+ic('dado')+' Tirar</button>'
+        : '<div class="mi big"><b>'+n+'/11</b><small>media '+avg+'</small></div><button class="btn" id="m1">'+ic('dado')+' Tirar</button>';
       a = ()=>startRoll(false);
     }
   }
@@ -1100,7 +1103,7 @@ function renderBracket(){
   $('bracket').innerHTML = cols.map(c=>{
     const arr = T.br[c.r];
     if(c.s===2){
-      const champ = T.champion ? '<div class="champ">🏆 '+(T.champion.me?'Independiente Rivadavia':tName(T.champion))+'</div>' : '';
+      const champ = T.champion ? '<div class="champ">'+ic('trofeo')+' '+(T.champion.me?'Independiente Rivadavia':tName(T.champion))+'</div>' : '';
       return '<div class="bcol final" data-r="5"><h4>Final</h4><div class="bms"><img class="trophy" src="copa-argentina.png" alt="Trofeo de la Copa Argentina">'+bMatch(arr[0],5,0)+champ+'</div></div>';
     }
     const half = arr.length/2, off = c.s===0 ? 0 : half;
@@ -1214,7 +1217,7 @@ function playMatch(d, instant, done){
     if(e.side==='me') a++; else b++;
     sc.textContent = a+' – '+b;
     const s = document.createElement('div'); s.className = 'ev '+e.side;
-    s.textContent = '⚽ '+(e.side==='me' ? e.n : 'Gol de '+e.n)+' '+e.m+"'";
+    s.innerHTML = ic('pelota')+' '; s.appendChild(document.createTextNode((e.side==='me' ? e.n : 'Gol de '+e.n)+' '+e.m+"'"));
     gl.appendChild(s);
     if(!instant){ sc.classList.remove('pop'); void sc.offsetWidth; sc.classList.add('pop'); }
   };
@@ -1291,13 +1294,13 @@ function finish(T){
   if(!T.myAlive) sub += ' Campeón de la Copa: '+oppShort(T.champion.name)+'.';
   const rec = record(T);
   let extra = '';
-  if(MODE.kind==='dia') extra = '<div class="vsfriend"><b>Copa del Día #'+dayNum(MODE.day)+'</b> '+emojiLine(T)+(rec.racha>1 ? ' · 🔥 '+rec.racha+' días seguidos' : '')+'<div id="rk"></div></div>';
+  if(MODE.kind==='dia') extra = '<div class="vsfriend"><b>Copa del Día #'+dayNum(MODE.day)+'</b> '+emojiLine(T)+(rec.racha>1 ? ' · '+ic('fuego')+' '+rec.racha+' días seguidos' : '')+'<div id="rk"></div></div>';
   if(MODE.kind==='reto' && MODE.rival){
     const me = reachOf(T), fr = MODE.rival.reach, mm = teamMedia(), fm = MODE.rival.media;
     const verdict = me>fr ? '¡Le ganaste a tu amigo! 🙌' : me<fr ? 'Tu amigo llegó más lejos 😬' : (fm!=null && mm!==fm ? (mm>fm ? 'Llegaron igual de lejos, pero tu once tiene más media 💪' : 'Llegaron igual de lejos, pero su once tiene más media') : 'Empate: llegaron igual de lejos 🤝');
     extra = '<div class="vsfriend"><b>'+verdict+'</b><br>Vos: '+reachName(me)+' (media '+mm+') · Tu amigo: '+reachName(fr)+(fm!=null?' (media '+fm+')':'')+'</div>';
   }
-  res.innerHTML = '<img class="trophy sm" src="copa-argentina.png" alt="Trofeo de la Copa Argentina"><div><h3>'+title+'</h3><p>'+sub+'</p><div class="stats"><div><b>'+T.matches+'</b>partidos</div><div><b>'+T.goalsFor+'</b>goles a favor</div><div><b>'+T.goalsAgainst+'</b>en contra</div></div>'+extra+'<button class="btn share" id="btnStory">📸 Compartir en historia</button></div>';
+  res.innerHTML = '<img class="trophy sm" src="copa-argentina.png" alt="Trofeo de la Copa Argentina"><div><h3>'+title+'</h3><p>'+sub+'</p><div class="stats"><div><b>'+T.matches+'</b>partidos</div><div><b>'+T.goalsFor+'</b>goles a favor</div><div><b>'+T.goalsAgainst+'</b>en contra</div></div>'+extra+'<button class="btn share" id="btnStory">'+ic('camara')+' Compartir en historia</button></div>';
   $('btnStory').onclick = openStory;
   rkInline($('rk'));
   prepStory(T);
@@ -1415,7 +1418,7 @@ function renderModes(){
   $('modes').querySelectorAll('button').forEach(b=>{
     const on = b.dataset.m===MODE.kind;
     b.classList.toggle('on', on);
-    b.innerHTML = b.dataset.m==='libre' ? '🎲 Libre' : '📅 Copa del Día'+(!played && !on ? '<i class="new" aria-label="sin jugar"></i>' : '');
+    b.innerHTML = b.dataset.m==='libre' ? ic('dado')+' Libre' : ic('calendario')+' Copa del Día'+(!played && !on ? '<i class="new" aria-label="sin jugar"></i>' : '');
     b.onclick = ()=>{ if(!on) setMode(b.dataset.m); };
   });
   const info = $('minfo'), done = $('done');
@@ -1426,9 +1429,9 @@ function renderModes(){
   if(showDone){
     const r = played, racha = liveStreak(st.dia);
     done.innerHTML = '<p class="kicker">Copa del Día #'+dayNum(today)+'</p><h2>'+(r.reach===6 ? '¡Campeón hoy!' : 'Hoy: '+reachName(r.reach).toLowerCase())+'</h2>'+
-      '<div class="em">'+r.em+'</div><p>Media de tu once: '+r.media+(racha ? ' · 🔥 Racha de '+racha+(racha===1?' día':' días') : '')+'</p>'+
+      '<div class="em">'+r.em+'</div><p>Media de tu once: '+r.media+(racha ? ' · '+ic('fuego')+' Racha de '+racha+(racha===1?' día':' días') : '')+'</p>'+
       '<p>La próxima Copa del Día sale en <b>'+untilTomorrow()+'</b>.</p><div id="rkd"></div>'+
-      '<div class="row2"><button class="btn share" id="dShare">💬 Compartir resultado</button><button class="btn ghost" id="dFree" style="flex:none">Modo libre</button></div>';
+      '<div class="row2"><button class="btn share" id="dShare">'+ic('chat')+' Compartir resultado</button><button class="btn ghost" id="dFree" style="flex:none">Modo libre</button></div>';
     $('dShare').onclick = ()=>shareText(dayText(today, r));
     $('dFree').onclick = ()=>setMode('libre');
     rkInline($('rkd'));
@@ -1437,11 +1440,11 @@ function renderModes(){
   if(MODE.kind==='dia' && !showDone){
     const racha = liveStreak(st.dia);
     info.className = 'minfo on';
-    info.innerHTML = '<span class="tx"><b>Copa del Día #'+dayNum(today)+'</b> · mismos planteles y misma Copa para todos. Tenés <b>una sola Copa por día</b>, en <b>Difícil</b>: no ves la fuerza de los jugadores.'+(racha ? ' 🔥 Racha: '+racha+(racha===1?' día':' días')+'.' : '')+'</span>';
+    info.innerHTML = '<span class="tx"><b>Copa del Día #'+dayNum(today)+'</b> · mismos planteles y misma Copa para todos. Tenés <b>una sola Copa por día</b>, en <b>Difícil</b>: no ves la fuerza de los jugadores.'+(racha ? ' '+ic('fuego')+' Racha: '+racha+(racha===1?' día':' días')+'.' : '')+'</span>';
   } else if(MODE.kind==='reto'){
     const rv = MODE.rival;
     info.className = 'minfo on reto';
-    info.innerHTML = '<span class="tx"><b>🤝 Desafío de un amigo:</b> te tocan los mismos planteles, en el mismo orden, y la misma Copa'+(HARD?' (en Difícil)':'')+'.'+
+    info.innerHTML = '<span class="tx"><b>'+ic('manos')+' Desafío de un amigo:</b> te tocan los mismos planteles, en el mismo orden, y la misma Copa'+(HARD?' (en Difícil)':'')+'.'+
       (rv ? ' Tu amigo llegó a <b>'+reachName(rv.reach).toLowerCase()+'</b>'+(rv.media!=null ? ' con media '+rv.media : '')+'. ¿Llegás más lejos?' : ' ¿Llegás más lejos?')+'</span><button class="chip" id="exitReto">Salir del desafío</button>';
     $('exitReto').onclick = ()=>setMode('libre');
   }
@@ -1484,8 +1487,8 @@ function rkInline(el, aviso){
   const h = dayResult(MODE.day), p = store.get('pend', null);
   const link = ' · <button class="linkish" data-rk>Ver ranking</button>';
   const wire = ()=>el.querySelectorAll('[data-rk]').forEach(b=>b.onclick = ()=>openRank('dia'));
-  if(h && h.puesto){ el.innerHTML = '<div class="rkmsg">🏅 Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> al terminar'+link+'</div>'; wire(); return; }
-  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = '<div class="rkmsg">🏅 Ya estás en el ranking de hoy'+link+'</div>'; wire(); return; }
+  if(h && h.puesto){ el.innerHTML = '<div class="rkmsg">'+ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> al terminar'+link+'</div>'; wire(); return; }
+  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = '<div class="rkmsg">'+ic('medalla')+' Ya estás en el ranking de hoy'+link+'</div>'; wire(); return; }
   if(!p || p.dia!==MODE.day || !Cuenta){ el.innerHTML = ''; return; }
   const conApodo =()=>Cuenta.pedirApodoLocal().then(a=>{ if(a) rkAll(); });
   const ask = (msg, botones)=>{
@@ -1496,15 +1499,15 @@ function rkInline(el, aviso){
     el.innerHTML = '<div class="rkmsg">Enviando al ranking…</div>';
     sendPend().then(r=>{ if(r) rkAll(); else rkInline(el); })
       .catch(e=>{
-        if(/sin apodo/.test(e.message)) ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+        if(/sin apodo/.test(e.message)) ask(ic('medalla')+' Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
         else if(/apodo invalido/.test(e.message)){ Cuenta.olvidarApodoLocal(); rkInline(el, 'Ese apodo no se puede usar. Probá con otro.'); }
         else { el.innerHTML = '<div class="rkmsg">No se pudo conectar con el ranking. <button class="linkish" id="rkRetry">Reintentar</button></div>'; el.querySelector('#rkRetry').onclick = go; }
       });
   };
   if(Cuenta.user){
-    if(Cuenta.apodo) go(); else ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+    if(Cuenta.apodo) go(); else ask(ic('medalla')+' Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
   } else if(Cuenta.apodoLocal) go();
-  else ask(aviso || '🏅 <b>Entrá al ranking de hoy</b>', [
+  else ask(aviso || ic('medalla')+' <b>Entrá al ranking de hoy</b>', [
     ['Entrar con Google', ()=>Cuenta.pedirEntrar(true).then(r=>{ if(r==='apodo') conApodo(); })],
     ['Con apodo', conApodo]
   ]);
@@ -1529,7 +1532,7 @@ async function openRank(tab){
   $('rank').classList.add('on');
   const head = '<h3>Ranking · Copa del Día #'+dayNum(today)+'</h3>'+
     '<div class="rktabs"><div class="seg" id="rkTabs"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
-  const foot = (played ? '' : '<button class="btn" id="rkPlay">📅 Jugar la Copa del Día</button>')+'<div class="row2"><button class="btn ghost" id="rkClose">Cerrar</button></div>';
+  const foot = (played ? '' : '<button class="btn" id="rkPlay">'+ic('calendario')+' Jugar la Copa del Día</button>')+'<div class="row2"><button class="btn ghost" id="rkClose">Cerrar</button></div>';
   const wire = ()=>{
     box.querySelectorAll('#rkTabs button').forEach(b=>b.onclick = ()=>openRank(b.dataset.t));
     $('rkClose').onclick = closeRank;
@@ -1547,8 +1550,8 @@ async function openRank(tab){
       body += '<p class="hint" style="margin:0">Primero quién llegó más lejos, después la media del once y, si siguen empatados, quién terminó antes.</p>';
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+' · 🛡️ '+(r.escudo||0), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint" style="margin:0">Suma 🏆 la Copa del Día, 🕵️ ¿Quién es?, 🔲 la grilla, 📅 ¿De qué año es? y 🛡️ el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
+      body += rows.length ? table(rows, r=>ic('detective')+' '+r.quien+' · '+ic('trofeo')+' '+r.copa+' · '+ic('grilla')+' '+r.grilla+' · '+ic('calendario')+' '+(r.anio||0)+' · '+ic('escudo')+' '+(r.escudo||0), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint" style="margin:0">Suma '+ic('trofeo')+' la Copa del Día, '+ic('detective')+' ¿Quién es?, '+ic('grilla')+' la grilla, '+ic('calendario')+' ¿De qué año es? y '+ic('escudo')+' el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
     } else {
       const rows = await rpc('copa_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>r.dias+(r.dias==1?' día':' días'), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
@@ -1570,14 +1573,14 @@ function closeRank(){ $('rank').classList.remove('on'); }
 function openStats(){
   const st = loadStats(), d = st.dia, today = dayKey();
   const pct = st.jugadas ? Math.round(st.campeon*100/st.jugadas) : 0;
-  const best = st.mejor<0 ? '–' : (st.mejor===6 ? '🏆' : RSHORT[st.mejor]);
+  const best = st.mejor<0 ? '–' : (st.mejor===6 ? ic('trofeo') : RSHORT[st.mejor]);
   const max = Math.max(1, ...st.dist);
   const labels = [...RSHORT, 'Campeón'];
   const dist = labels.map((l,i)=>'<div><span>'+l+'</span><i class="'+(i===6?'gold':(i===st.mejor?'on':''))+'" style="width:'+(8+92*st.dist[i]/max)+'%">'+st.dist[i]+'</i></div>').reverse().join('');
   const DOW = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   const week = Array.from({length:7},(_,i)=>addDays(today, i-6)).map(k=>{
     const r = d.hist[k], dow = DOW[new Date(keyUTC(k)).getUTCDay()];
-    return '<div>'+dow+'<span>'+(r ? (r.reach===6 ? '🏆' : '✅') : (k===today ? '⏳' : '▫️'))+'</span>'+(r ? (r.reach===6 ? 'Camp.' : RSHORT[r.reach]) : '')+'</div>';
+    return '<div>'+dow+'<span>'+(r ? (r.reach===6 ? ic('trofeo','g') : ic('ok','v')) : (k===today ? ic('reloj') : '·'))+'</span>'+(r ? (r.reach===6 ? 'Camp.' : RSHORT[r.reach]) : '')+'</div>';
   }).join('');
   const o = st.once;
   const once = o ? '<h4>Mi mejor once</h4><p class="hint" style="margin:0">'+reachName(o.reach)+' · '+o.form+' · media '+o.media+(o.hard?' · Difícil':'')+'</p>'+
@@ -1585,7 +1588,7 @@ function openStats(){
   $('sbox').innerHTML = '<h3>Mis números</h3>'+
     (st.jugadas ? '' : '<p class="empty">Todavía no jugaste ninguna Copa en este celular. Cuando termines una, acá vas a ver tus campeonatos, tus rachas y tu mejor once.</p>')+
     '<div class="sgrid"><div><b>'+st.jugadas+'</b>Copas jugadas</div><div><b>'+st.campeon+'</b>campeonatos</div><div><b>'+pct+'%</b>campeón</div>'+
-    '<div><b>'+best+'</b>mejor resultado</div><div><b>'+liveStreak(d)+'</b>🔥 racha diaria</div><div><b>'+d.max+'</b>mejor racha</div></div>'+
+    '<div><b>'+best+'</b>mejor resultado</div><div><b>'+liveStreak(d)+'</b>'+ic('fuego')+' racha diaria</div><div><b>'+d.max+'</b>mejor racha</div></div>'+
     (st.jugadas ? '<h4>Hasta dónde llegaste</h4><div class="dist">'+dist+'</div>' : '')+
     '<h4>Copa del Día · últimos 7 días</h4><div class="week">'+week+'</div>'+
     once+
@@ -1901,7 +1904,7 @@ function updateShareUi(){
   if(!s){ tip.classList.remove('warn'); tip.textContent = story && story.slides.some(Boolean) ? 'Esta imagen no se pudo generar. Deslizá para ver la otra.' : 'Preparando imágenes…'; return; }
   const canShare = !inApp && s.file && navigator.canShare && navigator.canShare({files:[s.file]});
   tip.classList.toggle('warn', inApp);
-  $('storyShare').textContent = canShare ? '📸 Compartir' : 'Descargar';
+  $('storyShare').innerHTML = canShare ? ic('camara')+' Compartir' : ic('descargar')+' Descargar';
   const swipe = story.cur===0 ? ' Deslizá para ver tu cuadro →' : '';
   tip.textContent = inApp ? 'Mantené apretada la imagen y elegí "Guardar imagen". Si no aparece, abrí esta página en Chrome o Safari (menú ⋯ → Abrir en el navegador).'
     : (canShare ? 'Tocá Compartir y elegí Instagram → Historia.' : 'Descargala o mantené apretada la imagen para guardarla.') + swipe;
@@ -1984,7 +1987,7 @@ async function syncCuenta(){
 if(Cuenta){
   const pintarCuenta = ()=>{
     const b = $('btnCuenta');
-    b.innerHTML = '<span class="i">👤</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
+    b.innerHTML = '<span class="i">'+ic('usuario')+'</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
     b.title = Cuenta.user ? 'Tu cuenta' : 'Entrar con Google';
   };
   $('btnCuenta').onclick = ()=>Cuenta.abrir();

@@ -70,7 +70,7 @@ function verTodo(btn){
   const v = document.createElement('div'); v.className = 'rk-full';
   v.style.setProperty('--rkp', getComputedStyle(box).paddingTop);
   v.innerHTML = '<div class="rk-hd"><div class="rk-t"><button class="rk-back" type="button">← Volver</button><h3>'+esc(tit)+'<small>'+(tab ? esc(tab.textContent)+' · ' : '')+t.rows.length+' en la tabla</small></h3></div>'+
-    '<div class="rk-tools"><input type="search" placeholder="Buscar un apodo…" aria-label="Buscar un apodo" autocomplete="off">'+(t.rows.some(r=>r.yo) ? '<button type="button" class="rk-ir">📍 Mi puesto</button>' : '')+'</div></div>'+
+    '<div class="rk-tools"><input type="search" placeholder="Buscar un apodo…" aria-label="Buscar un apodo" autocomplete="off">'+(t.rows.some(r=>r.yo) ? '<button type="button" class="rk-ir">'+(window.ic ? ic('pin') : '📍')+' Mi puesto</button>' : '')+'</div></div>'+
     '<div class="rk-lst"></div><div class="rk-ft"><button class="rk-all rk-back2" type="button">← Volver</button></div>';
   const lst = v.querySelector('.rk-lst'), q = v.querySelector('input');
   const pintar = ()=>{

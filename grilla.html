@@ -171,6 +171,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 }
 </style>
 <script src="js/movimiento.js"></script>
+<script src="js/iconos.js"></script>
 </head>
 <body>
 <header class="top">
@@ -186,10 +187,10 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts4" aria-label="Opciones">
-    <button class="act" id="btnHelp" type="button"><span class="i">❓</span><span class="l">Cómo jugar</span></button>
-    <button class="act" id="btnRank" type="button"><span class="i">🏅</span><span class="l">Ranking</span></button>
-    <button class="act" id="btnStats" type="button"><span class="i">📊</span><span class="l">Mis números</span></button>
-    <button class="act" id="btnCuenta" type="button"><span class="i">👤</span><span class="l">Entrar</span></button>
+    <button class="act" id="btnHelp" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg></span><span class="l">Cómo jugar</span></button>
+    <button class="act" id="btnRank" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span class="l">Ranking</span></button>
+    <button class="act" id="btnStats" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg></span><span class="l">Mis números</span></button>
+    <button class="act" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
   </nav>
   <div class="pract" id="pract"></div>
 
@@ -300,7 +301,7 @@ const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 // ---------- pistas posibles ----------
 // Una grilla usa 6 pistas de 6 familias distintas, así ninguna fila repite el tipo de pista de una columna.
 const GRUPO = {POR:'Arquero', DFC:'Defensor', LI:'Defensor', LD:'Defensor', VOL:'Mediocampista', MC:'Mediocampista', MEI:'Mediocampista', EI:'Delantero', ED:'Delantero', DC:'Delantero'};
-const FAM = {pos:'🎽', anio:'📅', club:'🧳', gol:'⚽', pj:'👟', asi:'🅰️', temp:'⏳', edad:'🎂'};
+const FAM = {pos:'camiseta', anio:'calendario', club:'valija', gol:'pelota', pj:'botin', asi:'asistencia', temp:'reloj', edad:'torta'};
 const CONDS = [];
 function addCond(fam, label, fn){
   const ids = new Set(ALL.filter(fn).map(p=>p.id));
@@ -375,7 +376,7 @@ function start(){
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : '#'+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
-  $('pract').innerHTML = practica ? '🎲 Estás en modo práctica: una grilla al azar. <a href="grilla.html">Volver a la del día</a>.' : '';
+  $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: una grilla al azar. <a href="grilla.html">Volver a la del día</a>.' : '';
   render(-1);
 }
 const save = () => { if(!practica) store.set('grillaarm', G); };
@@ -446,10 +447,10 @@ function ejemplo(i){
 // ---------- pintado ----------
 function render(ultima, fallo){
   const b = $('board');
-  let h = '<div class="hd corner"><img src="escudo.png" alt=""></div>'+GR.cols.map(c=>'<div class="hd"><span class="ic">'+FAM[c.fam]+'</span><b>'+esc(c.label)+'</b></div>').join('');
+  let h = '<div class="hd corner"><img src="escudo.png" alt=""></div>'+GR.cols.map(c=>'<div class="hd"><span class="ic">'+ic(FAM[c.fam])+'</span><b>'+esc(c.label)+'</b></div>').join('');
   for(let r=0; r<3; r++){
     const rw = GR.rows[r];
-    h += '<div class="hd row"><span class="ic">'+FAM[rw.fam]+'</span><b>'+esc(rw.label)+'</b></div>';
+    h += '<div class="hd row"><span class="ic">'+ic(FAM[rw.fam])+'</span><b>'+esc(rw.label)+'</b></div>';
     for(let k=0; k<3; k++){
       const i = r*3+k, id = G.cells[i];
       if(id!=null){
@@ -477,12 +478,12 @@ function renderEnd(){
   if(!G.done){ e.className = 'end'; e.innerHTML = ''; return; }
   const n = llenos(), s = loadStats();
   e.className = 'end on';
-  const titulo = n===9 ? '¡Grilla completa! 🏆' : n>=6 ? '¡Muy bien!' : n>=3 ? '¡Se te dio!' : n>=1 ? 'Para seguir entrenando' : '¡Uh, no salió!';
-  const racha = !practica && liveStreak(s) ? ' 🔥 Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
+  const titulo = n===9 ? '¡Grilla completa! '+ic('trofeo') : n>=6 ? '¡Muy bien!' : n>=3 ? '¡Se te dio!' : n>=1 ? 'Para seguir entrenando' : '¡Uh, no salió!';
+  const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   e.innerHTML = '<h3>'+titulo+'</h3><p>Llenaste <b>'+n+' de 9</b> casilleros'+(n===9 ? ' sin fallar ninguno' : '')+'.'+racha+'</p>'+
     '<div class="facts"><div><b>'+puntos()+'</b>puntos</div><div><b>'+n+'/9</b>casilleros</div><div><b>'+G.wrong.length+'</b>'+(G.wrong.length===1?'error':'errores')+'</div></div>'+
     '<div class="acts">'+
-      (practica ? '<button class="btn sky" id="eAgain">🎲 Otra de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
+      (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otra de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
       '<a class="btn ghost" href="juegos.html">Más juegos</a>'+
     '</div>'+
     (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próxima grilla en <b id="cd"></b> · <a href="grilla.html?practica">jugá una de práctica</a></p>');
@@ -588,8 +589,8 @@ function sendPend(){
 function rkInline(aviso){
   const el = $('rkq'); if(!el || practica || !G.done) return;
   const h = loadStats().hist[today], p = store.get('grillapend', null);
-  if(h && h.puesto){ el.innerHTML = '🏅 Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> al terminar · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
-  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = '🏅 Ya estás en el ranking de hoy · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> al terminar · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
   if(!p || p.dia!==today || !Cuenta){ el.innerHTML = ''; return; }
   const conApodo = ()=>Cuenta.pedirApodoLocal().then(a=>{ if(a) rkInline(); });
   const ask = (msg, botones)=>{
@@ -600,15 +601,15 @@ function rkInline(aviso){
     el.innerHTML = 'Enviando al ranking…';
     sendPend().then(r=>{ if(r) rkInline(); })
       .catch(e=>{
-        if(/sin apodo/.test(e.message)) ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+        if(/sin apodo/.test(e.message)) ask(ic('medalla')+' Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
         else if(/apodo invalido/.test(e.message)){ Cuenta.olvidarApodoLocal(); rkInline('Ese apodo no se puede usar. Probá con otro.'); }
         else { el.innerHTML = 'No se pudo conectar con el ranking. <button class="linkish" id="rkRetry">Reintentar</button>'; $('rkRetry').onclick = go; }
       });
   };
   if(Cuenta.user){
-    if(Cuenta.apodo) go(); else ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+    if(Cuenta.apodo) go(); else ask(ic('medalla')+' Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
   } else if(Cuenta.apodoLocal) go();
-  else ask(aviso || '🏅 <b>Entrá al ranking de hoy</b>', [
+  else ask(aviso || ic('medalla')+' <b>Entrá al ranking de hoy</b>', [
     ['Entrar con Google', ()=>Cuenta.pedirEntrar(true).then(r=>{ if(r==='apodo') conApodo(); })],
     ['Con apodo', conApodo]
   ]);
@@ -640,8 +641,8 @@ async function openRank(tab){
       }
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+' · 🛡️ '+(r.escudo||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint">Suma 🕵️ ¿Quién es?, 🏆 la Copa del Día, 🔲 la grilla, 📅 ¿De qué año es? y 🛡️ el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>'+ic('detective')+' '+r.quien+' · '+ic('trofeo')+' '+r.copa+' · '+ic('grilla')+' '+r.grilla+' · '+ic('calendario')+' '+(r.anio||0)+' · '+ic('escudo')+' '+(r.escudo||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint">Suma '+ic('detective')+' ¿Quién es?, '+ic('trofeo')+' la Copa del Día, '+ic('grilla')+' la grilla, '+ic('calendario')+' ¿De qué año es? y '+ic('escudo')+' el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
     } else {
       const rows = await rpc('grilla_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.dias+(r.dias==1?' día':' días')+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
@@ -692,7 +693,7 @@ async function syncCuenta(){
 if(Cuenta){
   const pintarCuenta = ()=>{
     const b = $('btnCuenta');
-    b.innerHTML = '<span class="i">👤</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
+    b.innerHTML = '<span class="i">'+ic('usuario')+'</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
     b.title = Cuenta.user ? 'Tu cuenta' : 'Entrar con Google';
   };
   $('btnCuenta').onclick = ()=>Cuenta.abrir();
@@ -715,7 +716,7 @@ $('btnHelp').onclick = ()=>openSheet('help');
 $('btnStats').onclick = ()=>{
   const s = loadStats();
   $('sbox').innerHTML = '<h3>Mis números</h3>'+
-    '<div class="nums"><div><b>'+s.jugadas+'</b>jugadas</div><div><b>'+(s.jugadas ? Math.round(s.pts/s.jugadas) : 0)+'</b>promedio</div><div><b>'+s.max+'</b>mejor</div><div><b>'+liveStreak(s)+'</b>🔥 racha</div></div>'+
+    '<div class="nums"><div><b>'+s.jugadas+'</b>jugadas</div><div><b>'+(s.jugadas ? Math.round(s.pts/s.jugadas) : 0)+'</b>promedio</div><div><b>'+s.max+'</b>mejor</div><div><b>'+liveStreak(s)+'</b>'+ic('fuego')+' racha</div></div>'+
     '<p style="margin:0 0 12px">Grillas completas: <b>'+s.completas+'</b> · Mejor racha: <b>'+s.maxRacha+'</b></p>'+
     (s.jugadas ? '' : '<p style="color:var(--muted)">Todavía no jugaste ninguna en este celular.</p>')+
     '<button class="btn" style="width:100%" data-close>Cerrar</button>';

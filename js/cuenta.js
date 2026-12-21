@@ -250,7 +250,8 @@ function abrir(){
 function chip(el){
   if(!el) return;
   const pintar = ()=>{
-    el.innerHTML = user ? '👤 '+esc(apodo || 'Mi cuenta') : '👤 Entrar';
+    const yo = window.ic ? ic('usuario') : '👤';  // las páginas sin iconos.js siguen con el emoji
+    el.innerHTML = yo+' '+(user ? esc(apodo || 'Mi cuenta') : 'Entrar');
     el.title = user ? 'Tu cuenta' : 'Entrar con Google';
   };
   el.onclick = abrir;
