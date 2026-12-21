@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webk
 .wrap{max-width:760px;margin:0 auto;padding:22px 20px 50px}
 .kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
 h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,8vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:var(--sky)}
+h1 span{color:#2576b8}
 .lead{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .chip{border:1.5px solid var(--royal);background:#fff;color:var(--royal);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
@@ -48,7 +48,7 @@ h1 span{color:var(--sky)}
 .btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
-.btn.sky{background:var(--sky);box-shadow:0 4px 0 #2b78b3}
+.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
 .btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:10px 12px}
 /* foto misteriosa */
 .myst{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
@@ -71,9 +71,9 @@ h1 span{color:var(--sky)}
 .hn .tx2{min-width:0}
 .hn .lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .hn .vl{font:800 22px/1.1 'Barlow Condensed';color:var(--royal);letter-spacing:.3px}
-.hn .num{margin-left:auto;font:800 14px 'Barlow Condensed';color:#b5b3a8;flex:none}
+.hn .num{margin-left:auto;font:800 14px 'Barlow Condensed';color:#6f6d63;flex:none}
 .hn.lock .ic{background:#efede6;filter:grayscale(1);opacity:.6}
-.hn.lock .vl{font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:#9a9fb1;letter-spacing:0}
+.hn.lock .vl{font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:#676e88;letter-spacing:0}
 .hn.new{animation:pop .45s both}
 .hn.new .ic{background:#fff4d6;box-shadow:0 0 0 2px #ecd9a0}
 /* buscador */
@@ -168,6 +168,8 @@ h1 span{color:var(--sky)}
 .rkt tr.yo td{background:#fff4d6;font-weight:700}
 .rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
 .rkt small{color:var(--muted);font-weight:500}
+.rkt td.r small{margin-left:8px}
+@media (max-width:480px){.rkt td.r small{display:block;margin-left:0}}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
 .empty2{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
 /* barra de opciones: cómo se juega, ranking, mis números y cuenta */
@@ -196,6 +198,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   .end .facts b{font-size:22px}
 }
 </style>
+<script src="js/movimiento.js"></script>
 </head>
 <body>
 <header class="top">
@@ -268,6 +271,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
 <script src="copa-datos.js"></script>
@@ -453,9 +457,9 @@ function renderEnd(anim){
     (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo jugador misterioso en <b id="cd"></b> · <a href="quien.html?practica" style="color:#fff">jugá uno de práctica</a></p>');
   if($('eShare')) $('eShare').onclick = share;
   rkInline();
-  if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:'smooth'}); };
+  if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:SUAVE}); };
   tick();
-  if(anim) setTimeout(()=>e.scrollIntoView({behavior:'smooth', block:'center'}), 900);
+  if(anim) setTimeout(()=>e.scrollIntoView({behavior:SUAVE, block:'center'}), 900);
 }
 
 // cuenta regresiva hasta las 0 h de Argentina (UTC-3, sin horario de verano)
@@ -604,8 +608,8 @@ async function openRank(tab){
       }
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· 🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint">Suma ¿Quién es?, la Copa del Día, la grilla y ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint">Suma 🕵️ ¿Quién es?, 🏆 la Copa del Día, 🔲 la grilla y 📅 ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás.</p>';
     } else {
       const rows = await rpc('quien_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.dias+(r.dias==1?' día':' días')+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';

@@ -21,12 +21,13 @@ let cur = null;               // tribuna actual
 const fp = { yaw: 0, pitch: 0, seated: true, row: 0, lat: .5, y: 0 };
 let tween = null;
 const keys = {};
+const calma = matchMedia('(prefers-reduced-motion: reduce)'); // sin vuelos de cámara
 let showLabels = true;
 
 const lookQuat = (eye, target) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(eye, target, V(0, 1, 0)));
 const ypQuat = (y, p) => new THREE.Quaternion().setFromEuler(new THREE.Euler(p, y, 0, 'YXZ'));
 function flyTo(pos, quat, dur, done, fov) {
-  tween = { t0: performance.now(), dur, p0: camera.position.clone(), q0: camera.quaternion.clone(), p1: pos, q1: quat, f0: camera.fov, f1: fov ?? camera.fov, done };
+  tween = { t0: performance.now(), dur: calma.matches ? 1 : dur, p0: camera.position.clone(), q0: camera.quaternion.clone(), p1: pos, q1: quat, f0: camera.fov, f1: fov ?? camera.fov, done };
 }
 
 function standLocal(st, row, lat) {
@@ -501,12 +502,16 @@ function resize() {
 }
 new ResizeObserver(resize).observe(viewer); resize();
 
+// si se baja en la página y la vista deja de verse, se deja de dibujar (ahorra batería)
+let enVista = true;
+new IntersectionObserver(es => { enVista = es[es.length - 1].isIntersecting; }).observe(viewer);
+
 const clock = new THREE.Clock();
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 function loop() {
   const dt = Math.min(clock.getDelta(), .05);
   if (timeAnim) {
-    const t = Math.min(1, (performance.now() - timeAnim.t0) / 1400);
+    const t = Math.min(1, (performance.now() - timeAnim.t0) / (calma.matches ? 1 : 1400));
     let d = timeAnim.to - timeAnim.from; if (Math.abs(d) > 720) d -= Math.sign(d) * 1440;
     setTime((timeAnim.from + d * ease(t) + 1440) % 1440);
     if (t >= 1) timeAnim = null;
@@ -523,13 +528,12 @@ function loop() {
   else if (mode === 'field') moveField(dt);
   else if (mode === 'stand') moveStand(dt);
   sky.position.copy(camera.position);
-  if (ESTE.flag) waveFlag(ESTE.flag, clock.elapsedTime);
+  if (ESTE.flag && !calma.matches) waveFlag(ESTE.flag, clock.elapsedTime);
   // Precisión de profundidad: con el plano cercano en 0,1 y lejano en 7000 m, las capas casi pegadas
   // (pisos, líneas, muros, vidrios) titilaban de lejos. Cuanto más alto está la cámara, más lejos va el plano cercano.
   const nearWanted = clamp(camera.position.y * .04, .1, 4);
   if (Math.abs(nearWanted - camera.near) > .02) { camera.near = nearWanted; camera.updateProjectionMatrix(); }
-  updateLabels();
-  renderer.render(scene, camera);
+  if (enVista) { updateLabels(); renderer.render(scene, camera); }
   requestAnimationFrame(loop);
 }
 

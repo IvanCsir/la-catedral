@@ -30,12 +30,14 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
 .top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
 .top a.back:hover{background:rgba(255,255,255,.12)}
-.top .acct{margin-left:auto;background:var(--sky);color:#fff;border:0;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.top .acct{flex:none;margin-left:auto;background:#2576b8;color:#fff;border:0;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
 .top .acct + a.back{margin-left:0}
+.top .sht{display:none}
+@media (max-width:360px){.top .lng{display:none}.top .sht{display:inline}}
 .wrap{max-width:900px;margin:0 auto;padding:26px 20px 50px}
 .kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
 h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(42px,8vw,66px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:var(--sky)}
+h1 span{color:#2576b8}
 .lead{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.5}
 .clock{margin:0 0 20px;font-size:13.5px;color:var(--muted)}
 .clock b{color:var(--royal);font-variant-numeric:tabular-nums}
@@ -66,7 +68,7 @@ h1 span{color:var(--sky)}
 .rkt td{padding:8px 4px;border-bottom:1px solid var(--line)}
 .rkt tr:last-child td{border-bottom:0}
 .rkt td:first-child{width:34px;font:800 18px 'Barlow Condensed';color:var(--muted)}
-.rkt tr.top1 td:first-child{color:var(--gold)}
+.rkt tr.top1 td:first-child{color:#8a6100}
 .rkt td.r{text-align:right;white-space:nowrap}
 .rkt tr.yo td{background:#fff4d6;font-weight:700}
 .rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
@@ -98,7 +100,7 @@ h1 span{color:var(--sky)}
 .rkpop .lst .rkt td{padding:9px 4px}
 .rkpop .lst .rkt thead td{position:sticky;top:0;background:var(--card);font:700 12px Inter,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 4px 6px;border-bottom:1.5px solid var(--line)}
 .rkpop .none{margin:16px 0;text-align:center;color:var(--muted);font-size:14px}
-.ck{color:var(--ok);font-weight:800}
+.ck{color:#1b7a43;font-weight:800}
 .rank .empty{margin:10px 0;color:var(--muted);font-size:14px}
 .rank .hint{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}
 .linkish{background:none;border:0;padding:0;color:var(--royal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
@@ -156,13 +158,14 @@ h1 span{color:var(--sky)}
   .rkt td:nth-child(2){word-break:break-word}
 }
 </style>
+<script src="js/movimiento.js"></script>
 </head>
 <body>
 <header class="top">
   <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
   <div class="brand">Los juegos<span>de la Catedral</span></div>
   <button class="acct" id="btnCuenta" type="button">👤</button>
-  <a class="back" href="index.html">← La Catedral</a>
+  <a class="back" href="index.html">← <span class="lng">La Catedral</span><span class="sht">Inicio</span></a>
 </header>
 
 <main class="wrap">
@@ -174,7 +177,7 @@ h1 span{color:var(--sky)}
   <div class="mio" id="mio" aria-live="polite"></div>
 
   <section class="rank" id="rank" aria-live="polite">
-    <div class="rh"><h2>🏅 Ranking general</h2><small>de la semana · ¿Quién es? + Copa del Día + Grilla + ¿De qué año es?</small></div>
+    <div class="rh"><h2>🏅 Ranking general</h2><small>de la semana · 🕵️ ¿Quién es? + 🏆 Copa del Día + 🔲 Grilla + 📅 ¿De qué año es?</small></div>
     <div id="campUlt"></div>
     <div id="rkBody"><p class="empty">Cargando…</p></div>
     <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás. <span class="ck">✓</span> entró con su cuenta de Google.</p>
@@ -266,6 +269,7 @@ h1 span{color:var(--sky)}
 <canvas class="confeti" id="confeti" hidden></canvas>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script>
 (function(){

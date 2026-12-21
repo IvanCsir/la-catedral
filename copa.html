@@ -50,7 +50,7 @@ body{-webkit-text-size-adjust:100%;touch-action:manipulation}
 .wrap{max-width:1240px;margin:0 auto;padding:22px 28px 60px}
 .kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
 h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(38px,6vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:var(--sky)}
+h1 span{color:#2576b8}
 .lead{margin:0 0 18px;color:var(--muted);max-width:720px;font-size:15px;line-height:1.5}
 .game{display:grid;grid-template-columns:330px minmax(0,1fr) 270px;gap:16px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
@@ -65,7 +65,7 @@ h1 span{color:var(--sky)}
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.btn.sky{background:var(--sky);box-shadow:0 4px 0 #2b78b3}
+.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
 .btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:9px 12px}
 .row2{display:flex;gap:8px}
 .row2 .btn{flex:1}
@@ -139,7 +139,7 @@ h1 span{color:var(--sky)}
 .box td{padding:5px 0;border-top:1px solid var(--line)}
 .box td:first-child{width:38px;font-weight:700;color:var(--muted);font-size:11.5px}
 .box td:last-child{text-align:right;font-family:'Barlow Condensed';font-weight:800;font-size:17px}
-.box td.empty{color:#b9b6a8}
+.box td.empty{color:#736f62}
 .actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 /* copa */
 #copa{margin-top:26px;display:none}
@@ -233,7 +233,7 @@ h1 span{color:var(--sky)}
 .lm .t.tbd{color:#bdbaab}
 .lm .s{text-align:center;font-family:'Barlow Condensed';font-weight:800;font-size:20px;color:var(--royal);white-space:nowrap;line-height:1}
 .lm .s small{display:block;font-family:Inter;font-size:10px;font-weight:600;color:var(--muted)}
-.lm .s.vs{font-size:13px;color:#b9b6a8;letter-spacing:1px}
+.lm .s.vs{font-size:13px;color:#736f62;letter-spacing:1px}
 .mycard{background:linear-gradient(135deg,var(--night),var(--royal));color:#fff;border-radius:14px;padding:4px 4px 6px;margin-bottom:10px}
 .mycard .lab{display:flex;justify-content:space-between;padding:6px 10px 0;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#b9c8e6}
 .mycard .lab b{color:#fff}
@@ -299,10 +299,10 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.5}
 .legal p{max-width:760px;margin:0 auto}
 .legal .by{margin-top:8px;color:#8fa0c4;font-size:12px;letter-spacing:.3px}
 .legal .by strong{color:#fff;font-weight:600}
-.legal .soc{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:10px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50%;vertical-align:middle;transition:background .15s,border-color .15s}
+.legal .soc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:10px;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:50%;vertical-align:middle;transition:background .15s,border-color .15s}
 .legal .soc + .soc{margin-left:6px}
 .legal .soc:hover,.legal .soc:focus-visible{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
-@media (max-width:1050px){.game{grid-template-columns:1fr}.pitchwrap{order:-1;max-width:560px;margin:0 auto;width:100%}.list{max-height:320px}}
+@media (max-width:1050px){.game{grid-template-columns:minmax(0,1fr)}.pitchwrap{order:-1;max-width:560px;margin:0 auto;width:100%}.list{max-height:320px}}
 @media (max-width:520px){.wrap{padding:16px 12px 40px}.slot{width:60px}.slot .c{width:42px;height:42px;font-size:15px}.slot.full .c{font-size:18px}.slot .nm{font-size:9px;max-width:66px}}
 /* ---------- celular ---------- */
 @media (max-width:820px){
@@ -402,7 +402,7 @@ footer{margin-top:34px;color:var(--muted);font-size:12.5px;line-height:1.5}
   .mbar .btn.ghost{flex:none;font-size:15px;padding:12px 14px}
   .mbar .btn:first-child:not(:last-child){flex:1 1 0}
 }
-@media (max-width:360px){.top .brand{font-size:14px}.top .brand span{display:none}.fm{padding:7px 11px}}
+@media (max-width:360px){.top{padding:10px;gap:6px}.top img{height:30px}.top .brand{font-size:13px;letter-spacing:.5px;white-space:normal;min-width:0}.top .brand span{display:none}.top a.back{padding:6px 8px}.fm{padding:7px 11px}}
 @media (max-height:520px) and (orientation:landscape){
   .pitch{height:auto;aspect-ratio:5/3;max-height:none;min-height:0}
   body.m-roll .roll{max-height:88vh;max-height:88dvh}
@@ -500,6 +500,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 .rkt tr.yo td{background:#fff4d6}
 .rkt tr.sep td{border:0;padding:2px;text-align:center;color:var(--muted)}
 .rkt .em{font-size:12px;letter-spacing:1px}
+@media (max-width:480px){.rkt td.r:nth-child(3){white-space:normal;font-size:12px}}
 .comm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .comm div{background:#f1efe7;border-radius:10px;padding:8px 6px;text-align:center;font-size:11px;color:var(--muted);font-weight:600;line-height:1.25}
 .comm b{display:block;font:800 22px/1.1 'Barlow Condensed';color:var(--royal);overflow-wrap:anywhere}
@@ -522,6 +523,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
   .minfo .chip{min-height:0;padding:6px 12px;font-size:13px}
 }
 </style>
+<script src="js/movimiento.js"></script>
 </head>
 <body>
 <header class="top">
@@ -667,6 +669,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
 <script src="copa-datos.js"></script>
@@ -841,7 +844,7 @@ function openFicha(id, opts){
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;
-  if(opts.pick) $('fxPick').onclick = ()=>{ closeFicha(); S.sel = id; render(); if(isMobile()) setTimeout(()=>$('pitch').scrollIntoView({behavior:'smooth',block:'center'}), 60); };
+  if(opts.pick) $('fxPick').onclick = ()=>{ closeFicha(); S.sel = id; render(); if(isMobile()) setTimeout(()=>$('pitch').scrollIntoView({behavior:SUAVE,block:'center'}), 60); };
   $('fxClose').focus({preventScroll:true});
 }
 function closeFicha(){ $('ficha').classList.remove('on'); }
@@ -873,7 +876,7 @@ function render(){
         '<span class="ps">'+pl.pos+'</span>'+(hidden() ? '<span class="rt q">?</span>' : '<span class="rt">'+pl.rt+'</span>');
       b.onclick = ()=>{
         S.sel = S.sel===pl.id?null:pl.id; render();
-        if(S.sel && isMobile()) setTimeout(()=>$('pitch').scrollIntoView({behavior:'smooth',block:'center'}), 60);
+        if(S.sel && isMobile()) setTimeout(()=>$('pitch').scrollIntoView({behavior:SUAVE,block:'center'}), 60);
       };
       const w = document.createElement('div'); w.className = 'plw';
       const fi = document.createElement('button'); fi.className = 'fi'; fi.textContent = 'i';
@@ -1132,7 +1135,7 @@ function renderRounds(T){
   }).join('');
   $('rtabs').querySelectorAll('.rtab').forEach(b=>b.onclick=()=>{ BV.r = +b.dataset.r; renderRounds(T); });
   const on = $('rtabs').querySelector('.rtab.on');
-  if(on) $('rtabs').scrollTo({left: on.offsetLeft - $('rtabs').clientWidth/2 + on.clientWidth/2, behavior:'smooth'});
+  if(on) $('rtabs').scrollTo({left: on.offsetLeft - $('rtabs').clientWidth/2 + on.clientWidth/2, behavior:SUAVE});
   const arr = T.br[BV.r], mi = arr.findIndex(isMine);
   let top = '';
   if(BV.r===5 && T.champion){
@@ -1160,7 +1163,7 @@ function focusBracket(mode){
   }
   if(!target) return;
   const wr = w.getBoundingClientRect(), tr = target.getBoundingClientRect();
-  w.scrollTo({left: w.scrollLeft + (tr.left - wr.left) - wr.width/2 + tr.width/2, top: w.scrollTop + (tr.top - wr.top) - wr.height/2 + tr.height/2, behavior:'smooth'});
+  w.scrollTo({left: w.scrollLeft + (tr.left - wr.left) - wr.width/2 + tr.width/2, top: w.scrollTop + (tr.top - wr.top) - wr.height/2 + tr.height/2, behavior:SUAVE});
 }
 
 function oppShort(n){ return n.replace(/^(CA|CS|CD|CSD|CSyD|CAI|AA|ACD) /,''); }
@@ -1244,7 +1247,7 @@ function stepTourney(instant){
   const rIdx = T.round;
   const d = buildCard(myMatch, ROUNDS[T.round]);
   busy = true; $('btnNext').disabled = true; $('btnAll').disabled = true; syncMobile();
-  if(!instant) d.card.scrollIntoView({behavior:'smooth',block:'center'});
+  if(!instant) d.card.scrollIntoView({behavior:SUAVE,block:'center'});
   playMatch(d, instant, ()=>{
     T.goalsFor += d.gf; T.goalsAgainst += d.ga; T.matches++;
     T.path.push({r:rIdx, opp:d.opp, gf:d.gf, ga:d.ga, pens:d.pens, won:d.won});
@@ -1286,7 +1289,7 @@ function finish(T){
   $('btnNew').textContent = MODE.kind==='dia' ? 'Jugar en modo libre' : 'Armar otro equipo';
   $('btnNew').style.display='';
   renderModes();
-  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+  res.scrollIntoView({behavior:SUAVE,block:'nearest'});
   buzz(T.myAlive ? [40,60,40,60,120] : 30);
   // al terminar, ofrecer la imagen para compartir en el momento de más emoción
   const tk = story;
@@ -1304,7 +1307,7 @@ function startCopa(){
   $('btnAgain').style.display='none'; $('btnNew').style.display='none';
   $('copa').classList.add('on');
   renderBracket(); focusBracket('me'); syncMobile();
-  $('copa').scrollIntoView({behavior:'smooth',block:'start'});
+  $('copa').scrollIntoView({behavior:SUAVE,block:'start'});
 }
 
 
@@ -1382,7 +1385,7 @@ function setMode(kind){
   closeStats(); closeRank(); $('sheet').classList.remove('on');
   $('copa').classList.remove('on'); $('result').className = 'result'; $('matches').innerHTML = '';
   render(); renderModes();
-  window.scrollTo({top:0, behavior:'smooth'});
+  window.scrollTo({top:0, behavior:SUAVE});
 }
 function untilTomorrow(){
   // Argentina está en UTC-3 todo el año
@@ -1528,7 +1531,7 @@ async function openRank(tab){
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>'🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint" style="margin:0">Suma la Copa del Día, ¿Quién es?, la grilla y ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás.</p>';
+      body += '<p class="hint" style="margin:0">Suma 🏆 la Copa del Día, 🕵️ ¿Quién es?, 🔲 la grilla y 📅 ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás.</p>';
     } else {
       const rows = await rpc('copa_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>r.dias+(r.dias==1?' día':' días'), r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty">Todavía no hay resultados esta semana.</p>';
@@ -1925,7 +1928,7 @@ $('btnReroll').onclick = ()=>startRoll(true);
 $('btnReset').onclick = ()=>{
   if(busy) return;
   if(MODE.kind==='dia'){ setMode('libre'); return; } // la Copa del Día no se rearma
-  fresh(); $('copa').classList.remove('on'); render(); renderModes(); window.scrollTo({top:0,behavior:'smooth'});
+  fresh(); $('copa').classList.remove('on'); render(); renderModes(); window.scrollTo({top:0,behavior:SUAVE});
 };
 $('btnNew').onclick = ()=>{ if(MODE.kind==='libre') $('btnReset').onclick(); else setMode('libre'); };
 $('btnStats').onclick = openStats;

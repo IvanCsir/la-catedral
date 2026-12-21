@@ -38,7 +38,7 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webk
 .wrap{max-width:760px;margin:0 auto;padding:22px 20px 50px}
 .kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
 h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,8vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:var(--sky)}
+h1 span{color:#2576b8}
 .lead{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .bar .tag{margin-right:auto;font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
@@ -46,7 +46,7 @@ h1 span{color:var(--sky)}
 .btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
-.btn.sky{background:var(--sky);box-shadow:0 4px 0 #2b78b3}
+.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
 .btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:10px 12px}
 .acts3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
 .act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -136,6 +136,8 @@ h1 span{color:var(--sky)}
 .rkt tr.yo td{background:#fff4d6;font-weight:700}
 .rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
 .rkt small{color:var(--muted);font-weight:500}
+.rkt td.r small{margin-left:8px}
+@media (max-width:480px){.rkt td.r small{display:block;margin-left:0}}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
 .empty2{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}
@@ -154,6 +156,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   .years{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
+<script src="js/movimiento.js"></script>
 </head>
 <body>
 <header class="top">
@@ -218,6 +221,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
 <script src="copa-datos.js"></script>
@@ -375,7 +379,7 @@ function renderEnd(){
     (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo plantel en <b id="cd"></b> · <a href="anio.html?practica">jugá uno de práctica</a></p>');
   if($('eShare')) $('eShare').onclick = share;
   rkInline();
-  if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:'smooth'}); };
+  if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:SUAVE}); };
   tick();
 }
 
@@ -493,8 +497,8 @@ async function openRank(tab){
       }
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· 🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
-      body += '<p class="hint">Suma ¿Quién es?, la Copa del Día, la grilla y ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: acá, 10 si acertás el año.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint">Suma 🕵️ ¿Quién es?, 🏆 la Copa del Día, 🔲 la grilla y 📅 ¿De qué año es?, de lunes a domingo. Cada juego da hasta 10 puntos por día: acá, 10 si acertás el año.</p>';
     } else {
       const rows = await rpc('anio_ranking_semana', {p_device:Cuenta.device()});
       body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.aciertos+(r.aciertos==1?' acierto':' aciertos')+' de '+r.dias+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
