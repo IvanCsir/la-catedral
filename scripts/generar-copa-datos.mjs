@@ -25,6 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { armarHistoricos } from './historicos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(RAIZ, '.cache', 'transfermarkt');
@@ -248,7 +249,10 @@ if (ESCRIBIR || iSalida >= 0) {
       if (prev && prev.de) jugadores[j.id].de = prev.de;
     }
   }
-  const salida = { jugadores, temporadas, clubes: anterior.clubes };
+  // planteles anteriores a Transfermarkt, sólo para la Copa (ver scripts/historicos.mjs)
+  const hist = armarHistoricos(jugadores);
+  Object.assign(jugadores, hist.jugadores);
+  const salida = { jugadores, temporadas, historicos: hist.historicos, clubes: anterior.clubes };
   fs.writeFileSync(SALIDA, bom + 'window.COPA_DATOS=' + JSON.stringify(salida) + ';\n');
   console.log('\n' + path.relative(RAIZ, SALIDA) + ' actualizado');
 }

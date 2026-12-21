@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral en 3D">
 <meta property="og:title" content="Copa de la Lepra · Armá tu once histórico y jugá la Copa Argentina">
-<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 2008, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
+<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 1999, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/copa.html">
 <meta property="og:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="Copa de la Lepra: armá tu once histórico de Independiente Rivadavia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Copa de la Lepra · Armá tu once histórico">
-<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 2008, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
+<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 1999, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
 <meta name="twitter:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
-<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia de cualquier año desde 2008 y armá tu once ideal para jugar la Copa Argentina.">
+<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia de cualquier año desde 1999 y armá tu once ideal para jugar la Copa Argentina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -534,7 +534,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 </header>
 
 <main class="wrap">
-  <p class="kicker">Independiente Rivadavia · 2008 – 2026</p>
+  <p class="kicker">Independiente Rivadavia · 1999 – 2026</p>
   <h1>Tu once ideal <span>de la Lepra</span></h1>
   <p class="lead">Tirá el dado: te toca el plantel de un año al azar. Elegí un jugador de ese plantel y ponelo en la cancha. Completá los once y jugá la Copa Argentina (64 equipos, eliminación directa) a ver si sos campeón.</p>
 
@@ -621,7 +621,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
   </section>
 
   <footer>
-    Datos: Transfermarkt (planteles, minutos jugados y valores de mercado). La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Es un juego de fans, sin relación oficial con el club ni con la AFA.
+    Datos: Transfermarkt (planteles, minutos jugados y valores de mercado). La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Los planteles de 1999 a 2008 (2003 a 2006 van juntos) salen de diarios (Los Andes, Canal26), ESPN, blogs de hinchas y <a href="https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia">Wikipedia</a> (CC BY-SA), y están incompletos; como no hay valor de mercado, su fuerza se estima por la categoría de ese año y lo que se sabe de cada jugador (titular, partidos, ídolo). Es un juego de fans, sin relación oficial con el club ni con la AFA.
   </footer>
 </main>
 
@@ -654,7 +654,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 <div class="sheet nums help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li>🎲 <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 2008 y 2026.</li>
+    <li>🎲 <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 1999 y 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
     <li>👆 <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces.</li>
     <li>⚽ <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -676,6 +676,12 @@ body.daydone .game,body.daydone #copa{display:none!important}
 <script>
 (function(){
 const D = window.COPA_DATOS;
+// planteles: los de Transfermarkt más los históricos (anteriores, armados a mano; sólo los usa la Copa)
+const HIST = D.historicos || {};
+const TEMP = Object.assign({}, D.temporadas, HIST);
+// un plantel puede abarcar varios años ("2003-06"): para mostrar, con raya; corto, "'03-06" o "'99"
+const fy = y => String(y).replace('-', '–');
+const fyCorto = y => { const s = String(y); return "'"+(s.includes('-') ? s.slice(2,4)+'–'+s.slice(-2) : s.slice(-2)); };
 // formaciones: [puesto, x%, y%] (el ataque va arriba)
 const FORMS = {
   '4-3-3':   [['DC',50,13],['EI',17,19],['ED',83,19],['MEI',30,42],['MC',70,42],['VOL',50,56],['LI',13,71],['DFC',36,75],['DFC',64,75],['LD',87,71],['POR',50,90]],
@@ -745,7 +751,7 @@ let S;
 let FORM = '4-3-3';
 let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta jugar la Copa
 // orden de los planteles de la partida: sale de la semilla, así un amigo con el mismo link recibe los mismos
-const queueFor = seed => shuffle(Object.keys(D.temporadas).filter(y=>D.temporadas[y].length>=8).sort(), seeded(seed+'|planteles'));
+const queueFor = seed => shuffle(Object.keys(TEMP).filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
 function fresh(){
   if(MODE.kind==='libre') MODE.seed = newCode();
   if(MODE.kind==='dia') HARD = true; // la Copa del Día va siempre en Difícil
@@ -787,7 +793,7 @@ function eligible(pl){ return SLOTS.filter(s=>!S.team[s.k] && fitPenalty(pl,s.po
 
 function startRoll(isReroll){
   if(S.spinning) return;
-  const years = Object.keys(D.temporadas);
+  const years = Object.keys(TEMP);
   const target = S.queue[S.qi];
   if(!target) return;
   S.qi++;
@@ -795,7 +801,7 @@ function startRoll(isReroll){
   const box = $('rollbox'); box.classList.add('spin'); syncMobile();
   let i = 0; const total = 14;
   const t = setInterval(()=>{
-    box.innerHTML = '<div><div class="yr">'+years[Math.floor(Math.random()*years.length)]+'</div></div>';
+    box.innerHTML = '<div><div class="yr">'+fy(years[Math.floor(Math.random()*years.length)])+'</div></div>';
     if(++i>=total){
       clearInterval(t); S.spinning=false; box.classList.remove('spin'); buzz(25);
       if(S.roll) S.used.delete(S.roll.year);
@@ -808,7 +814,7 @@ function startRoll(isReroll){
 
 function playersOfRoll(){
   if(!S.roll) return [];
-  return D.temporadas[S.roll.year].map(r=>({id:r[0],pos:r[1],num:r[2],rt:r[3],n:D.jugadores[r[0]].n,img:D.jugadores[r[0]].img}))
+  return TEMP[S.roll.year].map(r=>({id:r[0],pos:r[1],num:r[2],rt:r[3],n:D.jugadores[r[0]].n,img:D.jugadores[r[0]].img}))
     .sort(hidden() ? (a,b)=>POS_ORDER.indexOf(a.pos)-POS_ORDER.indexOf(b.pos) || a.n.localeCompare(b.n) : (a,b)=>b.rt-a.rt);
 }
 
@@ -818,9 +824,11 @@ let CAREER = null;
 function career(id){
   if(!CAREER){
     CAREER = {};
-    for(const y of Object.keys(D.temporadas)) for(const r of D.temporadas[y])
-      (CAREER[r[0]] = CAREER[r[0]] || []).push({y:+y, pos:r[1], num:r[2], rt:r[3], pj:r[4]||0, g:r[5]||0, a:r[6]||0, min:r[7]||0, edad:r[8]||0});
-    Object.values(CAREER).forEach(l=>l.sort((a,b)=>a.y-b.y));
+    for(const y of Object.keys(TEMP)) for(const r of TEMP[y])
+      // h: temporada histórica, sin datos completos de partidos (un 0 ahí es "no se sabe")
+      (CAREER[r[0]] = CAREER[r[0]] || []).push({y, pos:r[1], num:r[2], rt:r[3], pj:r[4]||0, g:r[5]||0, a:r[6]||0, min:r[7]||0, edad:r[8]||0, h: y in HIST});
+    // y es texto ("2010", "2003-06"): se ordena por el primer año
+    Object.values(CAREER).forEach(l=>l.sort((a,b)=>parseInt(a.y)-parseInt(b.y)));
   }
   return CAREER[id] || [];
 }
@@ -832,15 +840,20 @@ function openFicha(id, opts){
   const sum = k => c.reduce((s,x)=>s+x[k],0);
   const cnt = {}; c.forEach(x=>cnt[x.pos]=(cnt[x.pos]||0)+1);
   const pos = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
-  const yrs = c.length ? (c[0].y===c[c.length-1].y ? String(c[0].y) : c[0].y+' – '+c[c.length-1].y) : '';
+  const yrs = c.length ? (c[0].y===c[c.length-1].y ? fy(c[0].y) : parseInt(c[0].y)+' – '+String(c[c.length-1].y).replace(/^(\d\d)\d\d-/, '$1')) : '';
   const v = x => hid ? '?' : x;
-  const rows = c.map(x=>'<tr'+(x.y==opts.year?' class="on"':'')+'><td>'+x.y+'</td><td>'+(x.num?'#'+x.num:'–')+'</td><td>'+x.pos+'</td><td>'+(x.edad||'–')+'</td><td>'+v(x.pj)+'</td><td>'+v(x.g)+'</td><td>'+v(x.a)+'</td><td>'+(hid?'?':fmtN(x.min)+"'")+'</td><td class="rt">'+v(x.rt)+'</td></tr>').join('');
+  // en las temporadas históricas un 0 es un dato que no hay
+  const vh = (x, k) => x.h && !x[k] ? '–' : v(x[k]);
+  const hayHist = c.some(x=>x.h), soloHist = c.every(x=>x.h);
+  const tot = k => soloHist && !sum(k) ? '–' : v(sum(k));
+  const rows = c.map(x=>'<tr'+(x.y==opts.year?' class="on"':'')+'><td>'+fy(x.y)+'</td><td>'+(x.num?'#'+x.num:'–')+'</td><td>'+x.pos+'</td><td>'+(x.edad||'–')+'</td><td>'+vh(x,'pj')+'</td><td>'+vh(x,'g')+'</td><td>'+vh(x,'a')+'</td><td>'+(x.h&&!x.min?'–':hid?'?':fmtN(x.min)+"'")+'</td><td class="rt">'+v(x.rt)+'</td></tr>').join('');
   const ph = '<div class="fx-ph">'+initials(j.n)+(j.img?'<img alt="" referrerpolicy="no-referrer" src="'+j.img+'" onerror="this.remove()">':'')+'</div>';
   $('fbox').innerHTML =
     '<div class="fx-h">'+ph+'<div><h3>'+j.n+'</h3><p>'+(POSN[pos]||pos)+'<br>En la Lepra: '+yrs+' · '+c.length+(c.length===1?' temporada':' temporadas')+'</p></div></div>'+
-    '<div class="fx-tot"><div><b>'+v(sum('pj'))+'</b>partidos</div><div><b>'+v(sum('g'))+'</b>goles</div><div><b>'+v(sum('a'))+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
+    '<div class="fx-tot"><div><b>'+tot('pj')+'</b>partidos</div><div><b>'+tot('g')+'</b>goles</div><div><b>'+tot('a')+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
     '<table class="fx-t"><thead><tr><th>Año</th><th>Nº</th><th>Pos</th><th>Edad</th><th>PJ</th><th>G</th><th>A</th><th>Min</th><th>Fza</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (hid ? '<p class="fx-note">Modo difícil: los números se ven cuando juegues la Copa.</p>' : '')+
+    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos: la fuerza de esos años es una estimación.</p>' : '')+
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;
@@ -853,7 +866,7 @@ function render(){
   // caja del sorteo
   const box = $('rollbox');
   if(S.roll && !S.spinning){
-    box.innerHTML = '<div><div class="yr">'+S.roll.year+'</div><small>'+(isMobile()?'Elegí un jugador de este plantel':'Plantel de Independiente Rivadavia')+'</small></div>';
+    box.innerHTML = '<div><div class="yr">'+fy(S.roll.year)+'</div><small>'+(isMobile()?'Elegí un jugador de este plantel':'Plantel de Independiente Rivadavia')+'</small></div>';
   } else if(!S.spinning){ box.textContent = 'Tirá el dado para sortear un plantel'; }
   const n = Object.keys(S.team).length;
   const done = n===11;
@@ -919,7 +932,7 @@ function render(){
   $('defb').style.width = bar(d);
   syncMobile();
   saveDay();
-  $('tbl').innerHTML = SLOTS.map(s=>{ const t=S.team[s.k]; return '<tr><td>'+s.pos+'</td><td class="'+(t?'':'empty')+'">'+(t? t.n+' <small style="color:#8a8f9f">'+t.year+'</small>':'—')+'</td><td>'+(t?(hid?'?':t.eff):'')+'</td></tr>'; }).join('');
+  $('tbl').innerHTML = SLOTS.map(s=>{ const t=S.team[s.k]; return '<tr><td>'+s.pos+'</td><td class="'+(t?'':'empty')+'">'+(t? t.n+' <small style="color:#8a8f9f">'+fy(t.year)+'</small>':'—')+'</td><td>'+(t?(hid?'?':t.eff):'')+'</td></tr>'; }).join('');
 }
 
 const isMobile = ()=>window.matchMedia('(max-width:820px)').matches;
@@ -1525,7 +1538,7 @@ async function openRank(tab){
       const [rows, sum] = await Promise.all([rpc('copa_ranking_dia', {p_dia:today, p_device:Cuenta.device()}), rpc('copa_resumen_dia', {p_dia:today})]);
       const top = sum && sum.top, pj = top && D.jugadores[top.id];
       body += '<div class="comm"><div><b>'+(sum.total||0)+'</b>jugaron hoy</div><div><b>'+(sum.total ? Math.round(sum.campeones*100/sum.total) : 0)+'%</b>salió campeón</div>'+
-        '<div><b>'+(pj ? esc(pj.n.split(' ').slice(-1)[0])+' <small>'+esc(String(top.y).slice(-2))+'\'</small>' : '–')+'</b>el más elegido</div></div>';
+        '<div><b>'+(pj ? esc(pj.n.split(' ').slice(-1)[0])+' <small>'+esc(fyCorto(top.y))+'</small>' : '–')+'</b>el más elegido</div></div>';
       body += rows.length ? table(rows, r=>'<span class="em">'+esc(r.emojis)+'</span>', r=>'<b>'+r.media+'</b>') : '<p class="empty">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
       body += '<p class="hint" style="margin:0">Primero quién llegó más lejos, después la media del once y, si siguen empatados, quién terminó antes.</p>';
     } else if(RK==='general'){
@@ -1564,7 +1577,7 @@ function openStats(){
   }).join('');
   const o = st.once;
   const once = o ? '<h4>Mi mejor once</h4><p class="hint" style="margin:0">'+reachName(o.reach)+' · '+o.form+' · media '+o.media+(o.hard?' · Difícil':'')+'</p>'+
-    '<table class="bestxi">'+o.team.map(t=>'<tr><td>'+t.p+'</td><td>'+t.n+' <small>'+t.y+'</small></td><td>'+t.e+'</td></tr>').join('')+'</table>' : '';
+    '<table class="bestxi">'+o.team.map(t=>'<tr><td>'+t.p+'</td><td>'+t.n+' <small>'+fy(t.y)+'</small></td><td>'+t.e+'</td></tr>').join('')+'</table>' : '';
   $('sbox').innerHTML = '<h3>Mis números</h3>'+
     (st.jugadas ? '' : '<p class="empty">Todavía no jugaste ninguna Copa en este celular. Cuando termines una, acá vas a ver tus campeonatos, tus rachas y tu mejor once.</p>')+
     '<div class="sgrid"><div><b>'+st.jugadas+'</b>Copas jugadas</div><div><b>'+st.campeon+'</b>campeonatos</div><div><b>'+pct+'%</b>campeón</div>'+
@@ -1679,7 +1692,7 @@ async function drawStory(T){
   }
   for(const sl of SLOTS){
     const t = S.team[sl.k], [x,y] = pos(sl);
-    const nm = t.n.split(' ').slice(-1)[0], yr = "'"+String(t.year).slice(-2);
+    const nm = t.n.split(' ').slice(-1)[0], yr = fyCorto(t.year);
     c.font = '700 25px '+IN; let nw = c.measureText(nm).width; const yw = 46;
     if(nw > 150){ fit(c, nm, 150, 25, 700, IN); nw = 150; }
     const fnt = c.font, bw = nw + yw + 24;

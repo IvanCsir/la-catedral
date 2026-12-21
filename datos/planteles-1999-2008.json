@@ -1,0 +1,1579 @@
+{
+ "nota": "Planteles anteriores a Transfermarkt, armados a mano. Año = año en que terminó la temporada (1999 = 1998/99). S�lo 1999 (Los Andes) y 2008 (ESPN) son planteles enteros; el resto son parciales. pj_paso y goles_paso son del paso entero por el club, no de esa temporada.",
+ "fuentes": [
+  {
+   "id": "losandes-1999",
+   "txt": "Los Andes, \"Independiente, 20 años no es nada\" (27/6/2019): plantel 1998/99",
+   "url": "https://www.losandes.com.ar/independiente-20-anos-no-es-nada"
+  },
+  {
+   "id": "canal26-2007",
+   "txt": "Canal26 (5/7/2007): formación de la final con Guillermo Brown",
+   "url": "https://www.canal26.com/deportes/2007/07/05/independiente-rivadavia-el-campeon-del-escandalo/"
+  },
+  {
+   "id": "ceroacero-2001",
+   "txt": "ceroacero, plantel 2001 (visto en el buscador, no en la página)",
+   "url": "https://www.ceroacero.es/equipo/independiente-rivadavia/9201?epoca_id=130"
+  },
+  {
+   "id": "blogs-hinchas",
+   "txt": "Blogs de hinchas (Sentimiento Azul, Gloriosos y Eternos Caudillos): menciones",
+   "url": "http://sentimientoazul1913.blogspot.com/p/historia.html"
+  },
+  {
+   "id": "espn-2008",
+   "txt": "ESPN, plantel Primera B Nacional 2007/08 (partidos y goles que registra ESPN, incompletos)",
+   "url": "https://www.espn.com.ar/futbol/equipo/plantel/_/id/9744/liga/ARG.2/temporada/2007"
+  },
+  {
+   "id": "wikipedia",
+   "txt": "Wikipedia (artículo del jugador, CC BY-SA): años en el club",
+   "url": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia"
+  }
+ ],
+ "temporadas": {
+  "1999": [
+   {
+    "n": "Alejandro Re",
+    "pos": "POR",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Javier Kola",
+    "pos": "POR",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Walter Bernabé",
+    "pos": "POR",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Adrián Funes",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Adrián Taboada",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Ariel Macia",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Cristian Gautier",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Eduardo Castro",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Gustavo Vergara",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Jorge Lépez",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999",
+     "wikipedia"
+    ],
+    "paso": "1998–2000",
+    "tm": null
+   },
+   {
+    "n": "Pablo Pérez",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Ariel Leyes",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1998–2000",
+    "tm": null
+   },
+   {
+    "n": "Ariel Saldaño",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Carlos Rosas",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Cristian Vargas",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Darío Gavazza",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Eduardo Moyano",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Felipe Canedo",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Gastón Martínez",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Marcelo Bertolini",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Martín Navarrete",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999",
+     "wikipedia"
+    ],
+    "paso": "1996–2000",
+    "tm": null
+   },
+   {
+    "n": "Pablo Salvatierra",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Víctor Lafuré",
+    "pos": "MC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Claudio Del Bosco",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Claudio García",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Fernando Wohlfart",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Néstor Leal",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Sergio Di Marco",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-1999"
+    ],
+    "tm": null
+   }
+  ],
+  "2000": [
+   {
+    "n": "Cristian Favre",
+    "pos": "MC",
+    "fuentes": [
+     "blogs-hinchas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "blogs-hinchas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Natalichio",
+    "pos": null,
+    "fuentes": [
+     "blogs-hinchas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "César Monasterio",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2000",
+    "pj_paso": 9,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Darío Ortiz",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2001",
+    "pj_paso": 40,
+    "goles_paso": 2,
+    "tm": null
+   },
+   {
+    "n": "Hugo Corbalán",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2000",
+    "tm": null
+   },
+   {
+    "n": "Jorge Lépez",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1998–2000",
+    "tm": null
+   },
+   {
+    "n": "Adrián Álvarez",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–1999",
+    "tm": null
+   },
+   {
+    "n": "Ariel Leyes",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1998–2000",
+    "tm": null
+   },
+   {
+    "n": "Juan Cruz Real",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–1999",
+    "pj_paso": 22,
+    "goles_paso": 1,
+    "tm": null
+   },
+   {
+    "n": "Martín Navarrete",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1996–2000",
+    "tm": null
+   },
+   {
+    "n": "Claudio García",
+    "pos": "ED",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2000",
+    "pj_paso": 11,
+    "goles_paso": 1,
+    "tm": null
+   },
+   {
+    "n": "Carlos Paratore",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2003",
+    "tm": null
+   },
+   {
+    "n": "Lucas Valdemarín",
+    "pos": "DC",
+    "fuentes": [
+     "blogs-hinchas",
+     "wikipedia"
+    ],
+    "paso": "1999–2000",
+    "pj_paso": 15,
+    "goles_paso": 8,
+    "tm": null
+   }
+  ],
+  "2001": [
+   {
+    "n": "Cristian Favre",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2000–2001",
+    "tm": null
+   },
+   {
+    "n": "Diego Alarcón",
+    "pos": null,
+    "fuentes": [
+     "ceroacero-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "ceroacero-2001",
+     "wikipedia"
+    ],
+    "paso": "2000–2002",
+    "tm": null
+   },
+   {
+    "n": "Gustavo Irusta",
+    "pos": "POR",
+    "fuentes": [
+     "ceroacero-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Carlos Araujo",
+    "pos": "LD",
+    "fuentes": [
+     "ceroacero-2001",
+     "wikipedia"
+    ],
+    "paso": "2000–2002",
+    "pj_paso": 23,
+    "goles_paso": 2,
+    "tm": "30674"
+   },
+   {
+    "n": "Ariel Groothuis",
+    "pos": "DFC",
+    "fuentes": [
+     "ceroacero-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Darío Ortiz",
+    "pos": "DFC",
+    "fuentes": [
+     "ceroacero-2001",
+     "wikipedia"
+    ],
+    "paso": "1999–2001",
+    "pj_paso": 40,
+    "goles_paso": 2,
+    "tm": null
+   },
+   {
+    "n": "Horacio García",
+    "pos": "DFC",
+    "fuentes": [
+     "ceroacero-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Cristián Centeno",
+    "pos": "MC",
+    "fuentes": [
+     "ceroacero-2001",
+     "wikipedia"
+    ],
+    "paso": "2000–2001",
+    "tm": null
+   },
+   {
+    "n": "Darío Fernández",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2000–2001",
+    "pj_paso": 11,
+    "goles_paso": 3,
+    "tm": null
+   },
+   {
+    "n": "Carlos Paratore",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2003",
+    "tm": null
+   },
+   {
+    "n": "José Sand",
+    "pos": "DC",
+    "fuentes": [
+     "ceroacero-2001",
+     "wikipedia"
+    ],
+    "paso": "2000–2001",
+    "pj_paso": 17,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Mario Saccone",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2000–2001",
+    "pj_paso": 15,
+    "goles_paso": 5,
+    "tm": null
+   }
+  ],
+  "2002": [
+   {
+    "n": "Diego Alarcón",
+    "pos": null,
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2001",
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2000–2002",
+    "tm": null
+   },
+   {
+    "n": "Luciano Busso",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2002",
+    "tm": null
+   },
+   {
+    "n": "Marcelo Trimarchi",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2002",
+    "tm": null
+   },
+   {
+    "n": "Wander de Almeida",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2003",
+    "tm": null
+   },
+   {
+    "n": "Carlos Araujo",
+    "pos": "LD",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2000–2002",
+    "pj_paso": 23,
+    "goles_paso": 2,
+    "tm": "30674"
+   },
+   {
+    "n": "Ezequiel Andreoli",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2002",
+    "pj_paso": 23,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Luis Darío Calvo",
+    "pos": "MEI",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2002",
+    "tm": null
+   },
+   {
+    "n": "Carlos Paratore",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2003",
+    "tm": null
+   },
+   {
+    "n": "Daniel Giménez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2002",
+    "pj_paso": 31,
+    "goles_paso": 13,
+    "tm": null
+   }
+  ],
+  "2003": [
+   {
+    "n": "Wander de Almeida",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2001–2003",
+    "tm": null
+   },
+   {
+    "n": "Andrés Jemio",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2002–2004",
+    "tm": null
+   },
+   {
+    "n": "Martín Navarrete",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2002–2003",
+    "tm": null
+   },
+   {
+    "n": "Adrián Czornomaz",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2002–2002",
+    "pj_paso": 13,
+    "goles_paso": 3,
+    "tm": null
+   },
+   {
+    "n": "Carlos Paratore",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "1999–2003",
+    "tm": null
+   },
+   {
+    "n": "Leonardo Abálsamo",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2002–2003",
+    "pj_paso": 23,
+    "goles_paso": 9,
+    "tm": null
+   }
+  ],
+  "2004": [
+   {
+    "n": "Fernando Labaké",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2004",
+    "tm": null
+   },
+   {
+    "n": "Gustavo Ortiz",
+    "pos": null,
+    "fuentes": [
+     "blogs-hinchas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2006",
+    "tm": null
+   },
+   {
+    "n": "Mario Jorge Álvarez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2004",
+    "tm": null
+   },
+   {
+    "n": "Nicolás Aguirre",
+    "pos": null,
+    "fuentes": [
+     "blogs-hinchas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Andrés Jemio",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2002–2004",
+    "tm": null
+   },
+   {
+    "n": "Claudio Rivadero",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2004",
+    "pj_paso": 6,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Gonzalo Pavone",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2003",
+    "tm": null
+   },
+   {
+    "n": "Juan Carlos Ferreyra",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2003",
+    "pj_paso": 6,
+    "goles_paso": 2,
+    "tm": null
+   }
+  ],
+  "2005": [
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2006",
+    "tm": null
+   },
+   {
+    "n": "Gastón Losa",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2005",
+    "pj_paso": 2,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Lucas Rodríguez Pagano",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2004",
+    "tm": null
+   },
+   {
+    "n": "Ariel Leyes",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2006",
+    "tm": null
+   },
+   {
+    "n": "Lucas Gómez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2007",
+    "tm": null
+   }
+  ],
+  "2006": [
+   {
+    "n": "Gustavo Raggio",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2006",
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2003–2006",
+    "tm": null
+   },
+   {
+    "n": "Marcelo Misetich",
+    "pos": "POR",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2006",
+    "tm": null
+   },
+   {
+    "n": "Adrián Ávalos",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2006",
+    "tm": null
+   },
+   {
+    "n": "Ariel Leyes",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2006",
+    "tm": null
+   },
+   {
+    "n": "Martín Gómez",
+    "pos": "EI",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2009",
+    "pj_paso": 68,
+    "goles_paso": 13,
+    "tm": "87855"
+   },
+   {
+    "n": "Cristian Lucero",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2007",
+    "pj_paso": 23,
+    "goles_paso": 2,
+    "tm": "550754"
+   },
+   {
+    "n": "Lucas Gómez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2007",
+    "tm": null
+   },
+   {
+    "n": "Mario Alejandro Costas",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2005",
+    "tm": null
+   },
+   {
+    "n": "Raúl Antuña",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2006",
+    "pj_paso": 20,
+    "goles_paso": 2,
+    "tm": null
+   }
+  ],
+  "2007": [
+   {
+    "n": "Jorge Vivaldo",
+    "pos": "POR",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2008",
+    "pj_paso": 63,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Federico Pomba",
+    "pos": "DFC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Gastón Martínez",
+    "pos": "DFC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Leonardo Ramos",
+    "pos": "DFC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2007",
+    "pj_paso": 26,
+    "goles_paso": 2,
+    "tm": null
+   },
+   {
+    "n": "Rodrigo Abaurre",
+    "pos": "DFC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2009",
+    "tm": "87822"
+   },
+   {
+    "n": "Carlos Cordone",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2007",
+    "pj_paso": 19,
+    "goles_paso": 2,
+    "tm": null
+   },
+   {
+    "n": "Fernando Giarrizzo",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2006–2008",
+    "pj_paso": 25,
+    "goles_paso": 1,
+    "tm": null
+   },
+   {
+    "n": "Gabriel Solís",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": "87885"
+   },
+   {
+    "n": "Jonathan Jones",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Jorge Priotti",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2008",
+    "tm": null
+   },
+   {
+    "n": "Leandro Puig",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Mateo Martinelli",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2006–2009",
+    "pj_paso": 30,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Oscar Negri",
+    "pos": "MC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": "87876"
+   },
+   {
+    "n": "Martín Gómez",
+    "pos": "EI",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2009",
+    "pj_paso": 68,
+    "goles_paso": 13,
+    "tm": "87855"
+   },
+   {
+    "n": "Adrián Aranda",
+    "pos": "DC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2007",
+    "tm": null
+   },
+   {
+    "n": "Cristian Lucero",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2005–2007",
+    "pj_paso": 23,
+    "goles_paso": 2,
+    "tm": "550754"
+   },
+   {
+    "n": "Emmanuel Torres",
+    "pos": "DC",
+    "fuentes": [
+     "canal26-2007"
+    ],
+    "tm": "322195"
+   },
+   {
+    "n": "Juan Alejandro Abaurre",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2006–2006",
+    "pj_paso": 5,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Leandro Benegas",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2006–2009",
+    "pj_paso": 42,
+    "goles_paso": 6,
+    "tm": null
+   },
+   {
+    "n": "Lucas Gómez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2004–2007",
+    "tm": null
+   },
+   {
+    "n": "Luciano Cipriani",
+    "pos": "DC",
+    "fuentes": [
+     "canal26-2007",
+     "wikipedia"
+    ],
+    "paso": "2006–2007",
+    "tm": null
+   },
+   {
+    "n": "Martín Gianfelice",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2006–2006",
+    "pj_paso": 13,
+    "goles_paso": 6,
+    "tm": null
+   }
+  ],
+  "2008": [
+   {
+    "n": "Alejandro De la Riba",
+    "pos": "POR",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Jorge Vivaldo",
+    "pos": "POR",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 6,
+    "suplente": 0,
+    "goles": 0,
+    "paso": "2006–2008",
+    "pj_paso": 63,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Nahuel Guzmán",
+    "pos": "POR",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 5,
+    "suplente": 0,
+    "goles": 0,
+    "tm": "87859"
+   },
+   {
+    "n": "Aldo Paredes",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 10,
+    "suplente": 0,
+    "goles": 0,
+    "tm": "19991"
+   },
+   {
+    "n": "Danilo Martín",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 1,
+    "suplente": 1,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Diego Caballero",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 7,
+    "suplente": 3,
+    "goles": 0,
+    "tm": "87835"
+   },
+   {
+    "n": "Leopoldo de la Vega",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 9,
+    "suplente": 0,
+    "goles": 1,
+    "tm": "87892"
+   },
+   {
+    "n": "Miguel Abrigo",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "paso": "2007–2008",
+    "pj_paso": 6,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Patricio Pomba",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 8,
+    "suplente": 1,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Roberto Palacio",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 10,
+    "suplente": 0,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Rodrigo Abaurre",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 10,
+    "suplente": 0,
+    "goles": 1,
+    "paso": "2006–2009",
+    "tm": "87822"
+   },
+   {
+    "n": "Wálter Ledesma",
+    "pos": "DFC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 8,
+    "suplente": 1,
+    "goles": 1,
+    "tm": "87866"
+   },
+   {
+    "n": "Abel Torres",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Emmanuel Cesma",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Ernesto Medina",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": "127824"
+   },
+   {
+    "n": "Federico Lescano",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 2,
+    "suplente": 2,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Fernando Giarrizzo",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 8,
+    "suplente": 0,
+    "goles": 2,
+    "paso": "2006–2008",
+    "pj_paso": 25,
+    "goles_paso": 1,
+    "tm": null
+   },
+   {
+    "n": "Gabriel Solís",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 9,
+    "suplente": 0,
+    "goles": 0,
+    "tm": "87885"
+   },
+   {
+    "n": "Gonzalo Arco",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Guillermo Alastra",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Hernán Vizcarra",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Jonathan Jones",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 4,
+    "suplente": 0,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Jorge Priotti",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 4,
+    "suplente": 2,
+    "goles": 0,
+    "paso": "2006–2008",
+    "tm": null
+   },
+   {
+    "n": "Juan Pablo Fernández",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 3,
+    "suplente": 3,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Leandro Puig",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Marcos Fernández",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 7,
+    "suplente": 1,
+    "goles": 0,
+    "tm": null
+   },
+   {
+    "n": "Martín Gómez",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 7,
+    "suplente": 1,
+    "goles": 1,
+    "paso": "2005–2009",
+    "pj_paso": 68,
+    "goles_paso": 13,
+    "tm": "87855"
+   },
+   {
+    "n": "Mateo Martinelli",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 6,
+    "suplente": 3,
+    "goles": 0,
+    "paso": "2006–2009",
+    "pj_paso": 30,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Nahuel Fioretto",
+    "pos": "MC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2007–2007",
+    "pj_paso": 10,
+    "goles_paso": 0,
+    "tm": null
+   },
+   {
+    "n": "Oscar Negri",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 3,
+    "suplente": 1,
+    "goles": 1,
+    "tm": "87876"
+   },
+   {
+    "n": "Patricio Landa",
+    "pos": "MC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 1,
+    "suplente": 1,
+    "goles": 0,
+    "tm": "20133"
+   },
+   {
+    "n": "Abel Peralta",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 6,
+    "suplente": 3,
+    "goles": 1,
+    "tm": "87878"
+   },
+   {
+    "n": "Alejandro Gonzalez",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Emmanuel Torres",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 7,
+    "suplente": 3,
+    "goles": 1,
+    "tm": "322195"
+   },
+   {
+    "n": "Germán Real",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2007–2007",
+    "pj_paso": 24,
+    "goles_paso": 6,
+    "tm": "16219"
+   },
+   {
+    "n": "Javier Velázquez",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2007–2008",
+    "tm": "121761"
+   },
+   {
+    "n": "Leandro Benegas",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008",
+     "wikipedia"
+    ],
+    "pj": 3,
+    "suplente": 1,
+    "goles": 1,
+    "paso": "2006–2009",
+    "pj_paso": 42,
+    "goles_paso": 6,
+    "tm": null
+   },
+   {
+    "n": "Lisandro Sacripanti",
+    "pos": "DC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "paso": "2007–2007",
+    "pj_paso": 11,
+    "goles_paso": 1,
+    "tm": null
+   },
+   {
+    "n": "Marcos Ovejero",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Sebastian Ferrero",
+    "pos": "DC",
+    "fuentes": [
+     "espn-2008"
+    ],
+    "pj": 6,
+    "suplente": 1,
+    "goles": 1,
+    "tm": null
+   }
+  ]
+ }
+}
