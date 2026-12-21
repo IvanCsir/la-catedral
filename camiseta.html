@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
 <link rel="canonical" href="https://ivancsir.github.io/la-catedral/camiseta.html">
-<meta name="description" content="Una camiseta de Independiente Rivadavia en 3D por día, de 1919 a hoy. Tenés 5 intentos para adivinar la temporada: en cada error te decimos si es más nueva o más vieja.">
+<meta name="description" content="Una camiseta de Independiente Rivadavia en 3D por día, de 1919 a hoy. Tenés 5 intentos para adivinar la temporada; si quedás a 2 años o menos, te avisamos que estás cerca.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral en 3D">
@@ -203,7 +203,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · de 1919 a hoy</p>
   <h1>¿De qué año es <span>la camiseta?</span></h1>
-  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es; en cada error te decimos si es <b>más nueva o más vieja</b>. Hay una por día, igual para todos.</p>
+  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es; si quedás a 2 años o menos, te avisamos que estás <b>cerca</b>. Hay una por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
@@ -248,7 +248,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <h3>Cómo se juega</h3>
   <p>Hay una camiseta de Independiente Rivadavia en 3D. Girala con el dedo o el mouse, elegí la temporada y tocá <b>Probar</b>.</p>
   <ul>
-    <li>Tenés <b>5 intentos</b>. Si le errás, te decimos si la camiseta es <b>más nueva o más vieja</b> y tachamos las temporadas que ya no pueden ser.</li>
+    <li>Tenés <b>5 intentos</b>. No te decimos si es más nueva o más vieja: solo si le pegaste.</li>
     <li>Si quedaste a 2 años o menos, te avisamos que estás <b>cerca</b>.</li>
     <li>Si errás los primeros 4, antes del último intento se destapa <b>en qué torneo jugaba</b> la Lepra esa temporada.</li>
     <li>Puntos: <b>10</b> al primer intento, 8, 6, 4 y 2 al quinto. Suman al ranking general de la semana.</li>
@@ -332,13 +332,6 @@ function start(){
 }
 const save = () => { if(!practica) store.set('camisetaarm', G); };
 const puntos = () => G.ok ? PUNTOS[G.guesses.length-1] : 0;
-// rango que queda posible según los "más nueva" / "más vieja"
-function rango(){
-  let lo = 0, hi = TEMPS.length-1; const a = IDX[kit().t];
-  for(const t of G.guesses){ const i = IDX[t]; if(i===a) continue; if(i<a) lo = Math.max(lo, i+1); else hi = Math.min(hi, i-1); }
-  return [lo, hi];
-}
-
 // ---------- pistas ----------
 function pistas(){
   const k = kit(), e = errores(), fin = G.done;
@@ -378,7 +371,7 @@ function adivinar(t){
   const k = kit();
   if(t===k.t){ G.ok = true; finish(); toast('✅ ¡Es de '+k.t+'! +'+puntos()+' pts'); }
   else if(G.guesses.length>=MAX){ finish(); toast('❌ Era de '+k.t, true); }
-  else { save(); toast((IDX[t] < IDX[k.t] ? '⬆️ Es más nueva que ' : '⬇️ Es más vieja que ')+t+(cerca(t) ? ' · ¡cerca!' : ''), !cerca(t)); }
+  else { save(); toast(cerca(t) ? '🟨 '+t+' no es, pero estás cerca' : '❌ '+t+' no es', !cerca(t)); }
   render();
 }
 
@@ -391,22 +384,21 @@ function render(){
   $('hints').innerHTML = pistas();
   $('kit').setAttribute('aria-label', G.done ? 'Camiseta '+k.tipo+' de '+k.t+' en 3D' : 'Camiseta misteriosa en 3D');
   // temporadas por década
-  const [lo, hi] = rango();
   const dec = {};
   TEMPS.forEach(t=>{ const d = Math.floor(anio(t)/10)*10; (dec[d] = dec[d] || []).push(t); });
   $('chips').innerHTML = Object.keys(dec).map(d=>'<div class="dec"><span class="d">'+d+'s</span><div class="ch">'+dec[d].map(t=>{
-    const i = IDX[t], prob = G.guesses.includes(t), fuera = !G.done && (i<lo || i>hi);
+    const prob = G.guesses.includes(t);
     const cls = 'chip'+(prob ? ' prob'+(t===k.t ? ' ok' : cerca(t) ? ' cerca' : '') : '')+(SEL===t ? ' sel' : '');
-    return '<button type="button" class="'+cls+'" data-t="'+t+'"'+(prob || fuera || G.done ? ' disabled' : '')+(prob ? ' aria-label="'+t+', ya probada"' : '')+'>'+t+'</button>';
+    return '<button type="button" class="'+cls+'" data-t="'+t+'"'+(prob || G.done ? ' disabled' : '')+(prob ? ' aria-label="'+t+', ya probada"' : '')+'>'+t+'</button>';
   }).join('')+'</div></div>').join('');
-  $('rng').innerHTML = G.done ? '' : G.guesses.length ? 'Queda entre <b>'+TEMPS[lo]+'</b> y <b>'+TEMPS[hi]+'</b> ('+(hi-lo+1)+(hi-lo ? ' temporadas' : ' temporada')+').' : 'Elegí la temporada ('+TEMPS.length+' en el archivo, de '+TEMPS[0]+' a '+TEMPS[TEMPS.length-1]+').';
+  $('rng').innerHTML = G.done ? '' : 'Elegí la temporada ('+TEMPS.length+' en el archivo, de '+TEMPS[0]+' a '+TEMPS[TEMPS.length-1]+').';
   $('temps').style.display = G.done ? 'none' : '';
   $('probar').disabled = !SEL;
   $('probar').textContent = SEL ? 'Probar '+SEL : 'Elegí una temporada';
   $('rows').innerHTML = G.guesses.map((t,i)=>{
-    const ok = t===k.t, c = cerca(t), arriba = IDX[t] < IDX[k.t];
+    const ok = t===k.t, c = cerca(t);
     return '<div class="gr'+(ok ? ' ok' : c ? ' cerca' : '')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(t)+'</span>'+
-      (ok ? '<span class="lg si">✓ Es esta</span>' : '<span class="ar">'+(arriba ? '⬆️ Más nueva' : '⬇️ Más vieja')+(c ? ' · cerca' : '')+'</span>')+'</div>';
+      (ok ? '<span class="lg si">✓ Es esta</span>' : '<span class="ar">'+(c ? '🟨 Cerca' : '✗ No')+'</span>')+'</div>';
   }).reverse().join('');
   $('giveup').style.display = G.done || !G.guesses.length ? 'none' : '';
   renderEnd();
