@@ -412,7 +412,7 @@ function renderEnd(){
   const titulo = G.ok ? (n===1 ? '¡De primera! '+ic('trofeo') : n<=2 ? '¡Muy bien!' : '¡Justo!') : '¡Uh, no salió!';
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   el.innerHTML = '<h3>'+titulo+'</h3><p>Era la camiseta <b>'+esc(k.tipo.toLowerCase())+'</b> de <b>'+esc(k.t)+'</b>.'+racha+'</p>'+
-    '<div class="real"><img src="'+esc(k.img)+'" alt="Foto de la camiseta '+esc(k.tipo)+' de '+esc(k.t)+'" loading="lazy"><div><b>La de verdad</b><br>'+esc(k.marca)+' · '+esc(k.torneo)+'<br><a href="'+esc(k.url)+'" target="_blank" rel="noopener">Verla en Football Kit Archive</a></div></div>'+
+    '<div class="real"><img src="'+esc(k.img)+'" alt="Foto de la camiseta '+esc(k.tipo)+' de '+esc(k.t)+'" loading="lazy"><div><b>La de verdad</b><br>'+esc(k.marca)+' · '+esc(k.torneo)+'</div></div>'+
     '<div class="facts"><div><b>'+(G.ok ? n+'/5' : '✗')+'</b>intentos</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(practica ? '–' : ic('fuego')+' '+liveStreak(s))+'</b>racha</div></div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otra de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
