@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112063">
+<title>¿De quién es el escudo? · Los juegos de la Catedral</title>
+<link rel="icon" type="image/png" href="escudo.png">
+<link rel="apple-touch-icon" href="escudo.png">
+<link rel="canonical" href="https://ivancsir.github.io/la-catedral/escudo.html">
+<meta name="description" content="Un escudo del fútbol argentino escondido por día, pixelado. Tenés 6 intentos y cada error lo aclara un poco más: Primera, Primera Nacional, Federal A y B Metropolitana.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="La Catedral en 3D">
+<meta property="og:title" content="¿De quién es el escudo? · Los juegos de la Catedral">
+<meta property="og:description" content="Un escudo pixelado, 6 intentos. ¿Lo reconocés antes de que se aclare?">
+<meta property="og:url" content="https://ivancsir.github.io/la-catedral/escudo.html">
+<meta property="og:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bone:#f5f3ec; --royal:#112063; --night:#0a1233; --sky:#4fa3e0; --sky2:#cfe6f8;
+  --card:#fffdf8; --line:#dcdad0; --muted:#5d6784; --ok:#1f8a4c; --okbg:#e3f4ea; --gold:#d9a521; --bad:#c0392b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--night);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.top{background:linear-gradient(180deg,#071533,#112063);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.top img{height:46px;width:auto;display:block}
+.top .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;font-size:19px}
+.top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
+.top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.top a.back:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:760px;margin:0 auto;padding:22px 20px 50px}
+.kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
+h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,8vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
+h1 span{color:#2576b8}
+.lead{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.bar .tag{margin-right:auto;font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
+.bar .tag small{font-family:Inter;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
+.btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
+.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
+.btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:10px 12px}
+.acts3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){ .act{font-size:11.5px;padding:8px 2px} .act .i{font-size:18px} }
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--royal);min-width:0;transition:border-color .12s,background .12s}
+.act:hover{border-color:var(--sky);background:var(--sky2)}
+.act .i{font-size:20px;line-height:1}
+.pract{background:#fff4d6;border:1px solid #ecd9a0;border-radius:11px;padding:9px 12px;font-size:13.5px;margin-bottom:12px;display:none;color:#5c4500}
+.pract.on{display:block}
+/* escudo */
+.stage{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.crest{width:200px;height:200px;flex:none;border-radius:14px;background:repeating-conic-gradient(#f1efe7 0 25%,#fbfaf5 0 50%) 0 0/20px 20px;display:grid;place-items:center;position:relative;overflow:hidden}
+.crest canvas{width:180px;height:180px;image-rendering:pixelated;display:block}
+.crest .err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;font-size:13px;color:var(--muted)}
+.side{min-width:0;flex:1}
+.side .lvl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.side .big{font:800 30px/1 'Barlow Condensed';color:var(--royal);margin:2px 0 8px}
+.pips{display:flex;gap:5px;margin-bottom:10px}
+.pips i{width:22px;height:7px;border-radius:4px;background:#e3e0d5}
+.pips i.u{background:#c98d85}
+.pips i.w{background:var(--ok)}
+.hints{display:flex;flex-direction:column;gap:6px}
+.hn{display:flex;gap:9px;align-items:center;font-size:13.5px;line-height:1.3}
+.hn .ic{width:28px;height:28px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-size:14px;flex:none}
+.hn b{font:800 19px/1.05 'Barlow Condensed';color:var(--royal);letter-spacing:.3px}
+.hn.lock{color:#7a8096}
+.hn.lock .ic{background:#efede6;filter:grayscale(1);opacity:.6}
+.hn.new{animation:pop .45s both}
+.hn .mask{font:800 19px/1.05 'Barlow Condensed';letter-spacing:2px;color:var(--royal);word-spacing:8px}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:560px){ .stage{flex-direction:column;align-items:stretch} .crest{width:100%;height:220px} .crest canvas{width:190px;height:190px} }
+/* buscador */
+.search{position:relative;margin-bottom:14px}
+.search input{width:100%;font:600 17px Inter,system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid var(--royal);background:#fff;color:var(--night);outline:none}
+.search input:focus{box-shadow:0 0 0 4px rgba(79,163,224,.3)}
+.search input:disabled{opacity:.5;border-color:var(--line)}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,18,51,.18);z-index:20;overflow:hidden;display:none;max-height:340px;overflow-y:auto}
+.sug.on{display:block}
+.sug button{display:block;width:100%;border:0;background:none;padding:9px 14px;text-align:left;border-top:1px solid #efede6}
+.sug button:first-child{border-top:0}
+.sug button:hover,.sug button.act{background:var(--sky2)}
+.sug strong{display:block;font-size:14.5px}
+.sug small{color:var(--muted);font-size:12px}
+.sug .none{padding:12px;color:var(--muted);font-size:14px}
+/* intentos */
+.rows{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.gr{display:flex;align-items:center;gap:10px;background:#fbeeec;border:1px solid #e6c6c1;border-radius:12px;padding:7px 12px;font-size:14px;animation:pop .35s both}
+.gr.ok{background:var(--okbg);border-color:#9fd3b3}
+.gr img{width:34px;height:34px;object-fit:contain;flex:none}
+.gr .nm{font:800 18px/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.3px;min-width:0;overflow-wrap:anywhere}
+.gr .lg{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;padding:3px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.gr .lg.si{border-color:#ecd9a0;background:#fff4d6;color:#7a5a00}
+.gr .n{font:800 15px 'Barlow Condensed';color:#9a7b76;flex:none;width:18px}
+.giveup{display:block;margin:0 auto 6px;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
+/* final */
+.end{display:none;background:var(--royal);color:#fff;border-radius:16px;padding:18px;margin:4px 0 16px;text-align:center}
+.end.on{display:block}
+.end h3{margin:0;font:800 34px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:1px}
+.end p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#dbe4f7}
+.end .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.end .facts div{background:rgba(255,255,255,.1);border-radius:10px;padding:7px 4px;font-size:11px;color:#c8d4ee;font-weight:600}
+.end .facts b{display:block;font:800 26px/1.05 'Barlow Condensed';color:#fff}
+.end .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.end .acts .btn{flex:1 1 160px}
+.end .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
+.end .next{margin-top:12px;font-size:13px;color:#b9c8e6}
+.end .next b{font-variant-numeric:tabular-nums;color:#fff}
+.end .next a{color:#fff}
+/* hojas */
+.sheet{position:fixed;inset:0;z-index:100;background:rgba(5,10,30,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.sheet.on{display:flex}
+.box2{background:var(--card);border-radius:18px;padding:18px;width:min(440px,100%);max-height:100%;overflow:auto}
+.box2 h3{margin:0 0 10px;font:800 28px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
+.box2 p,.box2 li{font-size:14px;line-height:1.5;color:var(--night)}
+.box2 ul{padding-left:18px;margin:8px 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}
+.nums div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+.nums b{display:block;font:800 28px/1.05 'Barlow Condensed';color:var(--royal)}
+.dist{margin:0 0 14px}
+.dist div{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:13px;font-weight:700}
+.dist span{width:14px;text-align:right;color:var(--muted)}
+.dist i{display:block;height:20px;min-width:24px;background:var(--royal);border-radius:5px;color:#fff;font:700 12px/20px Inter;font-style:normal;text-align:right;padding-right:6px}
+/* ranking */
+.rkq{margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
+.rkq:empty{display:none}
+.rkbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.rkbtns .btn{flex:1 1 140px;font-size:16px;padding:10px 14px;box-shadow:none;background:#fff;color:var(--royal)}
+.rkbtns .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+.ck{color:var(--ok);font-weight:800}
+.linkish{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-weight:700;cursor:pointer}
+.tabs{display:flex;justify-content:center;margin-bottom:10px}
+.seg{display:inline-flex;background:#e9e6dc;border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--royal);color:#fff;box-shadow:0 2px 6px rgba(17,32,99,.25)}
+.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.comm div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
+.comm b{display:block;font:800 24px/1.05 'Barlow Condensed';color:var(--royal)}
+.rkt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+.rkt td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.rkt td:first-child{width:30px;font:800 17px 'Barlow Condensed';color:var(--muted)}
+.rkt td.r{text-align:right;white-space:nowrap}
+.rkt tr.yo td{background:#fff4d6;font-weight:700}
+.rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
+.rkt small{color:var(--muted);font-weight:500}
+.rkt td.r small{margin-left:8px}
+@media (max-width:480px){.rkt td.r small{display:block;margin-left:0}}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
+.empty2{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.bad{background:var(--bad)}
+footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
+.legal p{max-width:760px;margin:0 auto}
+.legal .by{margin-top:8px;color:#8fa0c4;font-size:12px;letter-spacing:.3px}
+.legal .by strong{color:#fff;font-weight:600}
+@media (max-width:560px){
+  .top{padding:10px 14px}.top img{height:38px}.top .brand{font-size:16px}.top a.back{font-size:13px;padding:7px 11px}
+  .wrap{padding:16px 10px 40px}
+}
+</style>
+<script src="js/movimiento.js"></script>
+</head>
+<body>
+<header class="top">
+  <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
+  <div class="brand">¿De quién es<span>el escudo?</span></div>
+  <a class="back" href="juegos.html">← Más juegos</a>
+</header>
+
+<main class="wrap">
+  <p class="kicker">Fútbol argentino · Primera a B Metro</p>
+  <h1>¿De quién es <span>el escudo?</span></h1>
+  <p class="lead">Hay un escudo escondido y <b>pixelado</b>. Tenés <b>6 intentos</b>: cada vez que le errás se aclara un poco y se destapa una pista. Hay uno por día, igual para todos.</p>
+
+  <div class="bar"><span class="tag" id="tag"></span></div>
+  <nav class="acts3" aria-label="Opciones">
+    <button class="act" id="btnHelp" type="button"><span class="i">❓</span><span class="l">Cómo jugar</span></button>
+    <button class="act" id="btnRank" type="button"><span class="i">🏅</span><span class="l">Ranking</span></button>
+    <button class="act" id="btnStats" type="button"><span class="i">📊</span><span class="l">Mis números</span></button>
+    <button class="act" id="btnCuenta" type="button"><span class="i">👤</span><span class="l">Entrar</span></button>
+  </nav>
+  <div class="pract" id="pract"></div>
+
+  <div class="stage">
+    <div class="crest" id="crest"><canvas id="cv" width="180" height="180" role="img" aria-label="Escudo misterioso, pixelado"></canvas></div>
+    <div class="side">
+      <div class="lvl" id="lvl"></div>
+      <div class="big" id="big"></div>
+      <div class="pips" id="pips"></div>
+      <div class="hints" id="hints" aria-label="Pistas"></div>
+    </div>
+  </div>
+
+  <div class="search" id="searchBox">
+    <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Escribí el nombre de un club…" aria-label="Nombre del club">
+    <div class="sug" id="sug" role="listbox"></div>
+  </div>
+  <div class="rows" id="rows"></div>
+  <button class="giveup" id="giveup" type="button">Me rindo</button>
+
+  <div class="end" id="end"></div>
+
+  <footer class="note">
+    Escudos: Transfermarkt. Entran los clubes de la Primera División, la Primera Nacional, el Torneo Federal A y la Primera B Metropolitana de 2026 (la liga de la pista es la de esa temporada). Es un juego de fans, sin relación oficial con ningún club.
+  </footer>
+</main>
+
+<footer class="legal">
+  <p>La Catedral en 3D no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
+  <p class="by">Desarrollado por <strong>Iván Freiberg</strong></p>
+</footer>
+
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
+  <h3>Cómo se juega</h3>
+  <p>Hay un escudo de un club del fútbol argentino, <b>pixelado</b>. Escribí el nombre del club y elegilo de la lista.</p>
+  <ul>
+    <li>Tenés <b>6 intentos</b>. Cada error aclara el escudo un poco más.</li>
+    <li>Al primer error te decimos <b>en qué liga juega</b> en 2026; al tercero, <b>con qué letra empieza</b>; al quinto, <b>cuántas letras tiene cada palabra</b>.</li>
+    <li>En cada intento te marcamos si el club que elegiste juega en la misma liga.</li>
+    <li>Puntos: <b>10</b> al primer intento, 8, 6, 4, 3 y 2 al sexto. Suman al ranking general de la semana.</li>
+  </ul>
+  <p>Hay un escudo nuevo todos los días a las 0 h (hora argentina), igual para todos. El de la Lepra no sale nunca.</p>
+  <button class="btn" style="width:100%" data-close>¡Dale!</button>
+</div></div>
+<div class="sheet" id="stats" role="dialog" aria-modal="true" aria-label="Mis números"><div class="box2" id="sbox"></div></div>
+<div class="sheet" id="rank" role="dialog" aria-modal="true" aria-label="Ranking de ¿De quién es el escudo?"><div class="box2" id="rbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
+<script src="js/cuenta.js"></script>
+<script src="js/ranking.js"></script>
+<script>
+(async function(){
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+
+// ---------- azar con semilla (el mismo que el resto de los juegos) ----------
+function hashStr(s){ let h = 1779033703 ^ s.length; for(let i=0;i<s.length;i++){ h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; } h = Math.imul(h ^ h>>>16, 2246822507); h = Math.imul(h ^ h>>>13, 3266489909); return (h ^ h>>>16)>>>0; }
+function seeded(s){ let a = hashStr(s); return ()=>{ a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a>>>15, 1 | a); t = t + Math.imul(t ^ t>>>7, 61 | t) ^ t; return ((t ^ t>>>14)>>>0) / 4294967296; }; }
+function shuffle(arr, r){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+// ---------- fechas (hora de Argentina) ----------
+const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(d || new Date());
+const keyUTC = k => Date.UTC(+k.slice(0,4), +k.slice(5,7)-1, +k.slice(8,10));
+const addDays = (k, n) => new Date(keyUTC(k) + n*864e5).toISOString().slice(0,10);
+const DAY0 = '2026-12-21'; // ¿De quién es el escudo? #1
+const dayNum = k => Math.round((keyUTC(k) - keyUTC(DAY0))/864e5) + 1;
+const store = {
+  get(k, def){ try{ const v = localStorage.getItem('lepra.'+k); return v ? JSON.parse(v) : def; }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem('lepra.'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+// ---------- datos (escudos/escudos.json, armado por scripts/bajar-escudos.mjs) ----------
+let DATA;
+try{ DATA = await (await fetch('escudos/escudos.json')).json(); }
+catch(e){ $('crest').innerHTML = '<div class="err">No se pudieron cargar los escudos. Revisá la conexión y recargá la página.</div>'; return; }
+const LIGAS = DATA.ligas;
+const CLUBES = DATA.clubes.filter(c=>c.id!=='12179').map(c=>({...c, k:norm(c.c+' '+c.n)}));
+const POR_ID = Object.fromEntries(CLUBES.map(c=>[c.id, c]));
+// el orden de los días: todos los clubes mezclados una vez, así no se repite ninguno hasta dar la vuelta
+const ORDEN = shuffle(CLUBES.map(c=>c.id).sort((a,b)=>a-b), seeded('ESCUDOS-1'));
+const delDia = k => ORDEN[((dayNum(k)-1) % ORDEN.length + ORDEN.length) % ORDEN.length];
+
+// ---------- partida ----------
+const MAX = 6, PUNTOS = [10,8,6,4,3,2];
+const PIX = [6, 9, 13, 19, 28, 44]; // cuadraditos por lado según los errores
+const today = dayKey();
+const practica = new URLSearchParams(location.search).has('practica');
+let G; // {day, id, guesses:[id], done, ok}
+const club = () => POR_ID[G.id];
+const errores = () => G.guesses.filter(id=>id!==G.id).length;
+
+function start(){
+  if(practica){
+    G = {day:null, id:CLUBES[Math.floor(Math.random()*CLUBES.length)].id, guesses:[], done:false, ok:false};
+  } else {
+    const id = delDia(today), a = store.get('escudoarm', null);
+    G = a && a.day===today && a.id===id ? a : {day:today, id, guesses:[], done:false, ok:false};
+  }
+  $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : '#'+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
+  $('pract').classList.toggle('on', practica);
+  $('pract').innerHTML = practica ? '🎲 Estás en modo práctica: un escudo al azar. <a href="escudo.html">Volver al del día</a>.' : '';
+  cargarEscudo().then(()=>render());
+  render();
+}
+const save = () => { if(!practica) store.set('escudoarm', G); };
+const puntos = () => G.ok ? PUNTOS[G.guesses.length-1] : 0;
+
+// ---------- el escudo pixelado ----------
+let IMG = null, IMGID = null;
+function cargarEscudo(){
+  if(IMGID===G.id && IMG) return Promise.resolve();
+  IMGID = G.id; IMG = null;
+  return new Promise(ok=>{
+    const i = new Image();
+    i.onload = ()=>{ if(IMGID===G.id) IMG = i; ok(); };
+    i.onerror = ()=>{ $('crest').querySelector('.err') || $('crest').insertAdjacentHTML('beforeend','<div class="err">No se pudo cargar el escudo. Recargá la página.</div>'); ok(); };
+    i.src = club().archivo;
+  });
+}
+function pintarEscudo(){
+  const cv = $('cv'), c = cv.getContext('2d');
+  c.clearRect(0,0,cv.width,cv.height);
+  if(!IMG) return;
+  if(G.done){ c.imageSmoothingEnabled = true; c.drawImage(IMG, 0, 0, cv.width, cv.height); cv.setAttribute('aria-label', 'Escudo de '+club().c); return; }
+  const n = PIX[Math.min(errores(), PIX.length-1)];
+  const t = document.createElement('canvas'); t.width = t.height = n;
+  const tc = t.getContext('2d'); tc.imageSmoothingEnabled = true; tc.imageSmoothingQuality = 'high';
+  tc.drawImage(IMG, 0, 0, n, n);
+  c.imageSmoothingEnabled = false; c.drawImage(t, 0, 0, n, n, 0, 0, cv.width, cv.height);
+  cv.setAttribute('aria-label', 'Escudo misterioso, pixelado');
+}
+
+// ---------- pistas ----------
+const inicial = s => s.trim()[0].toUpperCase();
+const mascara = s => s.replace(/\([^)]*\)/,'').trim().split(/\s+/).map(w=>w[0]+'·'.repeat(Math.max(0, w.length-1))).join(' ');
+function pistas(){
+  const c = club(), e = errores(), fin = G.done;
+  const L = [
+    {ic:'🏟️', at:1, lb:'Liga 2026', vl:esc(LIGAS[c.liga])},
+    {ic:'🔤', at:3, lb:'Empieza con', vl:esc(inicial(c.c))},
+    {ic:'✏️', at:5, lb:'Las letras', vl:'<span class="mask">'+esc(mascara(c.c))+'</span>'},
+  ];
+  return L.map(h=> (fin || e >= h.at)
+    ? '<div class="hn'+(!fin && e===h.at ? ' new' : '')+'"><span class="ic">'+h.ic+'</span><span>'+h.lb+': <b>'+h.vl+'</b></span></div>'
+    : '<div class="hn lock"><span class="ic">🔒</span><span>'+h.lb+'… se destapa '+(h.at-e===1 ? 'si errás este intento' : 'en '+(h.at-e)+' errores')+'</span></div>').join('');
+}
+
+// ---------- estadísticas ----------
+function loadStats(){
+  const s = store.get('escudo', null) || {};
+  return {jugadas:s.jugadas||0, ok:s.ok||0, pts:s.pts||0, racha:s.racha||0, maxRacha:s.maxRacha||0, ult:s.ult||null, dist:s.dist||[0,0,0,0,0,0], hist:s.hist||{}};
+}
+const liveStreak = s => s.ult && (s.ult===today || s.ult===addDays(today,-1)) ? s.racha : 0;
+function finish(){
+  G.done = true; save();
+  if(practica) return;
+  const s = loadStats();
+  if(s.hist[today]) return;
+  s.jugadas++; s.pts += puntos();
+  if(G.ok){ s.ok++; s.dist[G.guesses.length-1]++; s.racha = s.ult===addDays(today,-1) ? s.racha+1 : 1; s.ult = today; s.maxRacha = Math.max(s.maxRacha, s.racha); }
+  else { s.racha = 0; s.ult = today; }
+  s.hist[today] = {ok:G.ok, n:G.guesses.length, pts:puntos(), sq:cuadritos()};
+  const ks = Object.keys(s.hist).sort(); ks.slice(0, Math.max(0, ks.length-60)).forEach(k=>delete s.hist[k]);
+  store.set('escudo', s);
+  store.set('escudopend', {dia:today, ok:G.ok, intentos:G.ok ? G.guesses.length : MAX, ids:G.guesses.map(Number)});
+}
+
+// ---------- jugar ----------
+function adivinar(id){
+  if(G.done || G.guesses.includes(id) || !POR_ID[id]) return;
+  G.guesses.push(id); $('q').value = ''; hideSug();
+  if(id===G.id){ G.ok = true; finish(); toast('✅ ¡Es '+club().c+'! +'+puntos()+' pts'); }
+  else if(G.guesses.length>=MAX){ finish(); toast('❌ Era '+club().c, true); }
+  else { save(); toast('❌ No es '+POR_ID[id].c, true); }
+  render();
+}
+
+// ---------- pintado ----------
+function render(){
+  pintarEscudo();
+  $('lvl').textContent = G.done ? (G.ok ? 'Lo sacaste' : 'No salió') : 'Intento '+(G.guesses.length+1)+' de '+MAX;
+  $('big').textContent = G.done ? club().c : PUNTOS[G.guesses.length]+' pts en juego';
+  $('pips').innerHTML = Array.from({length:MAX}, (_, i)=>'<i class="'+(i<G.guesses.length ? (G.guesses[i]===G.id ? 'w' : 'u') : '')+'"></i>').join('');
+  $('hints').innerHTML = pistas();
+  $('rows').innerHTML = G.guesses.map((id,i)=>{
+    const c = POR_ID[id], ok = id===G.id, misma = c.liga===club().liga;
+    return '<div class="gr'+(ok?' ok':'')+'"><span class="n">'+(i+1)+'</span><img src="'+esc(c.archivo)+'" alt=""><span class="nm">'+esc(c.c)+'</span>'+
+      (ok ? '<span class="lg si">✓ Es este</span>' : '<span class="lg'+(misma?' si':'')+'">'+(misma ? '✓ Misma liga' : '✗ '+esc(LIGAS[c.liga]))+'</span>')+'</div>';
+  }).reverse().join('');
+  $('q').disabled = G.done;
+  $('q').placeholder = G.done ? 'Volvé mañana por otro escudo' : 'Escribí el nombre de un club…';
+  $('giveup').style.display = G.done || !G.guesses.length ? 'none' : '';
+  renderEnd();
+}
+
+function renderEnd(){
+  const el = $('end');
+  if(!G.done){ el.className = 'end'; el.innerHTML = ''; return; }
+  const s = loadStats(), n = G.guesses.length, c = club();
+  el.className = 'end on';
+  const titulo = G.ok ? (n===1 ? '¡De primera! 🏆' : n<=3 ? '¡Muy bien!' : '¡Justo!') : '¡Uh, no salió!';
+  const racha = !practica && liveStreak(s) ? ' 🔥 Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
+  el.innerHTML = '<h3>'+titulo+'</h3><p>Era el escudo de <b>'+esc(c.c)+'</b>, que en 2026 juega la '+esc(LIGAS[c.liga])+'.'+racha+'</p>'+
+    '<div class="facts"><div><b>'+(G.ok ? n+'/6' : '✗')+'</b>intentos</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(practica ? '–' : '🔥 '+liveStreak(s))+'</b>racha</div></div>'+
+    '<div class="acts">'+
+      (practica ? '<button class="btn sky" id="eAgain">🎲 Otro de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
+      '<a class="btn ghost" href="juegos.html">Más juegos</a>'+
+    '</div>'+
+    (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo escudo en <b id="cd"></b> · <a href="escudo.html?practica">jugá uno de práctica</a></p>');
+  if($('eShare')) $('eShare').onclick = share;
+  if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:SUAVE}); };
+  rkInline();
+  tick();
+}
+
+// cuenta regresiva hasta las 0 h de Argentina (UTC-3, sin horario de verano)
+function tick(){
+  const el = $('cd'); if(!el) return;
+  const now = Date.now(), off = 3*36e5;
+  const next = (Math.floor((now - off)/864e5) + 1)*864e5 + off;
+  const t = Math.max(0, Math.floor((next - now)/1000));
+  el.textContent = Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  if(t===0 && !practica) location.reload();
+}
+setInterval(tick, 1000);
+
+// ---------- compartir ----------
+const CANON = 'ivancsir.github.io/la-catedral/escudo.html';
+const link = ()=>{
+  if(!/^https?:$/.test(location.protocol) || /claude|usercontent|localhost|127\.0\.0\.1/.test(location.host)) return 'https://'+CANON;
+  return location.origin + location.pathname;
+};
+const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
+function cuadritos(){ return G.guesses.map(id=>id===G.id ? '🟩' : '🟥').join(''); }
+function share(){
+  const text = '🛡️ ¿De quién es el escudo? · #'+dayNum(today)+' · '+(G.ok ? G.guesses.length+'/6' : 'X/6')+'\n'+cuadritos()+'\n¿Lo reconocés? '+link();
+  if(navigator.share && !inApp){
+    navigator.share({text}).catch(e=>{ if(!e || e.name!=='AbortError') copy(text); });
+  } else copy(text);
+}
+function copy(text){
+  const done = ()=>toast('Copiado. Pegalo en el grupo 📋');
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(done, ()=>window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'));
+  else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+let tt;
+function toast(msg, bad){ const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2400); }
+
+// ---------- buscador (sin escudos en la lista, así no se puede comparar a ojo) ----------
+let SUG = [], act = 0;
+function hideSug(){ $('sug').classList.remove('on'); SUG = []; }
+function showSug(){
+  const q = norm($('q').value.trim());
+  if(q.length<2){ hideSug(); return; }
+  const words = q.split(/\s+/);
+  SUG = CLUBES.filter(c=>!G.guesses.includes(c.id) && words.every(w=>c.k.split(/[\s()'-]+/).some(x=>x.startsWith(w)) || (w.length>=3 && c.k.includes(w))))
+    .sort((a,b)=>(norm(b.c).startsWith(q)-norm(a.c).startsWith(q)) || a.c.localeCompare(b.c,'es')).slice(0,8);
+  act = 0;
+  const box = $('sug');
+  box.innerHTML = SUG.length ? SUG.map((c,i)=>'<button type="button" role="option" data-id="'+c.id+'" class="'+(i===0?'act':'')+'"><strong>'+esc(c.c)+'</strong><small>'+esc(c.n)+'</small></button>').join('') : '<div class="none">No hay ningún club con ese nombre.</div>';
+  box.classList.add('on');
+}
+$('q').addEventListener('input', showSug);
+$('q').addEventListener('keydown', e=>{
+  const btns = [...$('sug').querySelectorAll('button')];
+  if(e.key==='ArrowDown' || e.key==='ArrowUp'){
+    if(!btns.length) return; e.preventDefault();
+    act = (act + (e.key==='ArrowDown'?1:-1) + btns.length) % btns.length;
+    btns.forEach((b,i)=>b.classList.toggle('act', i===act)); btns[act].scrollIntoView({block:'nearest'});
+  } else if(e.key==='Enter'){
+    e.preventDefault(); if(SUG[act]) adivinar(SUG[act].id);
+  } else if(e.key==='Escape') hideSug();
+});
+$('sug').addEventListener('mousedown', e=>e.preventDefault());
+$('sug').addEventListener('click', e=>{ const b = e.target.closest('button[data-id]'); if(b) adivinar(b.dataset.id); });
+document.addEventListener('click', e=>{ if(!e.target.closest('#searchBox')) hideSug(); });
+
+// ---------- ranking (Supabase) ----------
+// mirar es libre; para entrar hay que iniciar sesión con Google o poner un apodo (js/cuenta.js)
+const Cuenta = window.Cuenta;
+const rpc = (fn, args) => Cuenta ? Cuenta.rpc(fn, args) : Promise.reject(new Error('sin conexion'));
+let sending = null;
+function sendPend(){
+  const p = store.get('escudopend', null);
+  if(!p || !Cuenta) return Promise.resolve(null);
+  const conCuenta = Cuenta.user && Cuenta.apodo, conApodo = !Cuenta.user && Cuenta.apodoLocal;
+  if(!conCuenta && !conApodo) return Promise.resolve(null);
+  if(p.dia < addDays(today, -1)){ localStorage.removeItem('lepra.escudopend'); return Promise.resolve(null); } // ya no se acepta
+  if(sending) return sending;
+  const args = {p_dia:p.dia, p_intentos:p.intentos, p_ok:!!p.ok, p_ids:p.ids};
+  if(!conCuenta){ args.p_device = Cuenta.device(); args.p_apodo = Cuenta.apodoLocal; }
+  sending = rpc('escudo_enviar', args)
+    .then(r=>{
+      const s = loadStats(), h = s.hist[p.dia];
+      if(h){ h.puesto = r.puesto; h.total = r.total; store.set('escudo', s); }
+      localStorage.removeItem('lepra.escudopend'); return r;
+    })
+    .finally(()=>{ sending = null; });
+  return sending;
+}
+// bloque dentro de la tarjeta final: entrar con Google o con apodo, enviar y mostrar el puesto
+function rkInline(aviso){
+  const el = $('rkq'); if(!el || practica || !G.done) return;
+  const h = loadStats().hist[today], p = store.get('escudopend', null);
+  if(h && h.puesto){ el.innerHTML = '🏅 Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = '🏅 Ya estás en el ranking de hoy · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(!p || p.dia!==today || !Cuenta){ el.innerHTML = ''; return; }
+  const conApodo = ()=>Cuenta.pedirApodoLocal().then(a=>{ if(a) rkInline(); });
+  const ask = (msg, botones)=>{
+    el.innerHTML = msg+'<div class="rkbtns">'+botones.map((b,i)=>'<button class="btn'+(i ? ' alt' : '')+'" type="button">'+b[0]+'</button>').join('')+'</div>';
+    el.querySelectorAll('.rkbtns button').forEach((b,i)=>b.onclick = botones[i][1]);
+  };
+  const go = ()=>{
+    el.innerHTML = 'Enviando al ranking…';
+    sendPend().then(r=>{ if(r) rkInline(); })
+      .catch(e=>{
+        if(/sin apodo/.test(e.message)) ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+        else if(/apodo invalido/.test(e.message)){ Cuenta.olvidarApodoLocal(); rkInline('Ese apodo no se puede usar. Probá con otro.'); }
+        else { el.innerHTML = 'No se pudo conectar con el ranking. <button class="linkish" id="rkRetry">Reintentar</button>'; $('rkRetry').onclick = go; }
+      });
+  };
+  if(Cuenta.user){
+    if(Cuenta.apodo) go(); else ask('🏅 Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
+  } else if(Cuenta.apodoLocal) go();
+  else ask(aviso || '🏅 <b>Entrá al ranking de hoy</b>', [
+    ['Entrar con Google', ()=>Cuenta.pedirEntrar(true).then(r=>{ if(r==='apodo') conApodo(); })],
+    ['Con apodo', conApodo]
+  ]);
+}
+
+let RK = 'dia';
+async function openRank(tab){
+  RK = tab || RK;
+  const box = $('rbox'), s = loadStats();
+  openSheet('rank');
+  const head = '<h3>Ranking · El escudo #'+dayNum(today)+'</h3><div class="tabs"><div class="seg"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
+  const foot = '<button class="btn" style="width:100%" data-close>Cerrar</button>';
+  const wire = ()=>{
+    box.querySelectorAll('.tabs button').forEach(b=>b.onclick = ()=>openRank(b.dataset.t));
+    if($('rkLogin')) $('rkLogin').onclick = ()=>Cuenta.pedirEntrar();
+  };
+  box.innerHTML = head+'<p class="empty2">Cargando…</p>'+foot; wire();
+  try{
+    let body = '';
+    if(RK==='dia'){
+      // el ranking del día se ve recién cuando terminaste, así no se filtra nada
+      if(!s.hist[today]){
+        body = '<p class="empty2">Jugá el de hoy para ver el ranking del día.</p>';
+      } else {
+        const [rows, sum] = await Promise.all([rpc('escudo_ranking_dia', {p_dia:today, p_device:Cuenta.device()}), rpc('escudo_resumen_dia', {p_dia:today})]);
+        body += '<div class="comm"><div><b>'+(sum.total||0)+'</b>jugaron hoy</div><div><b>'+(sum.aciertos||0)+'</b>lo sacaron</div><div><b>'+(sum.promedio||'–')+'</b>intentos en promedio</div></div>';
+        body += rows.length ? table(rows, r=>r.ok ? '<b>✓ '+r.intentos+'/6</b>' : '<small>✗ no salió</small>') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
+        body += '<p class="hint">Primero los que lo sacaron en menos intentos, en orden de llegada.</p>';
+      }
+    } else if(RK==='general'){
+      const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+(r.anio||0)+' · 🛡️ '+(r.escudo||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint">Suma 🕵️ ¿Quién es?, 🏆 la Copa del Día, 🔲 la grilla, 📅 ¿De qué año es? y 🛡️ el escudo, de lunes a domingo. Cada juego da hasta 10 puntos por día: acá, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
+    } else {
+      const rows = await rpc('escudo_ranking_semana', {p_device:Cuenta.device()});
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.aciertos+(r.aciertos==1?' acierto':' aciertos')+' de '+r.dias+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += '<p class="hint">De lunes a domingo: 10 puntos al primer intento, 8, 6, 4, 3 y 2 al sexto.</p>';
+    }
+    body += '<p class="hint">✓ entró con su cuenta de Google.'+(Cuenta && !Cuenta.user ? ' <button class="linkish" id="rkLogin">Entrá vos también</button>.' : '')+'</p>';
+    if(!$('rank').classList.contains('on')) return;
+    box.innerHTML = head+body+foot; wire();
+  }catch(e){
+    box.innerHTML = head+'<p class="empty2">No se pudo cargar el ranking. Revisá la conexión y probá de nuevo.</p>'+foot; wire();
+  }
+}
+// top 10 + tu puesto y "Ver todo el ranking" (js/ranking.js)
+function table(rows, right){ return RkTabla(rows, [right]); }
+
+// ---------- cuenta: mismo historial en todos los dispositivos ----------
+async function syncCuenta(){
+  if(!Cuenta || !Cuenta.user) return;
+  try{
+    await sendPend().catch(()=>{});
+    const r = await rpc('mis_resultados');
+    if(!r || !Array.isArray(r.escudo)) return;
+    const s = loadStats(); let cambio = false;
+    for(const x of r.escudo){
+      if(s.hist[x.dia]) continue;
+      const pts = x.ok ? PUNTOS[x.intentos-1] : 0;
+      s.hist[x.dia] = {ok:x.ok, n:x.intentos, pts};
+      s.jugadas++; s.pts += pts; if(x.ok){ s.ok++; s.dist[x.intentos-1]++; }
+      cambio = true;
+    }
+    if(!cambio) return;
+    // racha: días seguidos acertados
+    let racha = 0, ult = null;
+    for(const k of Object.keys(s.hist).sort()){
+      const consec = ult && addDays(ult,1)===k;
+      racha = s.hist[k].ok ? (consec ? racha+1 : 1) : 0; ult = k; s.maxRacha = Math.max(s.maxRacha, racha);
+    }
+    s.racha = racha; s.ult = ult;
+    store.set('escudo', s);
+    // si el de hoy ya lo jugaste en otro dispositivo, se muestra terminado
+    const hoy = r.escudo.find(x=>x.dia===today);
+    if(hoy && !practica && !G.done){
+      G = {day:today, id:G.id, guesses:(hoy.ids||[]).map(String), done:true, ok:hoy.ok};
+      save(); render();
+    }
+  }catch(e){}
+}
+if(Cuenta){
+  const pintarCuenta = ()=>{
+    const b = $('btnCuenta');
+    b.innerHTML = '<span class="i">👤</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
+    b.title = Cuenta.user ? 'Tu cuenta' : 'Entrar con Google';
+  };
+  $('btnCuenta').onclick = ()=>Cuenta.abrir();
+  pintarCuenta(); Cuenta.onChange(pintarCuenta);
+  let antes;
+  Cuenta.onChange(()=>{
+    const ahora = Cuenta.user ? Cuenta.user.id+'|'+(Cuenta.apodo||'') : '';
+    if(ahora===antes) return; antes = ahora;
+    rkInline(); syncCuenta().then(rkInline);
+  });
+} else $('btnCuenta').style.display = 'none';
+$('btnRank').onclick = ()=>openRank('dia');
+
+// ---------- hojas ----------
+function openSheet(id){ $(id).classList.add('on'); }
+document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click', e=>{
+  if(e.target===s || e.target.closest('[data-close]')) s.classList.remove('on');
+}));
+$('btnHelp').onclick = ()=>openSheet('help');
+$('btnStats').onclick = ()=>{
+  const s = loadStats(), mx = Math.max(1, ...s.dist);
+  $('sbox').innerHTML = '<h3>Mis números</h3>'+
+    '<div class="nums"><div><b>'+s.jugadas+'</b>jugadas</div><div><b>'+(s.jugadas ? Math.round(s.ok*100/s.jugadas) : 0)+'%</b>acertadas</div><div><b>'+liveStreak(s)+'</b>🔥 racha</div><div><b>'+s.maxRacha+'</b>mejor racha</div></div>'+
+    (s.jugadas ? '<div class="dist">'+s.dist.map((v,i)=>'<div><span>'+(i+1)+'</span><i style="width:'+Math.round(8+92*v/mx)+'%">'+v+'</i></div>').join('')+'</div><p style="margin:0 0 12px">Puntos totales: <b>'+s.pts+'</b></p>'
+               : '<p style="color:var(--muted)">Todavía no jugaste ninguno en este celular.</p>')+
+    '<button class="btn" style="width:100%" data-close>Cerrar</button>';
+  openSheet('stats');
+};
+$('giveup').onclick = ()=>{
+  // rendirse cuenta como no haberlo sacado (0 puntos, igual que errar los 6)
+  if(G.done || !confirm('¿Rendirte? Te mostramos de quién era el escudo.')) return;
+  finish(); render();
+};
+
+start();
+if(!practica && !store.get('escudovisto', false)){ store.set('escudovisto', true); openSheet('help'); }
+})();
+</script>
+</body>
+</html>

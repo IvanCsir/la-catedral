@@ -174,16 +174,16 @@ h1 span{color:#2576b8}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · juegos de hinchas</p>
   <h1>Los juegos <span>de la Catedral</span></h1>
-  <p class="lead">Todos los días hay un jugador misterioso, una grilla, un plantel y una Copa nuevos, iguales para todos. Jugá, mantené la racha y compartí el resultado con el grupo.</p>
+  <p class="lead">Todos los días hay un jugador misterioso, una grilla, un plantel, un escudo y una Copa nuevos, iguales para todos. Jugá, mantené la racha y compartí el resultado con el grupo.</p>
   <p class="clock">Juegos nuevos en <b id="cd">–</b> (0 h, hora argentina)</p>
 
   <div class="mio" id="mio" aria-live="polite"></div>
 
   <section class="rank" id="rank" aria-live="polite">
-    <div class="rh"><h2>🏅 Ranking general</h2><small>de la semana · 🕵️ ¿Quién es? + 🏆 Copa del Día + 🔲 Grilla + 📅 ¿De qué año es?</small></div>
+    <div class="rh"><h2>🏅 Ranking general</h2><small>de la semana · 🕵️ ¿Quién es? + 🏆 Copa del Día + 🔲 Grilla + 📅 ¿De qué año es? + 🛡️ El escudo</small></div>
     <div id="campUlt"></div>
     <div id="rkBody"><p class="empty">Cargando…</p></div>
-    <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás. <span class="ck">✓</span> entró con su cuenta de Google.</p>
+    <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto. <span class="ck">✓</span> entró con su cuenta de Google.</p>
   </section>
 
   <div class="sec">Del día</div>  <div class="grid">
@@ -210,6 +210,14 @@ h1 span{color:#2576b8}
       <p>Te damos 4 jugadores que compartieron plantel: adiviná de qué temporada es. Un solo intento.</p>
       <p class="yrs">Temporadas de 2010 a 2026</p>
       <div class="st" id="stAnio"></div>
+    </a>
+    <a class="card daily" href="escudo.html">
+      <span class="go">Jugar →</span>
+      <span class="ic">🛡️</span>
+      <h2>¿De quién es el escudo?</h2>
+      <p>Un escudo pixelado del fútbol argentino: adiviná el club en 6 intentos. Cada error lo aclara un poco más.</p>
+      <p class="yrs">Primera, Nacional, Federal A y B Metro</p>
+      <div class="st" id="stEscudo"></div>
     </a>
     <a class="card daily" href="copa.html?dia">
       <span class="go">Jugar →</span>
@@ -313,6 +321,13 @@ $('stAnio').innerHTML =
   (ah ? (ah.ok ? '<span class="pill ok">✓ Acertaste · 10 pts</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
       : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(a.ult, a.racha||0));
 
+// ¿De quién es el escudo?
+const e = get('escudo') || {}, eh = (e.hist||{})[today], ea = get('escudoarm');
+$('stEscudo').innerHTML =
+  (eh ? (eh.ok ? '<span class="pill ok">✓ Lo sacaste en '+eh.n+'/6</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
+      : ea && ea.day===today && ea.guesses && ea.guesses.length ? '<span class="pill todo">En juego · '+ea.guesses.length+'/6</span>'
+      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(e.ult, e.racha||0));
+
 // Copa del Día
 const c =(get('stats') || {}).dia || {}, ch = (c.hist||{})[today];
 $('stCopa').innerHTML =
@@ -331,7 +346,7 @@ const RK_TOP = 10;
 let rkRows = [];
 const rkMed = p => p===1 ? '🥇' : p===2 ? '🥈' : p===3 ? '🥉' : p;
 const rkFila = r => {
-  const bd = [['🕵️',r.quien],['🏆',r.copa],['🔲',r.grilla],['📅',r.anio||0]].map(x=>'<span>'+x[0]+' '+x[1]+'</span>').join('');
+  const bd = [['🕵️',r.quien],['🏆',r.copa],['🔲',r.grilla],['📅',r.anio||0],['🛡️',r.escudo||0]].map(x=>'<span>'+x[0]+' '+x[1]+'</span>').join('');
   const cls = [r.yo?'yo':'', r.puesto<=3?'top'+r.puesto:''].join(' ').trim();
   return '<tr'+(cls?' class="'+cls+'"':'')+(r.yo?' data-yo':'')+'><td'+(r.puesto<=3?' class="md"':'')+'>'+rkMed(r.puesto)+'</td><td>'+esc(r.apodo||'—')+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' <small>(vos)</small>':'')+'<small class="bd bd-m">'+bd+'</small></td><td class="r"><b>'+r.puntos+'</b> pts <small class="bd bd-d">'+bd+'</small></td></tr>';
 };
@@ -476,7 +491,7 @@ const loadImg = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>o
 function textoPodio(r){
   const n = semNum(r.lunes), que = r.puesto===1 ? '🏆 Salí campeón' : r.puesto===2 ? '🥈 Salí segundo' : '🥉 Terminé tercero';
   return que+' de la Semana '+n+' de Los juegos de la Catedral con '+r.puntos+' pts'+(r.jugadores>1 ? ', entre '+r.jugadores+' hinchas' : '')+
-    ' (🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+r.anio+'). ¿Me ganás esta semana? https://'+siteLink();
+    ' (🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+r.anio+' · 🛡️ '+(r.escudo||0)+'). ¿Me ganás esta semana? https://'+siteLink();
 }
 async function dibujarPodio(r){
   try{ await Promise.all(['800 150px '+BC,'700 40px '+BC,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
@@ -515,13 +530,13 @@ async function dibujarPodio(r){
   c.fillStyle = M.c; c.font = '800 130px '+BC; c.fillText(r.puntos+' PTS', W/2, 1370);
   if(r.jugadores > 1){ c.fillStyle = '#c9d6f0'; c.font = '600 34px '+IN; c.fillText('entre '+r.jugadores+' hinchas', W/2, 1424); }
   // desglose
-  const filas = [['🕵️','¿Quién es?',r.quien],['🏆','Copa del Día',r.copa],['🔲','La grilla leprosa',r.grilla],['📅','¿De qué año es?',r.anio]];
-  let y = 1466;
+  const filas = [['🕵️','¿Quién es?',r.quien],['🏆','Copa del Día',r.copa],['🔲','La grilla leprosa',r.grilla],['📅','¿De qué año es?',r.anio],['🛡️','El escudo',r.escudo||0]];
+  let y = 1452;
   for(const [em, nm, v] of filas){
-    c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, 120, y, W-240, 68, 14); c.fill();
-    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '600 32px '+IN; c.fillText(em+'  '+nm, 150, y+46);
-    c.textAlign = 'right'; c.fillStyle = M.c; c.font = '800 44px '+BC; c.fillText(v+' pts', W-150, y+50);
-    y += 80;
+    c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, 120, y, W-240, 58, 14); c.fill();
+    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '600 30px '+IN; c.fillText(em+'  '+nm, 150, y+40);
+    c.textAlign = 'right'; c.fillStyle = M.c; c.font = '800 40px '+BC; c.fillText(v+' pts', W-150, y+44);
+    y += 66;
   }
   // pie
   c.textAlign = 'center';
