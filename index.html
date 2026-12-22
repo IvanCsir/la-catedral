@@ -31,12 +31,34 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .top .apoyo{margin-left:auto;display:inline-flex;align-items:center;gap:7px;background:#0077b5;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 15px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:background .15s,transform .15s;white-space:nowrap}
 .top .apoyo:hover{background:#00669c;transform:translateY(-1px)}
 
-.hero{background:linear-gradient(180deg,#112063 0%,#1a3184 100%);color:#fff;padding:44px 20px 120px;text-align:center;position:relative;overflow:hidden}
+/* Foto de fondo: la Platea Este en el modelo 3D (sale de scripts/toma-portada.js), de día o de noche según la hora y
+   con la bandera animada (js/portada.js). Acomodada para que la tribuna
+   quede siempre entre el texto y las tarjetas. --W: ancho de la foto; --H: alto del encabezado; --pie: dónde termina
+   la tribuna (fracción de --W); --piso: pasto que se ve debajo */
+.hero{--W:max(100vw,1300px);--H:clamp(660px,50vw,760px);--pie:.411;--piso:170px;--dia:url(portada-3d.webp);--osc:url(portada-3d-noche.webp);--noche:0;
+  background:#12302a;height:var(--H);color:#fff;padding:36px 20px 0;text-align:center;position:relative;overflow:hidden}
+.hero>*{position:relative;z-index:1}
+.hero .escena{position:absolute;z-index:0;left:calc(50% - var(--W)/2);top:calc(var(--H) - var(--piso) - var(--pie)*var(--W));width:var(--W);aspect-ratio:16/9}
+.escena div{position:absolute;inset:0;background-size:100% 100%}
+.ver-dia .dia{background-image:var(--dia)}
+.ver-noche .noche{background-image:var(--osc)}
+.escena .noche{opacity:var(--noche);transition:opacity 1.1s}
+.escena .noche.prende{animation:prende 1.5s linear}
+@keyframes prende{0%,24%{filter:brightness(.3)}27%{filter:brightness(.9)}31%,46%{filter:brightness(.4)}50%{filter:brightness(1.15)}55%{filter:brightness(.6)}66%,100%{filter:brightness(1)}}
+/* la bandera: el paño quieto mide 3,25% × 3,85% de la foto; el lienzo es más grande para que entre la ola */
+.escena .bandera{position:absolute;left:51.83%;top:51.23%;width:3.53%;height:6.21%}
+.hero .velo{position:absolute;z-index:0;inset:0;background:linear-gradient(180deg,rgba(10,18,51,.86) 0,rgba(17,32,99,.62) 42%,rgba(17,32,99,0) 64%);opacity:calc(1 - var(--noche)*var(--afloja,.85));transition:opacity 1.1s}
+.hero .luz{position:absolute;z-index:2;top:18px;right:22px;width:44px;height:44px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(10,18,51,.55);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.hero .luz:hover{background:rgba(10,18,51,.85)}
+.hero .luz:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
+.hero .luz .sol,.hero .luz[aria-pressed=true] .luna{display:none}
+.hero .luz[aria-pressed=true] .sol{display:block}
+.hero h1,.hero .sub,.hero .kicker{text-shadow:0 2px 14px rgba(10,18,51,.55)}
 .hero::after{content:"";position:absolute;inset:auto -10% -1px;height:90px;background:var(--bone);border-radius:50% 50% 0 0/100% 100% 0 0}
 .hero .kicker{margin:0 0 10px;font:700 15px 'Barlow Condensed';letter-spacing:2.5px;text-transform:uppercase;color:var(--sky2);display:inline-flex;gap:6px;align-items:center}
 .hero h1{margin:0;font:800 clamp(64px,14vw,132px)/.88 'Barlow Condensed';text-transform:uppercase;letter-spacing:-1px}
 .hero h1 span{color:var(--sky)}
-.hero .sub{margin:12px auto 0;max-width:560px;color:#c9d6f2;font-size:16px;line-height:1.5}
+.hero .sub{margin:12px auto 0;max-width:560px;color:#e6eefc;font-size:16px;line-height:1.5}
 .hero .title{display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero .crest{height:84px;width:auto;display:block;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
 
@@ -100,7 +122,9 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 @media (max-width:720px){
   .top{padding:10px 14px;gap:8px}.top img{height:38px}.top .brand{font-size:16px}.top .apoyo{font-size:13px;padding:7px 11px}
   .top .apoyo .lng{display:none}
-  .hero{padding:30px 16px 104px}.hero .title{gap:10px}.hero .crest{height:66px}
+  .hero{--W:max(100vw,390px);--H:560px;--pie:1.07;--piso:145px;--dia:url(portada-3d-cel.webp);--osc:url(portada-3d-cel-noche.webp);padding:26px 16px 0}
+  .hero .escena{aspect-ratio:3/4}.escena .bandera{left:52.77%;top:66.43%;width:5.34%;height:3.97%}
+  .hero .luz{top:60px;right:14px}.hero .velo{--afloja:.65}.hero .title{gap:10px}.hero .crest{height:66px}
   .wrap{padding:0 12px 40px}
   .boxes{grid-template-columns:1fr;gap:14px}
   .box .art{height:130px}
@@ -128,6 +152,10 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 </header>
 
 <section class="hero">
+  <div class="escena" aria-hidden="true"><div class="dia"></div><div class="noche"></div><canvas class="bandera"></canvas></div><div class="velo"></div>
+  <button class="luz" type="button" aria-label="Prender las torres del estadio" aria-pressed="false"><svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.500a8.800 8.800 0 1 0 11.100 11.100z"/></svg><svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+  <noscript><style>.escena .dia{background-image:var(--dia)}.hero .luz{display:none}</style></noscript>
+  <script src="js/portada.js"></script>
   <p class="kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Parque General San Martín · Mendoza</p>
   <div class="title"><img class="crest" src="escudo.png" alt=""><h1>La <span>Catedral</span></h1></div>
   <p class="sub">El rincón de los hinchas de la Lepra: los juegos de todos los días, el álbum de camisetas y el estadio Bautista Gargantini para recorrer en 3D.</p>
