@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, rnd } from './nucleo.js';
 import { ESCUDO_IMG } from './escudo.js';
 import { canvasTex, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { FOSA_E } from './entorno.js';
 import { V, beam, buildStand } from './tribunas.js';
 
@@ -48,7 +49,7 @@ const ESTE = buildStand({
       const tw = c.measureText('ESTADIO  BAUTISTA  GARGANTINI').width;
       c.setTransform(w * .88 / tw, 0, 0, 1, w / 2, h / 2 + 2); c.fillText('ESTADIO  BAUTISTA  GARGANTINI', 0, 0);   // de punta a punta, como en la foto
     });
-    const s = new THREE.Mesh(new THREE.PlaneGeometry(st.L, bh), new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }));
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(st.L, bh), gastar(new THREE.MeshStandardMaterial({ map: tex, roughness: .85 }), 'pintura'));
     s.rotation.y = Math.PI; s.position.set(0, st.top + bh / 2, st.vEnd + .34); g.add(s);
     // Paredones laterales en las dos puntas: suben con la pendiente de los escalones, más altos que ellos,
     // y se juntan arriba con el paredón del fondo. El de la izquierda (mirando desde la cancha, punta norte)
@@ -94,11 +95,11 @@ const ESTE = buildStand({
       gate.push(beam(V(uR, topY(0), 0), V(uR, topY(gR), gR), .035));
       for (const v of [0, st.v0, gR]) { const h0 = floorAt(v); gate.push(new THREE.BoxGeometry(.09, topY(v) - h0 + .05, .09).translate(uR, (h0 + topY(v)) / 2, v)); }
       const wm = new THREE.Mesh(mergeGeometries(solid), st.bodyMat); wm.castShadow = wm.receiveShadow = true; g.add(wm);
-      const gm = new THREE.Mesh(mergeGeometries(gate), std(0x1546b5, { metalness: .35, roughness: .5 })); gm.castShadow = true; g.add(gm);
+      const gm = new THREE.Mesh(mergeGeometries(gate), gastar(std(0x1546b5, { metalness: .35, roughness: .5 }), 'metal')); gm.castShadow = true; g.add(gm);
     }
     // Mástil blanco en el medio, delante de la tribuna, entre «CSIR» y «1913»
     // (sale del fondo de la fosa, pegado al paredón)
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.05, .09, 12 + FOSA_E.depth, 10), std(0xe8eaec, { metalness: .5, roughness: .35 }));
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.05, .09, 12 + FOSA_E.depth, 10), gastar(std(0xe8eaec, { metalness: .5, roughness: .35 }), 'metal', { fuerza: .6 }));
     pole.position.set(0, (12 - FOSA_E.depth) / 2, -.35); pole.castShadow = true; g.add(pole);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(.12, 10, 8), std(0xd9b44a, { metalness: .7, roughness: .3 }));
     ball.position.set(0, 12.1, -.35); g.add(ball);

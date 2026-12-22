@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar, reflejar } from './texturas.js';
 import { FOSA_E, PIT, box, flat, grounds } from './entorno.js';
 import { ANCHO_TEX, briznas, desgastar, granular } from './cesped.js';
 
@@ -85,7 +86,7 @@ adBoard(56, 0, -53.3, 0); adBoard(56, 0, 53.3, Math.PI);
   const cg = flat(F.x1 + .5 - F.x0, F.z0 + 53, std(0x4a9a44, { roughness: .95 }), (F.x0 + F.x1 + .5) / 2, (F.z0 - 53) / 2, .03);
   cg.userData.field = true; grounds.push(cg);
   // Fosa: paredes de cemento, piso al fondo y el cordón blanco al pie del paredón
-  const D = F.depth, cem = std(0x8d8a83, { roughness: .95 }), dark = std(0x6f6c66, { roughness: 1 });
+  const D = F.depth, cem = gastar(std(0x8d8a83, { roughness: .95 }), 'hormigon'), dark = gastar(std(0x6f6c66, { roughness: 1 }), 'hormigon');
   box(.25, D, len, cem, F.x0 - .125, -D / 2, zc, scene, false);
   box(.25, D, len, dark, F.x1 + .125, -D / 2, zc, scene, false);
   box(F.x1 - F.x0 + .5, .2, len, dark, (F.x0 + F.x1) / 2, -D - .1, zc, scene, false);
@@ -151,9 +152,9 @@ adBoard(56, 0, -53.3, 0); adBoard(56, 0, 53.3, Math.PI);
 // Son pozos con borde de cemento azul, pegados al paredón: asientos tipo butaca gris rosado en fila,
 // techo azul oscuro que sale del paredón y un lateral vidriado. (Quedan «hundidos» por el borde alto.)
 {
-  const rim = std(0x1b3a86, { roughness: .8 }), seatM = std(0x9b8f93, { roughness: .75 }), floorM = std(0x8c8f93, { roughness: .9 });
-  const roofM = std(0x14224d, { roughness: .6 }), DL = 6, DW = 2.4;
-  const glassM = new THREE.MeshStandardMaterial({ color: 0xd6eef2, transparent: true, opacity: .22, roughness: .05, side: THREE.DoubleSide, depthWrite: false });
+  const rim = gastar(std(0x1b3a86, { roughness: .8 }), 'pintura'), seatM = gastar(std(0x9b8f93, { roughness: .75 }), 'plastico'), floorM = gastar(std(0x8c8f93, { roughness: .9 }), 'hormigon');
+  const roofM = gastar(std(0x14224d, { roughness: .6 }), 'metal', { fuerza: .7 }), DL = 6, DW = 2.4;
+  const glassM = reflejar(gastar(new THREE.MeshStandardMaterial({ color: 0xd6eef2, transparent: true, opacity: .22, roughness: .05, side: THREE.DoubleSide, depthWrite: false }), 'vidrio'), .25);
   for (const z of [-10, 29]) {   // cada uno al lado de la boca de su túnel; el visitante, más hacia la Popular Sur
     const g = new THREE.Group(); g.position.set(-39, 0, z); scene.add(g);   // x local 0 = cara del paredón
     box(DW - .1, .05, DL, floorM, DW / 2, .06, 0, g, false);                // piso de cemento

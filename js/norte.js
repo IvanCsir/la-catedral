@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { scene } from './nucleo.js';
 import { ESCUDO_IMG } from './escudo.js';
 import { M, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { box } from './entorno.js';
 import { V, beam, buildStand, crestCanvas, crestRingsCanvas, crestThinCanvas, scoreboardCanvas, signTex } from './tribunas.js';
 
@@ -26,7 +27,7 @@ const NORTE = buildStand({
   extra(st, g) {
     {
       const blue = [], vs = st.v0, ve = st.vEnd - .1;
-      box(st.L, .03, st.v0 - .35, M.concrete, 0, st.base + .015, (.35 + st.v0) / 2, g, false);   // piso gris del foso
+      box(st.L, .03, st.v0 - .35, gastar(M.concrete.clone(), 'hormigon'), 0, st.base + .015, (.35 + st.v0) / 2, g, false);   // piso gris del foso
       const hy = v => st.stepH(Math.min(st.rows - 1, Math.max(0, Math.floor((v - st.v0) / st.tread))));
       // Paredón del foso, igual al de la Platea Oeste: muro azul oscuro más alto que una persona con
       // ventanales de blindex (tres paños con marco cromado) que bajan hasta el piso
@@ -58,7 +59,7 @@ const NORTE = buildStand({
       const top = [V(u0, st.stepH(0) + RH, vs), V(u0, st.stepH(st.rows - 1) + RH, ve)], mid = [V(u0, st.stepH(0) + RH * .5, vs), V(u0, st.stepH(st.rows - 1) + RH * .5, ve)];
       blue.push(beam(top[0], top[1], .04), beam(mid[0], mid[1], .025));
       // pintada del mismo azul marino que la tribuna
-      const bm = new THREE.Mesh(mergeGeometries(blue), std(0x1f2a55, { metalness: .35, roughness: .5 })); bm.castShadow = true; g.add(bm);
+      const bm = new THREE.Mesh(mergeGeometries(blue), gastar(std(0x1f2a55, { metalness: .35, roughness: .5 }), 'metal')); bm.castShadow = true; g.add(bm);
     }
     // Paredón de fondo todo azul marino, del mismo color que los escalones, con una junta horizontal a media
     // altura y, en el medio y debajo de la pantalla, tres escudos históricos pintados en blanco mirando a la
@@ -69,7 +70,7 @@ const NORTE = buildStand({
     box(st.L, .025, .02, std(0x141c3c, { roughness: .9 }), 0, y - .05, v - .005, g, false);
     for (const [u, cv, d] of [[5.6, crestThinCanvas(), 2.05], [0, crestRingsCanvas(), 2.05], [-5.6, crestCanvas(), 2.15]]) {
       const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-      const e = new THREE.Mesh(new THREE.PlaneGeometry(d, d), new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0x6a6a6a, transparent: true, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 }));
+      const e = new THREE.Mesh(new THREE.PlaneGeometry(d, d), gastar(new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0x6a6a6a, transparent: true, roughness: .7, polygonOffset: true, polygonOffsetFactor: -2 }), 'pintura', { bajo: 0x1f2a55 }));
       e.rotation.y = Math.PI; e.position.set(u, y, v - .012); g.add(e);
     }
     // Pantalla LED sobre el paredón, como está hoy: la estructura quedó forrada en una caja azul marino con un
@@ -78,7 +79,7 @@ const NORTE = buildStand({
     {
       const yB = wallTop + .65, yS = yB + .14, CW = 12, CH = 7.2, D = 1, SW = 11.52, SH = 6.72;
       const vF = v + .25, vc = vF + D / 2, cy = yS + CH / 2;
-      const navy = std(0x1c2650, { metalness: .35, roughness: .55 }), frameMat = std(0x1b2232, { metalness: .5, roughness: .45 });
+      const navy = gastar(std(0x1c2650, { metalness: .35, roughness: .55 }), 'metal', { fuerza: .5 }), frameMat = gastar(std(0x1b2232, { metalness: .5, roughness: .45 }), 'metal', { fuerza: .7 });
       box(CW, CH, D, navy, 0, cy, vc, g);
       box(CW + .3, .28, D + .3, frameMat, 0, yB, vc, g);
       const st2 = [];
@@ -108,7 +109,7 @@ const NORTE = buildStand({
     for (let i = 0; i <= n; i++) seg.push(new THREE.BoxGeometry(.03, H, .03).translate(0, H / 2, -len / 2 + len * i / n));
     for (const y of [.08, H * .5, H - .03]) seg.push(new THREE.BoxGeometry(.05, .05, len).translate(0, y, 0));
     for (let d = 0; d <= len + .01; d += 3) seg.push(new THREE.BoxGeometry(.09, H + .1, .09).translate(0, (H + .1) / 2, -len / 2 + Math.min(d, len)));
-    const m = new THREE.Mesh(mergeGeometries(seg), std(0x1546b5, { metalness: .35, roughness: .5 }));
+    const m = new THREE.Mesh(mergeGeometries(seg), gastar(std(0x1546b5, { metalness: .35, roughness: .5 }), 'metal'));
     m.rotation.y = ang; m.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); m.castShadow = true; scene.add(m);
   }
 }

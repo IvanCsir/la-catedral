@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { box, flat, grounds } from './entorno.js';
 import { V, beam, crestCanvas } from './tribunas.js';
 
@@ -14,7 +15,7 @@ import { V, beam, crestCanvas } from './tribunas.js';
     g.strokeStyle = 'rgba(70,68,64,.45)'; g.lineWidth = 2;
     for (let i = 0; i <= W; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.moveTo(0, i); g.lineTo(W, i); g.stroke(); }
   }, [w / 8, l / 8]);
-  grounds.push(flat(w, l, new THREE.MeshStandardMaterial({ map: pave, roughness: .95 }), (x0 + x1) / 2, (z0 + z1) / 2, .025));
+  grounds.push(flat(w, l, gastar(new THREE.MeshStandardMaterial({ map: pave, roughness: .95 }), 'hormigon'), (x0 + x1) / 2, (z0 + z1) / 2, .025));
   // demarcación de estacionamiento y autos
   const lineMat = new THREE.MeshBasicMaterial({ color: 0xe9e6dc });
   const carCols = [0xd8dadd, 0x2b2f36, 0x9aa1aa, 0x7a1f24, 0xeeeeee, 0x23407a, 0x50555c, 0xc9c2b0];
@@ -40,7 +41,7 @@ import { V, beam, crestCanvas } from './tribunas.js';
       c.beginPath(); c.arc(W / 2, H / 2, 30, 0, 7); c.stroke();
     });
     grounds.push(flat(cw, cl, new THREE.MeshStandardMaterial({ map: court, roughness: 1 }), cx, cz, .04));
-    const rust = std(0x7a4a30, { roughness: .8, metalness: .35 });
+    const rust = gastar(std(0x7a4a30, { roughness: .8, metalness: .35 }), 'metal', { fuerza: 2 });
     for (const s of [-1, 1]) {
       const gz = cz + s * (cl / 2 - 1.2);
       box(3, .07, .07, rust, cx, 2, gz, scene, false);
@@ -63,7 +64,7 @@ import { V, beam, crestCanvas } from './tribunas.js';
   {
     const gx = -74, gz = -30, BW = 12, BH = 6.6, BD = 3.8, xf = gx - BD;     // xf: frente, hacia la avenida
     box(BD + .2, BH, BW, M.wallBlue, gx - BD / 2 + .1, BH / 2, gz);
-    const dk = [], drk = std(0x0f1626, { roughness: .7, metalness: .3 });
+    const dk = [], drk = gastar(std(0x0f1626, { roughness: .7, metalness: .3 }), 'metal');
     dk.push(new THREE.BoxGeometry(.12, .7, BW + .02).translate(xf - .06, .35, gz));                    // zócalo
     dk.push(new THREE.BoxGeometry(.4, .28, BW + .4).translate(xf - .2, 4.15, gz));                    // cornisa
     for (let z = gz - BW / 2 + .5; z <= gz + BW / 2 - .4; z += .85) dk.push(new THREE.BoxGeometry(.24, .26, .16).translate(xf - .12, 3.88, z));   // ménsulas

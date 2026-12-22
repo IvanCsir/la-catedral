@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
 import { plantTrees } from './arboles.js';
@@ -41,7 +42,7 @@ const lampTex = canvasTex(64, 48, (g, w, h) => {
   g.fillStyle = gr; g.fillRect(4, 4, w - 8, h - 8);
 });
 const lampMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, map: lampTex, emissive: 0xffffff, emissiveMap: lampTex, emissiveIntensity: 0, roughness: .25, metalness: .2 });
-M.towerSteel = std(0x7a8478, { roughness: .55, metalness: .45 });
+M.towerSteel = gastar(std(0x7a8478, { roughness: .55, metalness: .45 }), 'metal');
 const spots = [];
 // Tres torres detrás de cada platea (no en las esquinas); la del norte del lado oeste queda en el playón
 for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [-71.4, -24]]) {
@@ -86,7 +87,7 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [
     faces.push(new THREE.PlaneGeometry(cw - .2, rh - .2).translate(x, y, .205));
   }
   const fm = new THREE.Mesh(mergeGeometries(frame), M.towerSteel); fm.castShadow = true; head.add(fm);
-  const bm = new THREE.Mesh(mergeGeometries(bodies), std(0x8d948c, { roughness: .5, metalness: .4 })); bm.castShadow = true; head.add(bm);
+  const bm = new THREE.Mesh(mergeGeometries(bodies), gastar(std(0x8d948c, { roughness: .5, metalness: .4 }), 'metal', { fuerza: .7 })); bm.castShadow = true; head.add(bm);
   head.add(new THREE.Mesh(mergeGeometries(faces), lampMat));
   const sp = new THREE.SpotLight(0xf3f6ff, 0, 0, .62, .55, 0);
   sp.position.set(tx, H + 3, tz); sp.target.position.set(-tx * .25, 0, -tz * .25);

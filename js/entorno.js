@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { TILT, rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { buildBuildings } from './edificios.js';
 import { acequiasEnCurva, armarAcequias } from './acequias.js';
 
@@ -203,6 +204,7 @@ const facadeMat = new THREE.MeshStandardMaterial({ map: facade, roughness: .9 })
 // Muro perimetral pintado de azul, con zócalo y coronamiento más oscuros
 M.wallBlue = std(0x26386f, { roughness: .85 });
 M.wallBlueDark = std(0x18244c, { roughness: .8 });
+gastar(M.wallBlue, 'pintura'); gastar(M.wallBlueDark, 'pintura');
 {
   // El lado sur va más lejos: detrás de la Popular Sur entran las dos canchitas de fútbol 5.
   // El lado este va pegado detrás de las torres de luz de la Platea Este.

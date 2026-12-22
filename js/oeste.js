@@ -3,23 +3,37 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp } from './nucleo.js';
 import { ESCUDO_IMG } from './escudo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar, reflejar } from './texturas.js';
 import { box } from './entorno.js';
 import { V, beam, buildStand, signTex, vipGlass } from './tribunas.js';
 
 // Facha de los palcos: zócalo azul, ventanales con marco blanco
-const palcoTex = canvasTex(256, 160, (g, w, h) => {
-  g.fillStyle = '#f1f2f0'; g.fillRect(0, 0, w, h);
+// (mismas medidas de siempre; adentro del vidrio se adivina el palco: cielorraso claro, fondo y butacas)
+const palcoTex = canvasTex(1024, 640, (g, w, h) => {
+  const vid = [[40, w / 2 - 12], [w / 2 + 12, w - 40]], y0 = 40, y1 = 40 + h * .5;
+  g.fillStyle = '#eceeeb'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#1b2d63'; g.fillRect(0, h * .58, w, h * .42);
-  const gl = g.createLinearGradient(0, 0, 0, h * .55); gl.addColorStop(0, '#9fb9d4'); gl.addColorStop(1, '#4f6f93');
-  g.fillStyle = gl; g.fillRect(10, 10, w - 20, h * .5);
-  g.fillStyle = '#f1f2f0'; g.fillRect(w / 2 - 3, 10, 6, h * .5);
-  g.fillStyle = '#e4e6e3'; g.fillRect(0, 0, 4, h); g.fillRect(w - 4, 0, 4, h);
+  g.fillStyle = '#e4e6e3'; g.fillRect(0, 0, 16, h); g.fillRect(w - 16, 0, 16, h);
+  for (const [a, b] of vid) {
+    const gl = g.createLinearGradient(0, y0, 0, y1); gl.addColorStop(0, '#7f97ad'); gl.addColorStop(.22, '#4b6078'); gl.addColorStop(1, '#22303f');
+    g.fillStyle = gl; g.fillRect(a, y0, b - a, y1 - y0);
+    g.fillStyle = 'rgba(12,18,34,.55)';
+    for (let x = a + 26; x < b - 40; x += 74) { g.beginPath(); g.roundRect(x, y1 - 62, 54, 70, 10); g.fill(); }
+    // burlete negro y sombra del marco sobre el vidrio
+    g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(a, y0, b - a, 14); g.fillRect(a, y0, 9, y1 - y0);
+    g.strokeStyle = '#1a1d22'; g.lineWidth = 5; g.strokeRect(a, y0, b - a, y1 - y0);
+  }
+  g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(0, y1 + 4, w, 5);                       // alféizar
+  g.fillStyle = 'rgba(0,0,0,.3)'; g.fillRect(0, h * .58, w, 6);
 });
 palcoTex.wrapS = THREE.RepeatWrapping;
-const roofTex = canvasTex(64, 64, (g, w, h) => {
-  g.fillStyle = '#5b3c2a'; g.fillRect(0, 0, w, h);
-  for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,220,180,.08)'; g.fillRect(x + 3, 0, 2, h); }
-}, [1, 1]);
+// dónde es vidrio (liso y con reflejo) y dónde pared: G = rugosidad, B = metal
+const palcoPbr = canvasTex(256, 160, (g, w, h) => {
+  g.fillStyle = 'rgb(0,200,0)'; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgb(0,18,115)'; g.fillRect(10, 10, w / 2 - 13, h * .5); g.fillRect(w / 2 + 3, 10, w / 2 - 13, h * .5);
+});
+palcoPbr.colorSpace = THREE.NoColorSpace; palcoPbr.wrapS = THREE.RepeatWrapping;
+const palcoBlanco = gastar(M.white.clone(), 'pintura', { fuerza: .55 });
 const OESTE = buildStand({
   id: 'oeste', name: 'Platea Oeste', sub: 'La histórica · bancos, VIP y palcos', short: 'OESTE', banner: null,
   vip: { u0: -8.5, u1: 8.5, r1: 17 },
@@ -27,7 +41,7 @@ const OESTE = buildStand({
   // de la cancha (z -19 … 53, 72 m) y su frente está a ~10 m del césped (bancos de suplentes y túnel).
   // Del lado norte queda el playón de entrada que llega hasta la Popular Norte.
   kind: 'platea', benches: true, origin: V(-39, 0, 17.2), dir: V(-1, 0, 0), L: 72, rows: 22, tread: .85, riser: .42,
-  base: .9, v0: 3.4, wall: 0, lift: .75, edgeStairs: true, bodyMat: M.navyConcrete,   // el paredón con ventanas se arma aparte (extra)
+  base: .9, v0: 3.4, wall: 0, lift: .75, edgeStairs: true, bodyMat: M.navyConcrete.clone(),   // el paredón con ventanas se arma aparte (extra)
   palco: [-30, 14], cabin: 26,
   // Escaleras: la de la entrada (norte, pegada al borde de la tribuna), la que llega al blindex del VIP
   // y, del otro lado, dos sin baranda
@@ -117,28 +131,28 @@ const OESTE = buildStand({
     const [u0, u1] = st.palco, len = u1 - u0, uc = (u0 + u1) / 2;
     // el fondo sobresale 3 cm del de la tribuna: en el mismo plano las dos paredes titilaban
     const ph = st.top + 3.3 - pb, pd = st.vEnd + .73 - pv0;
-    box(len, ph, pd, M.white, uc, pb + ph / 2, pv0 + pd / 2, g);
+    box(len, ph, pd, palcoBlanco, uc, pb + ph / 2, pv0 + pd / 2, g);
     const ft = palcoTex.clone(); ft.repeat.set(len / 4.1, 1); ft.needsUpdate = true;
-    const fac = new THREE.Mesh(new THREE.PlaneGeometry(len, ph), new THREE.MeshStandardMaterial({ map: ft, roughness: .35, metalness: .1 }));
+    const fp = palcoPbr.clone(); fp.repeat.copy(ft.repeat); fp.needsUpdate = true;
+    const fac = new THREE.Mesh(new THREE.PlaneGeometry(len, ph), reflejar(gastar(new THREE.MeshStandardMaterial({ map: ft, roughnessMap: fp, metalnessMap: fp, roughness: 1, metalness: 1 }), 'plastico', { fuerza: .5, relieve: 0 }), .9));
     fac.rotation.y = Math.PI; fac.position.set(uc, pb + ph / 2, pv0 - .02); g.add(fac);
     // Techo de chapa marrón a un agua que vuela sobre las filas altas, con columnas
     const rv0 = pv0 - 6.5, rv1 = st.vEnd + 1.4, rd = rv1 - rv0, rhF = st.top + 4.3, rhB = st.top + 3.7;
-    const rt = roofTex.clone(); rt.repeat.set(len / 3, rd / 3); rt.wrapS = rt.wrapT = THREE.RepeatWrapping; rt.needsUpdate = true;
-    const roofMat = new THREE.MeshStandardMaterial({ map: rt, roughness: .75, metalness: .25, side: THREE.DoubleSide });
+    const roofMat = gastar(new THREE.MeshStandardMaterial({ color: 0x5b3c2a, roughness: .7, metalness: .25, side: THREE.DoubleSide }), 'chapa');
     const roof = new THREE.Mesh(new THREE.BoxGeometry(len + 2, .16, Math.hypot(rd, rhF - rhB)), roofMat);
     roof.position.set(uc, (rhF + rhB) / 2, rv0 + rd / 2); roof.rotation.x = Math.atan2(rhF - rhB, rd); roof.castShadow = roof.receiveShadow = true; g.add(roof);
-    box(len + 2, .55, .12, std(0x4a3022), uc, rhF - .2, rv0 - .02, g, false);
+    box(len + 2, .55, .12, gastar(std(0x4a3022), 'metal'), uc, rhF - .2, rv0 - .02, g, false);
     const colGeo = [];
     for (let u = u0 + 1; u <= u1 + .5; u += 6.2) {
       const r = Math.floor((rv0 + .6 - st.v0) / st.tread), hb = st.stepH(r);
       colGeo.push(new THREE.BoxGeometry(.16, rhF - hb, .16).translate(u, (rhF + hb) / 2, rv0 + .6));
       colGeo.push(beam(V(u, rhF - .8, rv0 + .6), V(u, rhF - .1, rv0 + 2.6), .06));
     }
-    g.add(new THREE.Mesh(mergeGeometries(colGeo), std(0x3d2a1f, { metalness: .4, roughness: .5 })));
+    g.add(new THREE.Mesh(mergeGeometries(colGeo), gastar(std(0x3d2a1f, { metalness: .4, roughness: .5 }), 'metal')));
     // Edificio blanco de palcos hacia el sur: dos niveles vidriados de frente y en los costados
     const wb = st.stepH(16), wv0 = st.v0 + 17 * st.tread, wh = st.top + 5.2 - wb, wd = st.vEnd + 1.2 - wv0;
     const cu = st.cabin, cw = 16;
-    box(cw, wh, wd, M.white, cu, wb + wh / 2, wv0 + wd / 2, g);
+    box(cw, wh, wd, palcoBlanco, cu, wb + wh / 2, wv0 + wd / 2, g);
     box(cw - .6, .8, .12, M.navy, cu, st.top + .55, wv0 - .05, g, false);          // losa entre los dos niveles
     {
       const pg = [], pf = [], fv = wv0 - .04;

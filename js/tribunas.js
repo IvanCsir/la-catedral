@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar, reflejar } from './texturas.js';
 
 // ---------- Tribunas ----------
 const stands = [];
@@ -26,7 +27,7 @@ const benchGeo = (() => {
     frame.push(new THREE.BoxGeometry(.03, .03, .46).translate(x, .43, .04));        // travesaño del asiento
     frame.push(beam(P(x, .05, -.15), P(x, .05, .24), .012));                        // pie
   }
-  // Apoyabrazos azules, uno entre cada lugar (~50 cm) a lo largo de todo el banco:
+  // Apoyabrazos del mismo azul que el banco, uno entre cada lugar (~50 cm) a lo largo de todo el banco:
   // caño recto en L, sube desde el frente del asiento y va derecho hacia atrás hasta el respaldo
   const arms = [], na = Math.round(B / .5);
   for (let k = 0; k <= na; k++) {
@@ -231,13 +232,20 @@ M.mint = std(0x9fd5c3, { roughness: .5, metalness: .2 });
 M.aisle = std(0x9c9a95);
 M.benchSlat = std(0xffffff, { roughness: .55, metalness: .25 });
 M.benchFrame = std(0x1f2639, { roughness: .5, metalness: .35 });
-M.benchArm = std(0x2552b8, { roughness: .45, metalness: .3 });
 M.vipSeat = std(0xffffff, { roughness: .42 });
 M.chrome = std(0xe3e7ec, { metalness: .9, roughness: .22 });
 M.blindex = new THREE.MeshPhysicalMaterial({ color: 0xd6eef2, metalness: 0, roughness: .04, transparent: true, opacity: .2, side: THREE.DoubleSide, depthWrite: false });
 M.palcoGlass = std(0x46688c, { metalness: .55, roughness: .08 });
 M.palcoFrame = std(0x2c3138, { metalness: .5, roughness: .35 });
 M.blindexEdge =std(0x8cc7b6, { transparent: true, opacity: .6, roughness: .15 });
+// Desgaste de cada material (ver texturas.js)
+gastar(M.navyConcrete, 'pintura'); gastar(M.aisle, 'hormigon');
+gastar(M.mint, 'metal', { fuerza: .9 }); gastar(M.benchSlat, 'metal', { fuerza: .7 });
+gastar(M.benchFrame, 'metal'); gastar(M.vipSeat, 'plastico');
+gastar(M.blindex, 'vidrio'); gastar(M.palcoGlass, 'vidrio', { fuerza: .5 });
+reflejar(M.chrome); reflejar(M.blindex, .25); reflejar(M.palcoGlass, 1.1); reflejar(M.palcoFrame, .6);
+for (const m of [M.mint, M.benchSlat, M.benchFrame]) reflejar(m, .5);
+reflejar(M.vipSeat, .4);
 // Butaca VIP: asiento y respaldo de plástico con laterales y apoyabrazos
 const vipSeatGeo = (() => {
   const shell = [
@@ -327,6 +335,12 @@ function buildStand(cfg) {
     }
     return out ? 0 : base;
   };
+  // Pintura gastada en los escalones (cantos comidos, tierra en los rincones), escaleras y estructura
+  if (cfg.bodyMat) gastar(cfg.bodyMat, 'pintura', { gradas: cfg });
+  if (cfg.aisleMat) gastar(cfg.aisleMat, 'pintura', { fuerza: 1.3 });
+  if (cfg.openBack?.mat) gastar(cfg.openBack.mat, 'hormigon');
+  if (cfg.fencePostMat) gastar(cfg.fencePostMat, 'metal');
+  if (cfg.barriers) gastar(cfg.barriers.mat, 'metal', { fuerza: 1.2 });
   const grp = new THREE.Group();
   grp.position.copy(cfg.origin);
   grp.rotation.y = Math.atan2(cfg.dir.x, cfg.dir.z);
@@ -420,12 +434,12 @@ function buildStand(cfg) {
     });
     const slats = new THREE.InstancedMesh(benchGeo.slats, M.benchSlat, list.length);
     const frame = new THREE.InstancedMesh(benchGeo.frame, M.benchFrame, list.length);
-    const arms = new THREE.InstancedMesh(benchGeo.arms, M.benchArm, list.length);
+    const arms = new THREE.InstancedMesh(benchGeo.arms, M.benchSlat, list.length);
     list.forEach(([u, r, s], i) => {
       tmp.position.set(u, cfg.stepH(r), v0 + r * tread + tread * .42); tmp.scale.set(s, 1, 1); tmp.updateMatrix();
       slats.setMatrixAt(i, tmp.matrix); frame.setMatrixAt(i, tmp.matrix); arms.setMatrixAt(i, tmp.matrix);
       // azul oscuro gastado por el sol: algunos bancos más lavados que otros
-      col.setHSL(.62, .5 - rnd() * .08, .24 + rnd() * .05, THREE.SRGBColorSpace); slats.setColorAt(i, col);
+      col.setHSL(.62, .5 - rnd() * .08, .24 + rnd() * .05, THREE.SRGBColorSpace); slats.setColorAt(i, col); arms.setColorAt(i, col);   // los apoyabrazos, del mismo color que su banco
     });
     tmp.scale.set(1, 1, 1);
     slats.castShadow = true; slats.receiveShadow = true; frame.castShadow = true; arms.castShadow = true;
@@ -473,7 +487,7 @@ function buildStand(cfg) {
     const pg = new THREE.BufferGeometry();
     pg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); pg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     pg.setIndex(idx); pg.computeVertexNormals();
-    const pm = new THREE.Mesh(pg, new THREE.MeshStandardMaterial({ map: tex, roughness: .88, side: THREE.DoubleSide }));
+    const pm = new THREE.Mesh(pg, gastar(new THREE.MeshStandardMaterial({ map: tex, roughness: .88, side: THREE.DoubleSide }), 'pintura', { gradas: cfg }));
     pm.receiveShadow = true; pm.userData.stand = cfg; grp.add(pm); pickables.push(pm);
   } else if (cfg.kind === 'platea') {
     const cols = cfg.cols;
@@ -514,12 +528,12 @@ function buildStand(cfg) {
     const eg = new THREE.BufferGeometry();
     eg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); eg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     eg.setIndex(idx); eg.computeVertexNormals();
-    const em = new THREE.Mesh(eg, new THREE.MeshStandardMaterial({ map: tex, alphaTest: .5, roughness: .85, side: THREE.DoubleSide }));
+    const em = new THREE.Mesh(eg, gastar(new THREE.MeshStandardMaterial({ map: tex, alphaTest: .5, roughness: .85, side: THREE.DoubleSide }), 'pintura', { gradas: cfg, bajo: cfg.bodyMat.color }));
     em.receiveShadow = true; grp.add(em);
   } else {
     // Escalones con franjas pintadas
     const n = Math.floor(L);
-    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(.98, riser * .96, .03), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .85 }), n * rows);
+    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, riser * .96, .03), gastar(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .85 }), 'pintura', { gradas: cfg }), n * rows);
     let k = 0;
     // nombre pintado en blanco en el medio de la tribuna
     const nameMask = cfg.stepText ? textMask(n, rows, cfg.stepText, Math.round(rows * .8), 2.4) : null;

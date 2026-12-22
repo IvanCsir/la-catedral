@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
+import { gastar } from './texturas.js';
 import { FOSA_E, PIT, WALL, box } from './entorno.js';
 import { V, beam, signTex } from './tribunas.js';
 
@@ -15,7 +16,7 @@ const tunnelS = new THREE.Group(); tunnelS.position.set(0, -PIT.depth - .05, PIT
 const HOLES_IN = PIT.holes.map(([a, b], i) => [a - PIT.dzs[i], b - PIT.dzs[i]]);
 {
   // Boca: paredes laterales del hueco, escalera, dintel bajo el muro de la platea y barandas en superficie
-  const pitWall = std(0xd9dde3, { roughness: .85 }), n = 12, run = (PIT.x1 - PIT.x0) / n, rise = PIT.depth / n;
+  const pitWall = gastar(std(0xd9dde3, { roughness: .85 }), 'pintura'), n = 12, run = (PIT.x1 - PIT.x0) / n, rise = PIT.depth / n;
   const pitLen = PIT.x1 - PIT.x0, pitC = (PIT.x0 + PIT.x1) / 2, D = PIT.depth + .05;
   for (const [pz0, pz1] of PIT.holes) {
     const zc = (pz0 + pz1) / 2;
@@ -35,7 +36,7 @@ const HOLES_IN = PIT.holes.map(([a, b], i) => [a - PIT.dzs[i], b - PIT.dzs[i]]);
     box(.4, .3, pz1 - pz0 + .4, M.navyConcrete, PIT.x0 - .1, -.15, zc, scene, false);   // dintel bajo el muro
   }
 
-  const wallMat = std(0xe9edf2, { roughness: .8 });
+  const wallMat = gastar(std(0xe9edf2, { roughness: .8 }), 'pintura', { fuerza: .45 });
   const floorTex = canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#8d96a1'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7b848f'; g.lineWidth = 2;
     for (let i = 0; i <= w; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.moveTo(0, i); g.lineTo(w, i); g.stroke(); }
