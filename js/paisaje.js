@@ -5,7 +5,7 @@ import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
 import { box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
-import { plantTrees } from './arboles.js';
+import { plantForest, plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
 
 // Edificios altos y una grúa al sudeste (se ven detrás de la Popular Sur)
@@ -118,6 +118,10 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [
     place(Math.cos(a) * r, Math.sin(a) * r, .9 + rnd() * .5);
   }
   plantTrees(lista);
+  // Hilera pegada al muro de la Platea Este, entre el muro y la vereda (libre frente a los portones)
+  const muroEste = [];
+  for (let z = -80; z <= 92; z += 8) if (Math.abs(Math.abs(z) - 30) > 7) muroEste.push([73, z, .8]);
+  plantForest(blocked, muroEste);
 }
 
 // ---------- Cordillera al oeste ----------

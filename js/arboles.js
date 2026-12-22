@@ -156,11 +156,78 @@ function plantTrees(lista) {
   });
 
   // las hileras siguen alineadas; cambian un poco la forma, el tamaño y la apertura de cada una
-  for (const a of tipas) a.color = new THREE.Color().setHSL(entre(.175, .215), entre(.5, .65), entre(.36, .46));
+  for (const a of tipas) a.color = new THREE.Color().setHSL(entre(.2, .255), entre(.42, .56), entre(.28, .37));
   sembrar(tipas, [tipa(), tipa(), tipa()], matTipa, ({ x, z, hacia }) => {
     const s = entre(.92, 1.12);
     tmp.position.set(x, 0, z); tmp.rotation.set(0, (hacia > 0 ? 0 : Math.PI) + entre(-.25, .25), 0); tmp.scale.set(s, s, s);
   });
 }
 
-export { plantTrees };
+// ---------- Bosque del parque ----------
+// Visto desde arriba, el estadio está metido en un bosque: copas altas que se tocan, verdes oscuros y
+// variados, cipreses y álamos que sobresalen, y algunos claros de césped. Son árboles livianos (pocas hojas
+// grandes, sin ramas) porque se ven de lejos; más allá de LEJOS llevan todavía menos.
+const LEJOS = 250;
+// Copa de alto 1 (de y = 0 a 1) y radio ~1. perfil(t): radio a la altura t
+function copaLiviana(hojasN, lado, perfil, bultos) {
+  const f = follajeNuevo(), giro = azar() * 6;
+  for (let i = 0; i < hojasN; i++) {
+    const t = (i + azar()) / hojasN, a = i * 2.39996 + entre(-.3, .3);
+    const r = perfil(t) * entre(.72, 1) * (1 + bultos * Math.sin(a * 3 + giro + t * 7));
+    const n = V(Math.cos(a) * (.25 + r), (t - .35) * 1.5, Math.sin(a) * (.25 + r)).normalize();
+    f.hoja(V(Math.cos(a) * r, t, Math.sin(a) * r), lado * entre(.8, 1.2), n, THREE.MathUtils.clamp(.5 + t * .55 + entre(-.1, .1), .45, 1.1));
+  }
+  return f.geometria();
+}
+const redonda = t => Math.sqrt(Math.max(0, 1 - (t * 1.75 - .8) ** 2)) * .85 + .05;
+const ESPECIES = [
+  // [probabilidad, perfil, bultos, tamaño de hoja, hojas de cerca, radio, alto de copa / radio, matiz, saturación, luz]
+  { p: .74, perfil: redonda, bultos: .16, lado: .34, n: 74, radio: [4.6, 7.6], alto: [1.35, 1.8], h: [.235, .31], s: [.32, .5], l: [.2, .32], formas: 3 },
+  { p: .12, perfil: t => .95 * Math.pow(Math.sin(Math.PI * Math.min(1, t * .9 + .08)), .7), bultos: .08, lado: .42, n: 46, radio: [2, 3], alto: [6.5, 8.5], h: [.22, .27], s: [.38, .52], l: [.26, .36], formas: 1 },   // álamos
+  { p: .14, perfil: t => .95 * (1 - t) + .06, bultos: .05, lado: .42, n: 46, radio: [2, 3], alto: [5.8, 7.6], h: [.3, .37], s: [.28, .42], l: [.14, .2], formas: 1 },   // cipreses
+];
+// ocupado(x, z): dónde no puede ir un árbol (calles, lago, estadio). fijos: { x, z } de los que ya están.
+function plantForest(ocupado, extra = []) {
+  const grupos = new Map(), troncos = [], paso0 = tactil ? 13 : 9.5;
+  const poner = (x, z, escala, esp) => {
+    const d = Math.hypot(x, z), cerca = d < LEJOS, radio = entre(...esp.radio) * escala, copaH = radio * entre(...esp.alto), pie = esp.alto[0] > 3 ? 1 : entre(2.2, 4);
+    const clave = ESPECIES.indexOf(esp) * 10 + (azar() * esp.formas | 0) + (cerca ? 0 : 100);
+    if (!grupos.has(clave)) grupos.set(clave, { esp, cerca, lista: [] });
+    grupos.get(clave).lista.push({ x, z, radio, copaH, pie, giro: azar() * 6.3, color: new THREE.Color().setHSL(entre(...esp.h), entre(...esp.s), entre(...esp.l)) });
+    if (cerca) troncos.push([x, z, pie + copaH * .35, radio * .055]);
+  };
+  const especie = () => { let k = azar(); return ESPECIES.find(e => (k -= e.p) < 0) || ESPECIES[0]; };
+  // anillos cada vez más ralos y de copas más grandes a medida que se alejan
+  for (const [r0, r1, k] of [[0, LEJOS, 1], [LEJOS, 460, 1.4], [460, 900, 2.1]]) {
+    const paso = paso0 * k;
+    for (let gx = -r1; gx < r1; gx += paso) for (let gz = -r1; gz < r1; gz += paso) {
+      const x = gx + azar() * paso * .9, z = gz + azar() * paso * .9, d = Math.hypot(x, z), m = 4.5 * k, salto = azar();
+      if (d < r0 || d >= r1 || salto < .06) continue;
+      if ([[0, 0], [m, 0], [-m, 0], [0, m], [0, -m]].some(([a, b]) => ocupado(x + a, z + b))) continue;
+      // claros de césped entre las arboledas
+      if (Math.sin(x * .021 + 1.3) + Math.sin(z * .026 - x * .009) + Math.sin((x + z) * .013 + 4) > 1.55) continue;
+      poner(x, z, 1 + (k - 1) * .75, especie());
+    }
+  }
+  for (const [x, z, s] of extra) poner(x + entre(-1, 1), z + entre(-1.5, 1.5), s, ESPECIES[0]);
+  for (const { esp, cerca, lista } of grupos.values()) {
+    const n = Math.round(esp.n * (cerca ? MENOS : .42)), geo = copaLiviana(n, esp.lado * (cerca ? AGRANDE : 1.4), esp.perfil, esp.bultos);
+    // la hoja es cuadrada en metros aunque la copa sea alta: se achata acá lo que después estira la escala
+    const alto = (esp.alto[0] + esp.alto[1]) / 2, pos = geo.attributes.position;
+    for (let i = 0; i < pos.count; i += 4) {
+      const cy = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2) + pos.getY(i + 3)) / 4;
+      for (let j = i; j < i + 4; j++) pos.setY(j, cy + (pos.getY(j) - cy) / alto);
+    }
+    const m = instancias(geo, matHoja, lista.length);
+    m.castShadow = m.receiveShadow = cerca;
+    lista.forEach((a, i) => {
+      tmp.position.set(a.x, a.pie, a.z); tmp.rotation.set(0, a.giro, 0); tmp.scale.set(a.radio, a.copaH, a.radio); tmp.updateMatrix();
+      m.setMatrixAt(i, tmp.matrix); m.setColorAt(i, a.color);
+    });
+  }
+  const tm = instancias(new THREE.CylinderGeometry(.6, 1, 1, 5, 1, true).translate(0, .5, 0), matMadera, troncos.length);
+  tm.castShadow = false;
+  troncos.forEach(([x, z, h, r], i) => { tmp.position.set(x, 0, z); tmp.rotation.set(0, 0, 0); tmp.scale.set(r, h, r); tmp.updateMatrix(); tm.setMatrixAt(i, tmp.matrix); });
+}
+
+export { plantForest, plantTrees };
