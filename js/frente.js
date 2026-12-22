@@ -111,7 +111,7 @@ function acceso(z, ancho) {
 }
 // ---------- Enredadera (-57 a -36), sobre un alambrado ----------
 enredadera(F - .5, -57, -36, 3.1);
-// ---------- Murito con grafitis, playón con autos y paredón blanco del fondo (-36 a -22) ----------
+// ---------- Murito con grafitis, playón y paredón blanco del fondo (-36 a -22) ----------
 {
   muro('gris', -36, -22.6, 1.15);
   const graf = canvasTex(1024, 96, (g, w, h) => {
@@ -126,13 +126,6 @@ enredadera(F - .5, -57, -36, 3.1);
   lamina(graf, 13, 1.1, F + .012, .58, -29.3, { transparent: true, depthWrite: false });
   caja('blanco', 55.9, 56.1, 0, 2.3, -49, -19);
   for (let z = -36; z <= -22; z += 4.4) caja('gris', 66.4, 66.7, 0, 3.4, z - .15, z + .15);   // pilares sueltos del playón
-  const vidrioAuto = std(0x1d2733, { roughness: .2, metalness: .5 });
-  for (const [x, z, col, giro] of [[69.6, -25.2, 0xeeeeee, .06], [69.2, -31, 0x9aa1aa, -.04], [69.8, -34.2, 0x2b2f36, .03], [69.4, -43, 0x7a1f24, 0], [69.3, -48.6, 0xd8dadd, -.05]]) {
-    const g = new THREE.Group(), cm = std(col, { roughness: .35, metalness: .45 }); g.position.set(x, 0, z); g.rotation.y = giro; scene.add(g);
-    for (const [w, h, d, m, px, py] of [[4.2, .7, 1.78, cm, 0, .6], [2.3, .55, 1.6, vidrioAuto, -.2, 1.22], [2.2, .06, 1.5, cm, -.2, 1.52], [3.3, .34, 1.7, M.dark, 0, .22]]) {
-      const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(px, py, 0); b.castShadow = b.receiveShadow = true; g.add(b);
-    }
-  }
   acceso(-20.3, 4);     // entrada de autos entre el murito y el edificio
 }
 // ---------- Edificio gris con pérgola, frente a Aristides (-18 a 30) ----------

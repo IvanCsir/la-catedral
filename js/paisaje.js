@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { CORRIDAS, TORRES, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
+import { CORRIDAS, CORRIDAS_O, TORRES, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
 import { plantForest, plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
@@ -44,7 +44,7 @@ const lampMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, map: lampTex, 
 M.towerSteel = gastar(std(0x7a8478, { roughness: .55, metalness: .45 }), 'metal');
 const spots = [];
 // Tres torres detrás de cada platea (no en las esquinas); la del norte del lado oeste queda en el playón
-for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [-71.4, -24]]) {
+for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 35], [-71.4, -1], [-71.4, -36.6]]) {
   const H = 40, g = new THREE.Group(); g.position.set(tx, 0, tz); scene.add(g);
   const parts = [], lv = 12;
   const cnr = (y) => { const k = lerp(2.1, .75, y / H); return [V(-k, y, -k), V(k, y, -k), V(k, y, k), V(-k, y, k)]; };
@@ -109,8 +109,8 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [
     const color = new THREE.Color().setHSL(.22 + rnd() * .1, .35 + rnd() * .2, .32 + rnd() * .13);
     lista.push({ x, z, alto, radio, achate, giro, color, hacia });
   };
-  // Hileras de tipas sobre Boulogne Sur Mer: grandes, con las copas formando un túnel sobre la calle
-  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, CORRIDAS[z] ?? z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
+  // Hileras de tipas sobre las dos avenidas: grandes, con las copas formando un túnel sobre la calle
+  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, CORRIDAS_O[z] ?? z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, CORRIDAS[z] ?? z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
   giaTrees.forEach(([x, z]) => place(x, z, 1, true));          // árboles del bulevar, alineados en el cantero
   while (lista.length < N && tries++ < 20000) {
     const a = rnd() * Math.PI * 2, r = 85 + Math.pow(rnd(), .8) * 520;

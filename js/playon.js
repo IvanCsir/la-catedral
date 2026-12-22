@@ -4,7 +4,7 @@ import { rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
 import { box, flat, grounds } from './entorno.js';
-import { V, beam, crestCanvas } from './tribunas.js';
+import { V, beam } from './tribunas.js';
 
 // ---------- Playón de entrada (lado oeste, entre la Platea Oeste y la Popular Norte) ----------
 {
@@ -16,10 +16,8 @@ import { V, beam, crestCanvas } from './tribunas.js';
     for (let i = 0; i <= W; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, H); g.moveTo(0, i); g.lineTo(W, i); g.stroke(); }
   }, [w / 8, l / 8]);
   grounds.push(flat(w, l, gastar(new THREE.MeshStandardMaterial({ map: pave, roughness: .95 }), 'hormigon'), (x0 + x1) / 2, (z0 + z1) / 2, .025));
-  // demarcación de estacionamiento y autos
+  // demarcación de estacionamiento
   const lineMat = new THREE.MeshBasicMaterial({ color: 0xe9e6dc });
-  const carCols = [0xd8dadd, 0x2b2f36, 0x9aa1aa, 0x7a1f24, 0xeeeeee, 0x23407a, 0x50555c, 0xc9c2b0];
-  const glassCar = std(0x1d2733, { roughness: .2, metalness: .5 });
   // Cancha de fútbol 5 en desuso, al fondo del playón casi llegando a la Popular Norte: sintético azul
   // gastado y descolorido, con manchones de tierra y pasto, líneas borradas y sin alambrado ni red;
   // quedan los arcos oxidados y algunos caños sueltos de lo que fue el cerco.
@@ -57,62 +55,12 @@ import { V, beam, crestCanvas } from './tribunas.js';
     }
     scene.add(new THREE.Mesh(mergeGeometries(posts), rust));
   }
-  // Ingreso desde la calle: el edificio de entrada sobre el muro perimetral, todo pintado de azul, con
-  // «CLUB INDEPENDIENTE · escudo · SPORTIVO RIVADAVIA» en letras blancas arriba, una cornisa con ménsulas
-  // y abajo dos puertas y el portón de rejas entre pilastras. Adentro, del lado del playón, los molinetes;
-  // de ahí se cruza el playón hasta la escalera del foso en la punta de la platea.
-  {
-    const gx = -74, gz = -30, BW = 12, BH = 6.6, BD = 3.8, xf = gx - BD;     // xf: frente, hacia la avenida
-    box(BD + .2, BH, BW, M.wallBlue, gx - BD / 2 + .1, BH / 2, gz);
-    const dk = [], drk = gastar(std(0x0f1626, { roughness: .7, metalness: .3 }), 'metal');
-    dk.push(new THREE.BoxGeometry(.12, .7, BW + .02).translate(xf - .06, .35, gz));                    // zócalo
-    dk.push(new THREE.BoxGeometry(.4, .28, BW + .4).translate(xf - .2, 4.15, gz));                    // cornisa
-    for (let z = gz - BW / 2 + .5; z <= gz + BW / 2 - .4; z += .85) dk.push(new THREE.BoxGeometry(.24, .26, .16).translate(xf - .12, 3.88, z));   // ménsulas
-    dk.push(new THREE.BoxGeometry(.32, .2, BW + .3).translate(xf - .1, BH + .1, gz));                 // coronamiento
-    dk.push(new THREE.BoxGeometry(BD + .4, .2, .3).translate(gx - BD / 2, BH + .1, gz - BW / 2), new THREE.BoxGeometry(BD + .4, .2, .3).translate(gx - BD / 2, BH + .1, gz + BW / 2));
-    for (const z of [gz - BW / 2 + .25, gz - 2.3, gz + 2.3, gz + BW / 2 - .25]) dk.push(new THREE.BoxGeometry(.14, 3.4, .5).translate(xf - .07, 2.4, z));   // pilastras
-    const dm = new THREE.Mesh(mergeGeometries(dk), M.wallBlueDark); dm.castShadow = true; scene.add(dm);
-    // vanos: portón de rejas en el medio y una puerta a cada lado
-    const gate = [];
-    const opening = (z, w, h) => box(.06, h, w, M.dark, xf - .01, h / 2 + .7, z, scene, false);
-    opening(gz, 3.4, 3); opening(gz - 4.15, 1.5, 2.6); opening(gz + 4.15, 1.5, 2.6);
-    for (let z = gz - 1.62; z <= gz + 1.63; z += .18) gate.push(new THREE.BoxGeometry(.05, 3, .05).translate(xf - .06, 2.2, z));
-    for (const y of [.78, 2.1, 3.65]) gate.push(new THREE.BoxGeometry(.07, .08, 3.4).translate(xf - .07, y, gz));
-    for (const z of [gz - 4.15, gz + 4.15]) {
-      gate.push(new THREE.BoxGeometry(.06, 2.5, 1.36).translate(xf - .04, 1.95, z));                 // hoja de chapa
-      gate.push(new THREE.BoxGeometry(.08, .06, 1.5).translate(xf - .07, 3.3, z));
-    }
-    scene.add(new THREE.Mesh(mergeGeometries(gate), drk));
-    // letras y escudo en blanco
-    const lt = canvasTex(2048, 330, (g, w, h) => {
-      g.clearRect(0, 0, w, h); g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
-      const word = (t, x, y, px, align) => { g.font = `800 ${px}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`; g.textAlign = align; g.fillText(t, x, y); };
-      const cx = w / 2, R = 150;
-      word('CLUB', cx - R - 40, 140, 90, 'right'); word('INDEPENDIENTE', cx - R - 40, 290, 122, 'right');
-      word('SPORTIVO', cx + R + 40, 140, 90, 'left'); word('RIVADAVIA', cx + R + 40, 290, 122, 'left');
-      g.drawImage(crestCanvas(), cx - R, h / 2 - R, 2 * R, 2 * R);
-    }, [1, 1]);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(BW - .4, (BW - .4) * 330 / 2048), new THREE.MeshStandardMaterial({ map: lt, alphaTest: .5, roughness: .6 }));
-    sg.rotation.y = -Math.PI / 2; sg.position.set(xf - .02, 5.4, gz); scene.add(sg);
-    // molinetes del lado del playón
-    const mol = [];
-    for (let i = -2; i <= 2; i++) {
-      const z = gz + i * 1.3;
-      mol.push(new THREE.BoxGeometry(.3, .95, .45).translate(gx + 2.4, .475, z));
-      if (i < 2) mol.push(beam(V(gx + 2.4, .9, z + .2), V(gx + 2.4, .9, z + .75), .025));
-    }
-    const mm = new THREE.Mesh(mergeGeometries(mol), M.navy); mm.castShadow = true; scene.add(mm);
-  }
+  // El ingreso desde la calle, con los molinetes, está en tipas.js
   for (const xr of [-67, -56]) {
     for (let z = z0 + 4; z < (xr > -64 ? cz - cl / 2 - 1.5 : -52); z += 2.7) {
       flat(5, .1, lineMat, xr, z - 1.35, .03);
-      if (rnd() < .38) continue;
-      const g = new THREE.Group(); g.position.set(xr + (rnd() - .5) * .3, 0, z); g.rotation.y = (rnd() - .5) * .06; scene.add(g);
-      const cm = std(carCols[Math.floor(rnd() * carCols.length)], { roughness: .35, metalness: .45 });
-      box(4.2, .7, 1.78, cm, 0, .6, 0, g);
-      box(2.3, .55, 1.6, glassCar, -.2, 1.22, 0, g);
-      box(2.2, .06, 1.5, cm, -.2, 1.52, 0, g, false);
-      box(3.3, .34, 1.7, M.dark, 0, .22, 0, g, false);
+      // acá había autos: se gastan los mismos números al azar para no mover el resto del entorno
+      if (rnd() >= .38) { rnd(); rnd(); rnd(); }
     }
   }
   // columnas de alumbrado

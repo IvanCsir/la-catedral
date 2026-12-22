@@ -100,6 +100,7 @@ function addItem(key, title, sub, cls, onClick, icon) {
 addItem('overview', 'Vista general', '', '', () => goOverview(), 'background:#0d2350');
 addItem('field', 'Ir al campo de juego', '', 'field', () => goField(), 'background:#4a9a44;border-radius:50%');
 addItem('playon', 'Playón e ingreso', 'Desde la calle a la Platea Oeste', '', () => goPlayon(), 'background:#a9a69f;border-radius:3px');
+addItem('tipas', 'Fondo de la Platea Oeste', 'Av. de las Tipas: el paredón y el ingreso', '', () => goPlayon(V(-98.5, 1.7, -25.5), -Math.PI / 2), 'background:#22315f;border-radius:3px');
 addItem('frente', 'Frente del club', 'Av. Boulogne Sur Mer, detrás de la Platea Este', '', () => goPlayon(V(90, 1.7, 0), Math.PI / 2), 'background:#6b6a68;border-radius:3px');
 stands.forEach(st => addItem(st.id, st.name, st.sub, '', () => goStand(st), st.kind === 'platea' ? 'background:#1d4ea8' : 'background:#9fb2d6;border-radius:4px 9px 9px 4px'));
 
@@ -111,22 +112,23 @@ stands.forEach(st => {
 });
 
 const HINTS = {
+  tipas: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Al playón se entra por la hoja abierta del portón, entre INDEPENDIENTE y RIVADAVIA',
   frente: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Al patio se entra por la entrada de autos, a la derecha del edificio gris',
   overview: 'Tocá cualquier lugar (una butaca, la cancha, el playón) para ir ahí · Arrastrá para girar',
   platea: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Tocá una butaca para sentarte',
   popular: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Tocá un escalón para pararte ahí',
   field: 'WASD o flechas · Shift para correr · Arrastrá para mirar · La boca del túnel está junto a la banda oeste, entre los bancos de suplentes',
 };
-let enFrente = false;   // del lado de Boulogne Sur Mer: cambia lo marcado en la lista y la ayuda
-const delFrente = () => mode === 'field' && camera.position.x > 46;
+let enFrente = '';   // en una de las dos avenidas ('frente' o 'tipas'): cambia lo marcado en la lista y la ayuda
+const delFrente = () => mode !== 'field' ? '' : camera.position.x > 46 ? 'frente' : camera.position.x < -74 ? 'tipas' : '';
 function ui(force) {
   enFrente = delFrente();
   const m = force || (mode === 'moving' ? (cur ? 'stand' : 'overview') : mode);
-  const key = m === 'stand' && cur ? cur.id : enFrente ? 'frente' : m;
+  const key = m === 'stand' && cur ? cur.id : enFrente || m;
   items.forEach(([k, b]) => b.classList.toggle('on', k === key));
   $('pointPanel').hidden = !(m === 'stand' && cur);
-  $('sideHint').textContent = m === 'stand' ? 'Usá el mapa, los controles o tocá un lugar de la tribuna para moverte.' : enFrente ? 'Caminá por la vereda y la calle, o entrá al patio por la entrada de autos.' : m === 'field' ? 'Caminá por la cancha o entrá por el túnel a los vestuarios.' : 'Elegí la cancha, el frente o una tribuna.';
-  $('hint').textContent = m === 'stand' && cur ? HINTS[cur.kind] : enFrente ? HINTS.frente : HINTS[m] || HINTS.overview;
+  $('sideHint').textContent = m === 'stand' ? 'Usá el mapa, los controles o tocá un lugar de la tribuna para moverte.' : enFrente ? `Caminá por la vereda y la calle, o entrá ${enFrente === 'tipas' ? 'al playón por el portón' : 'al patio por la entrada de autos'}.` : m === 'field' ? 'Caminá por la cancha o entrá por el túnel a los vestuarios.' : 'Elegí la cancha, el frente o una tribuna.';
+  $('hint').textContent = m === 'stand' && cur ? HINTS[cur.kind] : enFrente ? HINTS[enFrente] : HINTS[m] || HINTS.overview;
   if (m === 'stand' && cur) {
     $('rowR').max = cur.rows; $('rowR').value = fp.row + 1; $('latR').value = Math.round(fp.lat * 1000);
     $('rowInfo').textContent = `${cur.kind === 'platea' ? 'Fila' : 'Escalón'} ${fp.row + 1}/${cur.rows}`;
@@ -148,7 +150,7 @@ function badge(m) {
   let t = 'Vista general', s = '';
   if (m === 'stand' && cur) { t = cur.name.replace(/«|»/g, ''); s = spotText() + (fp.seated ? '' : ' · caminando'); }
   else if (m === 'field') {
-    const inT = camera.position.y < 1.2, inP = inPlayon(camera.position.x, camera.position.z) || camera.position.x < -73;
+    const inT = camera.position.y < 1.2, inP = inPlayon(camera.position.x, camera.position.z);
     const an = areaName(camera.position.x, camera.position.z);
     t = inT ? 'Túnel y vestuarios' : inP ? 'Playón' : an ? an[0] : 'Campo de juego';
     s = inT ? 'Debajo de la Platea Oeste' : inP ? 'Ingreso a la Platea Oeste y a los vestuarios' : an ? an[1] : '100 × 70 m';
@@ -435,7 +437,7 @@ function enterFosoFromPlayon(u = -OESTE.L / 2 + .7, v = 1.5) {
   camera.position.x = w.x; camera.position.z = w.z;
   camera.rotation.set(fp.pitch, fp.yaw, 0); ui();
 }
-function goPlayon(p = V(-70, 1.7, -30), yaw = -Math.PI / 2, dur = 1600) {
+function goPlayon(p = V(-69.5, 1.7, -25.8), yaw = -Math.PI / 2, dur = 1600) {
   if (mode === 'overview') saveOverview();
   const pitch0 = fp.pitch;
   cur = null; controls.enabled = false;

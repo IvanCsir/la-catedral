@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { CORRIDAS, FOSA_E, PIT, WALL, box } from './entorno.js';
+import { CORRIDAS, CORRIDAS_O, FOSA_E, PIT, WALL, box } from './entorno.js';
 import { V, beam, signTex } from './tribunas.js';
 
 // ---------- Túnel y vestuarios (bajo tierra, debajo de la Platea Oeste) ----------
@@ -85,7 +85,9 @@ const ZONES = [
   [-61.6, -50.5, 17.4, 25.6],     // vestuario visitante
   [-73.2, -39.7, -53.4, -19.5],   // playón (entre el paredón, la platea y el muro perimetral)
   [-73.2, -44.6, -85, -53.4],     // playón: tramo detrás de la reja de la Popular Norte
-  [-76, -73, -33.6, -26.4],       // portón de la calle
+  [-76, -73, -26.2, -24.7],       // portón de la calle (la hoja abierta)
+  [-76, -73, -80, -78.8],         // portón norte, a medio abrir
+  [-121, -75.4, -300, 300],       // Av. de las Tipas, con sus dos veredas
   [-73.4, -36.6, 54.2, 94.4],     // cancha de futsal (entre la Platea Oeste y la Popular Sur)
   [-36, 44, 74.1, 94.3],          // canchitas de fútbol 5 (detrás de la Popular Sur)
   [-43.9, WALL.xE - .6, -85.4, -71.2],   // césped y cancha (detrás de la Popular Norte)
@@ -101,18 +103,20 @@ const ZONES = [
 // Lo que no se atraviesa del lado este: [x0, x1, z0, z1]
 const OBSTACULOS = [
   ...[-38, 0, 38].map(z => [58, 64, z - 3, z + 3]),                                   // torres de luz
-  ...[-25.2, -31, -34.2, -43, -48.6].map(z => [66.9, 72.3, z - 1.3, z + 1.3]),        // autos (frente.js)
+  ...[-36.6, -1, 35].map(z => [-74.2, -68.6, z - 2.8, z + 2.8]),                      // torres de luz del oeste
+  [-58, -53.9, 53, 55],                                                               // escalera de la punta sur de la Oeste
   [103.9, 106.2, 8.9, 10.3], [78.5, 79.5, -9.5, -8.5],                                // semáforos
 ];
 for (let z = -304; z <= 304; z += 12) for (const [x, zt] of [[80, CORRIDAS[z] ?? z], [106, z]]) if (x === 80 || Math.abs(z) > 12) OBSTACULOS.push([x - .95, x + .95, zt - .95, zt + .95]);   // tipas
-const areaName = (x, z) => x > 74 ? ['Av. Boulogne Sur Mer', 'Frente del club, detrás de la Platea Este'] : x > 46 && z > -71 ? ['Patio del este', 'Entre la Platea Este y Boulogne Sur Mer'] : z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Canchas de fútbol 5', 'Sintético, detrás de la Iúdica'] : null;
+for (let z = -304; z <= 304; z += 12) for (const [x, zt] of [[-89, CORRIDAS_O[z] ?? z], [-115, z]]) OBSTACULOS.push([x - .95, x + .95, zt - .95, zt + .95]);
+const areaName = (x, z) => x < -74 ? ['Av. de las Tipas', 'Detrás de la Platea Oeste'] : x > 74 ? ['Av. Boulogne Sur Mer', 'Frente del club, detrás de la Platea Este'] : x > 46 && z > -71 ? ['Patio del este', 'Entre la Platea Este y Boulogne Sur Mer'] : z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Canchas de fútbol 5', 'Sintético, detrás de la Iúdica'] : null;
 const inZones = (x, z) => ZONES.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1) && !OBSTACULOS.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
 // Bajo tierra: la escalera de la boca y todo lo que queda debajo de la platea (túnel y vestuarios)
-const underground = (x, z) => x < PIT.x1 && PIT.holes.some(([a, b], i) => {
+const underground = (x, z) => x < PIT.x1 && x > -61.7 && PIT.holes.some(([a, b], i) => {
   const dz = PIT.dzs[i], c = i ? dz + 6.6 : -6.6;   // centro del vestuario de ese lado
   return Math.abs(z - c) < 5.8 && (z > a + .3 && z < b - .3 || x < PIT.x0);
 });
-const inPlayon = (x, z) => z < -19 && (z > -53.5 ? x < -39.4 : x < -44.6);
+const inPlayon = (x, z) => x > -74 && z < -19 && (z > -53.5 ? x < -39.4 : x < -44.6);
 // Pasos entre zonas que no se conectan caminando en línea recta
 const LINKS = {
   fosoN: { x0: -41.5, x1: -39.7, z: -19.5 },          // escalones del playón al pasillo del foso (punta norte de la Oeste)

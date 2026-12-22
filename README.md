@@ -11,6 +11,7 @@ Estadio Bautista Gargantini en 3D (HTML + Three.js, sin build). Se sirve la carp
   - `cielo.js`, `entorno.js` (suelo, calles, ciudad, muro), `cancha.js`
   - `tribunas.js` (`buildStand` y texturas pintadas) y una por tribuna: `oeste.js`, `este.js`, `sur.js`, `norte.js`
   - `playon.js`, `canchas.js`, `tunel.js` (túnel, vestuarios y zonas caminables), `paisaje.js` (torres, árboles, cordillera)
+  - `frente.js` (frente sobre Boulogne Sur Mer) y `tipas.js` (fondo de la Platea Oeste sobre Av. de las Tipas), armados por tramos según Street View
   - `hora.js` (ciclo día/noche) e `interaccion.js` (cámara, interfaz, puntero, movimiento y bucle)
 - `vendor/three/`: Three.js 0.170.0 (build minificado, `OrbitControls` y `BufferGeometryUtils`, con su licencia MIT), copiado del paquete de npm para no depender de un CDN.
 - `grilla.html`: La grilla leprosa (3x3 con pistas cruzadas, 9 intentos). Usa los datos de `copa-datos.js`; la grilla del día sale de una semilla con la fecha en hora argentina (`grilla.html?practica` para una al azar). Puntos según cuántos jugadores cumplen cada casillero. Guarda en `localStorage` (`lepra.grilla`), tiene ranking en Supabase (`supabase/grilla.sql`) y suma al ranking general de la semana.

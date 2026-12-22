@@ -15,5 +15,6 @@ import './canchas.js';
 import './tunel.js';
 import './paisaje.js';
 import './frente.js';
+import './tipas.js';
 import './hora.js';
 import './interaccion.js';

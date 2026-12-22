@@ -60,23 +60,23 @@ function flat(w, l, mat, x, z, y = 0.02, rotY = 0, holed = false) {
 const WALL = { xW: -74, xE: 64.6 };
 const FX0 = WALL.xW + 3, FX1 = WALL.xE - .2, FW = FX1 - FX0, FXC = (FX0 + FX1) / 2;
 const grounds = [flat(FW, 168, std(0xb7ab95), FXC, 0, 0.015, 0, true), flat(FW, 11, std(0xb7ab95), FXC, 89.5, 0.015)];
-// Avenida Boulogne Sur Mer (al oeste)
+// Avenida de las Tipas (al oeste)
 const roadTex = canvasTex(64, 256, (g, w, h) => {
   g.fillStyle = '#3d3f43'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .05})`; g.fillRect(rnd() * w, rnd() * h, 1, 1); }
   g.fillStyle = '#e8e2c8'; g.fillRect(w / 2 - 1.5, 0, 3, h * .5);
   g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(4, 0, 1.5, h); g.fillRect(w - 5.5, 0, 1.5, h);
 }, [1, 40]);
-flat(20, 2400, new THREE.MeshStandardMaterial({ map: roadTex, roughness: .95 }), -102, 0, 0.03, -TILT * 0);
+grounds.push(flat(20, 2400, new THREE.MeshStandardMaterial({ map: roadTex, roughness: .95 }), -102, 0, 0.03, -TILT * 0));
 // Caminitos de polvo de ladrillo a los dos lados de la avenida, justo afuera de las hileras de árboles
 const dustTex = canvasTex(64, 64, (g, w, h) => {
-  g.fillStyle = '#b8603f'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${rnd() < .5 ? '140,60,35' : '215,140,105'},${.1 + rnd() * .2})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
+  g.fillStyle = '#ab7458'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(${rnd() < .5 ? '128,78,54' : '206,158,128'},${.1 + rnd() * .2})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1 + rnd() * 2); }
 }, [1, 120]);
 const dustMat = new THREE.MeshStandardMaterial({ map: dustTex, roughness: 1 });
-flat(12, 2400, dustMat, -80, 0, 0.035);     // pegado al muro del club: se entra caminando por el polvo de ladrillo
+grounds.push(flat(12, 2400, dustMat, -80, 0, 0.035));     // pegado al muro del club: se entra caminando por el polvo de ladrillo
 flat(5, 2400, dustMat, -119.5, 0, 0.035);
-// Boulogne Sur Mer también pasa detrás de la Platea Este (espejo del lado oeste)
+// Boulogne Sur Mer pasa detrás de la Platea Este (espejo del lado oeste)
 // De este lado es de adoquines grises, con doble línea amarilla al medio (azar propio, para no mover la secuencia de rnd())
 {
   let s = 77; const azar = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -227,27 +227,28 @@ M.wallBlueDark = std(0x18244c, { roughness: .8 });
 gastar(M.wallBlue, 'pintura'); gastar(M.wallBlueDark, 'pintura');
 {
   // El lado sur va más lejos: detrás de la Popular Sur entran las dos canchitas de fútbol 5.
-  // El lado este, sobre Boulogne Sur Mer, no es un paredón parejo: se arma por tramos en frente.js. Los lados norte
+  // Los lados que dan a las avenidas se arman por tramos: el este en frente.js y el oeste en tipas.js. Los lados norte
   // y sur llegan hasta esa línea (x = 74; el norte, hasta la casita azul).
-  const xW = WALL.xW, zN = -86, zS = 95, L = zS - zN, zc = (zN + zS) / 2, H = 3.2;
-  const segs = [[xW, 69.5, zN], [xW, 73.7, zS]].map(([a, b, z]) => [(a + b) / 2, z, b - a, 0]).concat([[xW, zc, L, 1]]);
-  segs.forEach(([x, z, len, vert]) => {
-    // Portones (en los laterales a z ±30, en los fondos a x ±18, como siempre)
-    const gates = vert ? [-30 - zc, 30 - zc] : [-18 - x, 18 - x];
+  const xW = WALL.xW, zN = -86, zS = 95, H = 3.2;
+  const segs = [[xW, 69.5, zN], [xW, 73.7, zS]].map(([a, b, z]) => [(a + b) / 2, z, b - a]);
+  segs.forEach(([x, z, len]) => {
+    const gates = [-18 - x, 18 - x];           // portones a x ±18
     const pieces = [];
     let a = -len / 2;
     gates.forEach(gc => { pieces.push([a, gc - 4]); a = gc + 4; });
     pieces.push([a, len / 2]);
     pieces.forEach(([p0, p1]) => {
       const l = p1 - p0, c = (p0 + p1) / 2;
-      const w1 = box(vert ? .4 : l, H, vert ? l : .4, M.wallBlue, vert ? x : x + c, H / 2, vert ? z + c : z);
-      box(vert ? .46 : l, .6, vert ? l : .46, M.wallBlueDark, w1.position.x, .3, w1.position.z, scene, false);   // zócalo
-      box(vert ? .5 : l, .16, vert ? l : .5, M.wallBlueDark, w1.position.x, H + .08, w1.position.z, scene, false); // coronamiento
+      const w1 = box(l, H, .4, M.wallBlue, x + c, H / 2, z);
+      box(l, .6, .46, M.wallBlueDark, w1.position.x, .3, w1.position.z, scene, false);   // zócalo
+      box(l, .16, .5, M.wallBlueDark, w1.position.x, H + .08, w1.position.z, scene, false); // coronamiento
     });
   });
 }
 
 // Tipas de la vereda del club corridas de la hilera (una cada 12 m), porque tapaban los accesos (frente.js)
 const CORRIDAS = { 56: 62, '-76': -70, '-4': -5.5 };
+// y las de Av. de las Tipas (tipas.js)
+const CORRIDAS_O = { '-28': -31.5, '-16': -17, '-4': -4.5, 8: 9.5, 44: 46, 56: 52.5 };
 
-export { CORRIDAS, FOSA_E, PIT, TORRES, WALL, arbolesCiudad, box, flat, giaTrees, grounds, sPts };
+export { CORRIDAS, CORRIDAS_O, FOSA_E, PIT, TORRES, WALL, arbolesCiudad, box, flat, giaTrees, grounds, sPts };
