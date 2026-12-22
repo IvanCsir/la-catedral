@@ -6,7 +6,8 @@
 // escudo: {v: estrella | actual | blanco | color | monograma | no, c, x, y, h, fondo, aro}
 // marca: {n: adidas | kappa | puma | topper | mitre | lyon | onefit | ilossso | reusch | dimen | culmen | dana | megal, c, ...}
 // sponsor / sponsors: {n: macro | uno | sportsbet | ..., c, fondo, x, y, ancho, manga, hombro, lado} (o {txt} para un texto)
-// numero: {n, c} o false (la espalda)
+// numero: {n, c} o false (la espalda) · larga: true si en la foto la camiseta es de manga larga
+// capa {t:'tira', c, w, q, desde, hasta}: una tira a lo largo de la manga, a q de la línea de arriba (+ adelante, - atrás)
 const RAGLAN = [[[0.16,1.25],[0.3,1.1],[0.43,0.93]], [[-0.16,1.25],[-0.3,1.1],[-0.43,0.93]]]; // costura de la manga ranglan
 const COSTURAS = [[[0.405,0.92],[0.405,-0.05]], [[-0.405,0.92],[-0.405,-0.05]]]; // costuras de los costados
 const PANEL_BAJO = s => [[s*0.45,0.42],[s*0.4,0.4],[s*0.3,0.26],[s*0.2,0.1],[s*0.13,-0.1],[s*0.45,-0.1]]; // paneles curvos de abajo
@@ -151,7 +152,7 @@ export default {
   475463: {base:'#e8262a', capas:[{t:'trazo', c:'#fff', w:0.006, lineas:RAGLAN}], cuello:{tipo:'redondo', c:'#fff'}, escudo:{v:'actual', y:1.08, h:0.13}, marca:{n:'kappa', c:'#fff', texto:true, ominiHombro:'#fff', y:1.09},
     sponsor:{n:'uno', estilo:'diario2', ancho:0.34, y:0.7}, sponsors:[{n:'cien', c:'#fff', x:-0.03, y:0.94, ancho:0.27}]},
   // ---- 2010-11 · Kappa · UNO
-  462907: {base:'#4a5670', cuello:{tipo:'redondo', c:'#4a5670', ribete:'#6a7690'}, escudo:{v:'blanco', c:'#dfe3ea'}, marca:{n:'kappa', c:'#d8dce4', sinTexto:true, tam:1.2}, numero:false},
+  462907: {larga:true, base:'#4a5670', cuello:{tipo:'redondo', c:'#4a5670', ribete:'#6a7690'}, escudo:{v:'blanco', c:'#dfe3ea'}, marca:{n:'kappa', c:'#d8dce4', sinTexto:true, tam:1.2}, numero:false},
   458635: {base:'#8fd44c', capas:[{t:'degradado', c:'#6ab834', desde:'abajo', hasta:0.6}], cuello:{tipo:'redondo', c:'#1d2a5e', w:0.045}, escudo:{v:'actual'}, marca:{n:'kappa', c:'#1d2a5e'},
     sponsor:{n:'uno', estilo:'diario2', ancho:0.36, y:0.74}, sponsors:[{txt:'IMPSA', c:'#fff', fondo:'#4aa9dd', manga:true, lado:'izq'}], numero:{c:'#1d2a5e'}},
   232628: {base:'#1b2346', cuello:{tipo:'v', c:'#5ab0e6'}, escudo:{v:'actual'}, marca:{n:'kappa', c:'#fff', texto:true, ominiHombro:'#fff'},
@@ -165,23 +166,23 @@ export default {
   168079: {base:'#151a2e', cuello:{tipo:'redondo', c:'#151a2e', ribete:'#5ab0e6'}, escudo:{v:'actual'}, marca:{n:'kappa', c:'#fff'},
     sponsor:{n:'uno', estilo:'diario2', ancho:0.36, y:0.76}},
   // ---- 2007-08 · Puma · UNO
-  500446: {base:'#1a2552', capas:[{t:'trazo', c:'#efe6cc', w:0.05, zona:'mangas', lineas:[[[0.44,1.17],[0.6,1.0],[0.78,0.86]], [[-0.44,1.17],[-0.6,1.0],[-0.78,0.86]]]}],
+  500446: {larga:true, base:'#1a2552', capas:[{t:'trazo', c:'#efe6cc', w:0.05, zona:'mangas', lineas:[[[0.44,1.17],[0.6,1.0],[0.78,0.86]], [[-0.44,1.17],[-0.6,1.0],[-0.78,0.86]]]}],
     cuello:{tipo:'v', c:'#efe6cc', w:0.06}, escudo:{v:'actual'}, marca:{n:'puma', c:'#fff'},
-    sponsor:{n:'uno', estilo:'diario', ancho:0.36, y:0.72}, sponsors:[{txt:'EDEMSA', c:'#fff', fondo:'#4aa9dd', manga:true, ancho:0.12, alto:0.03}]},
+    sponsor:{n:'uno', estilo:'diario', ancho:0.36, y:0.72}, sponsors:[{txt:'EDEMSA', c:'#fff', fondo:'#4aa9dd', manga:true, ancho:0.17, alto:0.06}]},
   // ---- 2003-04 · Reusch · UNO
   463494: {base:'#1d2a5a', cuello:{tipo:'polo', c:'#f2f2f2'}, escudo:{v:'actual'}, marca:{n:'reusch', c:'#fff'},
     sponsor:{n:'uno', estilo:'diario', ancho:0.36, y:0.72}},
   // ---- 1998-99 / 1997-98 · adidas · UNO (rombos en los hombros)
   310305: {base:'#f4f4f4', capas:[{t:'rombos', c:'#1d2a5a', tam:0.07, y0:0.97, y1:1.3, estirar:1.6}], cuello:{tipo:'v', c:'#1d2a5a'}, escudo:{v:'color', c:'#1d2a5a', h:0.17},
     marca:{n:'adidas', c:'#1d2a5a', tiras:false, x:-0.2, y:0.92}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.66}, numero:{c:'#1d2a5a'}},
-  537045: {base:'#1a2244', capas:[{t:'rombos', c:'#f0f0f0', tam:0.07, y0:0.97, y1:1.3, estirar:1.6}], cuello:{tipo:'v', c:'#f0f0f0'}, escudo:{v:'blanco', c:'#fff', h:0.17},
+  537045: {larga:true, base:'#1a2244', capas:[{t:'rombos', c:'#f0f0f0', tam:0.07, y0:0.97, y1:1.3, estirar:1.6}], cuello:{tipo:'v', c:'#f0f0f0'}, escudo:{v:'blanco', c:'#fff', h:0.17},
     marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.92}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.66}},
   537044: {base:'#f2f2f2', capas:[{t:'finas', c:'#dcdcdc', paso:0.03, w:0.008}], cuello:{tipo:'polo', c:'#1a2244', ribete:'#fff'}, escudo:{v:'color', c:'#1a2244', h:0.17},
     marca:{n:'adidas', c:'#1a2244', x:-0.2, y:1.0}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.72}, numero:{c:'#1a2244'}},
   537046: {base:'#1a2142', capas:[{t:'rombos', c:'#f0f0f0', tam:0.085, y0:0.93, y1:1.3, estirar:1.8}], cuello:{tipo:'polo', c:'#a8acb8'}, escudo:{v:'blanco', h:0.17},
     marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.88}, sponsor:{txt:'CENTROMED', n:'centromed', c:'#fff', y:0.72, ancho:0.4}},
   // ---- 1995-96 · Dimen · Aconcagua Televisión / a.m.a.r.u.
-  536598: {base:'#1a2142', capas:[{t:'trazo', c:'#f0f0f0', w:0.05, zona:'mangas', lineas:[[[0.47,1.1],[0.7,0.82]], [[-0.47,1.1],[-0.7,0.82]]]}], cuello:{tipo:'v', c:'#f0f0f0', w:0.05}, punos:'#f0f0f0', anchoPuno:0.06,
+  536598: {larga:true, base:'#1a2142', capas:[{t:'tira', c:'#f0f0f0', w:0.09, zona:'mangas'}], cuello:{tipo:'v', c:'#f0f0f0', w:0.05}, punos:'#f0f0f0', anchoPuno:0.06,
     escudo:{v:'blanco', x:-0.2, h:0.15}, marca:{n:'dimen', c:'#fff', x:0.2, y:1.0}, sponsor:{n:'aconcagua', c:'#fff', y:0.72, ancho:0.4}},
   536597: {base:'#1a2142', cuello:{tipo:'v', c:'#f0f0f0', w:0.05, ribete:'#1a2142'}, punos:'#f0f0f0', anchoPuno:0.03, escudo:{v:'blanco', h:0.15}, marca:{n:'dimen', c:'#fff'},
     sponsor:{n:'amaru', c:'#fff', y:0.74, ancho:0.42}},
@@ -197,30 +198,30 @@ export default {
   537042: {base:'#2f6fd0', capas:[{t:'rayas', c:'#3a7ce0', n:9, w:0.5}], cuello:{tipo:'polo', c:'#efe6cc'}, punos:'#efe6cc', escudo:{v:'blanco', h:0.15},
     sponsor:{n:'yasta', c:'#e0262c', fondo:'#fff', y:0.78, ancho:0.4}, numero:{c:'#fff'}},
   // ---- 1989 / 1988 / 1986
-  232625: {base:'#f2f2f2', capas:[{t:'trazo', c:'#1a2148', w:0.06, zona:'mangas', lineas:[[[0.44,0.93],[0.7,0.77]], [[-0.44,0.93],[-0.7,0.77]]]}], cuello:{tipo:'polo', c:'#1a2148'}, punos:'#1a2148', anchoPuno:0.06,
-    escudo:{v:'color', c:'#1a2148', x:0, y:1.06, h:0.12}, sponsor:{n:'xerox', c:'#1d3c8f', y:0.78, ancho:0.46}, numero:{c:'#1a2148'}},
+  232625: {larga:true, base:'#f2f2f2', capas:[{t:'tira', c:'#1a2148', w:0.1, zona:'mangas'}], cuello:{tipo:'polo', c:'#1a2148'}, punos:'#1a2148', anchoPuno:0.06,
+    escudo:{v:'color', c:'#1a2148', x:-0.18, y:1.0, h:0.12}, sponsor:{n:'xerox', c:'#1d3c8f', y:0.78, ancho:0.46}, numero:{c:'#1a2148'}},
   232624: {base:'#1a2148', cuello:{tipo:'redondo', c:'#cfd2d8', w:0.05}, punos:'#cfd2d8', escudo:{v:'no'}, sponsor:{n:'guerreiro', c:'#cfd2d8', y:0.8, ancho:0.5}},
   455642: {base:'#465170', cuello:{tipo:'redondo', c:'#f0f0f0'}, punos:'#f0f0f0', escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:1.0}, numero:false},
   // ---- 1980 / 1975 / 1913
-  455660: {base:'#3a4a80', cuello:{tipo:'redondo', c:'#1c2550', w:0.05}, punos:'#1c2550', anchoPuno:0.06,
+  455660: {larga:true, base:'#3a4a80', cuello:{tipo:'redondo', c:'#1c2550', w:0.05}, punos:'#1c2550', anchoPuno:0.06,
     escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:false},
-  455659: {base:'#1c2550', cuello:{tipo:'polo', c:'#f4f4f4', botones:'#f4f4f4'}, punos:'#f4f4f4', anchoPuno:0.06,
+  455659: {larga:true, base:'#1c2550', cuello:{tipo:'polo', c:'#f4f4f4', botones:'#f4f4f4', fondo:1.06, tapaHasta:0}, punos:'#f4f4f4', anchoPuno:0.06,
     escudo:{v:'monograma', c:'#1c2550', fondo:'#f4f4f4', x:0.18, y:0.88, h:0.26}, numero:false},
-  236442: {base:'#2a2d3a', cuello:{tipo:'redondo', c:'#2a2d3a', ribete:'#55596a'}, escudo:{v:'no'}, numero:{c:'#e8e8e8', n:'5'}},
-  232626: {base:'#e6d6ae', capas:[{t:'rayas', c:'#7a3428', n:7, w:0.32}, {t:'rayas', c:'#3e6a3a', n:7, w:0.18, off:0.5}], cuello:{tipo:'polo', c:'#e6d6ae'}, escudo:{v:'no'}, numero:false},
+  236442: {larga:true, base:'#2a2d3a', cuello:{tipo:'polo', c:'#f0f0f0', botones:'#f0f0f0', fondo:1.06, tapaHasta:0}, punos:'#f0f0f0', anchoPuno:0.06, escudo:{v:'no'}, numero:{c:'#e8e8e8', n:'5'}},
+  232626: {larga:true, base:'#e6d6ae', capas:[{t:'rayas', c:'#7a3428', n:7, w:0.32}, {t:'rayas', c:'#3e6a3a', n:7, w:0.18, off:0.5}], cuello:{tipo:'polo', c:'#e6d6ae'}, escudo:{v:'no'}, numero:false},
 
   // ---- agregadas con la segunda copia de la página (las fotos que faltaban)
-  310304: {base:'#4a3fb8', capas:[{t:'degradado', c:'#2a8fd8', desde:'arriba', hasta:0.7}, {t:'rombos', c:'#1a1a3a', tam:0.05, y0:1.0, y1:1.3, alfa:0.6}], cuello:{tipo:'redondo', c:'#1a1a3a'},
+  310304: {larga:true, base:'#4a3fb8', capas:[{t:'degradado', c:'#2a8fd8', desde:'arriba', hasta:0.7}, {t:'rombos', c:'#1a1a3a', tam:0.05, y0:1.0, y1:1.3, alfa:0.6}], cuello:{tipo:'redondo', c:'#1a1a3a'},
     escudo:{v:'blanco', h:0.14}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.93}, sponsor:{n:'uno', fondo:'#4a8fd6', borde:'#fff', ancho:0.38, y:0.68, sub:false}, numero:{c:'#fff', n:'1'}},
   310306: {base:'#1c2342', capas:[{t:'rombos', c:'#f0f0f0', tam:0.07, y0:0.97, y1:1.3, estirar:1.6}], cuello:{tipo:'v', c:'#f0f0f0'}, escudo:{v:'blanco', h:0.16},
     marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.92}, sponsor:{n:'uno', estilo:'diario', mono:true, c:'#e8e8e8', ancho:0.4, y:0.66}},
   // ---- 1999-00 · Kappa · UNO
   536572: {base:'#f2f2f2', cuello:{tipo:'polo', c:'#f2f2f2', ribete:'#1d2a5e'}, punos:'#f2f2f2', ribetePuno:'#1d2a5e', escudo:{v:'color', c:'#1d2a5e', h:0.15},
     marca:{n:'kappa', c:'#1d2a5e', tam:1.35, cinta:'#1d2a5e', cintaLetra:'#f2f2f2'}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.7}, numero:{c:'#1d2a5e'}},
-  536573: {base:'#1b2350', capas:[{t:'trazo', c:'#fff', w:0.006, lineas:[[[0.14,1.27],[0.3,1.1],[0.43,0.93]], [[-0.14,1.27],[-0.3,1.1],[-0.43,0.93]]]}], cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#cfd3dc', escudo:{v:'blanco', h:0.15},
+  536573: {larga:true, base:'#1b2350', capas:[{t:'trazo', c:'#fff', w:0.006, lineas:[[[0.14,1.27],[0.3,1.1],[0.43,0.93]], [[-0.14,1.27],[-0.3,1.1],[-0.43,0.93]]]}], cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#cfd3dc', escudo:{v:'blanco', h:0.15},
     marca:{n:'kappa', c:'#f07a8a', cinta:'#111', cintaLetra:'#f2f2f2'}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.7}},
   // ---- 2000-01 · Olan · UNO (la azul de la foto tiene el logo de Megal)
-  235130: {base:'#1c2342', capas:[{t:'poligono', c:'#efe6cc', p:[[0.45,0.96],[0.38,0.92],[0.31,0.72],[0.31,0.5],[0.36,0.36],[0.45,0.28]]},
+  235130: {larga:true, base:'#1c2342', capas:[{t:'poligono', c:'#efe6cc', p:[[0.45,0.96],[0.38,0.92],[0.31,0.72],[0.31,0.5],[0.36,0.36],[0.45,0.28]]},
       {t:'poligono', c:'#efe6cc', p:[[-0.45,0.96],[-0.38,0.92],[-0.31,0.72],[-0.31,0.5],[-0.36,0.36],[-0.45,0.28]]}, {t:'trazo', c:'#efe6cc', w:0.006, lineas:RAGLAN}],
     cuello:{tipo:'v', c:'#f4f4f4', fondo:1.06}, punos:'#efe6cc', anchoPuno:0.06, escudo:{v:'actual'},
     marca:{n:'megal', c:'#fff', x:-0.2, y:1.0}, sponsor:{n:'uno', estilo:'diario', ancho:0.42, y:0.72}},
@@ -244,10 +245,10 @@ export default {
   535320: {base:'#f4f4f4', cuello:{tipo:'redondo', c:'#9ab0cc'}, punos:'#9ab0cc', escudo:{v:'actual'}, marca:{txt:'ACROM', c:'#111', x:-0.2, y:0.96},
     sponsor:{n:'farmacias', c:'#111', y:0.72, ancho:0.48}, numero:{c:'#1d2a5e'}},
   // ---- 2003-04 · Reusch · UNO
-  535316: {base:'#f2f0ea', cuello:{tipo:'redondo', c:'#f2f0ea', ribete:'#1d2a5e'}, punos:'#1d2a5e', anchoPuno:0.06, escudo:{v:'actual'},
+  535316: {larga:true, base:'#f2f0ea', cuello:{tipo:'redondo', c:'#1d2a5e', w:0.03}, punos:'#1d2a5e', anchoPuno:0.06, escudo:{v:'actual'},
     marca:{n:'reusch', c:'#1d2a5e', x:0, y:1.12}, sponsor:{n:'uno', estilo:'diario', ancho:0.38, y:0.72}, numero:{c:'#1d2a5e'}},
   // ---- 2004-05 / 2005-06 · Sport 2000
-  235131: {base:'#16181f', capas:[{t:'trazo', c:'#e8e8e8', w:0.006, lineas:[[[-0.37,0.92],[-0.33,0.6],[-0.31,0.08]], [[0.37,0.92],[0.33,0.6],[0.31,0.08]]]},
+  235131: {larga:true, base:'#16181f', capas:[{t:'trazo', c:'#e8e8e8', w:0.006, lineas:[[[-0.37,0.92],[-0.33,0.6],[-0.31,0.08]], [[0.37,0.92],[0.33,0.6],[0.31,0.08]]]},
       {t:'trazo', c:'#8a2030', w:0.03, lineas:[[[0.19,1.28],[0.43,1.2],[0.62,1.0]], [[-0.19,1.28],[-0.43,1.2],[-0.62,1.0]]]},
       {t:'trazo', c:'#2f9a46', w:0.012, lineas:[[[0.2,1.25],[0.42,1.17],[0.6,0.98]], [[-0.2,1.25],[-0.42,1.17],[-0.6,0.98]]]}],
     cuello:{tipo:'v', c:'#f2f2f2', fondo:1.1, ribete:'#111'}, punos:'#f2f2f2', anchoPuno:0.05,
@@ -255,11 +256,11 @@ export default {
     sponsor:{txt:'IBUTENK', n:'', c:'#fff', y:0.74, ancho:0.32, alto:0.07, fuente:'Georgia, serif'},
     sponsors:[{txt:'Analgésico', c:'#fff', y:0.66, ancho:0.1, alto:0.025, fuente:INTER, peso:500}, {n:'telekino', y:0.42}, {txt:'SPORT 2000', c:'#fff', manga:true, ancho:0.12, alto:0.025, italica:true}]},
   168078: {base:'#241a2c', capas:[{t:'poligono', c:'#160f1c', p:[[-0.45,0.3],[-0.2,0.18],[0,0.25],[0.2,0.18],[0.45,0.3],[0.45,-0.1],[-0.45,-0.1]]},
-      {t:'trazo', c:'#d8d8d8', w:0.006, lineas:[[[-0.41,0.3],[-0.2,0.18],[0,0.25],[0.2,0.18],[0.41,0.3]]]}], cuello:{tipo:'v', c:'#f2f2f2', w:0.02, fondo:1.12}, punos:'#f2f2f2',
+      {t:'trazo', c:'#d8d8d8', w:0.006, lineas:[[[-0.41,0.3],[-0.2,0.18],[0,0.25],[0.2,0.18],[0.41,0.3]]]}], cuello:{tipo:'v', c:'#f2f2f2', w:0.02, fondo:1.18}, punos:'#f2f2f2',
     escudo:{v:'blanco', c:'#dddddd', x:0, y:1.03}, marca:{txt:'SPORT 2000', c:'#fff', x:0, y:1.13, ancho:0.12, alto:0.025}, sponsor:{n:'uno', estilo:'diario2', ancho:0.36, y:0.74},
     sponsors:[{txt:'IBUTENK', c:'#fff', manga:true, lado:'izq', alto:0.04}, {n:'telekino', c:'#fff', manga:true, lado:'der'}]},
   544336: {base:'#e6eef4', capas:[{t:'trazo', c:'#1d2a5e', w:0.03, lineas:RAGLAN}, {t:'poligono', c:'#1d2a5e', p:PANEL_BAJO(1)}, {t:'poligono', c:'#1d2a5e', p:PANEL_BAJO(-1)}],
-    cuello:{tipo:'polo', c:'#1d2a5e'}, punos:'#1d2a5e', escudo:{v:'actual', x:0, y:1.0}, marca:{txt:'SPORT 2000', c:'#1d2a5e', x:0, y:1.1, ancho:0.12, alto:0.025},
+    cuello:{tipo:'polo', c:'#1d2a5e', abierto:true, fondo:1.16}, punos:'#1d2a5e', escudo:{v:'actual', x:0, y:1.0}, marca:{txt:'SPORT 2000', c:'#1d2a5e', x:0, y:1.1, ancho:0.12, alto:0.025},
     sponsor:{n:'uno', estilo:'diario2', fondo:'#9aa2e4', ancho:0.36, y:0.72},
     sponsors:[{n:'telekino', manga:true, lado:'izq'}, {txt:'IBUTENK', c:'#1d2a5e', manga:true, lado:'der', alto:0.04}], numero:{c:'#1d2a5e'}},
   // ---- 2006-07 · Kappa · UNO (costuras en contraste)
