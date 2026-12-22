@@ -100,6 +100,7 @@ function addItem(key, title, sub, cls, onClick, icon) {
 addItem('overview', 'Vista general', '', '', () => goOverview(), 'background:#0d2350');
 addItem('field', 'Ir al campo de juego', '', 'field', () => goField(), 'background:#4a9a44;border-radius:50%');
 addItem('playon', 'Playón e ingreso', 'Desde la calle a la Platea Oeste', '', () => goPlayon(), 'background:#a9a69f;border-radius:3px');
+addItem('frente', 'Frente del club', 'Av. Boulogne Sur Mer, detrás de la Platea Este', '', () => goPlayon(V(90, 1.7, 0), Math.PI / 2), 'background:#6b6a68;border-radius:3px');
 stands.forEach(st => addItem(st.id, st.name, st.sub, '', () => goStand(st), st.kind === 'platea' ? 'background:#1d4ea8' : 'background:#9fb2d6;border-radius:4px 9px 9px 4px'));
 
 const labelsEl = $('labels');
@@ -110,18 +111,22 @@ stands.forEach(st => {
 });
 
 const HINTS = {
+  frente: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Al patio se entra por la entrada de autos, a la derecha del edificio gris',
   overview: 'Tocá cualquier lugar (una butaca, la cancha, el playón) para ir ahí · Arrastrá para girar',
   platea: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Tocá una butaca para sentarte',
   popular: 'WASD o flechas · Shift para correr · Arrastrá para mirar · Tocá un escalón para pararte ahí',
   field: 'WASD o flechas · Shift para correr · Arrastrá para mirar · La boca del túnel está junto a la banda oeste, entre los bancos de suplentes',
 };
+let enFrente = false;   // del lado de Boulogne Sur Mer: cambia lo marcado en la lista y la ayuda
+const delFrente = () => mode === 'field' && camera.position.x > 46;
 function ui(force) {
+  enFrente = delFrente();
   const m = force || (mode === 'moving' ? (cur ? 'stand' : 'overview') : mode);
-  const key = m === 'stand' && cur ? cur.id : m;
+  const key = m === 'stand' && cur ? cur.id : enFrente ? 'frente' : m;
   items.forEach(([k, b]) => b.classList.toggle('on', k === key));
   $('pointPanel').hidden = !(m === 'stand' && cur);
-  $('sideHint').textContent = m === 'stand' ? 'Usá el mapa, los controles o tocá un lugar de la tribuna para moverte.' : m === 'field' ? 'Caminá por la cancha o entrá por el túnel a los vestuarios.' : 'Elegí la cancha o una tribuna.';
-  $('hint').textContent = m === 'stand' && cur ? HINTS[cur.kind] : HINTS[m] || HINTS.overview;
+  $('sideHint').textContent = m === 'stand' ? 'Usá el mapa, los controles o tocá un lugar de la tribuna para moverte.' : enFrente ? 'Caminá por la vereda y la calle, o entrá al patio por la entrada de autos.' : m === 'field' ? 'Caminá por la cancha o entrá por el túnel a los vestuarios.' : 'Elegí la cancha, el frente o una tribuna.';
+  $('hint').textContent = m === 'stand' && cur ? HINTS[cur.kind] : enFrente ? HINTS.frente : HINTS[m] || HINTS.overview;
   if (m === 'stand' && cur) {
     $('rowR').max = cur.rows; $('rowR').value = fp.row + 1; $('latR').value = Math.round(fp.lat * 1000);
     $('rowInfo').textContent = `${cur.kind === 'platea' ? 'Fila' : 'Escalón'} ${fp.row + 1}/${cur.rows}`;
@@ -418,7 +423,7 @@ function moveField(dt) {
   if (m.dz > 0 && p.z >= L.vest.zOut - .05 && p.x > L.vest.x0 && p.x < L.vest.x1) { p.set(L.vest.x, floorAt(L.vest.x, L.vest.zIn + .6) + 1.7, L.vest.zIn + .6); fp.yaw = Math.PI; camera.rotation.set(fp.pitch, fp.yaw, 0); }
   else if (m.dz < 0 && underground(p.x, p.z) && p.z <= L.vest.zIn + .05 && p.x > L.vest.x0 && p.x < L.vest.x1) { p.set(L.vest.x, 1.7, L.vest.zOut - .6); fp.yaw = 0; camera.rotation.set(fp.pitch, fp.yaw, 0); }
   p.y = lerp(p.y, floorAt(p.x, p.z) + 1.7, 1 - Math.exp(-dt * 14));
-  badge('field');
+  if (delFrente() !== enFrente) ui(); else badge('field');
 }
 const uvOeste = p => { const l = OESTE.group.worldToLocal(V(p.x, 0, p.z)); return [l.x, l.z]; };
 // El pasillo del foso de la Oeste se recorre en modo tribuna; el playón, en modo campo.

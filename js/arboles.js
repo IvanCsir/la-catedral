@@ -230,4 +230,34 @@ function plantForest(ocupado, extra = []) {
   troncos.forEach(([x, z, h, r], i) => { tmp.position.set(x, 0, z); tmp.rotation.set(0, 0, 0); tmp.scale.set(r, h, r); tmp.updateMatrix(); tm.setMatrixAt(i, tmp.matrix); });
 }
 
-export { plantForest, plantTrees };
+// ---------- Plantas del frente sobre Boulogne Sur Mer ----------
+// Cerco tupido de enredadera a lo largo de z, con el borde de arriba desparejo
+function enredadera(x, z0, z1, alto) {
+  const f = follajeNuevo(), borde = z => alto + Math.sin(z * .9) * .22 + Math.sin(z * 2.3 + 1) * .14;
+  for (let i = 0; i < (z1 - z0) * 75 * MENOS; i++) {
+    const z = entre(z0, z1), t = azar(), y = .1 + t * borde(z), cara = azar() < .6 ? 1 : -1, panza = .55 * (1 - Math.abs(t - .45) * .8);
+    f.hoja(V(x + cara * panza * entre(.8, 1.15), y, z), entre(.2, .32) * AGRANDE, V(cara, t > .85 ? 1.4 : .35, 0).normalize(), THREE.MathUtils.clamp(.5 + t * .5 + entre(-.12, .12), .4, 1.1));
+  }
+  const mat = matHoja.clone(); mat.color.setHSL(.29, .42, .2);
+  const m = new THREE.Mesh(f.geometria(), mat); m.castShadow = m.receiveShadow = true; scene.add(m);
+  // relleno oscuro, para que no se vea a través
+  const r = new THREE.Mesh(new THREE.BoxGeometry(.7, alto - .3, z1 - z0 - .2), new THREE.MeshStandardMaterial({ color: 0x1c2a14, roughness: 1 }));
+  r.position.set(x, (alto - .3) / 2, (z0 + z1) / 2); r.castShadow = true; scene.add(r);
+}
+// Palmera de abanico: tronco grueso y hojas arqueadas alrededor de la punta
+function palmera(x, z, alto) {
+  const pos = [], idx = [];
+  for (let i = 0; i < 34; i++) {
+    const a = i * 2.39996, sube = 1.1 - i / 34 * 1.7, l = entre(1.7, 2.2), c = Math.cos(a), s = Math.sin(a), k = pos.length / 3;
+    for (let j = 0; j <= 5; j++) {
+      const t = j / 5, r = l * t * Math.cos(sube * .7), y = l * t * Math.sin(sube) - t * t * .8, an = .34 * Math.sin(Math.PI * Math.min(1, t * .85 + .1));
+      pos.push(c * r - s * an, y, s * r + c * an, c * r, y - .1, s * r, c * r + s * an, y, s * r - c * an);
+      if (j) for (const o of [0, 1]) { const q = k + (j - 1) * 3 + o; idx.push(q, q + 1, q + 3, q + 1, q + 4, q + 3); }
+    }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const h = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x5f7a3a, roughness: .8, side: THREE.DoubleSide })); h.position.set(x, alto, z); h.castShadow = true; scene.add(h);
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.24, .34, alto, 9).translate(0, alto / 2, 0), matMadera); t.position.set(x, 0, z); t.castShadow = true; scene.add(t);
+}
+
+export { enredadera, palmera, plantForest, plantTrees };

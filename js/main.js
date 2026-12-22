@@ -14,5 +14,6 @@ import './playon.js';
 import './canchas.js';
 import './tunel.js';
 import './paisaje.js';
+import './frente.js';
 import './hora.js';
 import './interaccion.js';

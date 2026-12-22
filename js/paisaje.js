@@ -3,15 +3,14 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { box, giaTrees, sPts } from './entorno.js';
+import { CORRIDAS, TORRES, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
 import { plantForest, plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
 
-// Edificios altos y una grúa al sudeste (se ven detrás de la Popular Sur)
+// Edificios altos y una grúa al sudeste (se ven detrás de la Popular Sur y del codo con la Platea Este)
 {
-  buildBuildings([[118, 170, 26, 46, 20, 1, 0xe8dcc4], [152, 196, 22, 60, 22, 2, 0xdfe6ee], [98, 228, 30, 34, 18, 0, 0xd8c9ab], [175, 150, 18, 40, 18, 1, 0xe2b99a]]
-    .map(([x, z, w, h, d, estilo, tono]) => ({ x, z, w, h, d, estilo, tono })), true);
+  buildBuildings(TORRES, true);
   // grúa torre: mástil y pluma reticulados, contrapluma con contrapeso y tensores
   const crane = std(0xe39b2c, { roughness: .6 }), grua = [], Z = 212, P = (x, y, z) => V(x, y, z);
   const tramo = (a, b, r = .09) => grua.push(beam(a, b, r));
@@ -111,17 +110,17 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 40], [-71.4, 8], [
     lista.push({ x, z, alto, radio, achate, giro, color, hacia });
   };
   // Hileras de tipas sobre Boulogne Sur Mer: grandes, con las copas formando un túnel sobre la calle
-  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
+  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, CORRIDAS[z] ?? z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
   giaTrees.forEach(([x, z]) => place(x, z, 1, true));          // árboles del bulevar, alineados en el cantero
   while (lista.length < N && tries++ < 20000) {
     const a = rnd() * Math.PI * 2, r = 85 + Math.pow(rnd(), .8) * 520;
     place(Math.cos(a) * r, Math.sin(a) * r, .9 + rnd() * .5);
   }
   plantTrees(lista);
-  // Hilera pegada al muro de la Platea Este, entre el muro y la vereda (libre frente a los portones)
-  const muroEste = [];
-  for (let z = -80; z <= 92; z += 8) if (Math.abs(Math.abs(z) - 30) > 7) muroEste.push([73, z, .8]);
-  plantForest(blocked, muroEste);
+  // árboles sueltos del lado de adentro del frente sobre Boulogne Sur Mer (ver frente.js): [x, z, escala]
+  const frenteEste = [[69, -69, .6], [67.5, -62, .7], [69, -55, .55], [69.5, 34, .45], [69, 43, .6], [70, 50.5, .65], [69, 65, .55], [68, 76, .5], [69, 88, .6], [70, 101, .6], [70.5, 112, .7], [70, 123, .7]];
+  const enTorre = (x, z) => TORRES.some(t => Math.abs(x - t.x) < t.w / 2 + 2 && Math.abs(z - t.z) < t.d / 2 + 2);
+  plantForest(blocked, [...frenteEste, ...arbolesCiudad.filter(([x, z]) => !enTorre(x, z))]);
 }
 
 // ---------- Cordillera al oeste ----------

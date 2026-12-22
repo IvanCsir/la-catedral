@@ -77,7 +77,17 @@ const dustMat = new THREE.MeshStandardMaterial({ map: dustTex, roughness: 1 });
 flat(12, 2400, dustMat, -80, 0, 0.035);     // pegado al muro del club: se entra caminando por el polvo de ladrillo
 flat(5, 2400, dustMat, -119.5, 0, 0.035);
 // Boulogne Sur Mer también pasa detrás de la Platea Este (espejo del lado oeste)
-flat(20, 2400, new THREE.MeshStandardMaterial({ map: roadTex, roughness: .95 }), 93, 0, 0.03);
+// De este lado es de adoquines grises, con doble línea amarilla al medio (azar propio, para no mover la secuencia de rnd())
+{
+  let s = 77; const azar = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const ado = canvasTex(2048, 1024, (g, w, h) => {      // 20 x 10 m
+    g.fillStyle = '#4d4c4b'; g.fillRect(0, 0, w, h);
+    for (let y = 0, f = 0; y < h; y += 8, f++) for (let x = -(f % 2) * 8; x < w; x += 16) { const v = 96 + azar() * 34 | 0; g.fillStyle = `rgb(${v},${v - 1},${v - 2})`; g.fillRect(x + 1, y + 1, 14, 6); }
+    for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(${azar() < .5 ? '40,38,36' : '170,165,155'},${azar() * .1})`; g.beginPath(); g.ellipse(azar() * w, azar() * h, 20 + azar() * 90, 10 + azar() * 40, azar() * 3, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(214,170,48,.88)'; g.fillRect(w / 2 - 20, 0, 12, h); g.fillRect(w / 2 + 8, 0, 12, h);
+  }, [1, 240]);
+  grounds.push(flat(20, 2400, new THREE.MeshStandardMaterial({ map: ado, roughness: .95 }), 93, 0, 0.03));
+}
 // Tramo de hormigón detrás de la Popular Norte: une las dos Boulogne Sur Mer; es una ciclovía verde de lado a lado
 // (x de -92 a 83: entre el asfalto de las dos avenidas, sin superponerse)
 flat(175, 12, std(0x2f9e55, { roughness: .9 }), -4.5, -92.2, 0.036);       // todo el hormigón está pintado de verde (ciclovía), pegado al paredón
@@ -143,10 +153,22 @@ for (let x = GIA.x0 + 6; x <= GIA.x1 - 6; x += 12) for (const dz of [-16, 0, 16]
   flat(A.w, L, new THREE.MeshStandardMaterial({ map: al, roughness: .95, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), (A.x0 + A.x1) / 2, A.z, .05, Math.PI / 2);
   for (let x = A.x0 + 15; x <= A.x1 - 6; x += 12) for (const dz of [-11.5, 11.5]) giaTrees.push([x, A.z + dz]);
 }
+// Edificios de atrás, como en la foto aérea: sobre la avenida, del codo entre la Platea Este y la Popular Sur
+// hacia el sur. Una torre doble (la más alta, mitad clara y mitad oscura), una ancha de bandas oscuras, una blanca
+// con balcones y una marrón, cada vez más bajas; al norte de la torre, uno marrón de pocos pisos.
+const TORRES = [
+  { x: 122, z: 118, w: 25, h: 62, d: 14, estilo: 0, tono: 0xf1efea },
+  { x: 123, z: 132, w: 23, h: 59, d: 13.5, estilo: 2, tono: 0xa3a9b1 },
+  { x: 123, z: 183, w: 22, h: 46, d: 29, estilo: 2, tono: 0xb9bfc6 },
+  { x: 123, z: 233, w: 20, h: 41, d: 20, estilo: 1, tono: 0xf3f1ec },
+  { x: 123, z: 274, w: 20, h: 35, d: 19, estilo: 1, tono: 0xb9794f },
+  { x: 121, z: 84, w: 20, h: 22, d: 17, estilo: 3, tono: 0xa9745a },
+];
+const arbolesCiudad = [];   // [x, z, escala]: patios y veredas entre las casas
 // Ciudad al este de la Boulogne Sur Mer (Aristides y alrededores): todo urbanizado, sin verde salvo el arbolado de las calles.
 {
   const X0 = 103, X1 = 800, ZA = -500, ZB = 500;
-  flat(X1 - X0, ZB - ZA, std(0xa9a59c, { roughness: .95 }), (X0 + X1) / 2, 0, 0.012);            // veredas / manzanas
+  grounds.push(flat(X1 - X0, ZB - ZA, std(0xa9a59c, { roughness: .95 }), (X0 + X1) / 2, 0, 0.012));            // veredas / manzanas
   const cm = canvasTex(64, 64, (c, w, h) => {
     c.fillStyle = '#3d3f43'; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 600; i++) { c.fillStyle = `rgba(255,255,255,${rnd() * .05})`; c.fillRect(rnd() * w, rnd() * h, 1, 1); }
@@ -156,7 +178,7 @@ for (let x = GIA.x0 + 6; x <= GIA.x1 - 6; x += 12) for (const dz of [-16, 0, 16]
   const ew = [-450, -300, -150, 0, 150, 300, 450], ns = [290, 480, 670];
   ew.filter(z => z !== 0).forEach(z => flat(14, X1 - X0, cmat, (X0 + X1) / 2, z, .04, Math.PI / 2));
   ns.forEach(x => flat(14, ZB - ZA, cmat, x, 0, .04));
-  // manzanas: lotes de ~20 m con edificios bajos y algunos altos
+  // manzanas: lotes de ~20 m; casi todas casas de uno o dos pisos entre árboles y, cada tanto, un edificio
   const xs = [X0, ...ns, X1], zs = [ZA, ...ew, ZB];
   const lots = [];
   for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
@@ -169,16 +191,14 @@ for (let x = GIA.x0 + 6; x <= GIA.x1 - 6; x += 12) for (const dz of [-16, 0, 16]
     }
   }
   const pal = [0xe8dcc4, 0xd8c9ab, 0xcfd3d6, 0xe2b99a, 0xc9a98b, 0xdcdcd2, 0xb9c4cf];
-  const casas = lots.map(([x, z, w, h, d]) => ({ x, z, w, h, d, tono: pal[Math.floor(rnd() * pal.length)] }));
-  // Detrás de la Platea Este, del lado derecho (sur) de Aristides Villanueva mirando hacia el este, hay
-  // tres edificios seguidos en lugar de casas
-  const enEsquina = c => c.x < 175 && c.z > 0 && c.z < 35;
-  const edificios = [
-    { x: 122.4, h: 27, estilo: 1, tono: 0xe8dcc4 },
-    { x: 143.3, h: 33, estilo: 0, tono: 0xdcdcd2 },
-    { x: 164.2, h: 24, estilo: 1, tono: 0xe2b99a },
-  ].map(e => ({ ...e, z: 24.4, w: 17, d: 18 }));
-  buildBuildings([...casas.filter(c => !enEsquina(c)), ...edificios]);
+  const casas = lots.map(([x, z, w, h, d], i) => {
+    const edificio = h > 16 && i % 4 === 0 && x > 230;
+    if (i % 4 !== 1) arbolesCiudad.push([x + w / 2 + 1, z + d / 2 + 1, .7 + (i * 7 % 10) * .045]);
+    if (i % 3) arbolesCiudad.push([x + w / 2 + 1, z, .6 + (i * 3 % 10) * .04]);
+    return { x: x - 1, z: z - 1, w: w - 3 - i % 3, h: edificio ? h * .85 : 3.4 + (h > 16 ? h - 16 : h - 6) * .22 + (i % 5 === 0 ? 2.4 : 0), d: d - 3 - i % 2, tono: pal[Math.floor(rnd() * pal.length)] };
+  });
+  const pisa = c => TORRES.some(t => Math.abs(c.x - t.x) < (c.w + t.w) / 2 + 2 && Math.abs(c.z - t.z) < (c.d + t.d) / 2 + 2) || Math.hypot(c.x - 132, c.z - 212) < 13;   // y la base de la grúa
+  buildBuildings(casas.filter(c => !pisa(c)));
 }
 // Canchas de tenis
 const clay = canvasTex(128, 256, (g, w, h) => {
@@ -207,12 +227,13 @@ M.wallBlueDark = std(0x18244c, { roughness: .8 });
 gastar(M.wallBlue, 'pintura'); gastar(M.wallBlueDark, 'pintura');
 {
   // El lado sur va más lejos: detrás de la Popular Sur entran las dos canchitas de fútbol 5.
-  // El lado este va pegado detrás de las torres de luz de la Platea Este.
-  const xW = WALL.xW, xE = WALL.xE, W = xE - xW, xc = (xW + xE) / 2, zN = -86, zS = 95, L = zS - zN, zc = (zN + zS) / 2, H = 3.2;
-  const segs = [[xc, zN, W, 0], [xc, zS, W, 0], [xW, zc, L, 1], [xE, zc, L, 1]];
+  // El lado este, sobre Boulogne Sur Mer, no es un paredón parejo: se arma por tramos en frente.js. Los lados norte
+  // y sur llegan hasta esa línea (x = 74; el norte, hasta la casita azul).
+  const xW = WALL.xW, zN = -86, zS = 95, L = zS - zN, zc = (zN + zS) / 2, H = 3.2;
+  const segs = [[xW, 69.5, zN], [xW, 73.7, zS]].map(([a, b, z]) => [(a + b) / 2, z, b - a, 0]).concat([[xW, zc, L, 1]]);
   segs.forEach(([x, z, len, vert]) => {
     // Portones (en los laterales a z ±30, en los fondos a x ±18, como siempre)
-    const gates = vert ? [-30 - zc, 30 - zc] : [-18 - xc, 18 - xc];
+    const gates = vert ? [-30 - zc, 30 - zc] : [-18 - x, 18 - x];
     const pieces = [];
     let a = -len / 2;
     gates.forEach(gc => { pieces.push([a, gc - 4]); a = gc + 4; });
@@ -226,4 +247,7 @@ gastar(M.wallBlue, 'pintura'); gastar(M.wallBlueDark, 'pintura');
   });
 }
 
-export { FOSA_E, PIT, WALL, box, flat, giaTrees, grounds, sPts };
+// Tipas de la vereda del club corridas de la hilera (una cada 12 m), porque tapaban los accesos (frente.js)
+const CORRIDAS = { 56: 62, '-76': -70, '-4': -5.5 };
+
+export { CORRIDAS, FOSA_E, PIT, TORRES, WALL, arbolesCiudad, box, flat, giaTrees, grounds, sPts };

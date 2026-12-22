@@ -139,12 +139,12 @@ const TONOS = { ladrillo: [0xc4805c, 0xb06a4c, 0xcf9672].map(color), oficina: [0
 // las cuatro caras: [normal, hacia la derecha mirándola de frente]
 const LADOS = [[[0, 0, 1], [1, 0, 0]], [[1, 0, 0], [0, 0, -1]], [[0, 0, -1], [-1, 0, 0]], [[-1, 0, 0], [0, 0, 1]]];
 
-// lista: { x, z, w, h, d, tono, estilo? }
+// lista: { x, z, w, h, d, tono, estilo? } (con estilo, el tono se respeta; si no, lo elige según el estilo)
 function buildBuildings(lista, sombra = false) {
   const porEstilo = estilos.map(tanda), pb = tanda(), liso = tanda();
   for (const { x, z, w, h, d, tono, estilo } of lista) {
     const e = estilo ?? (h > 16 ? elegir([0, 1, 1, 2]) : elegir([0, 0, 1, 2, 3, 3]));
-    const c = e === 3 ? elegir(TONOS.ladrillo) : e === 2 ? elegir(TONOS.oficina) : color(tono);
+    const c = estilo !== undefined ? color(tono) : e === 3 ? elegir(TONOS.ladrillo) : e === 2 ? elegir(TONOS.oficina) : color(tono);
     const hb = Math.min(3.4, h * .55), pisos = Math.max(1, Math.round((h - hb) / 3)), hp = (h - hb) / pisos;
     const du = Math.floor(azar() * N), dv = Math.floor(azar() * N);   // para que no prendan todas las mismas
     LADOS.forEach(([n, r], i) => {

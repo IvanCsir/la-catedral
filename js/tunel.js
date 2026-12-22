@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { FOSA_E, PIT, WALL, box } from './entorno.js';
+import { CORRIDAS, FOSA_E, PIT, WALL, box } from './entorno.js';
 import { V, beam, signTex } from './tribunas.js';
 
 // ---------- Túnel y vestuarios (bajo tierra, debajo de la Platea Oeste) ----------
@@ -89,9 +89,24 @@ const ZONES = [
   [-73.4, -36.6, 54.2, 94.4],     // cancha de futsal (entre la Platea Oeste y la Popular Sur)
   [-36, 44, 74.1, 94.3],          // canchitas de fútbol 5 (detrás de la Popular Sur)
   [-43.9, WALL.xE - .6, -85.4, -71.2],   // césped y cancha (detrás de la Popular Norte)
+  // Lado este: la avenida con sus dos veredas y, por la entrada de autos, el patio de atrás de la platea
+  [75.6, 108, -300, 300],         // Boulogne Sur Mer (hasta las casas de enfrente)
+  [72, 76, -21.8, -18.8],         // entrada de autos, entre el murito de los grafitis y el edificio gris
+  [56.6, 73.2, -77.6, -18.8],     // patio: de la Popular Norte a la entrada de autos
+  [46.5, 57, -71.4, -55],         // paso entre la Popular Norte y la Platea Este
+  [56.6, 64.2, -19, 94.3],        // por detrás del edificio gris
+  [46.5, 71.7, 57, 94.3],         // patio sur, detrás de la entrada del club
+  [64, 71.7, 31, 57.2],
 ];
-const areaName = (x, z) => z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Canchas de fútbol 5', 'Sintético, detrás de la Iúdica'] : null;
-const inZones = (x, z) => ZONES.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1);
+// Lo que no se atraviesa del lado este: [x0, x1, z0, z1]
+const OBSTACULOS = [
+  ...[-38, 0, 38].map(z => [58, 64, z - 3, z + 3]),                                   // torres de luz
+  ...[-25.2, -31, -34.2, -43, -48.6].map(z => [66.9, 72.3, z - 1.3, z + 1.3]),        // autos (frente.js)
+  [103.9, 106.2, 8.9, 10.3], [78.5, 79.5, -9.5, -8.5],                                // semáforos
+];
+for (let z = -304; z <= 304; z += 12) for (const [x, zt] of [[80, CORRIDAS[z] ?? z], [106, z]]) if (x === 80 || Math.abs(z) > 12) OBSTACULOS.push([x - .95, x + .95, zt - .95, zt + .95]);   // tipas
+const areaName = (x, z) => x > 74 ? ['Av. Boulogne Sur Mer', 'Frente del club, detrás de la Platea Este'] : x > 46 && z > -71 ? ['Patio del este', 'Entre la Platea Este y Boulogne Sur Mer'] : z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Canchas de fútbol 5', 'Sintético, detrás de la Iúdica'] : null;
+const inZones = (x, z) => ZONES.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1) && !OBSTACULOS.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
 // Bajo tierra: la escalera de la boca y todo lo que queda debajo de la platea (túnel y vestuarios)
 const underground = (x, z) => x < PIT.x1 && PIT.holes.some(([a, b], i) => {
   const dz = PIT.dzs[i], c = i ? dz + 6.6 : -6.6;   // centro del vestuario de ese lado
