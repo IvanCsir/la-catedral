@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { CORRIDAS, CORRIDAS_O, TORRES, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
+import { CORRIDAS, CORRIDAS_O, TORRES, arbolesCallecita, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
 import { plantForest, plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
@@ -97,7 +97,7 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 35], [-71.4, -1], 
 {
   const N = 1100, lista = [];
   const blocked = (x, z) =>
-    (Math.abs(x) < 80 && z > -92 && z < 101) || Math.abs(x + 102) < 26 || Math.abs(x - 93) < 26 || (x > -128 && x < 119 && z > -104 && z < -84) || (x > -128 && x < 119 && z > -252 && z < -208) || (x > 100 && x < 460 && z > -16 && z < 16) || x > 100 || (x > -410 && x < -240 && z > -170) ||
+    (Math.abs(x) < 80 && z > -92 && z < 104) || Math.abs(x + 102) < 26 || Math.abs(x - 93) < 26 || (x > -128 && x < 119 && z > -104 && z < -84) || (x > -128 && x < 119 && z > -252 && z < -208) || (x > 100 && x < 460 && z > -16 && z < 16) || x > 100 || (x > -410 && x < -240 && z > -170) ||
     (x > -42 && x < 80 && z > 194 && z < 236) || sPts.some(p => Math.hypot(p.x - x, p.z - z) < 9) ||
     (x > 128 && x < 222 && z > -50 && z < 108) || (x > 80 && x < 195 && z > 130 && z < 250);
   let tries = 0;
@@ -110,7 +110,7 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 35], [-71.4, -1], 
     lista.push({ x, z, alto, radio, achate, giro, color, hacia });
   };
   // Hileras de tipas sobre las dos avenidas: grandes, con las copas formando un túnel sobre la calle
-  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, CORRIDAS_O[z] ?? z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 130 && z < 154)) place(80, CORRIDAS[z] ?? z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
+  for (let z = -700; z <= 700; z += 12) { if ((z > -104 && z < -84) || (z > -250 && z < -210)) continue; const nearAri = z > -12 && z < 12; if (!(z > 100 && z < 122)) place(-89, CORRIDAS_O[z] ?? z, 1, true, -1); place(-115, z, 1, true, 1); if (!(z > 140 && z < 156)) place(80, CORRIDAS[z] ?? z, 1, true, 1); if (!nearAri) place(106, z, 1, true, -1); }
   giaTrees.forEach(([x, z]) => place(x, z, 1, true));          // árboles del bulevar, alineados en el cantero
   while (lista.length < N && tries++ < 20000) {
     const a = rnd() * Math.PI * 2, r = 85 + Math.pow(rnd(), .8) * 520;
@@ -120,7 +120,7 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 35], [-71.4, -1], 
   // árboles sueltos del lado de adentro del frente sobre Boulogne Sur Mer (ver frente.js): [x, z, escala]
   const frenteEste = [[69, -69, .6], [67.5, -62, .7], [69, -55, .55], [69.5, 34, .45], [69, 43, .6], [70, 50.5, .65], [69, 65, .55], [68, 76, .5], [69, 88, .6], [70, 101, .6], [70.5, 112, .7], [70, 123, .7]];
   const enTorre = (x, z) => TORRES.some(t => Math.abs(x - t.x) < t.w / 2 + 2 && Math.abs(z - t.z) < t.d / 2 + 2);
-  plantForest(blocked, [...frenteEste, ...arbolesCiudad.filter(([x, z]) => !enTorre(x, z))]);
+  plantForest(blocked, [...frenteEste, ...arbolesCallecita, ...arbolesCiudad.filter(([x, z]) => !enTorre(x, z))]);
 }
 
 // ---------- Cordillera al oeste ----------

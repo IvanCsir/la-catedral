@@ -3,7 +3,7 @@ import { TILT, rnd, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
 import { buildBuildings } from './edificios.js';
-import { acequiasEnCurva, armarAcequias } from './acequias.js';
+import { armarAcequias } from './acequias.js';
 
 // ---------- Suelo y entorno ----------
 const grassTex = canvasTex(256, 256, (g, w, h) => {
@@ -59,7 +59,8 @@ function flat(w, l, mat, x, z, y = 0.02, rotY = 0, holed = false) {
 // Muro perimetral: al oeste sobre la avenida y al este pegado detrás de las torres de la Platea Este
 const WALL = { xW: -74, xE: 64.6 };
 const FX0 = WALL.xW + 3, FX1 = WALL.xE - .2, FW = FX1 - FX0, FXC = (FX0 + FX1) / 2;
-const grounds = [flat(FW, 168, std(0xb7ab95), FXC, 0, 0.015, 0, true), flat(FW, 11, std(0xb7ab95), FXC, 89.5, 0.015)];
+const grounds = [flat(FW, 168, std(0xb7ab95), FXC, 0, 0.015, 0, true), flat(FW, 18.5, std(0xb7ab95), FXC, 93.25, 0.015)];
+const callecita = [];       // pisos de la callecita del sur
 // Avenida de las Tipas (al oeste)
 const roadTex = canvasTex(64, 256, (g, w, h) => {
   g.fillStyle = '#3d3f43'; g.fillRect(0, 0, w, h);
@@ -96,32 +97,77 @@ flat(175, .25, std(0xf2f2ee, { roughness: .9 }), -4.5, -86.6, 0.04);
 const dashTex = canvasTex(64, 8, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#f2f2ee'; g.fillRect(0, 0, w / 2, h); }, [175 / 6, 1]);
 const dashMat = new THREE.MeshStandardMaterial({ map: dashTex, roughness: .9, transparent: true, depthWrite: false });
 flat(175, .3, dashMat, -4.5, -92.2, 0.042);                                  // línea intermitente del medio
-// Callecita detrás de la Popular Sur: sale de la avenida de las Tipas (oeste), sigue recta y se va curvando
-// hacia la derecha (sur) y vuelve a enderezarse, como una S, hasta la Boulogne Sur Mer del este
-const sCurve = new THREE.CatmullRomCurve3([[-100, 110], [-55, 110], [-22, 112], [8, 121], [34, 134], [58, 142], [75, 142], [96, 142]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+// Callecita detrás de la Popular Sur, medida sobre las panorámicas de Street View: sale de la avenida de las Tipas
+// (oeste), corre casi recta a lo largo del alambrado del club y después de las canchitas dobla hacia el sur, hasta la
+// vereda de Boulogne Sur Mer (ahí no sigue: la cortan los bolardos). Lo que la rodea se arma en callecita.js.
+const FONDO_SUR = 102.5;      // línea del alambrado del fondo del club
+const sCurve = new THREE.CatmullRomCurve3([[-100, 109.6], [-78, 110.3], [-44, 113.2], [-14, 114.8], [12, 114.4], [32, 119.5], [55, 133.5], [69, 143], [80, 148.5]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+const sPts = sCurve.getSpacedPoints(60);
+const callecitaZ = x => { let i = 1; while (i < sPts.length - 1 && sPts[i].x < x) i++; const a = sPts[i - 1], b = sPts[i]; return a.z + (b.z - a.z) * (x - a.x) / (b.x - a.x); };
 {
-  const n = 160, SW = 8, pos = [], uv = [], idx = [], len = sCurve.getLength();
+  let s = 1939; const azar = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  // asfalto viejo, sin rayas, manchado de tierra; a cada costado, la cuneta de piedra bola
+  const n = 160, SW = 7.4, pos = [], uv = [], idx = [], len = sCurve.getLength();
   for (let i = 0; i <= n; i++) {
-    const t = i / n, p = sCurve.getPoint(t), tg = sCurve.getTangent(t), nx = -tg.z, nz = tg.x;
+    const p = sCurve.getPointAt(i / n), tg = sCurve.getTangentAt(i / n), nx = -tg.z, nz = tg.x;
     pos.push(p.x + nx * SW / 2, .06, p.z + nz * SW / 2, p.x - nx * SW / 2, .06, p.z - nz * SW / 2);   // más alto que las avenidas (0.03) para que no pelee con ellas
-    uv.push(0, t * len / 8, 1, t * len / 8);       // una repetición de la textura cada 8 m (raya blanca intermitente del medio)
+    uv.push(0, i / n * len / 14.8, 1, i / n * len / 14.8);
     if (i < n) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals();
-  const lane = canvasTex(64, 64, (c, w, h) => {
-    c.fillStyle = '#3d3f43'; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 600; i++) { c.fillStyle = `rgba(255,255,255,${rnd() * .05})`; c.fillRect(rnd() * w, rnd() * h, 1, 1); }
-    c.fillStyle = '#e8e2c8'; c.fillRect(w / 2 - 2.5, 0, 5, h * .5);            // raya del medio: 4 m pintados, 4 m libres
-  }, [1, 1]);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: lane, roughness: .95, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
-  m.receiveShadow = true; scene.add(m);
+  const asfalto = canvasTex(512, 1024, (c, w, h) => {
+    const m = w / SW, cun = .75 * m;
+    c.fillStyle = '#77716c'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(${azar() < .5 ? '40,36,34' : '176,164,152'},${azar() * .16})`; c.fillRect(azar() * w, azar() * h, 1 + azar() * 2, 1 + azar() * 2); }
+    for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(${azar() < .5 ? '58,54,52' : '146,128,110'},${.06 + azar() * .1})`; c.beginPath(); c.ellipse(azar() * w, 80 + azar() * (h - 160), 14 + azar() * 60, 20 + azar() * 70, 0, 0, 7); c.fill(); }
+    // grietas y un par de baches emparchados
+    c.strokeStyle = 'rgba(38,34,32,.5)'; c.lineWidth = 1.3;
+    for (let i = 0; i < 16; i++) { let x = cun + azar() * (w - 2 * cun), y = azar() * h; c.beginPath(); c.moveTo(x, y); for (let k = 0; k < 7; k++) { x += (azar() - .5) * 42; y += (azar() - .35) * 34; c.lineTo(x, y); } c.stroke(); }
+    c.fillStyle = 'rgba(60,57,56,.6)'; c.fillRect(w * .58, h * .3, 62, 46); c.fillRect(w * .3, h * .72, 44, 70);
+    for (const der of [0, 1]) {
+      const x0 = der ? w - cun : 0;
+      c.fillStyle = '#6b5d4e'; c.fillRect(x0, 0, cun, h);
+      for (let y = 6; y < h; y += 11) for (let x = 5; x < cun; x += 12) { const v = 108 + azar() * 52 | 0; c.fillStyle = `rgb(${v},${v - 7},${v - 17})`; c.beginPath(); c.ellipse(x0 + x + (azar() - .5) * 4, y + (azar() - .5) * 4, 4 + azar() * 2.5, 3.5 + azar() * 2, azar() * 3, 0, 7); c.fill(); }
+      // la tierra se mete sobre el borde del asfalto
+      for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(134,112,88,${.12 + azar() * .22})`; c.beginPath(); c.ellipse(der ? w - cun - azar() * 22 : cun + azar() * 22, azar() * h, 5 + azar() * 16, 8 + azar() * 26, 0, 0, 7); c.fill(); }
+    }
+  });
+  asfalto.wrapS = asfalto.wrapT = THREE.RepeatWrapping;
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: asfalto, roughness: .97, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  m.receiveShadow = true; scene.add(m); callecita.push(m);
+  // a los costados, tierra y pasto seco: del alambrado hasta unos metros más allá de la calle, donde se funde con el parque
+  const seco = canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#968259'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 70; i++) { c.fillStyle = `rgba(${['122,96,70', '158,142,92', '104,112,58'][i % 3]},${.12 + azar() * .2})`; c.beginPath(); c.ellipse(azar() * w, azar() * h, 14 + azar() * 60, 10 + azar() * 40, azar() * 3, 0, 7); c.fill(); }
+    for (let i = 0; i < 9000; i++) { c.fillStyle = ['rgba(196,176,120,.35)', 'rgba(88,70,46,.3)', 'rgba(112,120,60,.3)', 'rgba(150,96,52,.3)'][i % 4]; c.fillRect(azar() * w, azar() * h, 1 + azar() * 2, 1 + azar() * 4); }
+  });
+  seco.wrapS = seco.wrapT = THREE.RepeatWrapping;
+  const vp = [], vu = [], vc = [], vi = [];
+  for (let i = 0, x = -74.4; x <= 74.2; x += 2.475, i++) {
+    [[FONDO_SUR, 1], [callecitaZ(x) + 8, 1], [callecitaZ(x) + 15 + Math.sin(x * .3) * 2, 0]].forEach(([z, a]) => { vp.push(x, .02, z); vu.push(x / 7, z / 7); vc.push(1, 1, 1, a); });
+    if (i) for (const k of [0, 1]) { const a = (i - 1) * 3 + k, b = i * 3 + k; vi.push(a, a + 1, b, a + 1, b + 1, b); }
+  }
+  const vg = new THREE.BufferGeometry();
+  vg.setAttribute('position', new THREE.Float32BufferAttribute(vp, 3)); vg.setAttribute('uv', new THREE.Float32BufferAttribute(vu, 2)); vg.setAttribute('color', new THREE.Float32BufferAttribute(vc, 4));
+  vg.setIndex(vi); vg.computeVertexNormals();
+  const vm = new THREE.Mesh(vg, new THREE.MeshStandardMaterial({ map: seco, roughness: 1, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  vm.receiveShadow = true; scene.add(vm); callecita.push(vm);
 }
-const sPts = sCurve.getSpacedPoints(60);
-acequiasEnCurva(sPts.map(p => [p.x, p.z]), 4.8);
-armarAcequias();
+grounds.push(...callecita);
+// Árboles de la callecita: [x, z, escala, especie] (0 copa redonda, 1 álamo, 2 ciprés; ver plantForest)
+const arbolesCallecita = [
+  [-38, 107.2, .8, 2], [-32.5, 106.4, .95, 2], [-27, 107.4, .85, 2],                                      // las coníferas grandes del lado del club
+  [29, 109, .75, 1], [31.5, 107.8, .8, 1], [34, 110, .7, 1],                                              // álamos
+  [40, 111, .7, 2], [44, 114.5, .8, 2], [47.5, 111.5, .7, 2], [51, 117, .85, 2], [56, 120, .8, 2], [60, 115, .7, 2], [63, 124, .8, 2],   // los cipreses del codo
+];
+for (let i = 9; i < sPts.length - 3; i += 3) {
+  const a = sPts[i - 1], b = sPts[i + 1], l = Math.hypot(b.x - a.x, b.z - a.z), nx = -(b.z - a.z) / l, nz = (b.x - a.x) / l, p = sPts[i];
+  if (p.x < 26 && !(p.x > -42 && p.x < -23) && !(p.x > -14 && p.x < 3)) arbolesCallecita.push([p.x - nx * 5.6, p.z - nz * 5.6, .5, 0]);   // lado del club
+  if (p.x > -69) arbolesCallecita.push([p.x + nx * 6, p.z + nz * 6, .56 + (i % 2) * .1, 0]);                                         // lado del parque
+}armarAcequias();
 // Calle Comandante Giachino, al norte de la ciclovía: bulevar con cantero central arbolado y una calle a cada lado
 const GIA = { z: -230, x0: -92, x1: 83, road: 9, med: 8 };   // entre los bordes de asfalto de las dos Boulogne Sur Mer: ahí terminan la calle y el bulevar
 {
@@ -226,11 +272,10 @@ M.wallBlue = std(0x26386f, { roughness: .85 });
 M.wallBlueDark = std(0x18244c, { roughness: .8 });
 gastar(M.wallBlue, 'pintura'); gastar(M.wallBlueDark, 'pintura');
 {
-  // El lado sur va más lejos: detrás de la Popular Sur entran las dos canchitas de fútbol 5.
-  // Los lados que dan a las avenidas se arman por tramos: el este en frente.js y el oeste en tipas.js. Los lados norte
-  // y sur llegan hasta esa línea (x = 74; el norte, hasta la casita azul).
-  const xW = WALL.xW, zN = -86, zS = 95, H = 3.2;
-  const segs = [[xW, 69.5, zN], [xW, 73.7, zS]].map(([a, b, z]) => [(a + b) / 2, z, b - a]);
+  // Los lados que dan a las avenidas se arman por tramos: el este en frente.js y el oeste en tipas.js. El sur no tiene
+  // muro sino un alambrado (callecita.js). Queda el norte, que llega hasta la casita azul.
+  const xW = WALL.xW, zN = -86, H = 3.2;
+  const segs = [[xW, 69.5, zN]].map(([a, b, z]) => [(a + b) / 2, z, b - a]);
   segs.forEach(([x, z, len]) => {
     const gates = [-18 - x, 18 - x];           // portones a x ±18
     const pieces = [];
@@ -251,4 +296,4 @@ const CORRIDAS = { 56: 62, '-76': -70, '-4': -5.5 };
 // y las de Av. de las Tipas (tipas.js)
 const CORRIDAS_O = { '-28': -31.5, '-16': -17, '-4': -4.5, 8: 9.5, 44: 46, 56: 52.5 };
 
-export { CORRIDAS, CORRIDAS_O, FOSA_E, PIT, TORRES, WALL, arbolesCiudad, box, flat, giaTrees, grounds, sPts };
+export { CORRIDAS, CORRIDAS_O, FONDO_SUR, FOSA_E, PIT, TORRES, WALL, arbolesCallecita, arbolesCiudad, box, callecitaZ, flat, giaTrees, grounds, sPts };

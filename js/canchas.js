@@ -6,60 +6,56 @@ import { WALL, box, flat, grounds } from './entorno.js';
 import { V, beam } from './tribunas.js';
 import { smallGoal } from './playon.js';
 
-// ---------- Cuatro canchitas de fútbol 5 de césped sintético detrás de la Popular Sur ----------
-// Ocupan todo el fondo de la tribuna, del paredón al muro perimetral sur, una al lado de la otra
-// a lo largo de la tribuna (un arco pegado a la Iúdica y el otro hacia el muro); alambrado verde
-// alrededor, red entre las dos y columnas de luz.
+// ---------- Canchitas de sintético detrás de la Popular Sur (donde estaba la pileta) ----------
+// Medidas sobre la imagen satelital: un solo paño verde oscuro de 90 m, del fondo de la tribuna al alambrado de la
+// callecita, que sigue de largo más allá de la punta este. Tiene cuatro canchas a lo ancho (arcos al norte y al sur)
+// y, usando las mismas líneas, dos más grandes que toman dos cada una (arcos al este y al oeste). Sin alambrado entre ellas.
 {
-  const z0 = 73.9, z1 = 94.5, zc = (z0 + z1) / 2, D = z1 - z0, xs = [-36.2, -16.1, 4, 24.1, 44.2], FH = 4.5;
-  // la cancha se dibuja girada 90°: los arcos quedan en los extremos norte y sur (hacia la Iúdica y hacia el muro)
-  const turf = (W) => canvasTex(Math.round(384 * W / D), 384, (c, w0, h0) => {
-    c.translate(w0 / 2, h0 / 2); c.rotate(Math.PI / 2);
-    const w = h0, h = w0, s = w0 / W;
-    c.translate(-w / 2, -h / 2);
-    for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#3f8f45' : '#4a9c4e'; c.fillRect(i * w / 8, 0, w / 8 + 1, h); }
-    for (let i = 0; i < 9000; i++) { c.fillStyle = `rgba(${rnd() < .5 ? '20,60,20' : '180,220,150'},${rnd() * .06})`; c.fillRect(rnd() * w, rnd() * h, 2, 2); }
-    const m = 1.2 * s;
-    c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = .1 * s;
-    c.strokeRect(m, m, w - 2 * m, h - 2 * m);
-    c.beginPath(); c.moveTo(w / 2, m); c.lineTo(w / 2, h - m); c.stroke();
-    c.beginPath(); c.arc(w / 2, h / 2, 3 * s, 0, 7); c.stroke();
-    for (const e of [m, w - m]) { c.beginPath(); c.arc(e, h / 2, 6 * s, e < w / 2 ? -Math.PI / 2 : Math.PI / 2, e < w / 2 ? Math.PI / 2 : 3 * Math.PI / 2); c.stroke(); }
-    c.fillStyle = '#fff';
-    for (const e of [m + 7 * s, w - m - 7 * s]) { c.beginPath(); c.arc(e, h / 2, .15 * s, 0, 7); c.fill(); }
+  const x0 = -30, x1 = 60, z0 = 74.1, z1 = 102.3, W = x1 - x0, D = z1 - z0, FH = 2.6;
+  const lados = [[-29.5, -9.2], [-6.1, 13.8], [17.1, 36.9], [40, 59.5]], n0 = z0 + .8, n1 = z1 - 1, zm = (n0 + n1) / 2;
+  const turf = canvasTex(4096, Math.round(4096 * D / W), (c, w, h) => {
+    const s = w / W, X = x => (x - x0) * s, Z = z => (z - z0) * s;
+    c.fillStyle = '#2c6446'; c.fillRect(0, 0, w, h);
+    for (let x = 0; x < W; x += 4) { c.fillStyle = x % 8 ? 'rgba(255,255,255,.018)' : 'rgba(0,0,0,.05)'; c.fillRect(x * s, 0, 4 * s, h); }   // rollos
+    for (let i = 0; i < 30000; i++) { c.fillStyle = `rgba(${rnd() < .5 ? '14,44,28' : '150,190,150'},${rnd() * .09})`; c.fillRect(rnd() * w, rnd() * h, 2, 2); }
+    c.strokeStyle = 'rgba(238,242,236,.88)'; c.lineWidth = .1 * s;
+    const linea = (...p) => { c.beginPath(); p.forEach(([x, z], i) => i ? c.lineTo(X(x), Z(z)) : c.moveTo(X(x), Z(z))); c.stroke(); };
+    for (const [a, b] of lados) {
+      const m = (a + b) / 2;
+      c.strokeRect(X(a), Z(n0), (b - a) * s, (n1 - n0) * s);
+      linea([a, zm], [b, zm]); c.beginPath(); c.arc(X(m), Z(zm), 2.6 * s, 0, 7); c.stroke();
+      for (const [z, d] of [[n0, 4.4], [n1, -4.4]]) linea([m - 3.6, z], [m - 3.6, z + d], [m + 3.6, z + d], [m + 3.6, z]);
+    }
+    // áreas de las dos grandes, sobre los costados
+    for (const [x, d] of [[lados[0][0], 4.6], [lados[1][1], -4.6], [lados[2][0], 4.6], [lados[3][1], -4.6]]) linea([x, zm - 4.5], [x + d, zm - 4.5], [x + d, zm + 4.5], [x, zm + 4.5]);
   });
+  grounds.push(flat(W, D, new THREE.MeshStandardMaterial({ map: turf, roughness: 1 }), (x0 + x1) / 2, (z0 + z1) / 2, .045));
+  const white = std(0xf2f2f2, { roughness: .4 }), postMat = std(0x2e4a36, { roughness: .5, metalness: .4 });
+  for (const [a, b] of lados) { smallGoal((a + b) / 2, n0 + .1, 'S', white); smallGoal((a + b) / 2, n1 - .1, 'N', white); }
+  for (const [x, dir] of [[lados[0][0] + .1, 'E'], [lados[1][1], 'W'], [lados[2][0], 'E'], [lados[3][1] - .1, 'W']]) smallGoal(x, zm, dir, white, 5, 2.1);
+  // alambrado bajo en las dos puntas (con su puerta) y donde el paño asoma de la tribuna; al sur está el del club (callecita.js)
   const mesh = canvasTex(64, 64, (c, w, h) => {
     c.clearRect(0, 0, w, h); c.strokeStyle = 'rgba(40,80,50,.9)'; c.lineWidth = 3;
     c.beginPath(); c.moveTo(0, 0); c.lineTo(w, h); c.moveTo(w, 0); c.lineTo(0, h); c.stroke();
   });
-  const meshMat = (len) => {
-    const t = mesh.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(len / .12, FH / .12); t.needsUpdate = true;
-    return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .25, side: THREE.DoubleSide, roughness: .8 });
-  };
-  const postMat = std(0x2e4a36, { roughness: .5, metalness: .4 }), white = std(0xf2f2f2, { roughness: .4 });
   const posts = [];
   const fence = (xa, za, xb, zb) => {
-    const len = Math.hypot(xb - xa, zb - za), p = new THREE.Mesh(new THREE.PlaneGeometry(len, FH), meshMat(len));
+    const len = Math.hypot(xb - xa, zb - za), t = mesh.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(len / .12, FH / .12); t.needsUpdate = true;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(len, FH), new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .25, side: THREE.DoubleSide, roughness: .8 }));
     p.rotation.y = -Math.atan2(zb - za, xb - xa); p.position.set((xa + xb) / 2, FH / 2, (za + zb) / 2); scene.add(p);
-    const n = Math.ceil(len / 3);
+    const n = Math.max(1, Math.round(len / 3));
     for (let i = 0; i <= n; i++) posts.push(new THREE.BoxGeometry(.08, FH + .1, .08).translate(xa + (xb - xa) * i / n, (FH + .1) / 2, za + (zb - za) * i / n));
     posts.push(beam(V(xa, FH, za), V(xb, FH, zb), .035));
   };
-  for (let k = 0; k < 4; k++) {
-    const xa = xs[k] + .2, xb = xs[k + 1] - .2, W = xb - xa, xc = (xa + xb) / 2;
-    grounds.push(flat(W, D, new THREE.MeshStandardMaterial({ map: turf(W), roughness: 1 }), xc, zc, .045));
-    smallGoal(xc, z0 + 1.2, 'S', white); smallGoal(xc, z1 - 1.2, 'N', white);   // un arco mirando a la Iúdica y otro al muro
-    // columnas de luz en las esquinas
-    for (const x of [xa + .3, xb - .3]) for (const z of [z0 + .3, z1 - .3]) {
-      posts.push(new THREE.CylinderGeometry(.07, .1, 8, 8).translate(x, 4, z));
-      posts.push(new THREE.BoxGeometry(.9, .25, .5).translate(x + (x < xc ? .4 : -.4), 8, z));
-    }
+  for (const x of [x0, x1]) { fence(x, z0, x, 76); fence(x, 78, x, z1); }
+  fence(44.6, z0, x1, z0);
+  // columnas de luz sobre el alambrado del sur, entre cancha y cancha
+  for (const x of [x0 + .2, -7.65, 15.45, 38.45, x1 - .2]) {
+    posts.push(new THREE.CylinderGeometry(.07, .1, 8, 8).translate(x, 4, z1 - .2), new THREE.BoxGeometry(1.8, .08, .08).translate(x, 7.9, z1 - .2));
+    for (const s of [-.65, .65]) posts.push(new THREE.BoxGeometry(.6, .4, .18).rotateX(.5).translate(x + s, 8.05, z1 - .35));
   }
-  fence(xs[0], z0, xs[4], z0); fence(xs[0], z1, xs[4], z1);
-  for (const x of xs) fence(x, z0, x, z1);
-  const pm = new THREE.Mesh(mergeGeometries(posts), postMat); pm.castShadow = true; scene.add(pm);
+  const pm = new THREE.Mesh(mergeGeometries(posts.map(g => g.index ? g.toNonIndexed() : g)), postMat); pm.castShadow = true; scene.add(pm);
 }
-
 // ---------- Césped detrás de la Popular Norte ----------
 // Todo el espacio entre el fondo de la Vila y el muro norte (desde la reja del playón hasta el muro
 // este) es pasto; la cancha va encima
@@ -103,8 +99,8 @@ import { smallGoal } from './playon.js';
 // ---------- Cancha de futsal azul entre la Platea Oeste y la Popular Sur ----------
 // Piso sintético azul con la franja exterior más oscura, líneas blancas y arcos con red; sin alambrado.
 {
-  // A lo largo de norte a sur: un arco mira a la Platea Oeste y el otro al muro perimetral sur
-  const cx = -55, cz = 74.4, W = 32, L = 18, PW = 28, PL = 15;
+  // A lo largo de norte a sur: un arco mira a la Platea Oeste y el otro al alambrado del sur
+  const cx = -56, cz = 82.4, W = 32, L = 18, PW = 28, PL = 15;
   const court = canvasTex(768, Math.round(768 * L / W), (c, w, h) => {
     const s = w / W, X = (w - PW * s) / 2, Y = (h - PL * s) / 2;
     c.fillStyle = '#1d3f86'; c.fillRect(0, 0, w, h);

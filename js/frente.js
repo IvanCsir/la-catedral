@@ -17,6 +17,7 @@ let semilla = 1913;
 const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
 const F = 74;                 // línea del frente; la vereda va de acá hasta la acequia (x = 81,9)
 const N0 = -86, S1 = 132;     // de la ciclovía a la callecita curva
+const S2 = 158;               // la vereda sigue hasta pasar la callecita
 
 // las piezas se juntan por material
 const mats = {
@@ -59,9 +60,9 @@ function lamina(tex, w, h, x, y, z, o = {}) {
     const t = tierra.clone(); t.repeat.set((x1 - x0) / 5, (z1 - z0) / 5); t.needsUpdate = true;
     grounds.push(flat(x1 - x0, z1 - z0, new THREE.MeshStandardMaterial({ map: t, roughness: 1 }), (x0 + x1) / 2, (z0 + z1) / 2, y));   // se puede tocar para ir caminando
   };
-  piso(64.4, F, N0, 95, .016);                      // adentro, entre la platea y el frente
-  piso(F, 81.4, N0, S1 + 4, .02);                   // vereda: tierra con árboles…
-  flat(2.5, S1 + 4 - N0, mats.acceso, 77.2, (S1 + 4 + N0) / 2, .045);   // …y el sendero de cemento en el medio
+  piso(64.4, F, N0, 102.5, .016);                      // adentro, entre la platea y el frente
+  piso(F, 81.4, N0, S2, .02);                   // vereda: tierra con árboles…
+  flat(2.5, S2 - N0, mats.acceso, 77.2, (S2 + N0) / 2, .065);   // …y el sendero de cemento en el medio
   flat(9.4, 104, mats.acceso, 69.1, -8, .03);       // playón de cemento, de la enredadera a la entrada
 }
 

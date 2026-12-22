@@ -16,7 +16,7 @@ import { V, beam, crestCanvas } from './tribunas.js';
 let semilla = 1951;
 const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
 const F = -74.2;              // cara del paredón que da a la avenida
-const N0 = -86, S1 = 95;      // de la ciclovía a la esquina sur
+const N0 = -86, S1 = 102.5;      // de la ciclovía a la esquina sur
 
 // las piezas se juntan por material
 const mats = {
@@ -200,7 +200,7 @@ function letrero(texto, z0, z1, y0, y1) {
   const esc = new THREE.CanvasTexture(crestCanvas()); esc.colorSpace = THREE.SRGBColorSpace; esc.anisotropy = 8;
   lamina(esc, 1.05, 1.05, F - .005, 1.75, 57.05, calco);
 }
-// Paños lisos, chapas gastadas, el panel grafiteado y el ladrillo de la esquina (61 a 95)
+// Paños lisos, chapas gastadas, el panel grafiteado y el ladrillo de la esquina (61 a 102,5)
 {
   muroPilastras(61.2, 71.8, 63.8);
   caja('chapa', F + .1, F + .2, 0, 2.7, 71.8, 88.4);

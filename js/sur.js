@@ -17,7 +17,8 @@ const SUR = buildStand({
   aisles: [-28, 28], railRows: 0,
   aisleMat: std(0x223265, { roughness: .88 }),   // las escaleras también van pintadas de azul
   // Por detrás no es maciza: se ve la estructura de hormigón gris sin pintar, con sus columnas y vigas
-  openBack: { mat: std(0x9c9b96, { roughness: .92 }), every: 6.7, cols: [.4, .7, 1] },
+  // (un pórtico cada 3,7 m; la fila de afuera, el friso y los locales de abajo están en callecita.js)
+  openBack: { mat: std(0xb3a896, { roughness: .94 }), every: 3.66, cols: [.4, .68] },
   extra(st, g) {
     // Paredón al fondo, arriba de la última grada, con columnas de luz encima
     box(st.L, 1.4, .3, st.bodyMat, 0, st.top + .7, st.vEnd + .15, g);

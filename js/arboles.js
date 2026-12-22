@@ -209,7 +209,7 @@ function plantForest(ocupado, extra = []) {
       poner(x, z, 1 + (k - 1) * .75, especie());
     }
   }
-  for (const [x, z, s] of extra) poner(x + entre(-1, 1), z + entre(-1.5, 1.5), s, ESPECIES[0]);
+  for (const [x, z, s, e = 0] of extra) poner(x + entre(-1, 1), z + entre(-1.5, 1.5), s, ESPECIES[e]);   // e: especie
   for (const { esp, cerca, lista } of grupos.values()) {
     const n = Math.round(esp.n * (cerca ? MENOS : .42)), geo = copaLiviana(n, esp.lado * (cerca ? AGRANDE : 1.4), esp.perfil, esp.bultos);
     // la hoja es cuadrada en metros aunque la copa sea alta: se achata acá lo que después estira la escala

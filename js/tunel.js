@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { clamp, scene } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { CORRIDAS, CORRIDAS_O, FOSA_E, PIT, WALL, box } from './entorno.js';
+import { CORRIDAS, CORRIDAS_O, FONDO_SUR, FOSA_E, PIT, WALL, box, sPts } from './entorno.js';
 import { V, beam, signTex } from './tribunas.js';
 
 // ---------- Túnel y vestuarios (bajo tierra, debajo de la Platea Oeste) ----------
@@ -88,28 +88,35 @@ const ZONES = [
   [-76, -73, -26.2, -24.7],       // portón de la calle (la hoja abierta)
   [-76, -73, -80, -78.8],         // portón norte, a medio abrir
   [-121, -75.4, -300, 300],       // Av. de las Tipas, con sus dos veredas
-  [-73.4, -36.6, 54.2, 94.4],     // cancha de futsal (entre la Platea Oeste y la Popular Sur)
-  [-36, 44, 74.1, 94.3],          // canchitas de fútbol 5 (detrás de la Popular Sur)
+  [-73.4, -36.6, 54.2, 102],      // cancha de futsal (entre la Platea Oeste y la Popular Sur)
+  [-37, -30.6, 74.3, 102],        // patio de los canteros
+  [-31, -29, 76.2, 77.8],         // puerta del alambrado de las canchitas
+  [-29.9, 59.9, 74.3, 101.9],     // canchitas de sintético (detrás de la Popular Sur)
+  [59, 61, 76.2, 77.8],           // y la puerta del otro lado
   [-43.9, WALL.xE - .6, -85.4, -71.2],   // césped y cancha (detrás de la Popular Norte)
   // Lado este: la avenida con sus dos veredas y, por la entrada de autos, el patio de atrás de la platea
   [75.6, 108, -300, 300],         // Boulogne Sur Mer (hasta las casas de enfrente)
   [72, 76, -21.8, -18.8],         // entrada de autos, entre el murito de los grafitis y el edificio gris
   [56.6, 73.2, -77.6, -18.8],     // patio: de la Popular Norte a la entrada de autos
   [46.5, 57, -71.4, -55],         // paso entre la Popular Norte y la Platea Este
-  [56.6, 64.2, -19, 94.3],        // por detrás del edificio gris
-  [46.5, 71.7, 57, 94.3],         // patio sur, detrás de la entrada del club
+  [56.6, 64.2, -19, 73.6],        // por detrás del edificio gris
+  [46.5, 71.7, 57, 73.6],         // patio sur, detrás de la entrada del club
+  [60.6, 71.7, 73, 102],
   [64, 71.7, 31, 57.2],
+  // Callecita del sur, con sus dos costados: del alambrado hasta unos metros más allá de la calle
+  ...sPts.filter(p => p.x > -78).map(p => [p.x - 2.2, p.x + 2.2, p.x > -76 && p.x < 70 ? FONDO_SUR + .7 : p.z - 5, p.z + 7]),
 ];
 // Lo que no se atraviesa del lado este: [x0, x1, z0, z1]
 const OBSTACULOS = [
   ...[-38, 0, 38].map(z => [58, 64, z - 3, z + 3]),                                   // torres de luz
   ...[-36.6, -1, 35].map(z => [-74.2, -68.6, z - 2.8, z + 2.8]),                      // torres de luz del oeste
   [-58, -53.9, 53, 55],                                                               // escalera de la punta sur de la Oeste
+  [-39.9, -35.3, 85.6, 97.6], [-34.8, -30.9, 86.9, 94.9],                             // canteros del patio
   [103.9, 106.2, 8.9, 10.3], [78.5, 79.5, -9.5, -8.5],                                // semáforos
 ];
 for (let z = -304; z <= 304; z += 12) for (const [x, zt] of [[80, CORRIDAS[z] ?? z], [106, z]]) if (x === 80 || Math.abs(z) > 12) OBSTACULOS.push([x - .95, x + .95, zt - .95, zt + .95]);   // tipas
 for (let z = -304; z <= 304; z += 12) for (const [x, zt] of [[-89, CORRIDAS_O[z] ?? z], [-115, z]]) OBSTACULOS.push([x - .95, x + .95, zt - .95, zt + .95]);
-const areaName = (x, z) => x < -74 ? ['Av. de las Tipas', 'Detrás de la Platea Oeste'] : x > 74 ? ['Av. Boulogne Sur Mer', 'Frente del club, detrás de la Platea Este'] : x > 46 && z > -71 ? ['Patio del este', 'Entre la Platea Este y Boulogne Sur Mer'] : z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Canchas de fútbol 5', 'Sintético, detrás de la Iúdica'] : null;
+const areaName = (x, z) => x < -74 ? ['Av. de las Tipas', 'Detrás de la Platea Oeste'] : x > 74 ? ['Av. Boulogne Sur Mer', 'Frente del club, detrás de la Platea Este'] : z > FONDO_SUR ? ['Callecita del sur', 'Detrás de la Popular Sur y las canchitas'] : z > 73.8 && x > -30 && x < 60.3 ? ['Canchitas de sintético', 'Detrás de la Iúdica'] : x > 46 && z > -71 ? ['Patio del este', 'Entre la Platea Este y Boulogne Sur Mer'] : z < -71 && x > -44 ? [x > -23 && x < 27 ? 'Cancha de césped' : 'Césped', 'Detrás de la Vila'] : z > 54 && x < -36.4 ? ['Cancha de futsal', 'Entre la Platea Oeste y la Iúdica'] : z > 73.8 ? ['Patio', 'Entre la cancha de futsal y las canchitas'] : null;
 const inZones = (x, z) => ZONES.some(([x0, x1, z0, z1]) => x >= x0 && x <= x1 && z >= z0 && z <= z1) && !OBSTACULOS.some(([x0, x1, z0, z1]) => x > x0 && x < x1 && z > z0 && z < z1);
 // Bajo tierra: la escalera de la boca y todo lo que queda debajo de la platea (túnel y vestuarios)
 const underground = (x, z) => x < PIT.x1 && x > -61.7 && PIT.holes.some(([a, b], i) => {

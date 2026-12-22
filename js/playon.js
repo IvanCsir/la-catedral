@@ -73,8 +73,8 @@ import { V, beam } from './tribunas.js';
 // Arco de fútbol 5 / futsal (3 × 2 m) con su red. La boca queda en (x, z) y mira hacia `dir`:
 // 'E' (+x), 'W' (-x), 'S' (+z) o 'N' (-z), es decir, hacia adentro de la cancha
 const GOAL_NET = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: .35, side: THREE.DoubleSide, roughness: 1 });
-function smallGoal(x, z, dir, frameMat) {
-  const grp = new THREE.Group(), g = [], d = 1, w = 3, h = 2;
+function smallGoal(x, z, dir, frameMat, w = 3, h = 2) {
+  const grp = new THREE.Group(), g = [], d = 1;
   grp.position.set(x, 0, z); grp.rotation.y = { E: 0, W: Math.PI, S: -Math.PI / 2, N: Math.PI / 2 }[dir]; scene.add(grp);
   // armado mirando a +x: la red queda hacia -x
   for (const s of [-1, 1]) {

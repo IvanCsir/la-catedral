@@ -52,7 +52,7 @@ const giachino = [-244, -216], ciclovia = [-99, -85];
 // Boulogne Sur Mer, de los dos lados del estadio (entre el asfalto y las tipas)
 recta('z', -90.9, -700, 700, [giachino, ciclovia, [105, 116]]);
 recta('z', -113.1, -700, 700);
-recta('z', 81.9, -700, 700, [giachino, ciclovia, [137, 148]]);
+recta('z', 81.9, -700, 700, [giachino, ciclovia]);
 recta('z', 104.1, -700, 700, [[-10, 10]]);
 // Giachino, del lado de las veredas
 for (const z of [-244, -216]) recta('x', z, -90, 81);

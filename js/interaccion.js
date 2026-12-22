@@ -102,6 +102,7 @@ addItem('field', 'Ir al campo de juego', '', 'field', () => goField(), 'backgrou
 addItem('playon', 'Playón e ingreso', 'Desde la calle a la Platea Oeste', '', () => goPlayon(), 'background:#a9a69f;border-radius:3px');
 addItem('tipas', 'Fondo de la Platea Oeste', 'Av. de las Tipas: el paredón y el ingreso', '', () => goPlayon(V(-98.5, 1.7, -25.5), -Math.PI / 2), 'background:#22315f;border-radius:3px');
 addItem('frente', 'Frente del club', 'Av. Boulogne Sur Mer, detrás de la Platea Este', '', () => goPlayon(V(90, 1.7, 0), Math.PI / 2), 'background:#6b6a68;border-radius:3px');
+addItem('callecita', 'Callecita del sur', 'Detrás de la Popular Sur y las canchitas', '', () => goPlayon(V(-7.4, 1.7, 113.8), 0), 'background:#968259;border-radius:3px');
 stands.forEach(st => addItem(st.id, st.name, st.sub, '', () => goStand(st), st.kind === 'platea' ? 'background:#1d4ea8' : 'background:#9fb2d6;border-radius:4px 9px 9px 4px'));
 
 const labelsEl = $('labels');
