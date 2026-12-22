@@ -99,9 +99,14 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .box:hover .cta{background:#1d3590}
 
 .box.games .art{background:radial-gradient(circle at 30% 30%,#2a49b5,#112063 70%)}
-.box.games .art .em{font-size:64px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-.box.games .art{gap:22px}
-.box.games .art .em.s{font-size:44px;opacity:.9;transform:translateY(10px)}
+/* juegos: la camiseta de 1913 (caja-camiseta.webp, sacada del modelo 3D), el escudo y la Copa Argentina, flotando */
+.box.games .art{gap:26px;overflow:hidden}
+.box.games .art img{display:block;width:auto;height:128px;flex:none;filter:drop-shadow(0 12px 12px rgba(4,10,35,.45));animation:flota 5s ease-in-out infinite}
+.box.games .art img:first-child{rotate:-8deg}
+.box.games .art img:nth-child(2){height:152px;animation-delay:-1.7s}
+.box.games .art img:nth-child(3){height:146px;rotate:7deg;animation-delay:-3.4s}
+@keyframes flota{0%,100%{transform:translateY(3px)}50%{transform:translateY(-5px)}}
+.box.games .list .ic .ico{color:var(--royal)}
 .list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
 .list li{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;color:var(--night);flex-wrap:wrap}
 .list li .ic{width:22px;text-align:center}
@@ -154,7 +159,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
   .wrap{padding:0 12px 40px}
   .boxes{grid-template-columns:1fr;gap:14px}
   .box .art{height:130px}
-  .box.games .art{height:86px}
+  .box.games .art{height:136px;gap:22px}.box.games .art img{height:92px}.box.games .art img:nth-child(2){height:108px}.box.games .art img:nth-child(3){height:104px}
   .box h2{font-size:34px}
   .box.album{flex-direction:column}
   .box.album .art{flex:none;min-height:0;height:auto;padding:16px}
@@ -191,7 +196,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 <main class="wrap">
   <nav class="boxes" aria-label="Secciones de La Catedral">
     <a class="box games" href="juegos.html">
-      <div class="art"><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-detective-d"/></svg></span><span class="em"><svg class="ico" aria-hidden="true"><use href="#i-trofeo-d"/></svg></span><span class="em s"><svg class="ico" aria-hidden="true"><use href="#i-medalla-d"/></svg></span></div>
+      <div class="art" aria-hidden="true"><img src="caja-camiseta.webp" width="300" height="328" alt=""><img src="escudo.png" alt=""><img src="copa-argentina.png" width="251" height="456" alt=""></div>
       <div class="body">
         <h2>Juegos</h2>
         <p>Un jugador misterioso, una Copa, una grilla, un escudo y una camiseta nuevos cada día, iguales para todos. Sumá puntos en el ranking general de la semana.</p>
