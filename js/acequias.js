@@ -48,7 +48,7 @@ function recta(eje, fijo, desde, hasta, cortes = []) {
   if (a < hasta) tramo(p(a), p(hasta));
 }
 
-const giachino = [-244, -216], ciclovia = [-99, -85];
+const giachino = [-244, -216], ciclovia = [-92.6, -88.2];
 // Boulogne Sur Mer, de los dos lados del estadio (entre el asfalto y las tipas)
 recta('z', -90.9, -700, 700, [giachino, ciclovia, [105, 116]]);
 recta('z', -113.1, -700, 700);

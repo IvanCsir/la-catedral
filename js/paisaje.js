@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { TILT, lerp, rnd, scene, smooth } from './nucleo.js';
 import { M, canvasTex, std } from './materiales.js';
 import { gastar } from './texturas.js';
-import { CORRIDAS, CORRIDAS_O, TORRES, arbolesCallecita, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
+import { CORRIDAS, CORRIDAS_O, TORRES, arbolesCallecita, arbolesCiclovia, arbolesCiudad, box, giaTrees, sPts } from './entorno.js';
 import { buildBuildings } from './edificios.js';
 import { plantForest, plantTrees } from './arboles.js';
 import { V, beam } from './tribunas.js';
@@ -120,7 +120,7 @@ for (const [tx, tz] of [[61, -38], [61, 0], [61, 38], [-71.4, 35], [-71.4, -1], 
   // árboles sueltos del lado de adentro del frente sobre Boulogne Sur Mer (ver frente.js): [x, z, escala]
   const frenteEste = [[69, -69, .6], [67.5, -62, .7], [69, -55, .55], [69.5, 34, .45], [69, 43, .6], [70, 50.5, .65], [69, 65, .55], [68, 76, .5], [69, 88, .6], [70, 101, .6], [70.5, 112, .7], [70, 123, .7]];
   const enTorre = (x, z) => TORRES.some(t => Math.abs(x - t.x) < t.w / 2 + 2 && Math.abs(z - t.z) < t.d / 2 + 2);
-  plantForest(blocked, [...frenteEste, ...arbolesCallecita, ...arbolesCiudad.filter(([x, z]) => !enTorre(x, z))]);
+  plantForest(blocked, [...frenteEste, ...arbolesCallecita, ...arbolesCiclovia, ...arbolesCiudad.filter(([x, z]) => !enTorre(x, z))]);
 }
 
 // ---------- Cordillera al oeste ----------

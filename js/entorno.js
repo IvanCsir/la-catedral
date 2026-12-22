@@ -89,14 +89,37 @@ flat(5, 2400, dustMat, -119.5, 0, 0.035);
   }, [1, 240]);
   grounds.push(flat(20, 2400, new THREE.MeshStandardMaterial({ map: ado, roughness: .95 }), 93, 0, 0.03));
 }
-// Tramo de hormigón detrás de la Popular Norte: une las dos Boulogne Sur Mer; es una ciclovía verde de lado a lado
-// (x de -92 a 83: entre el asfalto de las dos avenidas, sin superponerse)
-flat(175, 12, std(0x2f9e55, { roughness: .9 }), -4.5, -92.2, 0.036);       // todo el hormigón está pintado de verde (ciclovía), pegado al paredón
-flat(175, .25, std(0xf2f2ee, { roughness: .9 }), -4.5, -98, 0.04);
-flat(175, .25, std(0xf2f2ee, { roughness: .9 }), -4.5, -86.6, 0.04);
-const dashTex = canvasTex(64, 8, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#f2f2ee'; g.fillRect(0, 0, w / 2, h); }, [175 / 6, 1]);
-const dashMat = new THREE.MeshStandardMaterial({ map: dashTex, roughness: .9, transparent: true, depthWrite: false });
-flat(175, .3, dashMat, -4.5, -92.2, 0.042);                                  // línea intermitente del medio
+// Ciclovía detrás de la Popular Norte: une las dos avenidas. Como en Street View (julio de 2026), es un sendero angosto de
+// cemento gris con líneas blancas, a unos 2 m del paredón, entre tierra con hojas secas y una arboleda del lado del parque
+const CICLO = { z: -90.4, w: 3.6 };
+const arbolesCiclovia = [];   // [x, z, escala] (ver plantForest)
+{
+  let s = 1947; const azar = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const tierra = canvasTex(512, 512, (c, w, h) => {
+    c.fillStyle = '#86705a'; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) { c.fillStyle = `rgba(${['104,84,64', '150,130,104', '112,112,66'][i % 3]},${.12 + azar() * .2})`; c.beginPath(); c.ellipse(azar() * w, azar() * h, 14 + azar() * 60, 10 + azar() * 40, azar() * 3, 0, 7); c.fill(); }
+    for (let i = 0; i < 2600; i++) { c.fillStyle = ['#a8875a', '#94683f', '#b79a63', '#6d5540'][i % 4]; c.beginPath(); c.ellipse(azar() * w, azar() * h, 1.5 + azar() * 2.5, 1 + azar() * 1.4, azar() * 3, 0, 7); c.fill(); }   // hojas
+  });
+  tierra.wrapS = tierra.wrapT = THREE.RepeatWrapping;
+  // del paredón hacia el parque, donde se funde con el césped
+  const pos = [], uv = [], col = [], idx = [];
+  for (let i = 0, x = -92; x <= 82; x += 2.9, i++) {
+    [[-86, 1], [-97, 1], [-103 + Math.sin(x * .3) * 1.5, 0]].forEach(([z, a]) => { pos.push(x, .018, z); uv.push(x / 6, z / 6); col.push(1, 1, 1, a); });
+    if (i) for (const k of [0, 1]) { const a = (i - 1) * 3 + k, b = i * 3 + k; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+  g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tierra, roughness: 1, side: THREE.DoubleSide, vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  m.receiveShadow = true; scene.add(m);
+  const encima = k => ({ polygonOffset: true, polygonOffsetFactor: -k, polygonOffsetUnits: -k });
+  flat(175, CICLO.w, gastar(std(0x7a7b79, { roughness: .95, ...encima(2) }), 'hormigon'), -4.5, CICLO.z, .045);
+  const blanca = std(0xe4e4de, { roughness: .9, ...encima(3) });
+  for (const k of [-1, 1]) flat(175, .1, blanca, -4.5, CICLO.z + k * (CICLO.w / 2 - .12), .05);
+  const dashTex = canvasTex(64, 8, (c, w, h) => { c.clearRect(0, 0, w, h); c.fillStyle = '#e4e4de'; c.fillRect(0, 0, w / 2, h); }, [175 / 2.6, 1]);
+  flat(175, .12, new THREE.MeshStandardMaterial({ map: dashTex, roughness: .9, transparent: true, depthWrite: false, ...encima(3) }), -4.5, CICLO.z, .052);   // línea cortada del medio
+  for (let x = -68, k = 0; x <= 68; x += 7.5, k++) { arbolesCiclovia.push([x, -95.8, .8 + azar() * .3]); if (k % 2) arbolesCiclovia.push([x + 3, -101.5, .85 + azar() * .3]); }
+}
 // Callecita detrás de la Popular Sur, medida sobre las panorámicas de Street View: sale de la avenida de las Tipas
 // (oeste), corre casi recta a lo largo del alambrado del club y después de las canchitas dobla hacia el sur, hasta la
 // vereda de Boulogne Sur Mer (ahí no sigue: la cortan los bolardos). Lo que la rodea se arma en callecita.js.
@@ -296,4 +319,4 @@ const CORRIDAS = { 56: 62, '-76': -70, '-4': -5.5 };
 // y las de Av. de las Tipas (tipas.js)
 const CORRIDAS_O = { '-28': -31.5, '-16': -17, '-4': -4.5, 8: 9.5, 44: 46, 56: 52.5 };
 
-export { CORRIDAS, CORRIDAS_O, FONDO_SUR, FOSA_E, PIT, TORRES, WALL, arbolesCallecita, arbolesCiudad, box, callecitaZ, flat, giaTrees, grounds, sPts };
+export { CORRIDAS, CORRIDAS_O, FONDO_SUR, FOSA_E, PIT, TORRES, WALL, arbolesCallecita, arbolesCiclovia, arbolesCiudad, box, callecitaZ, flat, giaTrees, grounds, sPts };
