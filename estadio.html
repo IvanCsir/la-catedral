@@ -26,6 +26,7 @@
 } }
 </script>
 <script src="js/movimiento.js"></script>
+<script>if(new URLSearchParams(location.search).has('entrar')) document.documentElement.classList.add('inmersivo');</script>
 </head>
 <body>
 <header class="top">
@@ -111,7 +112,9 @@
     if(box.classList.contains('off')) return;
     stage.classList.add('sin3d'); box.classList.add('error'); box.setAttribute('role', 'alert');
     box.innerHTML = '<p>' + msg + '</p><button type="button">Reintentar</button><a href="juegos.html">Ir a los juegos</a>';
+    box.querySelector('a').target = '_top';
     box.querySelector('button').onclick = () => location.reload();
+    if(parent !== window) parent.postMessage('estadio-listo', location.origin);   // abierto desde la portada: que se vea el aviso
   }
   let gl = null; try{ gl = document.createElement('canvas').getContext('webgl2'); }catch(e){}
   if(!gl) sin3d('Este navegador no puede mostrar el estadio en 3D. Probá actualizarlo o abrí la página en Chrome o Safari.');

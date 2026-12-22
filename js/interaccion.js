@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { $, camera, canvas, clamp, lerp, renderer, scene, viewer } from './nucleo.js';
-import { sky } from './cielo.js';
+import { sky, skyU } from './cielo.js';
 import { grounds } from './entorno.js';
 import { pitch } from './cancha.js';
 import { V, pickables, stands } from './tribunas.js';
@@ -9,6 +9,8 @@ import { OESTE } from './oeste.js';
 import { ESTE, waveFlag } from './este.js';
 import { LINKS, areaName, floorAt, inPlayon, inZones, underground } from './tunel.js';
 import { setTime } from './hora.js';
+import { nubes } from './nubes.js';
+import { spots } from './paisaje.js';
 
 // ---------- Controles de cámara ----------
 const controls = new OrbitControls(camera, canvas);
@@ -16,7 +18,7 @@ Object.assign(controls, { enableDamping: true, dampingFactor: .08, minDistance: 
 controls.target.set(0, 4, 0);
 const OV = { pos: V(118, 92, 132), target: V(0, 4, 0) };
 
-let mode = 'intro';           // overview | stand | field | moving
+let mode = 'intro';           // overview | stand | field | moving | entrada
 let cur = null;               // tribuna actual
 const fp = { yaw: 0, pitch: 0, seated: true, row: 0, lat: .5, y: 0 };
 let tween = null;
@@ -503,6 +505,26 @@ function updateLabels() {
   });
 }
 
+// ---------- Entrada desde la portada ----------
+// estadio.html?entrar&min=…&f=…&y=…: la portada (js/portada.js) abre el estadio encima de su foto. Se arranca con la
+// cámara calcada de la foto (scripts/toma-portada.js) y, cuando la portada avisa que terminó el fundido, sube a la
+// altura de los ojos. f: distancia focal; y: altura del horizonte; las dos en fracción del alto de la pantalla.
+const params = new URLSearchParams(location.search);
+const entrada = params.has('entrar') ? { f: +params.get('f') || 1, y: +params.get('y') || .5, t0: 0, cuadros: 0 } : null;
+function moverEntrada() {
+  const E = entrada, w = viewer.clientWidth, h = viewer.clientHeight;
+  const t = E.t0 ? Math.min(1, (performance.now() - E.t0) / (calma.matches ? 1 : 2200)) : 0, k = ease(t);
+  camera.position.set(-22, lerp(.35, 1.7, k), 0); camera.rotation.set(lerp(0, -.04, k), -Math.PI / 2, 0);
+  camera.fov = lerp(2 * Math.atan(.5 / E.f) * 180 / Math.PI, 66, k);
+  if (t < 1) { camera.setViewOffset(w, h, 0, lerp((.5 - E.y) * h, 0, k), w, h); return; }
+  camera.clearViewOffset(); camera.aspect = w / h; camera.updateProjectionMatrix();
+  Object.assign(fp, { yaw: -Math.PI / 2, pitch: -.04, y: 1.7 }); mode = 'field'; ui(); document.documentElement.classList.add('llego');
+}
+if (entrada) {
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'estadio-entrar') entrada.t0 = performance.now(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage('estadio-salir', location.origin); });
+}
+
 // ---------- Bucle ----------
 function resize() {
   const w = viewer.clientWidth, h = viewer.clientHeight;
@@ -533,6 +555,7 @@ function loop() {
     camera.fov = lerp(tween.f0, tween.f1, k); camera.updateProjectionMatrix();
     if (t >= 1) { const d = tween.done; tween = null; d && d(); ui(); }
   } else if (mode === 'overview') { orbitKeys(dt); controls.update(); }
+  else if (mode === 'entrada') moverEntrada();
   else if (mode === 'field') moveField(dt);
   else if (mode === 'stand') moveStand(dt);
   sky.position.copy(camera.position);
@@ -542,6 +565,8 @@ function loop() {
   const nearWanted = clamp(camera.position.y * .04, .1, 4);
   if (Math.abs(nearWanted - camera.near) > .02) { camera.near = nearWanted; camera.updateProjectionMatrix(); }
   if (enVista) { updateLabels(); renderer.render(scene, camera); }
+  // la portada espera a que haya un par de cuadros dibujados para fundir la foto; si no hay portada, se entra directo
+  if (entrada && ++entrada.cuadros === 3) { if (parent !== window) parent.postMessage('estadio-listo', location.origin); else entrada.t0 = performance.now(); }
   requestAnimationFrame(loop);
 }
 
@@ -549,7 +574,12 @@ function loop() {
 const now = new Date();
 const mdz = new Date(now.toLocaleString('en-US', { timeZone: 'America/Argentina/Mendoza' }));
 setTime(mdz.getHours() * 60 + mdz.getMinutes());
-camera.position.set(260, 190, 320); camera.lookAt(0, 0, 0); camera.fov = 45; camera.updateProjectionMatrix();
+if (entrada) {
+  const min = params.has('min') ? clamp(+params.get('min') || 0, 0, 1439) : mdz.getHours() * 60 + mdz.getMinutes();
+  setTime(min); nubes(); skyU.dia.value = min > 400 && min < 1235 ? 1 : 0;
+  spots.forEach(s => { s.intensity *= .5; });   // de noche, el pasto tan oscuro como en la foto
+  mode = 'entrada'; ui('field');
+} else { camera.position.set(260, 190, 320); camera.lookAt(0, 0, 0); camera.fov = 45; camera.updateProjectionMatrix(); }
 document.fonts?.ready.then(() => {});
-requestAnimationFrame(() => { $('loading').classList.add('off'); goOverview(2600); });
+requestAnimationFrame(() => { $('loading').classList.add('off'); if (!entrada) goOverview(2600); });
 loop();

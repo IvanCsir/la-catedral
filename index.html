@@ -53,6 +53,27 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 .hero .luz:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
 .hero .luz .sol,.hero .luz[aria-pressed=true] .luna{display:none}
 .hero .luz[aria-pressed=true] .sol{display:block}
+/* Entrar al estadio deslizando la foto o con el botón (js/portada.js). --tira: cuánto se deslizó, de -1 a 1 */
+.hero{--tira:0;--va:0;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.hero.tirando{cursor:grabbing}
+.hero .escena{transform:translateX(calc(var(--tira)*4%)) scale(calc(1 + var(--va)*.1));transform-origin:50% 72%;transition:transform .35s ease-out}
+.hero>:is(.kicker,.title,.sub,.velo,.luz,.entrar){opacity:calc(1 - var(--va));transition:opacity .3s}
+.hero>.velo{opacity:calc((1 - var(--noche)*var(--afloja,.85))*(1 - var(--va)));transition:opacity .6s}
+.hero.tirando .escena,.hero.tirando>*{transition:none}
+.hero.dentro .escena{position:fixed;z-index:60;transition:none}
+.hero.dentro>:not(.escena){pointer-events:none}
+.hero .entrar{position:absolute;z-index:2;left:50%;bottom:104px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 20px;border:0;border-radius:999px;background:#fff;color:var(--royal);font:800 19px 'Barlow Condensed';letter-spacing:1.2px;text-transform:uppercase;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(5,20,10,.4)}
+.hero .entrar:hover{background:var(--sky2)}
+.hero .entrar:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero .entrar small{font:600 13px Inter;letter-spacing:0;text-transform:none;color:var(--muted)}
+.hero .entrar svg{animation:vaiven 2.4s ease-in-out infinite}
+@keyframes vaiven{0%,55%,100%{transform:none}67%{transform:translateX(-4px)}85%{transform:translateX(4px)}}
+.est3d{position:fixed;inset:0;z-index:61;width:100%;height:100%;border:0;opacity:0;transition:opacity .9s}
+.est3d.listo{opacity:1}
+.est-aviso{position:fixed;z-index:62;left:50%;bottom:max(40px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(10,18,51,.86);color:#fff;border-radius:999px;padding:12px 24px;font:700 19px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;transition:opacity .4s}
+.est-salir{position:fixed;z-index:63;top:max(12px,env(safe-area-inset-top));right:12px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,18,51,.82);color:#fff;display:grid;place-items:center;cursor:pointer}
+.est-salir:hover{background:#1d3590}
+.est-salir:focus-visible{outline:3px solid var(--sky2);outline-offset:2px}
 .hero h1,.hero .sub,.hero .kicker{text-shadow:0 2px 14px rgba(10,18,51,.55)}
 .hero::after{content:"";position:absolute;inset:auto -10% -1px;height:90px;background:var(--bone);border-radius:50% 50% 0 0/100% 100% 0 0}
 .hero .kicker{margin:0 0 10px;font:700 15px 'Barlow Condensed';letter-spacing:2.5px;text-transform:uppercase;color:var(--sky2);display:inline-flex;gap:6px;align-items:center}
@@ -124,6 +145,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
   .top .apoyo .lng{display:none}
   .hero{--W:max(100vw,390px);--H:560px;--pie:1.07;--piso:145px;--dia:url(portada-3d-cel.webp);--osc:url(portada-3d-cel-noche.webp);padding:26px 16px 0}
   .hero .escena{aspect-ratio:3/4}.escena .bandera{left:52.77%;top:66.43%;width:5.34%;height:3.97%}
+  .hero .entrar{bottom:92px;font-size:18px}
   .hero .luz{top:60px;right:14px}.hero .velo{--afloja:.65}.hero .title{gap:10px}.hero .crest{height:66px}
   .wrap{padding:0 12px 40px}
   .boxes{grid-template-columns:1fr;gap:14px}
@@ -154,10 +176,11 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 <section class="hero">
   <div class="escena" aria-hidden="true"><div class="dia"></div><div class="noche"></div><canvas class="bandera"></canvas></div><div class="velo"></div>
   <button class="luz" type="button" aria-label="Prender las torres del estadio" aria-pressed="false"><svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.500a8.800 8.800 0 1 0 11.100 11.100z"/></svg><svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
-  <noscript><style>.escena .dia{background-image:var(--dia)}.hero .luz{display:none}</style></noscript>
+  <button class="entrar" type="button"><svg width="22" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 1.500 8 6 13M18 3l4.500 5L18 13M2 8h20"/></svg>Entrar a la cancha <small>o deslizá</small></button>
+  <noscript><style>.escena .dia{background-image:var(--dia)}.hero .luz,.hero .entrar{display:none}</style></noscript>
   <script src="js/portada.js"></script>
   <p class="kicker"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Parque General San Martín · Mendoza</p>
-  <div class="title"><img class="crest" src="escudo.png" alt=""><h1>La <span>Catedral</span></h1></div>
+  <div class="title"><img class="crest" src="escudo.png" alt="" draggable="false"><h1>La <span>Catedral</span></h1></div>
   <p class="sub">El rincón de los hinchas de la Lepra: los juegos de todos los días, el álbum de camisetas y el estadio Bautista Gargantini para recorrer en 3D.</p>
 </section>
 
