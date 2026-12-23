@@ -183,7 +183,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · 2008 – 2026</p>
   <h1>La grilla <span>leprosa</span></h1>
-  <p class="lead">Nueve casilleros y nueve intentos. En cada uno tenés que nombrar a un jugador de la Lepra que cumpla <b>la pista de la fila y la de la columna</b> a la vez. Hay uno por día, igual para todos.</p>
+  <p class="lead">Nueve casilleros, nueve intentos y <b>2 minutos</b>. En cada uno tenés que nombrar a un jugador de la Lepra que cumpla <b>la pista de la fila y la de la columna</b> a la vez. Hay uno por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts4" aria-label="Opciones">
@@ -194,14 +194,15 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </nav>
   <div class="pract" id="pract"></div>
 
-  <div class="stat">
+  <div id="reloj" class="rj-caja"></div>
+  <div class="stat" data-juego>
     <div><b id="sTries">9</b>intentos</div>
     <div><b id="sFill">0/9</b>casilleros</div>
     <div><b id="sPts">0</b>puntos</div>
   </div>
 
-  <div class="board" id="board"></div>
-  <button class="giveup" id="giveup" type="button">Terminar ahora</button>
+  <div class="board" id="board" data-juego></div>
+  <button class="giveup" id="giveup" data-juego type="button">Terminar ahora</button>
 
   <div class="end" id="end"></div>
 
@@ -222,7 +223,8 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
     <li>Tenés <b>9 intentos</b>. Cada jugador que probás gasta uno, acierte o no.</li>
     <li>No podés usar el mismo jugador dos veces en la misma grilla.</li>
     <li>Un casillero puede tener muchas respuestas o una sola: <b>cuanto más difícil, más puntos</b>.</li>
-    <li>Si te quedás sin intentos, los casilleros vacíos se muestran con un jugador de ejemplo.</li>
+    <li>Tenés <b>2 minutos</b> en total desde que tocás Empezar. No se frena si salís o recargás la página.</li>
+    <li>Si te quedás sin intentos o sin tiempo, los casilleros vacíos se muestran con un jugador de ejemplo.</li>
   </ul>
   <p>Hay una grilla nueva todos los días a las 0 h (hora argentina), igual para todos.</p>
   <p style="margin-bottom:0"><b>Puntos:</b> cada acierto vale según cuántos jugadores cumplen las dos pistas de ese casillero.</p>
@@ -239,6 +241,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <div class="sheet" id="stats" role="dialog" aria-modal="true" aria-label="Mis números"><div class="box2" id="sbox"></div></div>
 <div class="sheet" id="rank" role="dialog" aria-modal="true" aria-label="Ranking de la grilla"><div class="box2" id="rbox"></div></div>
 <div class="sheet top2" id="pick" role="dialog" aria-modal="true" aria-label="Elegir jugador"><div class="box2 pick">
+  <span class="rj-mini"></span>
   <p class="q">¿Qué jugador cumple las dos?</p>
   <div class="conds" id="pconds"></div>
   <div class="search"><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Escribí el nombre de un jugador…" aria-label="Nombre del jugador"></div>
@@ -251,6 +254,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
+<script src="js/reloj.js"></script>
 <script src="copa-datos.js"></script>
 <script>
 (function(){
@@ -354,6 +358,10 @@ const MAX = 9;
 const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 let GR, G; // GR: la grilla; G: {day, sig, cells:{i:id}, wrong:[[i,id]], tries, done}
+const SEG = 120;
+const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(-1),
+  unidad:'para toda la grilla', titulo:'¿Listo?', texto:'Tenés <b>2 minutos</b> para llenar todos los casilleros que puedas. Cuando se acaban, sumás lo que hayas hecho.',
+  vencer(){ cerrarPick(); G.tarde = true; finish(); toast('⏰ ¡Se acabó el tiempo!', true); }});
 const firma = g => g.rows.map(c=>c.key).join('|')+'#'+g.cols.map(c=>c.key).join('|');
 const celda = (g, i) => ({row:g.rows[Math.floor(i/3)], col:g.cols[i%3], n:g.counts[Math.floor(i/3)][i%3]});
 const valePuntos = i => puntosPorN(celda(GR, i).n);
@@ -378,6 +386,7 @@ function start(){
   $('pract').classList.toggle('on', practica);
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: una grilla al azar. <a href="grilla.html">Volver a la del día</a>.' : '';
   render(-1);
+  RELOJ.arrancar();
 }
 const save = () => { if(!practica) store.set('grillaarm', G); };
 
@@ -420,7 +429,7 @@ function abrir(i){
 function cerrarPick(){ $('pick').classList.remove('on'); cur = -1; }
 
 function elegir(id){
-  if(cur < 0 || G.done) return;
+  if(RELOJ.revisar() || cur < 0 || G.done) return;
   const i = cur, c = celda(GR, i);
   cerrarPick();
   G.tries++;
@@ -480,7 +489,7 @@ function renderEnd(){
   e.className = 'end on';
   const titulo = n===9 ? '¡Grilla completa! '+ic('trofeo') : n>=6 ? '¡Muy bien!' : n>=3 ? '¡Se te dio!' : n>=1 ? 'Para seguir entrenando' : '¡Uh, no salió!';
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
-  e.innerHTML = '<h3>'+titulo+'</h3><p>Llenaste <b>'+n+' de 9</b> casilleros'+(n===9 ? ' sin fallar ninguno' : '')+'.'+racha+'</p>'+
+  e.innerHTML = '<h3>'+titulo+'</h3><p>Llenaste <b>'+n+' de 9</b> casilleros'+(n===9 ? ' sin fallar ninguno' : '')+'.'+(G.tarde ? ' Se acabó el tiempo.' : '')+racha+'</p>'+
     '<div class="facts"><div><b>'+puntos()+'</b>puntos</div><div><b>'+n+'/9</b>casilleros</div><div><b>'+G.wrong.length+'</b>'+(G.wrong.length===1?'error':'errores')+'</div></div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otra de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+

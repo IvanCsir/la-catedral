@@ -169,7 +169,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · 2010 – 2026</p>
   <h1>¿De qué <span>año es?</span></h1>
-  <p class="lead">Te mostramos <b>4 jugadores que compartieron plantel</b>. Adiviná en qué temporada: tenés <b>un solo intento</b> y sumás solo si acertás. Hay uno por día, igual para todos.</p>
+  <p class="lead">Te mostramos <b>4 jugadores que compartieron plantel</b>. Adiviná en qué temporada: tenés <b>un solo intento</b>, <b>45 segundos</b> y sumás solo si acertás. Hay uno por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
@@ -180,17 +180,18 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </nav>
   <div class="pract" id="pract"></div>
 
-  <div class="stat">
+  <div id="reloj" class="rj-caja"></div>
+  <div class="stat" data-juego>
     <div><b id="sTries">1</b>intento</div>
     <div><b id="sShown">4</b>jugadores</div>
     <div><b id="sPts">10</b>puntos en juego</div>
   </div>
 
-  <div class="players" id="players"></div>
+  <div class="players" id="players" data-juego></div>
   <div class="hist" id="hist"></div>
 
-  <p class="q" id="ask">¿De qué temporada?</p>
-  <div class="years" id="years"></div>
+  <p class="q" id="ask" data-juego>¿De qué temporada?</p>
+  <div class="years" id="years" data-juego></div>
   <button class="giveup" id="giveup" type="button">Me rindo</button>
 
   <div class="end" id="end"></div>
@@ -210,6 +211,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <p>Hay un plantel misterioso de Independiente Rivadavia. Vemos <b>4 jugadores</b> que estuvieron en él y vos tenés que decir <b>de qué año</b> es.</p>
   <ul>
     <li>Tenés <b>un solo intento</b>: elegís el año y listo.</li>
+    <li>Tenés <b>45 segundos</b> desde que tocás Empezar. No se frena si salís o recargás la página. Si se acaban, son 0 puntos.</li>
     <li>Los 4 jugadores coinciden en un único año, así que hay una sola respuesta.</li>
     <li>Si acertás sumás <b>10 puntos</b>. Si no, 0 (pero te mostramos de qué año era).</li>
   </ul>
@@ -225,6 +227,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
+<script src="js/reloj.js"></script>
 <script src="copa-datos.js"></script>
 <script>
 (function(){
@@ -282,6 +285,10 @@ const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 let R, G; // R: {year, ids}; G: {day, year, guesses:[año], done, ok}
 const nombre = id => D.jugadores[id].n;
+const SEG = 45, TARDE = 2100; // TARDE: el "año" que se guarda y se manda si se acabó el tiempo (el servidor pide uno entre 2008 y 2100)
+const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(0),
+  unidad:'para elegir el año', titulo:'¿Listo?', texto:'Vas a ver 4 jugadores y tenés <b>'+SEG+' segundos</b> para decir de qué año es el plantel.',
+  vencer(){ G.guesses.push(TARDE); finish(); toast('⏰ ¡Se acabó el tiempo! Era '+G.year, true); }});
 const mostrados = () => R.ids.slice(0, VISTOS);
 const jugoEn = (id, y) => JY[id].has(y);
 
@@ -298,6 +305,7 @@ function start(){
   $('pract').classList.toggle('on', practica);
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: un plantel al azar. <a href="anio.html">Volver al del día</a>.' : '';
   render(0);
+  RELOJ.arrancar();
 }
 const save = () => { if(!practica) store.set('anioarm', G); };
 const puntos = () => G.ok ? PUNTOS[0] : 0;
@@ -325,6 +333,7 @@ function finish(){
 
 // ---------- jugar ----------
 function adivinar(y){
+  if(RELOJ.revisar()) return;
   if(G.done || G.guesses.includes(y)) return;
   G.guesses.push(y);
   if(y===G.year){ G.ok = true; finish(); toast('✅ ¡Era '+y+'! +'+puntos()+' pts'); }
@@ -341,7 +350,7 @@ function render(nuevoDesde){
     const foto = j.img ? '<img src="'+esc(j.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
     return '<div class="pl'+(nuevoDesde && !G.done && i===vistos.length-1 ? ' new' : '')+'"><div class="ph">'+foto+esc(ini)+'</div><div class="tx"><div class="nm">'+esc(nombre(id))+'</div><div class="ps">'+esc(PUESTO[pos]||'')+'</div></div></div>';
   }).join('');
-  $('hist').innerHTML = G.guesses.map((y,k)=>[y,k]).filter(([y])=>y!==G.year).map(([y,k])=>{
+  $('hist').innerHTML = G.guesses.map((y,k)=>[y,k]).filter(([y])=>y!==G.year && y!==TARDE).map(([y,k])=>{
     const antes = R.ids.slice(0, VISTOS);
     const cuantos = antes.filter(id=>jugoEn(id, y)).length;
     return '<div><b>'+y+'</b><span>'+cuantos+' de los '+antes.length+' jugaron ese año</span><span class="ar">Era '+G.year+'</span></div>';
@@ -370,7 +379,7 @@ function renderEnd(){
   const titulo = G.ok ? (n===1 ? '¡Con los ojos cerrados! '+ic('trofeo') : n<=3 ? '¡Muy bien!' : '¡Justo!') : '¡Uh, no salió!';
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   const plantel = D.temporadas[G.year].filter(r=>D.jugadores[r[0]]).sort((a,b)=>b[7]-a[7]).slice(0,10);
-  e.innerHTML = '<h3>'+titulo+'</h3><p>'+(G.ok ? 'Era el plantel de <b>'+G.year+'</b> y lo sacaste al primer intento.' : 'Era el plantel de <b>'+G.year+'</b> y elegiste '+G.guesses[0]+'.')+racha+'</p>'+
+  e.innerHTML = '<h3>'+titulo+'</h3><p>'+(G.ok ? 'Era el plantel de <b>'+G.year+'</b> y lo sacaste al primer intento.' : 'Era el plantel de <b>'+G.year+'</b> y '+(G.guesses[0]===TARDE ? 'se te acabó el tiempo.' : 'elegiste '+G.guesses[0]+'.'))+racha+'</p>'+
     '<div class="facts"><div><b>'+G.year+'</b>temporada</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(G.ok ? '✓' : '✗')+'</b>resultado</div></div>'+
     '<div class="squad"><h4>Los que más jugaron en '+G.year+'</h4><ul>'+plantel.map(r=>'<li>'+esc(nombre(r[0]))+'</li>').join('')+'</ul></div>'+
     '<div class="acts">'+
@@ -493,7 +502,7 @@ async function openRank(tab){
       } else {
         const [rows, sum] = await Promise.all([rpc('anio_ranking_dia', {p_dia:today, p_device:Cuenta.device()}), rpc('anio_resumen_dia', {p_dia:today})]);
         body += '<div class="comm"><div><b>'+(sum.total||0)+'</b>jugaron hoy</div><div><b>'+(sum.aciertos||0)+'</b>acertaron</div><div><b>'+(sum.porcentaje||0)+'%</b>de aciertos</div></div>';
-        body += rows.length ? table(rows, r=>r.ok ? '<b>✓ Acertó</b>' : '<small>✗ '+r.anio+'</small>') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
+        body += rows.length ? table(rows, r=>r.ok ? '<b>✓ Acertó</b>' : '<small>✗ '+(r.anio===TARDE ? 'sin tiempo' : r.anio)+'</small>') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
         body += '<p class="hint">Primero los que acertaron, en orden de llegada.</p>';
       }
     } else if(RK==='general'){
