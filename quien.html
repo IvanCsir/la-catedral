@@ -219,7 +219,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · 2008 – 2026</p>
   <h1>¿Quién es <span>el de hoy?</span></h1>
-  <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. <span class="mas">Arrancás con una pista: en qué años jugó. Cada vez que le errás se destapa una pista nueva y la foto se aclara un poco más. </span>Tenés <b>6 intentos</b>.</p>
+  <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. <span class="mas">Arrancás con una pista: en qué años jugó. Cada vez que le errás se destapa una pista nueva y la foto se aclara un poco más. </span>Tenés <b>6 intentos de 30 segundos</b>.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts4" aria-label="Opciones">
@@ -230,7 +230,8 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </nav>
   <div class="pract" id="pract"></div>
 
-  <section class="myst">
+  <div id="reloj" class="rj-caja"></div>
+  <section class="myst" data-juego>
     <div class="ph" id="ph"><span class="q">?</span></div>
     <div class="tx">
       <h2 id="mt">¿Quién es?</h2>
@@ -241,14 +242,14 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 
   <div class="end" id="end"></div>
 
-  <section class="hints" id="hints" aria-label="Pistas"></section>
+  <section class="hints" id="hints" data-juego aria-label="Pistas"></section>
 
-  <div class="search" id="searchBox">
+  <div class="search" id="searchBox" data-juego>
     <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Escribí el nombre de un jugador…" aria-label="Nombre del jugador">
     <div class="sug" id="sug" role="listbox"></div>
   </div>
 
-  <div class="rows" id="rows"></div>
+  <div class="rows" id="rows" data-juego></div>
 
   <footer class="note">
     Datos: Transfermarkt (temporadas 2008 a 2026). Partidos y goles son los que registra Transfermarkt con la Lepra en esas temporadas, que en algunos años están incompletos. El puesto es en el que más minutos jugó. Es un juego de fans, sin relación oficial con el club.
@@ -272,6 +273,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
     <li><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg> <b>Con cuántos años llegó</b>.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-letras"/></svg> <b>Sus iniciales</b>, la última ayuda.</li>
   </ul>
+  <p>Cada intento dura <b>30 segundos</b>: si se acaban, lo perdés y se destapa la pista siguiente. El reloj arranca al tocar Empezar. No se frena si salís o recargás la página.</p>
   <p>La foto también se va aclarando. Cuantas menos pistas uses, más puntos sumás en el ranking de la semana.</p>
   <button class="btn" style="width:100%" data-close>¡Dale!</button>
 </div></div>
@@ -283,6 +285,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
+<script src="js/reloj.js"></script>
 <script src="copa-datos.js"></script>
 <script>
 (function(){
@@ -367,7 +370,15 @@ const fila = id => (id===G.mid ? '🟩' : '⬛').repeat(6);
 // ---------- modo ----------
 const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
-let G; // {day, mid, guesses:[ids], done, won}
+let G; // {day, mid, guesses:[ids], done, won, fin}
+const SEG = 30, TARDE = '0'; // TARDE: el id de un intento perdido por tiempo
+const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(true),
+  unidad:'para este intento', titulo:'¿Listo?', texto:'Tenés 6 intentos de <b>'+SEG+' segundos</b> cada uno. Si se acaba el tiempo, perdés ese intento y se destapa otra pista.',
+  vencer(){
+    G.guesses.push(TARDE);
+    if(G.guesses.length>=MAX){ hideSug(); finish(false); }
+    toast(G.done ? '⏰ ¡Se acabó el tiempo!' : '⏰ Se acabó el tiempo: perdiste un intento');
+  }});
 
 function loadStats(){
   const s = store.get('quien', null) || {};
@@ -387,6 +398,7 @@ function start(){
   $('pract').classList.toggle('on', practica);
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: un jugador al azar. <a href="quien.html">Volver al del día</a>.' : '';
   render(false);
+  RELOJ.arrancar();
 }
 
 function save(){ if(!practica) store.set('quienarm', G); }
@@ -409,8 +421,8 @@ function finish(won){
 }
 
 function guess(id){
-  if(G.done || G.guesses.includes(id)) return;
-  G.guesses.push(id);
+  if(RELOJ.revisar() || G.done || G.guesses.includes(id)) return;
+  G.guesses.push(id); RELOJ.otro();
   $('q').value = ''; hideSug();
   const won = id===G.mid;
   if(won || G.guesses.length>=MAX) finish(won); else save();
@@ -440,6 +452,7 @@ function render(animLast){
 
   const rows = G.guesses.map((id, gi)=>{
     const p = BY[id], anim = animLast && gi===G.guesses.length-1;
+    if(!p) return '<div class="gr'+(anim?' new':'')+'"><div class="gn"><span class="av">'+ic('reloj')+'</span><span>Se acabó el tiempo</span><span class="res">'+ic('error')+'</span></div></div>';
     return '<div class="gr'+(id===G.mid?' win':'')+(anim?' new':'')+'"><div class="gn">'+avatar(p,'av')+'<span>'+esc(p.n)+' <small>'+esc(PUESTO[p.pos])+(G.done ? ' · '+p.rango : '')+'</small></span><span class="res">'+(id===G.mid ? ic('ok') : ic('error'))+'</span></div></div>';
   }).reverse();
   if(!G.done) for(let i=G.guesses.length;i<MAX;i++) rows.push('<div class="empty"></div>');
@@ -493,7 +506,7 @@ const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|
 function shareRows(){ return G.guesses.map(fila); }
 function share(){
   const n = G.guesses.length;
-  const linea = G.guesses.map(id=>id===G.mid ? '✅' : '❌').join('') + '🔒'.repeat(MAX - n);
+  const linea = G.guesses.map(id=>id===G.mid ? '✅' : id===TARDE ? '⏰' : '❌').join('') + '🔒'.repeat(MAX - n);
   const txt = G.won ? (n===1 ? 'Lo saqué con una sola pista 😎' : 'Lo saqué con '+n+' pistas') : 'No lo saqué ni con las 6 pistas';
   const text = '¿Quién es? · Lepra #'+dayNum(today)+' · '+(G.won ? n : 'X')+'/'+MAX+'\n'+linea+'\n'+txt+'\n¿Lo sacás? '+link();
   if(navigator.share && !inApp){

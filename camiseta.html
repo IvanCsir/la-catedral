@@ -204,7 +204,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Independiente Rivadavia · de 1913 a hoy</p>
   <h1>¿De qué año es <span>la camiseta?</span></h1>
-  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es: te decimos solo si le pegaste o no. Hay una por día, igual para todos.</p>
+  <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es: 40 segundos para el primero y 25 para los demás. Te decimos solo si le pegaste o no. Hay una por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span><a class="alb" id="alb" href="album.html"><svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> Álbum <b id="albN"></b></a></div>
   <nav class="acts3" aria-label="Opciones">
@@ -215,7 +215,8 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </nav>
   <div class="pract" id="pract"></div>
 
-  <div class="stage">
+  <div id="reloj" class="rj-caja"></div>
+  <div class="stage" data-juego>
     <div class="kit" id="kit" role="img" aria-label="Camiseta misteriosa en 3D"><span class="gira" id="gira">Arrastrá para girarla</span></div>
     <div class="side">
       <div class="lvl" id="lvl"></div>
@@ -225,13 +226,13 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
     </div>
   </div>
 
-  <section class="temps" id="temps" aria-label="Temporadas">
+  <section class="temps" id="temps" data-juego aria-label="Temporadas">
     <p class="rng" id="rng"></p>
     <div id="chips"></div>
     <button class="btn probar" id="probar" type="button" disabled>Elegí una temporada</button>
   </section>
-  <div class="rows" id="rows"></div>
-  <button class="giveup" id="giveup" type="button">Me rindo</button>
+  <div class="rows" id="rows" data-juego></div>
+  <button class="giveup" id="giveup" data-juego type="button">Me rindo</button>
 
   <div class="end" id="end"></div>
 
@@ -250,6 +251,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <p>Hay una camiseta de Independiente Rivadavia en 3D. Girala con el dedo o el mouse, elegí la temporada y tocá <b>Probar</b>.</p>
   <ul>
     <li>Tenés <b>5 intentos</b>. No te decimos si es más nueva o más vieja: solo si le pegaste.</li>
+    <li>Tenés <b>40 segundos</b> para el primer intento y <b>25</b> para cada uno de los demás: si se acaban, lo perdés. El reloj arranca al tocar Empezar. No se frena si salís o recargás la página.</li>
     <li>Si errás los primeros 4, antes del último intento se destapa <b>en qué torneo jugaba</b> la Lepra esa temporada.</li>
     <li>Puntos: <b>10</b> al primer intento, 8, 6, 4 y 2 al quinto. Suman al ranking general de la semana.</li>
   </ul>
@@ -264,6 +266,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
+<script src="js/reloj.js"></script>
 <script type="module">
 import { crearVisor } from './js/camiseta3d.js';
 import DISENOS from './camisetas/disenos.js';
@@ -299,6 +302,14 @@ const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 let G; // {day, id, guesses:[temporada], done, ok}
 let SEL = null;
+const SEG1 = 40, SEG = 25, TARDE = '0000'; // TARDE: la "temporada" de un intento perdido por tiempo
+const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>G.guesses.length ? SEG : SEG1, guardar:()=>save(), pintar:()=>render(),
+  unidad:'para este intento', titulo:'¿Listo?', texto:'Tenés 5 intentos: <b>'+SEG1+' segundos</b> para el primero y <b>'+SEG+'</b> para cada uno de los demás. Si se acaba el tiempo, perdés ese intento.',
+  vencer(){
+    G.guesses.push(TARDE);
+    if(G.guesses.length>=MAX) finish();
+    toast(G.done ? '⏰ ¡Se acabó el tiempo! Era de '+kit().t : '⏰ Se acabó el tiempo: perdiste un intento', true);
+  }});
 const kit = () => POR_ID[G.id];
 const errores = () => G.guesses.filter(t=>t!==kit().t).length;
 
@@ -319,6 +330,7 @@ function start(){
     VISOR.mostrar(DISENOS[G.id]);
   }catch(e){ $('kit').insertAdjacentHTML('beforeend', '<div class="err">No se pudo mostrar la camiseta en 3D en este navegador.</div>'); }
   render();
+  RELOJ.arrancar();
 }
 const save = () => { if(!practica) store.set('camisetaarm', G); };
 const puntos = () => G.ok ? PUNTOS[G.guesses.length-1] : 0;
@@ -359,8 +371,8 @@ function finish(){
 
 // ---------- jugar ----------
 function adivinar(t){
-  if(G.done || G.guesses.includes(t) || IDX[t]==null) return;
-  G.guesses.push(t); SEL = null;
+  if(RELOJ.revisar() || G.done || G.guesses.includes(t) || IDX[t]==null) return;
+  G.guesses.push(t); SEL = null; RELOJ.otro();
   const k = kit();
   if(t===k.t){ G.ok = true; finish(); toast('✅ ¡Es de '+k.t+'! +'+puntos()+' pts'); }
   else if(G.guesses.length>=MAX){ finish(); toast('❌ Era de '+k.t, true); }
@@ -390,7 +402,7 @@ function render(){
   $('probar').textContent = SEL ? 'Probar '+SEL : 'Elegí una temporada';
   $('rows').innerHTML = G.guesses.map((t,i)=>{
     const ok = t===k.t;
-    return '<div class="gr'+(ok ? ' ok' : '')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+esc(t)+'</span>'+
+    return '<div class="gr'+(ok ? ' ok' : '')+'"><span class="n">'+(i+1)+'</span><span class="nm">'+(t===TARDE ? ic('reloj')+' Se acabó el tiempo' : esc(t))+'</span>'+
       (ok ? '<span class="lg si">✓ Es esta</span>' : '<span class="ar">✗ No</span>')+'</div>';
   }).reverse().join('');
   $('giveup').style.display = G.done || !G.guesses.length ? 'none' : '';
@@ -445,7 +457,7 @@ const link = ()=>{
   return location.origin + location.pathname;
 };
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-function cuadritos(){ const k = kit(); return G.guesses.map(t=>t===k.t ? '🟩' : '🟥').join(''); }
+function cuadritos(){ const k = kit(); return G.guesses.map(t=>t===k.t ? '🟩' : t===TARDE ? '⏰' : '🟥').join(''); }
 function share(){
   const text = '👕 ¿De qué año es la camiseta? · #'+dayNum(today)+' · '+(G.ok ? G.guesses.length+'/5' : 'X/5')+'\n'+cuadritos()+'\n¿La reconocés? '+link();
   if(navigator.share && !inApp){
@@ -583,7 +595,7 @@ async function syncCuenta(){
     // si la de hoy ya la jugaste en otro dispositivo, se muestra terminada
     const hoy = r.camiseta.find(x=>x.dia===today);
     if(hoy && !practica && !G.done){
-      G = {day:today, id:G.id, guesses:(hoy.temps||[]).filter(t=>IDX[t]!=null), done:true, ok:hoy.ok};
+      G = {day:today, id:G.id, guesses:(hoy.temps||[]).filter(t=>IDX[t]!=null || t===TARDE), done:true, ok:hoy.ok};
       save(); render();
     }
   }catch(e){}

@@ -181,7 +181,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <main class="wrap">
   <p class="kicker">Fútbol argentino · Primera a B Metro</p>
   <h1>¿De quién es <span>el escudo?</span></h1>
-  <p class="lead">Hay un escudo escondido y <b>pixelado</b>. Tenés <b>6 intentos</b>: cada vez que le errás se aclara un poco y se destapa una pista. Hay uno por día, igual para todos.</p>
+  <p class="lead">Hay un escudo escondido y <b>pixelado</b>. Tenés <b>6 intentos de 20 segundos</b>: cada vez que le errás se aclara un poco y se destapa una pista. Hay uno por día, igual para todos.</p>
 
   <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
@@ -192,7 +192,8 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </nav>
   <div class="pract" id="pract"></div>
 
-  <div class="stage">
+  <div id="reloj" class="rj-caja"></div>
+  <div class="stage" data-juego>
     <div class="crest" id="crest"><canvas id="cv" width="180" height="180" role="img" aria-label="Escudo misterioso, pixelado"></canvas></div>
     <div class="side">
       <div class="lvl" id="lvl"></div>
@@ -202,12 +203,12 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
     </div>
   </div>
 
-  <div class="search" id="searchBox">
+  <div class="search" id="searchBox" data-juego>
     <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Escribí el nombre de un club…" aria-label="Nombre del club">
     <div class="sug" id="sug" role="listbox"></div>
   </div>
-  <div class="rows" id="rows"></div>
-  <button class="giveup" id="giveup" type="button">Me rindo</button>
+  <div class="rows" id="rows" data-juego></div>
+  <button class="giveup" id="giveup" data-juego type="button">Me rindo</button>
 
   <div class="end" id="end"></div>
 
@@ -226,6 +227,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <p>Hay un escudo de un club del fútbol argentino, <b>pixelado</b>. Escribí el nombre del club y elegilo de la lista.</p>
   <ul>
     <li>Tenés <b>6 intentos</b>. Cada error aclara el escudo un poco más.</li>
+    <li>Cada intento dura <b>20 segundos</b>: si se acaban, lo perdés. El reloj arranca al tocar Empezar. No se frena si salís o recargás la página.</li>
     <li>Al primer error te decimos <b>en qué liga juega</b> en 2026; al tercero, <b>con qué letra empieza</b>; al quinto, <b>cuántas letras tiene cada palabra</b>.</li>
     <li>En cada intento te marcamos si el club que elegiste juega en la misma liga.</li>
     <li>Puntos: <b>10</b> al primer intento, 8, 6, 4, 3 y 2 al sexto. Suman al ranking general de la semana.</li>
@@ -241,6 +243,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
+<script src="js/reloj.js"></script>
 <script>
 (async function(){
 const $ = id => document.getElementById(id);
@@ -280,6 +283,14 @@ const PIX = [6, 9, 13, 19, 28, 44]; // cuadraditos por lado según los errores
 const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 let G; // {day, id, guesses:[id], done, ok}
+const SEG = 20, TARDE = '0'; // TARDE: el id de un intento perdido por tiempo
+const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(),
+  unidad:'para este intento', titulo:'¿Listo?', texto:'Tenés 6 intentos de <b>'+SEG+' segundos</b> cada uno. Si se acaba el tiempo, perdés ese intento y el escudo se aclara un poco.',
+  vencer(){
+    G.guesses.push(TARDE);
+    if(G.guesses.length>=MAX){ hideSug(); finish(); }
+    toast(G.done ? '⏰ ¡Se acabó el tiempo! Era '+club().c : '⏰ Se acabó el tiempo: perdiste un intento', true);
+  }});
 const club = () => POR_ID[G.id];
 const errores = () => G.guesses.filter(id=>id!==G.id).length;
 
@@ -295,6 +306,7 @@ function start(){
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: un escudo al azar. <a href="escudo.html">Volver al del día</a>.' : '';
   cargarEscudo().then(()=>render());
   render();
+  RELOJ.arrancar();
 }
 const save = () => { if(!practica) store.set('escudoarm', G); };
 const puntos = () => G.ok ? PUNTOS[G.guesses.length-1] : 0;
@@ -361,8 +373,8 @@ function finish(){
 
 // ---------- jugar ----------
 function adivinar(id){
-  if(G.done || G.guesses.includes(id) || !POR_ID[id]) return;
-  G.guesses.push(id); $('q').value = ''; hideSug();
+  if(RELOJ.revisar() || G.done || G.guesses.includes(id) || !POR_ID[id]) return;
+  G.guesses.push(id); RELOJ.otro(); $('q').value = ''; hideSug();
   if(id===G.id){ G.ok = true; finish(); toast('✅ ¡Es '+club().c+'! +'+puntos()+' pts'); }
   else if(G.guesses.length>=MAX){ finish(); toast('❌ Era '+club().c, true); }
   else { save(); toast('❌ No es '+POR_ID[id].c, true); }
@@ -377,6 +389,7 @@ function render(){
   $('pips').innerHTML = Array.from({length:MAX}, (_, i)=>'<i class="'+(i<G.guesses.length ? (G.guesses[i]===G.id ? 'w' : 'u') : '')+'"></i>').join('');
   $('hints').innerHTML = pistas();
   $('rows').innerHTML = G.guesses.map((id,i)=>{
+    if(!POR_ID[id]) return '<div class="gr"><span class="n">'+(i+1)+'</span><span class="nm">'+ic('reloj')+' Se acabó el tiempo</span></div>';
     const c = POR_ID[id], ok = id===G.id, misma = c.liga===club().liga;
     return '<div class="gr'+(ok?' ok':'')+'"><span class="n">'+(i+1)+'</span><img src="'+esc(c.archivo)+'" alt=""><span class="nm">'+esc(c.c)+'</span>'+
       (ok ? '<span class="lg si">✓ Es este</span>' : '<span class="lg'+(misma?' si':'')+'">'+(misma ? '✓ Misma liga' : '✗ '+esc(LIGAS[c.liga]))+'</span>')+'</div>';
@@ -425,7 +438,7 @@ const link = ()=>{
   return location.origin + location.pathname;
 };
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-function cuadritos(){ return G.guesses.map(id=>id===G.id ? '🟩' : '🟥').join(''); }
+function cuadritos(){ return G.guesses.map(id=>id===G.id ? '🟩' : id===TARDE ? '⏰' : '🟥').join(''); }
 function share(){
   const text = '🛡️ ¿De quién es el escudo? · #'+dayNum(today)+' · '+(G.ok ? G.guesses.length+'/6' : 'X/6')+'\n'+cuadritos()+'\n¿Lo reconocés? '+link();
   if(navigator.share && !inApp){
