@@ -658,7 +658,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
   <h3>Cómo se juega</h3>
   <ul>
     <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 1999 y 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
   <h4>Los modos</h4>
@@ -794,10 +794,15 @@ function renderForms(){
 function fitPenalty(pl, slotPos){ if(pl.pos===slotPos) return 0; return (ALT[pl.pos]||[]).includes(slotPos) ? PEN : null; }
 function eligible(pl){ return SLOTS.filter(s=>!S.team[s.k] && fitPenalty(pl,s.pos)!==null); }
 
+// plantel sin nadie que entre en los puestos libres: se cambia gratis, si no la partida queda trabada
+const deadRoll = ()=>!!S.roll && !S.spinning && playersOfRoll().every(p=>S.picked.has(p.id) || !eligible(p).length);
+
 function startRoll(isReroll){
   if(S.spinning) return;
+  const free = deadRoll();
   const years = Object.keys(TEMP);
-  const target = S.queue[S.qi];
+  // con varios cambios gratis la cola se puede terminar: vuelve a empezar
+  const target = S.queue[S.qi % S.queue.length];
   if(!target) return;
   S.qi++;
   S.spinning = true; S.sel = null;
@@ -809,7 +814,7 @@ function startRoll(isReroll){
       clearInterval(t); S.spinning=false; box.classList.remove('spin'); buzz(25);
       if(S.roll) S.used.delete(S.roll.year);
       S.roll = {year:target, fresh:true}; S.used.add(target);
-      if(isReroll) S.rerolls--;
+      if(isReroll && !free) S.rerolls--;
       render();
     }
   }, 70);
@@ -868,14 +873,15 @@ function closeFicha(){ $('ficha').classList.remove('on'); }
 function render(){
   // caja del sorteo
   const box = $('rollbox');
+  const dead = deadRoll();
   if(S.roll && !S.spinning){
-    box.innerHTML = '<div><div class="yr">'+fy(S.roll.year)+'</div><small>'+(isMobile()?'Elegí un jugador de este plantel':'Plantel de Independiente Rivadavia')+'</small></div>';
+    box.innerHTML = '<div><div class="yr">'+fy(S.roll.year)+'</div><small>'+(dead?'Nadie entra en tus puestos libres: pedí otro, es gratis':isMobile()?'Elegí un jugador de este plantel':'Plantel de Independiente Rivadavia')+'</small></div>';
   } else if(!S.spinning){ box.textContent = 'Tirá el dado para sortear un plantel'; }
   const n = Object.keys(S.team).length;
   const done = n===11;
   $('btnRoll').disabled = S.spinning || !!S.roll || done;
-  $('btnReroll').disabled = S.spinning || !S.roll || !S.roll.fresh || S.rerolls<=0;
-  $('rr').textContent = S.rerolls;
+  $('btnReroll').disabled = S.spinning || !S.roll || (!dead && (!S.roll.fresh || S.rerolls<=0));
+  $('rr').textContent = dead ? 'gratis' : S.rerolls;
   $('btnSim').disabled = !done;
   // lista
   const list = $('list'); list.innerHTML='';
@@ -902,7 +908,7 @@ function render(){
       list.appendChild(w);
     }
   }
-  $('hint').textContent = S.roll ? (S.sel? 'Tocá un puesto dorado de la cancha para ubicarlo (fuera de su puesto natural pierde '+PEN+' de fuerza).' : 'Elegí un jugador de este plantel.') : '';
+  $('hint').textContent = S.roll && !dead ? (S.sel?'Tocá un puesto dorado de la cancha para ubicarlo (fuera de su puesto natural pierde '+PEN+' de fuerza).' : 'Elegí un jugador de este plantel.') : '';
   // cancha
   const pitch = $('pitch');
   pitch.querySelectorAll('.slot').forEach(e=>e.remove());
