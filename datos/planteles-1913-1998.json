@@ -1,5 +1,5 @@
 {
- "nota": "Planteles de Independiente Rivadavia de 1913 a 1998. La Copa usa los de nivel \"completo\" (scripts/historicos.mjs). Año = año en que terminó la temporada. nivel: \"completo\" = plantel entero de un Nacional con partidos y goles; \"formacion\" = una o más formaciones; \"suelto\" = pocos nombres. pos: en los \"completo\" es el lugar que más ocupó en las formaciones, que vienen en orden de cancha (LD, DFC, DFC, LI; MC, VOL, MC; ED, DC, EI); en el resto, sólo la línea (POR, DFC, MC, DC). El de los que sólo salen en una foto se tomó de un Nacional cercano, y null = no se sabe. pj, goles y exp son del Nacional; goles_liga, de la Liga Mendocina. n_fuente = cómo figura en la fuente cuando el nombre completo se dedujo de un Nacional cercano.",
+ "nota": "Planteles de Independiente Rivadavia de 1913 a 1998. La Copa usa los de nivel \"completo\" y, agrupados, los de nivel \"formacion\" desde 1970 (scripts/historicos.mjs). Año = año en que terminó la temporada. nivel: \"completo\" = plantel entero de un Nacional con partidos y goles; \"formacion\" = una o más formaciones; \"suelto\" = pocos nombres. pos: en los \"completo\" es el lugar que más ocupó en las formaciones, que vienen en orden de cancha (LD, DFC, DFC, LI; MC, VOL, MC; ED, DC, EI); en los \"formacion\" desde 1970, el lugar en la formación de RSSSF, que sigue el mismo orden; en el resto, sólo la línea (POR, DFC, MC, DC). El de los que sólo salen en una foto se tomó de un Nacional cercano, y null = no se sabe. pj, goles y exp son del Nacional; goles_liga, de la Liga Mendocina. n_fuente = cómo figura en la fuente cuando el nombre completo se dedujo de un Nacional o un año cercano (mismo apellido y mismo lugar en la cancha). suplente = en esa formación entró desde el banco. clave = distingue a dos jugadores que en las fuentes figuran sólo con el mismo apellido. El C.Soto de 1986 y el Soto de 1988 quedan sin pos porque podrían ser Esteban Carlos Soto.",
  "fuentes": {
   "libro-1968": {
    "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1968: planilla del plantel y formaciones de todos los partidos",
@@ -769,19 +769,19 @@
    ],
    "jugadores": [
     { "n": "Galvarne", "pos": "POR", "fuentes": [ "rsssf" ] },
-    { "n": "Spitalieri", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Spitalieri", "pos": "LD", "fuentes": [ "rsssf" ], "n_fuente": "Spitalieri" },
     { "n": "J.González", "pos": "DFC", "fuentes": [ "rsssf" ] },
     { "n": "Lahora", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Olivera", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Armando Rodolfo Olivera", "pos": "LI", "fuentes": [ "rsssf" ], "n_fuente": "Olivera" },
     { "n": "Curia", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Yácomo", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Benítez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Norberto Hermes Yácomo", "pos": "VOL", "fuentes": [ "rsssf" ], "n_fuente": "Yácomo" },
+    { "n": "Carlos Secundino Benítez", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Benítez" },
     { "n": "Humberto Taborda", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
-    { "n": "Falcioni", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Falcioni", "pos": "ED", "fuentes": [ "rsssf" ] },
     { "n": "A.Soto", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Esclavo", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Villarroel", "pos": null, "fuentes": [ "rsssf" ] }
+    { "n": "Esclavo", "pos": "EI", "fuentes": [ "rsssf" ] },
+    { "n": "Carlos Ramón Villarroel", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Villarroel", "suplente": true }
    ]
   },
   "1971": {
@@ -801,7 +801,7 @@
     { "n": "Armando Real", "pos": "DC", "fuentes": [ "fotos-historiascoperas" ] },
     { "n": "A.Soto", "pos": "DC", "fuentes": [ "fotos-historiascoperas", "rsssf" ], "goles_liga": 10 },
     { "n": "Duso", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
-    { "n": "Héctor Cabaleiro", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "José Héctor Cabaleiro", "pos": "POR", "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "Héctor Cabaleiro" },
     { "n": "Mario Nogara", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
    ]
   },
@@ -814,17 +814,18 @@
     "Miguel Ángel Converti"
    ],
    "jugadores": [
-    { "n": "H.Cabaleiro", "pos": "POR", "fuentes": [ "rsssf" ] },
-    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "H.Mémoli" },
+    { "n": "José Héctor Cabaleiro", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "H.Cabaleiro" },
+    { "n": "Hugo Cirilo Mémoli", "pos": "LD", "fuentes": [ "rsssf" ], "n_fuente": "H.Mémoli" },
     { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "A.Vergara" },
     { "n": "J.Spitalieri", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
+    { "n": "Juan Carlos Millán", "pos": "LI", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
     { "n": "A.Traverso", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Humberto Clemente Díaz", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "H.Díaz" },
+    { "n": "Humberto Clemente Díaz", "pos": "VOL", "fuentes": [ "rsssf" ], "n_fuente": "H.Díaz" },
     { "n": "Dante Luis Garro", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "D.Garro" },
-    { "n": "Armando Víctor Real", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "A.Real" },
+    { "n": "Armando Víctor Real", "pos": "ED", "fuentes": [ "rsssf" ], "n_fuente": "A.Real" },
     { "n": "A.Pregrasso", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Eusebio Ibáñez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" }
+    { "n": "Eusebio Ibáñez", "pos": "EI", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" },
+    { "n": "Carlos Secundino Benítez", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "C.Benítez", "goles_liga": 1 }
    ]
   },
   "1973": {
@@ -896,20 +897,20 @@
    "jugadores": [
     { "n": "Eduardo Daniel Montilla", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Montilla" },
     { "n": "Omar Antonietti", "pos": "POR", "fuentes": [ "wikipedia" ] },
-    { "n": "Roberto Pascual Chavero", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "R.Chavero" },
+    { "n": "Roberto Pascual Chavero", "pos": "LD", "fuentes": [ "rsssf" ], "n_fuente": "R.Chavero" },
     { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "A.Vergara" },
     { "n": "P.Sartirana", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
+    { "n": "Juan Carlos Millán", "pos": "LI", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
     { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "mendozapost" ] },
     { "n": "J.C.Gutiérrez", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "E.Bazán", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Francisco Eduardo Bazán", "pos": "VOL", "fuentes": [ "rsssf" ], "n_fuente": "E.Bazán" },
     { "n": "R.Claverino", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Eduardo Felipe Velázquez", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "E.Velázquez" },
+    { "n": "Eduardo Felipe Velázquez", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "E.Velázquez", "suplente": true },
     { "n": "Tomás Carlovich", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Oscar Palavecino", "pos": "DC", "fuentes": [ "rsssf", "wikipedia" ] },
     { "n": "Carlos Alberto Molina", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "C.Molina" },
-    { "n": "Eusebio Ibáñez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" },
-    { "n": "E.Guerrero", "pos": null, "fuentes": [ "rsssf" ] }
+    { "n": "Eusebio Ibáñez", "pos": "EI", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" },
+    { "n": "E.Guerrero", "pos": null, "fuentes": [ "rsssf" ], "suplente": true }
    ]
   },
   "1977": {
@@ -955,18 +956,18 @@
    "jugadores": [
     { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Garín" },
     { "n": "Manuel Abt", "pos": "POR", "fuentes": [ "fotos-historiascoperas" ] },
-    { "n": "Julio Pedernera", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Julio Pedernera", "pos": "LD", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Hugo Mémoli", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Roberto Pascual Chavero", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "R.Chavero" },
-    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "Juan C. Millán" },
+    { "n": "Juan Carlos Millán", "pos": "LI", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "Juan C. Millán" },
     { "n": "Ramón Cabrero", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Eduardo Bazán", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Eduardo Bazán", "pos": "VOL", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Héctor Suárez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Eduardo Velázquez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Jorge Funes", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Eduardo Velázquez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "suplente": true },
+    { "n": "Jorge Funes", "pos": "ED", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Carlos Molina", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "D.Garro", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "V.Jaimes", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "D.Garro", "pos": "EI", "fuentes": [ "rsssf" ] },
+    { "n": "Víctor Rodolfo Jaime", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "V.Jaimes", "suplente": true },
     { "n": "Rodolfo Domínguez", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
    ]
   },
@@ -1047,23 +1048,23 @@
    "dt": [],
    "jugadores": [
     { "n": "Ernesto Garín", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Roberto Chavero", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Roberto Chavero", "pos": "LD", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "Mémoli" },
     { "n": "José Nicolás Carrizo", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "José N. Carrizo" },
-    { "n": "Molina", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Rafael Giardini", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ] },
-    { "n": "Julio Pedernera", "pos": "DFC", "fuentes": [ "wikipedia" ] },
+    { "n": "Norberto Wilson Molina", "pos": "LI", "fuentes": [ "rsssf" ], "n_fuente": "Molina" },
+    { "n": "Rafael Giardini", "pos": "LD", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Julio Pedernera", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Torres", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Dante Pralong", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Dante Pralong", "pos": "VOL", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Enrique Abel Figueroa", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Figueroa" },
     { "n": "Ramón Cabrero", "pos": "MC", "fuentes": [ "wikipedia" ] },
-    { "n": "Jorge Alberto Funes", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Funes" },
+    { "n": "Jorge Alberto Funes", "pos": "ED", "fuentes": [ "rsssf" ], "n_fuente": "Funes" },
     { "n": "Moya", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Miguel Ángel Rodríguez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Rodríguez" },
-    { "n": "Carlos Ereros", "pos": "DC", "fuentes": [ "fotos-historiascoperas" ] },
-    { "n": "Roberto Isidoro Medina", "pos": null, "fuentes": [ "rsssf" ], "n_fuente": "Medina" },
-    { "n": "Cabrera", "pos": null, "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Héctor Alfredo Suárez", "pos": null, "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "Suárez" },
+    { "n": "Miguel Ángel Rodríguez", "pos": "EI", "fuentes": [ "rsssf" ], "n_fuente": "Rodríguez" },
+    { "n": "Carlos Ereros", "pos": "ED", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Roberto Isidoro Medina", "pos": "VOL", "fuentes": [ "rsssf" ], "n_fuente": "Medina", "suplente": true },
+    { "n": "Cabrera", "pos": null, "fuentes": [ "rsssf", "fotos-historiascoperas" ], "suplente": true },
+    { "n": "Héctor Alfredo Suárez", "pos": "MC", "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "Suárez" },
     { "n": "Daniel Artigue", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
     { "n": "Vargas Ríos", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
     { "n": "Biondi", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
@@ -1114,20 +1115,21 @@
    ],
    "jugadores": [
     { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Garín" },
-    { "n": "R.León", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "R.León", "pos": "LD", "fuentes": [ "rsssf" ] },
     { "n": "H.Fernández", "pos": "DFC", "fuentes": [ "rsssf" ] },
     { "n": "P.Ucha", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "W.Báez", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "W.Báez", "pos": "LI", "fuentes": [ "rsssf" ] },
     { "n": "J.A.Miño", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "J.C.Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.C.Cabrera", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Cabrera", "pos": "VOL", "fuentes": [ "rsssf" ] },
     { "n": "Esteban Carlos Soto", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "E.Soto" },
-    { "n": "C.Soto", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "C.Soto", "pos": null, "fuentes": [ "rsssf" ] },
     { "n": "H.Moreno", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "O.Vaporaki", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Vaporaki", "pos": "ED", "fuentes": [ "rsssf" ] },
     { "n": "M.Rosende", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "E.Storani", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "J.Pereyra", "pos": null, "fuentes": [ "rsssf" ] },
-    { "n": "M.Juárez", "pos": null, "fuentes": [ "rsssf" ] }
+    { "n": "E.Storani", "pos": "EI", "fuentes": [ "rsssf" ] },
+    { "n": "J.Pereyra", "pos": null, "fuentes": [ "rsssf" ], "suplente": true },
+    { "n": "M.Juárez", "pos": null, "fuentes": [ "rsssf" ], "suplente": true }
    ]
   },
   "1988": {
@@ -1137,19 +1139,19 @@
    ],
    "dt": [],
    "jugadores": [
-    { "n": "Garín", "pos": "POR", "fuentes": [ "rsssf" ] },
-    { "n": "Giménez", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "Garín" },
+    { "n": "Giménez", "pos": "LD", "fuentes": [ "rsssf" ] },
     { "n": "Ramis", "pos": "DFC", "fuentes": [ "rsssf" ] },
     { "n": "Ortiz", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Báez", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Soto", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "W.Báez", "pos": "LI", "fuentes": [ "rsssf" ], "n_fuente": "Báez" },
+    { "n": "Soto", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "J.Cabrera", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Cabrera" },
     { "n": "Herrera", "pos": "MC", "fuentes": [ "rsssf" ] },
     { "n": "Naves", "pos": "MC", "fuentes": [ "rsssf" ] },
     { "n": "Carrique", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Mariani", "pos": null, "fuentes": [ "rsssf" ] },
-    { "n": "Straccia", "pos": null, "fuentes": [ "rsssf" ] }
+    { "n": "Juan C. Minotto", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Minotto" },
+    { "n": "Mariani", "pos": null, "fuentes": [ "rsssf" ], "suplente": true },
+    { "n": "Straccia", "pos": null, "fuentes": [ "rsssf" ], "suplente": true }
    ]
   },
   "1989": {
@@ -1159,19 +1161,19 @@
    ],
    "dt": [],
    "jugadores": [
-    { "n": "Torres", "pos": "POR", "fuentes": [ "rsssf" ] },
-    { "n": "Beigbeder", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Torres", "pos": "POR", "fuentes": [ "rsssf" ], "clave": "Torres (arquero)" },
+    { "n": "Beigbeder", "pos": "LD", "fuentes": [ "rsssf" ] },
     { "n": "Ramis", "pos": "DFC", "fuentes": [ "rsssf" ] },
     { "n": "Vittor", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Hválica", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Hválica", "pos": "LI", "fuentes": [ "rsssf" ] },
     { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Cabrera", "pos": "VOL", "fuentes": [ "rsssf" ], "n_fuente": "Cabrera" },
     { "n": "Juárez", "pos": "MC", "fuentes": [ "rsssf" ] },
     { "n": "Carrique", "pos": "DC", "fuentes": [ "rsssf" ] },
     { "n": "Naves", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Nicotra", "pos": null, "fuentes": [ "rsssf" ] },
-    { "n": "Cortez", "pos": null, "fuentes": [ "rsssf" ] }
+    { "n": "Juan C. Minotto", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Minotto" },
+    { "n": "Luciano Nicotra", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "Nicotra", "suplente": true },
+    { "n": "Cortez", "pos": null, "fuentes": [ "rsssf" ], "suplente": true }
    ]
   },
   "1993": {
@@ -1184,10 +1186,10 @@
    ],
    "jugadores": [
     { "n": "Garín", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Felipe Canedo", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Felipe Canedo", "pos": "LD", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Luciano Nicotra", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Daniel Oldrá", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Paz", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Paz", "pos": "LI", "fuentes": [ "rsssf" ] },
     { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "Magallanes", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
     { "n": "González", "pos": "MC", "fuentes": [ "rsssf" ] },
@@ -1196,7 +1198,7 @@
     { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Naves", "pos": "DC", "fuentes": [ "rsssf" ] },
     { "n": "Juan C. Minotto", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
-    { "n": "Suárez", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "Suárez", "pos": null, "fuentes": [ "rsssf" ], "suplente": true },
     { "n": "Luis Escobedo", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
     { "n": "Osvaldo Coloccini", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
     { "n": "Ariel Paolorossi", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
@@ -1213,18 +1215,18 @@
    ],
    "jugadores": [
     { "n": "Corrales", "pos": "POR", "fuentes": [ "rsssf" ] },
-    { "n": "Ríos", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ríos", "pos": "LD", "fuentes": [ "rsssf" ] },
     { "n": "Ávila", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Nicotra", "pos": "DFC", "fuentes": [ "rsssf" ] },
-    { "n": "Paz", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Luciano Nicotra", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "Nicotra" },
+    { "n": "Paz", "pos": "LI", "fuentes": [ "rsssf" ] },
     { "n": "Magallanes", "pos": "MC", "fuentes": [ "rsssf" ] },
     { "n": "Gizzi", "pos": "MC", "fuentes": [ "rsssf" ] },
     { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf" ] },
-    { "n": "Canedo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Felipe Canedo", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Canedo" },
     { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] },
     { "n": "Sauco", "pos": "DC", "fuentes": [ "rsssf" ] },
-    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] }
+    { "n": "Juan C. Minotto", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Minotto" }
    ]
   },
   "1995": {

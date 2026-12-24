@@ -1,5 +1,6 @@
-// Planteles anteriores a Transfermarkt para el juego de la Copa: los seis Nacionales que jugó el club
-// (datos/planteles-1913-1998.json) y 1999 a 2008 (datos/planteles-1999-2008.json).
+// Planteles anteriores a Transfermarkt para el juego de la Copa: los seis Nacionales que jugó el club y,
+// agrupados, los años de la Liga Mendocina de los que hay alguna formación (datos/planteles-1913-1998.json),
+// y 1999 a 2008 (datos/planteles-1999-2008.json).
 //
 //   node scripts/historicos.mjs              -> muestra la fuerza de cada jugador
 //   node scripts/historicos.mjs --escribir   -> la guarda en copa-datos.js (clave "historicos")
@@ -20,6 +21,9 @@
 //            sin ningún dato -3
 //            Nacionales (1968 a 1982): igual que 2008, con los partidos del libro de la AFA (son todos),
 //                  más +1 desde 3 goles y +2 desde 5 (son torneos de 14 a 18 partidos)
+//            Liga Mendocina (1970 a 1994): titular en la formación de RSSSF +3, entró desde el banco +1, sólo en una
+//                  foto 0, sólo los años en Wikipedia -3; +1 si está en más de un año del grupo, +1 con 5 goles o más
+//                  en la liga y +1 si fue habitual (la mitad de los partidos) en un Nacional a 2 años o menos
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,6 +33,12 @@ const FUENTE = path.join(RAIZ, 'datos', 'planteles-1999-2008.json');
 const FUENTE_NACIONALES = path.join(RAIZ, 'datos', 'planteles-1913-1998.json');
 const FOTOS = path.join(RAIZ, 'datos', 'fotos-jugadores.json'); // de dónde sale cada jugadores/<nombre>.jpg
 const NACIONALES = ['1968', '1973', '1977', '1979', '1980', '1982'];
+// años con formaciones sueltas de la Liga Mendocina: nombre del plantel -> años que junta
+const LIGA = {
+  '1970-72': [1970, 1971, 1972], '1976': [1976], '1978': [1978], '1981': [1981],
+  '1986-89': [1986, 1988, 1989], // de 1987 no hay nada
+  '1993-94': [1993, 1994],
+};
 const DATOS = path.join(RAIZ, 'copa-datos.js');
 
 // planteles de la Copa: nombre que se muestra -> años de datos/planteles-1999-2008.json que junta.
@@ -36,6 +46,7 @@ const DATOS = path.join(RAIZ, 'copa-datos.js');
 // El nombre va al ranking del servidor: tiene que ser "aaaa" o "aaaa-aa" (ver supabase/planteles-historicos.sql).
 const PLANTELES = {
   ...Object.fromEntries(NACIONALES.map(a => [a, [+a]])),
+  ...LIGA,
   '1999': [1999], '2000': [2000], '2001': [2001], '2002': [2002],
   '2003-06': [2003, 2004, 2005, 2006],
   '2007': [2007], '2008': [2008],
@@ -49,18 +60,21 @@ const NIVEL = {
   '1979': 71, // 6º de su zona, 39 %
   '1980': 69, // último de su zona sin ganar, 18 %
   '1982': 74, // cuartos de final, 58 %
+  // Liga Mendocina, sin descontar la categoría: con 69 o 70 los 11 mejores quedan como los de 1999 a 2013
+  '1970-72': 69, '1976': 69, '1978': 70, '1981': 69, '1986-89': 69, '1993-94': 70, // 70 a los que salieron campeones
   '1999': 70, // Argentino A, campeón
   '2000': 72, '2001': 72, '2002': 72, // B Nacional
   '2003-06': 71, // Argentino A; casi todos "sin datos", con 69 los 11 mejores daban 69,8 y quedaba muy por debajo del resto
   '2007': 70, // Argentino A, campeón
   '2008': 70, // B Nacional; con 72 los 11 mejores daban casi 76, por los partidos de ESPN
 };
-const IDOLOS = { 'Hugo Mémoli': 7, 'Roberto López': 6, 'Antonio Vergara': 6, 'Luis Cortez': 6, 'Claudio Del Bosco': 7, 'Carlos Paratore': 6, 'Claudio García': 6, 'Felipe Canedo': 6, 'Jorge Vivaldo': 6, 'Gabriel Solís': 6, 'Adrián Aranda': 6 };
+const IDOLOS = { 'Hugo Mémoli': 7, 'Roberto López': 6, 'Tomás Carlovich': 6, 'Antonio Vergara': 6, 'Luis Cortez': 6, 'Claudio Del Bosco': 7, 'Carlos Paratore': 6, 'Claudio García': 6, 'Felipe Canedo': 6, 'Jorge Vivaldo': 6, 'Gabriel Solís': 6, 'Adrián Aranda': 6 };
 const TITULARES = {
   1999: ['Walter Bernabé', 'Felipe Canedo', 'Ariel Macia', 'Pablo Pérez', 'Cristian Gautier', 'Claudio García', 'Eduardo Moyano', 'Carlos Rosas', 'Gastón Martínez', 'Sergio Di Marco', 'Claudio Del Bosco'],
   2007: ['Jorge Vivaldo', 'Rodrigo Abaurre', 'Leonardo Ramos', 'Federico Pomba', 'Gastón Martínez', 'Oscar Negri', 'Jorge Priotti', 'Gabriel Solís', 'Carlos Cordone', 'Emmanuel Torres', 'Adrián Aranda'],
 };
 const SIN_DATOS = -3;
+const LINEAS = ['DFC', 'MC', 'DC']; // el puesto cuando sólo se sabe la línea
 // los mismos valores que generar-copa-datos.mjs usa con los minutos
 const AJUSTE_MIN = -3, AJUSTE_MAX = 4, CASTIGO_POCOS = 4, UMBRAL_POCOS = 0.25;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -79,6 +93,8 @@ const NOMBRES = {
 };
 function nombreCorto(n) {
   if (NOMBRES[n]) return NOMBRES[n];
+  // de algunos sólo se sabe el apellido o la inicial: "Galvarne", "J.C.Gutiérrez" -> "J. C. Gutiérrez"
+  if (/^(\S\.)*[^\s.]+$/.test(n)) return n.replace(/\./g, '. ');
   const [, pila, apellido] = n.match(/^(.+?)\s+(Del \S+|\S+)$/);
   return ((pila.match(/^(Juan Carlos|José Carlos|Miguel Ángel)\b/) || [])[0] || pila.split(' ')[0]) + ' ' + apellido;
 }
@@ -89,8 +105,25 @@ function temporadasDelPaso(paso) {
   return Math.max(1, h > d ? h - d : 1);
 }
 
-function ajuste(j, anio, maxPj) {
+// ajuste de los años de Liga Mendocina; veces = las apariciones del jugador en los años del grupo
+function ajusteLiga(veces, anios, nacionales) {
+  const por = [], n = veces[0].n;
+  let v = Math.max(...veces.map(j => {
+    if (j.fuentes.includes('rsssf')) return j.suplente ? 1 : 3;
+    return j.fuentes.some(f => f.startsWith('fotos')) ? 0 : SIN_DATOS;
+  }));
+  por.push({ 3: 'titular', 1: 'suplente', 0: 'foto' }[v] || 'sin datos');
+  if (veces.length > 1) { v++; por.push(`${veces.length} años`); }
+  if (veces.some(j => j.goles_liga >= 5)) { v++; por.push('goleador'); }
+  const habitual = NACIONALES.find(a => anios.some(x => Math.abs(a - x) <= 2) && nacionales[a].some(j =>
+    j.n === n && j.pj >= Math.max(...nacionales[a].map(x => x.pj || 0)) / 2));
+  if (habitual) { v++; por.push('habitual en ' + habitual); }
+  return { v, por: por.join(', ') };
+}
+
+function ajuste(j, anio, maxPj, veces, nacionales) {
   if (IDOLOS[j.n]) return { v: IDOLOS[j.n], por: 'ídolo' };
+  if (LIGA[anio]) return ajusteLiga(veces, LIGA[anio], nacionales);
   const nacional = NACIONALES.includes(anio);
   if ((nacional || anio === '2008') && j.pj != null) {
     const parte = j.pj / maxPj;
@@ -116,21 +149,26 @@ function ajuste(j, anio, maxPj) {
 export function armarHistoricos(jugadoresExistentes = {}) {
   const temporadas = { ...JSON.parse(fs.readFileSync(FUENTE, 'utf8')).temporadas };
   const nacionales = JSON.parse(fs.readFileSync(FUENTE_NACIONALES, 'utf8')).temporadas;
-  for (const a of NACIONALES) temporadas[a] = nacionales[a].jugadores.map(j => ({ ...j, n: j.pos ? nombreCorto(j.n) : j.n }));
+  for (const a of [...NACIONALES, ...Object.values(LIGA).flat()]) temporadas[a] = nacionales[a].jugadores.map(j => ({ ...j, n: j.pos ? nombreCorto(j.n) : j.n }));
   const historicos = {}, jugadores = {}, detalle = {}, codigos = new Map();
   for (const [anio, anios] of Object.entries(PLANTELES)) {
     // un jugador que está en varios años del período cuenta una vez
-    const porNombre = new Map();
-    for (const a of anios) for (const j of temporadas[a] || []) if (j.pos && !porNombre.has(j.n)) porNombre.set(j.n, j);
+    const porNombre = new Map(), veces = {};
+    for (const a of anios) for (const j of temporadas[a] || []) if (j.pos) {
+      (veces[j.n] ??= []).push(j);
+      // en la Liga Mendocina gana el puesto de la formación, que es más preciso que el de una foto
+      const ya = porNombre.get(j.n);
+      if (!ya || (LIGA[anio] && LINEAS.includes(ya.pos) && !LINEAS.includes(j.pos))) porNombre.set(j.n, j);
+    }
     const conPuesto = [...porNombre.values()];
     const maxPj = Math.max(1, ...conPuesto.map(j => j.pj || 0));
     const filas = conPuesto.map(j => {
-      const id = j.tm || idHistorico(j.n);
+      const id = j.tm || idHistorico(j.clave || j.n);
       // dos nombres con el mismo código romperían las fichas
-      if (codigos.has(id) && codigos.get(id) !== j.n) throw new Error(`código repetido ${id}: ${codigos.get(id)} y ${j.n}`);
-      codigos.set(id, j.n);
+      if (codigos.has(id) && codigos.get(id) !== (j.clave || j.n)) throw new Error(`código repetido ${id}: ${codigos.get(id)} y ${j.n}`);
+      codigos.set(id, j.clave || j.n);
       if (!jugadoresExistentes[id]) jugadores[id] = { n: j.n, img: null }; // la foto la pone ponerFotos
-      const aj = ajuste(j, anio, maxPj);
+      const aj = ajuste(j, anio, maxPj, veces[j.n], temporadas);
       const rt = Math.round(clamp(NIVEL[anio] + aj.v, 55, 90));
       (detalle[anio] ??= []).push({ n: j.n, pos: j.pos, rt, por: aj.por });
       return [id, j.pos, 0, rt, j.pj || 0, j.goles || 0, 0, 0, 0];

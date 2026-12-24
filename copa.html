@@ -136,7 +136,7 @@
     </div>
   </section>
   <p class="note">
-    La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Los planteles de 1999 a 2008 (2003 a 2006 van juntos) están incompletos; como no hay valor de mercado, su fuerza se estima por la categoría de ese año y lo que se sabe de cada jugador (titular, partidos, ídolo).
+    La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Los planteles de la Liga Mendocina (1970 a 1994) y los de 1999 a 2008 (2003 a 2006 van juntos) están incompletos, y de algunos jugadores sólo se sabe el apellido; como no hay valor de mercado, su fuerza se estima por la categoría de ese año y lo que se sabe de cada jugador (titular, partidos, ídolo).
   </p>
 </div>
 </main>
@@ -174,7 +174,7 @@
 <div class="sheet help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982), los de la Liga Mendocina de los que quedó alguna formación (1970–72, 1976, 1978, 1981, 1986–89 y 1993–94) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -384,7 +384,7 @@ function openFicha(id, opts){
     '<div class="fx-tot"><div><b>'+tot('pj')+'</b>partidos</div><div><b>'+tot('g')+'</b>goles</div><div><b>'+tot('a')+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
     '<table class="fx-t"><thead><tr><th>Año</th><th>N.º</th><th>Pos</th><th>Edad</th><th>PJ</th><th>G</th><th>A</th><th>Min</th><th>Fza</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (hid ? '<p class="fx-note">Modo difícil: los números se ven cuando juegues la Copa.</p>' : '')+
-    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (de 1968 a 1982 son los del Nacional): la fuerza de esos años es una estimación.</p>' : '')+
+    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (los que figuran de 1968 a 1982 son los del Nacional): la fuerza de esos años es una estimación.</p>' : '')+
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;
