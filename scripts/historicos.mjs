@@ -1,4 +1,5 @@
-// Planteles anteriores a Transfermarkt (datos/planteles-1999-2008.json) para el juego de la Copa.
+// Planteles anteriores a Transfermarkt para el juego de la Copa: los seis Nacionales que jugó el club
+// (datos/planteles-1913-1998.json) y 1999 a 2008 (datos/planteles-1999-2008.json).
 //
 //   node scripts/historicos.mjs              -> muestra la fuerza de cada jugador
 //   node scripts/historicos.mjs --escribir   -> la guarda en copa-datos.js (clave "historicos")
@@ -17,30 +18,44 @@
 //            2008: de -3 a +4 según los partidos que registra ESPN, y hasta -4 más a los que jugaron poco,
 //                  como hace generar-copa-datos.mjs con los minutos de Transfermarkt
 //            sin ningún dato -3
+//            Nacionales (1968 a 1982): igual que 2008, con los partidos del libro de la AFA (son todos),
+//                  más +1 desde 3 goles y +2 desde 5 (son torneos de 14 a 18 partidos)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FUENTE = path.join(RAIZ, 'datos', 'planteles-1999-2008.json');
+const FUENTE_NACIONALES = path.join(RAIZ, 'datos', 'planteles-1913-1998.json');
+const FOTOS = path.join(RAIZ, 'datos', 'fotos-jugadores.json'); // de dónde sale cada jugadores/<nombre>.jpg
+const NACIONALES = ['1968', '1973', '1977', '1979', '1980', '1982'];
 const DATOS = path.join(RAIZ, 'copa-datos.js');
 
 // planteles de la Copa: nombre que se muestra -> años de datos/planteles-1999-2008.json que junta.
 // 2003 a 2006 tienen pocos jugadores cada uno, así que van juntos (la etapa en el Argentino A).
 // El nombre va al ranking del servidor: tiene que ser "aaaa" o "aaaa-aa" (ver supabase/planteles-historicos.sql).
 const PLANTELES = {
+  ...Object.fromEntries(NACIONALES.map(a => [a, [+a]])),
   '1999': [1999], '2000': [2000], '2001': [2001], '2002': [2002],
   '2003-06': [2003, 2004, 2005, 2006],
   '2007': [2007], '2008': [2008],
 };
 const NIVEL = {
+  // Nacionales, en Primera: los 11 mejores quedan entre los de la B Nacional (72-75) y los de Primera de hoy (78-83),
+  // ordenados por la campaña (porcentaje de puntos que da RSSSF)
+  '1968': 70, // 13º, 30 %
+  '1973': 71, // 10º de su zona, 43 %
+  '1977': 73, // 3º de su zona, 61 %
+  '1979': 71, // 6º de su zona, 39 %
+  '1980': 69, // último de su zona sin ganar, 18 %
+  '1982': 74, // cuartos de final, 58 %
   '1999': 70, // Argentino A, campeón
   '2000': 72, '2001': 72, '2002': 72, // B Nacional
   '2003-06': 71, // Argentino A; casi todos "sin datos", con 69 los 11 mejores daban 69,8 y quedaba muy por debajo del resto
   '2007': 70, // Argentino A, campeón
   '2008': 70, // B Nacional; con 72 los 11 mejores daban casi 76, por los partidos de ESPN
 };
-const IDOLOS = { 'Claudio Del Bosco': 7, 'Carlos Paratore': 6, 'Claudio García': 6, 'Felipe Canedo': 6, 'Jorge Vivaldo': 6, 'Gabriel Solís': 6, 'Adrián Aranda': 6 };
+const IDOLOS = { 'Hugo Mémoli': 7, 'Roberto López': 6, 'Antonio Vergara': 6, 'Luis Cortez': 6, 'Claudio Del Bosco': 7, 'Carlos Paratore': 6, 'Claudio García': 6, 'Felipe Canedo': 6, 'Jorge Vivaldo': 6, 'Gabriel Solís': 6, 'Adrián Aranda': 6 };
 const TITULARES = {
   1999: ['Walter Bernabé', 'Felipe Canedo', 'Ariel Macia', 'Pablo Pérez', 'Cristian Gautier', 'Claudio García', 'Eduardo Moyano', 'Carlos Rosas', 'Gastón Martínez', 'Sergio Di Marco', 'Claudio Del Bosco'],
   2007: ['Jorge Vivaldo', 'Rodrigo Abaurre', 'Leonardo Ramos', 'Federico Pomba', 'Gastón Martínez', 'Oscar Negri', 'Jorge Priotti', 'Gabriel Solís', 'Carlos Cordone', 'Emmanuel Torres', 'Adrián Aranda'],
@@ -57,6 +72,16 @@ function idHistorico(n) {
   for (const c of slug(n)) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
   return String(-(h % 2000000000 + 1));
 }
+// en la Copa van con un nombre y el apellido: "Carlos Secundino Benítez" -> "Carlos Benítez"
+const NOMBRES = {
+  'José Héctor Cabaleiro': 'Héctor Cabaleiro', 'Francisco Eduardo Bazán': 'Eduardo Bazán', // así los nombraban
+  'Eduardo Miguel Méndez': 'Eduardo Miguel Méndez', // hay otro Eduardo Méndez en Transfermarkt
+};
+function nombreCorto(n) {
+  if (NOMBRES[n]) return NOMBRES[n];
+  const [, pila, apellido] = n.match(/^(.+?)\s+(Del \S+|\S+)$/);
+  return ((pila.match(/^(Juan Carlos|José Carlos|Miguel Ángel)\b/) || [])[0] || pila.split(' ')[0]) + ' ' + apellido;
+}
 const esHistorico = id => id.startsWith('-') || id.startsWith('h-');
 
 function temporadasDelPaso(paso) {
@@ -66,10 +91,12 @@ function temporadasDelPaso(paso) {
 
 function ajuste(j, anio, maxPj) {
   if (IDOLOS[j.n]) return { v: IDOLOS[j.n], por: 'ídolo' };
-  if (anio === '2008' && j.pj != null) {
+  const nacional = NACIONALES.includes(anio);
+  if ((nacional || anio === '2008') && j.pj != null) {
     const parte = j.pj / maxPj;
     const castigo = CASTIGO_POCOS * Math.max(0, 1 - parte / UMBRAL_POCOS);
-    return { v: AJUSTE_MIN + (AJUSTE_MAX - AJUSTE_MIN) * parte - castigo, por: `${j.pj} pj en ESPN` };
+    const goles = !nacional ? 0 : j.goles >= 5 ? 2 : j.goles >= 3 ? 1 : 0;
+    return { v: AJUSTE_MIN + (AJUSTE_MAX - AJUSTE_MIN) * parte - castigo + goles, por: nacional ? `${j.pj} pj y ${j.goles} g` : `${j.pj} pj en ESPN` };
   }
   let v = null, por = [];
   if ((TITULARES[anio] || []).includes(j.n)) { v = 3; por.push('titular'); }
@@ -87,12 +114,14 @@ function ajuste(j, anio, maxPj) {
 // Devuelve { historicos: {año: filas}, jugadores: {id: {n, img}} } con las filas en el formato de copa-datos.js:
 // [id, puesto, número, fuerza, partidos, goles, asistencias, minutos, edad]
 export function armarHistoricos(jugadoresExistentes = {}) {
-  const fuente = JSON.parse(fs.readFileSync(FUENTE, 'utf8'));
+  const temporadas = { ...JSON.parse(fs.readFileSync(FUENTE, 'utf8')).temporadas };
+  const nacionales = JSON.parse(fs.readFileSync(FUENTE_NACIONALES, 'utf8')).temporadas;
+  for (const a of NACIONALES) temporadas[a] = nacionales[a].jugadores.map(j => ({ ...j, n: j.pos ? nombreCorto(j.n) : j.n }));
   const historicos = {}, jugadores = {}, detalle = {}, codigos = new Map();
   for (const [anio, anios] of Object.entries(PLANTELES)) {
     // un jugador que está en varios años del período cuenta una vez
     const porNombre = new Map();
-    for (const a of anios) for (const j of fuente.temporadas[a] || []) if (j.pos && !porNombre.has(j.n)) porNombre.set(j.n, j);
+    for (const a of anios) for (const j of temporadas[a] || []) if (j.pos && !porNombre.has(j.n)) porNombre.set(j.n, j);
     const conPuesto = [...porNombre.values()];
     const maxPj = Math.max(1, ...conPuesto.map(j => j.pj || 0));
     const filas = conPuesto.map(j => {
@@ -100,7 +129,7 @@ export function armarHistoricos(jugadoresExistentes = {}) {
       // dos nombres con el mismo código romperían las fichas
       if (codigos.has(id) && codigos.get(id) !== j.n) throw new Error(`código repetido ${id}: ${codigos.get(id)} y ${j.n}`);
       codigos.set(id, j.n);
-      if (!jugadoresExistentes[id]) jugadores[id] = { n: j.n, img: null };
+      if (!jugadoresExistentes[id]) jugadores[id] = { n: j.n, img: null }; // la foto la pone ponerFotos
       const aj = ajuste(j, anio, maxPj);
       const rt = Math.round(clamp(NIVEL[anio] + aj.v, 55, 90));
       (detalle[anio] ??= []).push({ n: j.n, pos: j.pos, rt, por: aj.por });
@@ -109,6 +138,18 @@ export function armarHistoricos(jugadoresExistentes = {}) {
     historicos[anio] = filas;
   }
   return { historicos, jugadores, detalle };
+}
+
+// Foto guardada (jugadores/<nombre>.jpg) para los que no tienen retrato de Transfermarkt.
+// Va por nombre: si más adelante llega un homónimo, la foto queda para el que ya la tenía.
+export function ponerFotos(jugadores) {
+  const { fotos } = JSON.parse(fs.readFileSync(FOTOS, 'utf8'));
+  for (const f of Object.keys(fotos)) if (!fs.existsSync(path.join(RAIZ, 'jugadores', f + '.jpg'))) throw new Error('falta jugadores/' + f + '.jpg');
+  const archivo = j => `jugadores/${slug(j.n)}.jpg`, lista = Object.values(jugadores), usadas = new Set();
+  for (const j of lista) if (j.img && j.img.startsWith('jugadores/')) {
+    if (fotos[slug(j.n)]) usadas.add(j.img = archivo(j)); else j.img = null; // se sacó de la lista
+  }
+  for (const j of lista) if (!j.img && fotos[slug(j.n)] && !usadas.has(archivo(j))) usadas.add(j.img = archivo(j));
 }
 
 // ---------- uso directo ----------
@@ -126,6 +167,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   }
   if (process.argv.includes('--escribir')) {
     Object.assign(datos.jugadores, jugadores);
+    ponerFotos(datos.jugadores);
     datos.historicos = historicos;
     fs.writeFileSync(DATOS, bom + 'window.COPA_DATOS=' + JSON.stringify(datos) + ';\n');
     console.log('\ncopa-datos.js actualizado');

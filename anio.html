@@ -65,6 +65,10 @@ h1 span{color:#2576b8}
 .pl.new{animation:pop .45s both;border-color:var(--sky);background:var(--sky2)}
 .pl .ph{width:52px;height:52px;border-radius:50%;background:#e7e4d8 center/cover no-repeat;flex:none;display:grid;place-items:center;font:800 20px 'Barlow Condensed';color:var(--muted);overflow:hidden}
 .pl .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.pl .ph{position:relative}
+/* retratos de Transfermarkt (300×390, la cara ocupa casi todo): van más chicos para que entre la pera, y los costados se rellenan estirando el borde de la foto (igual que en copa.html) */
+.tmf{position:absolute;inset:0;border-radius:50%;overflow:hidden;container-type:size}
+.tmf.tmf img{position:absolute;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:109.86%;object-fit:fill;border:0 solid transparent;border-width:0 7.75cqw;border-image-slice:0 2;border-image-repeat:stretch;background:#fff}
 .pl .tx{min-width:0}
 .pl .nm{font:800 18px/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.3px;color:var(--night);overflow-wrap:anywhere}
 .pl .ps{font-size:12px;color:var(--muted);margin-top:2px}
@@ -197,7 +201,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <div class="end" id="end"></div>
 
   <footer class="note">
-    Datos: Transfermarkt (temporadas 2010 a 2026). Se muestran jugadores que tuvieron minutos en la temporada. Los años anteriores a 2010 no se usan porque el registro está incompleto. Es un juego de fans, sin relación oficial con el club.
+    Datos: Transfermarkt (temporadas 2010 a 2026). Se muestran jugadores que tuvieron minutos en la temporada. Los años anteriores a 2010 no se usan porque el registro está incompleto. Las fotos que no son de Transfermarkt salen de blogs, diarios, FotMob y Wikimedia Commons: <a href="fotos.html">créditos de cada una</a>. Es un juego de fans, sin relación oficial con el club.
   </footer>
 </main>
 
@@ -347,7 +351,10 @@ function render(nuevoDesde){
   $('players').innerHTML = vistos.map((id,i)=>{
     const j = D.jugadores[id], pos = POSY[R.year+'|'+id];
     const ini = nombre(id).split(' ').map(w=>w[0]).slice(0,2).join('');
-    const foto = j.img ? '<img src="'+esc(j.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' : '';
+    // los retratos de Transfermarkt vienen muy encuadrados y se achican (ver .tmf)
+    const tm = /transfermarkt/.test(j.img||'');
+    const im = j.img ? '<img src="'+esc(j.img)+'" alt="" loading="lazy" referrerpolicy="no-referrer"'+(tm ? ' style="border-image-source:url('+esc(j.img)+')"' : '')+' onerror="this.remove()">' : '';
+    const foto = tm ? '<span class="tmf">'+im+'</span>' : im;
     return '<div class="pl'+(nuevoDesde && !G.done && i===vistos.length-1 ? ' new' : '')+'"><div class="ph">'+foto+esc(ini)+'</div><div class="tx"><div class="nm">'+esc(nombre(id))+'</div><div class="ps">'+esc(PUESTO[pos]||'')+'</div></div></div>';
   }).join('');
   $('hist').innerHTML = G.guesses.map((y,k)=>[y,k]).filter(([y])=>y!==G.year && y!==TARDE).map(([y,k])=>{

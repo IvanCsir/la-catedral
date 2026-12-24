@@ -1,0 +1,1148 @@
+{
+ "nota": "Fotos guardadas en jugadores/<nombre>.jpg, recortadas a la cara, con el color del original (algunas aclaradas), para los jugadores que no tienen retrato en Transfermarkt. Clave = nombre que se muestra, sin tildes y con guiones; valor = id de la fuente. A cada uno se lo identificó por el epígrafe, el nombre impreso o la página que habla de él, nunca por parecido. Para sumar o sacar una: agregar o borrar el archivo y su línea acá, y correr node scripts/historicos.mjs --escribir. fotos.html muestra esta lista como créditos. licencia null = la fuente no la indica. Falta Agustín Lucero: está en la foto de 1982, pero dos blogs (Fútbol en América y Anotando Fútbol) no coinciden en si es el segundo o el tercero de los parados.",
+ "fuentes": {
+  "equipo-1967": {
+   "txt": "Foto de equipo de 1967, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1968": {
+   "txt": "Foto de equipo de 1968, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1971": {
+   "txt": "Foto de equipo de 1971, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1973": {
+   "txt": "Foto de equipo de 1973, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1978": {
+   "txt": "Foto de equipo de 1978, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1980": {
+   "txt": "Foto de equipo de 1980, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1981": {
+   "txt": "Foto de equipo de 1981, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1982": {
+   "txt": "Foto de equipo de 1982, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "baigorria": {
+   "txt": "Figurita de Estudiantes de La Plata, 1980, blog San Lorenzo Jugadores",
+   "url": "https://sanlorenzojugadores.blogspot.com/2017/12/humberto-baigorria.html",
+   "licencia": null
+  },
+  "legrotaglie": {
+   "txt": "El Gráfico, 1971 (con la camiseta de Gimnasia), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Victor_A._Legrotaglie_(1971).jpg",
+   "licencia": "Dominio público"
+  },
+  "felman": {
+   "txt": "Autor desconocido, 1978 (con la camiseta del Valencia), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Dario_Felman_Gimnasia.jpg",
+   "licencia": "Dominio público"
+  },
+  "cuper": {
+   "txt": "Анна Нэсси, 2018 (como técnico), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:H%C3%A9ctor_C%C3%BAper.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "montilla": {
+   "txt": "Autor desconocido, 1973 (en Banfield), Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Daniel_Montilla_(1973).jpg",
+   "licencia": "CC BY-SA 2.5"
+  },
+  "nota-gustavo-raggio": {
+   "txt": "Diario UNO, 2024",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/murio-gustavo-raggio-ex-jugador-atletico-san-martin-e-independiente-rivadavia-n1295715",
+   "licencia": null
+  },
+  "nota-alexis-viscarra": {
+   "txt": "Diario UNO, 2024",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/alexis-viscarra-motivado-el-choque-atletico-san-martin-y-huracan-las-heras-n1310999",
+   "licencia": null
+  },
+  "nota-cristian-lucero": {
+   "txt": "Diario UNO, 2025",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/el-duro-testimonio-cristian-lucero-la-realidad-gutierrez-sport-club-n1446142",
+   "licencia": null
+  },
+  "nota-emmanuel-cirrincione": {
+   "txt": "Diario UNO, 2024",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/sabadoemmanuel-cirrincione-el-guardian-del-arco-del-atletico-san-martin-n1314405",
+   "licencia": null
+  },
+  "nota-alejo-distaulo": {
+   "txt": "Diario UNO, 2023",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/alejo-distaulo-espera-la-final-historica-independiente-rivadavia-y-almirante-brown-n1236534",
+   "licencia": null
+  },
+  "nota-cristian-varela": {
+   "txt": "Diario UNO, 2023",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/cristian-varela-palpito-el-choque-independiente-rivadavia-tristan-suarez-n1082775",
+   "licencia": null
+  },
+  "nota-luciano-cipriani": {
+   "txt": "Diario UNO, 2026",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/luciano-cipriani-el-entrenador-gimnasia-y-esgrima-la-reserva-que-logro-el-pasaje-cuartos-final-n1619232",
+   "licencia": null
+  },
+  "nota-angel-prudencio": {
+   "txt": "Mendoza Post, 2020",
+   "url": "https://www.mendozapost.com/nota/150186-la-lepra-se-queda-sin-9-angel-prudencio-no-seguira-en-el-club/",
+   "licencia": null
+  },
+  "nota-ezequiel-perez": {
+   "txt": "Los Andes, 2013",
+   "url": "https://www.losandes.com.ar/negro-perez-mejor-lepra-758404",
+   "licencia": null
+  },
+  "nota-jorge-zules-caicedo": {
+   "txt": "Diario UNO, 2018",
+   "url": "https://www.diariouno.com.ar/ovacion/nacional-b/sangre-colombiana-en-el-parque-06142018_ryZxm5yxbm",
+   "licencia": null
+  },
+  "nota-facundo-fabello": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/facundo-fabello-fundamental-el-triunfo-la-lepra-n820328",
+   "licencia": null
+  },
+  "nota-hernan-gautier": {
+   "txt": "Los Andes, 2017",
+   "url": "https://www.losandes.com.ar/hernan-gautier-y-otra-salida-gratis-de-independiente",
+   "licencia": null
+  },
+  "nota-nicolas-quiroga": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/nico-quiroga-seguira-lepra-vende-perfumes-06042020_5NldPSjVD",
+   "licencia": null
+  },
+  "nota-maximiliano-scapparoni": {
+   "txt": "Unidiversidad",
+   "url": "https://www.unidiversidad.com.ar/maximiliano-scapparoni-le-debemos-una-sonrisa-al-hincha",
+   "licencia": null
+  },
+  "nota-paolo-impini": {
+   "txt": "Diario UNO, 2020 (foto: prensa Independiente Rivadavia)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/paolo-impini-estoy-muy-entusiasmado-los-jugadores-que-me-encontre-n577779",
+   "licencia": null
+  },
+  "nota-jorge-vivaldo": {
+   "txt": "Diario UNO, 2023",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/el-flaco-vivaldo-suena-el-ascenso-independiente-rivadavia-n1237114",
+   "licencia": null
+  },
+  "nota-marcos-sosa": {
+   "txt": "Diario UNO, 2020 (foto: Osvaldo Gagliardi)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/marcos-sosa-me-cambio-la-vida-jugar-independiente-n582305",
+   "licencia": null
+  },
+  "nota-abel-peralta": {
+   "txt": "Los Andes, 2015",
+   "url": "https://www.losandes.com.ar/el-refuerzo",
+   "licencia": null
+  },
+  "nota-cristian-aracena": {
+   "txt": "Los Andes, 2019",
+   "url": "https://www.losandes.com.ar/el-caudillo-aracena-emblema-leproso",
+   "licencia": null
+  },
+  "nota-leonardo-sanchez": {
+   "txt": "Diario UNO, 2012",
+   "url": "https://www.diariouno.com.ar/ovacion/2012-independiente-rivadavia-24122012_BJdczW_8PH",
+   "licencia": null
+  },
+  "nota-pablo-de-miranda": {
+   "txt": "Diario UNO, 2012",
+   "url": "https://www.diariouno.com.ar/ovacion/2012-independiente-rivadavia-24122012_BJdczW_8PH",
+   "licencia": null
+  },
+  "nota-martin-gomez": {
+   "txt": "Unidiversidad (foto: Diario Uno)",
+   "url": "https://www.unidiversidad.com.ar/martin-gomez-el-contrato-lo-voy-a-cumplir-sea-como-sea",
+   "licencia": null
+  },
+  "nota-alfio-lorenzo": {
+   "txt": "Unidiversidad",
+   "url": "https://www.unidiversidad.com.ar/alfio-lorenzo-maipu-es-siempre-protagonista-en-la-categoria",
+   "licencia": null
+  },
+  "nota-luis-daher": {
+   "txt": "Unidiversidad (foto: Fabián Salamone)",
+   "url": "https://www.unidiversidad.com.ar/se-gano-el-puesto",
+   "licencia": null
+  },
+  "nota-federico-guerra": {
+   "txt": "Unidiversidad (foto: Fabián Salamone)",
+   "url": "https://www.unidiversidad.com.ar/federico-guerra-nos-quedan-dos-finales",
+   "licencia": null
+  },
+  "nota-emanuel-reinoso": {
+   "txt": "Unidiversidad (foto: Diario Los Andes)",
+   "url": "https://www.unidiversidad.com.ar/la-voz-de-la-experiencia",
+   "licencia": null
+  },
+  "nota-daniel-imperiale": {
+   "txt": "Unidiversidad (foto: Prensa Independiente Rivadavia)",
+   "url": "https://www.unidiversidad.com.ar/imperiale-ahora-viene-lo-lindo",
+   "licencia": null
+  },
+  "nota-lucas-parisi": {
+   "txt": "Unidiversidad (foto: Diario UNO)",
+   "url": "https://www.unidiversidad.com.ar/lucas-parisi-me-fui-sabiendo-que-iba-a-volver",
+   "licencia": null
+  },
+  "nota-rodrigo-bruera": {
+   "txt": "Unidiversidad (foto: Diario Los Andes)",
+   "url": "https://www.unidiversidad.com.ar/bruera-era-lo-que-tenia-que-aportar",
+   "licencia": null
+  },
+  "nota-matias-minich": {
+   "txt": "Unidiversidad (foto: diario El Sol)",
+   "url": "https://www.unidiversidad.com.ar/matias-minich-es-imposible-retener-a-un-jugador-de-inferiores-porque-no-tenes-que-brindarle-en-liga-mendocina",
+   "licencia": null
+  },
+  "nota-emiliano-fernandez": {
+   "txt": "Unidiversidad",
+   "url": "https://www.unidiversidad.com.ar/emiliano-fernandez-si-es-por-mi-seguiria-en-maipu",
+   "licencia": null
+  },
+  "nota-hernan-ruben": {
+   "txt": "Unidiversidad (foto: Prensa Independiente Rivadavia (Fabián Salamone))",
+   "url": "https://www.unidiversidad.com.ar/hernan-ruben-el-torneo-es-largo-hay-que-tratar-de-encontrar-la-regularidad-y-empezar-a-sumar",
+   "licencia": null
+  },
+  "figuritas-2009": {
+   "txt": "Figuritas de 2009 con el nombre impreso, blog Fútbol en América",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-2002": {
+   "txt": "Foto de equipo de 2002, blog Fútbol en América; el nombre sale del orden del epígrafe",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+   "licencia": null
+  },
+  "equipo-1999": {
+   "txt": "Foto de equipo de 1999, blog Anotando Fútbol (el blog le pone 1989 al archivo, pero los once son los de 1999); el nombre sale del orden del epígrafe",
+   "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+   "licencia": null
+  },
+  "fotmob-662710": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/662710/valentin-perales",
+   "licencia": null
+  },
+  "fotmob-1457401": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1457401/cesar-monasterio",
+   "licencia": null
+  },
+  "fotmob-632076": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/632076/rodrigo-ayala",
+   "licencia": null
+  },
+  "fotmob-1502744": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1502744/laureano-rodriguez",
+   "licencia": null
+  },
+  "fotmob-888694": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/888694/gustavo-turraca",
+   "licencia": null
+  },
+  "fotmob-18980": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/18980/fernando-alloco",
+   "licencia": null
+  },
+  "fotmob-636959": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/636959/yair-marin",
+   "licencia": null
+  },
+  "fotmob-281484": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/281484/diego-garcia",
+   "licencia": null
+  },
+  "fotmob-240792": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/240792/juan-amieva",
+   "licencia": null
+  },
+  "fotmob-834637": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/834637/jorge-sanguina",
+   "licencia": null
+  },
+  "fotmob-279760": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/279760/fausto-montero",
+   "licencia": null
+  },
+  "fotmob-580132": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/580132/francisco-ilarregui",
+   "licencia": null
+  },
+  "fotmob-1086020": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1086020/matias-viguet",
+   "licencia": null
+  },
+  "fotmob-1200768": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1200768/francisco-galvan",
+   "licencia": null
+  },
+  "fotmob-1440175": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1440175/matias-valenti",
+   "licencia": null
+  },
+  "fotmob-68524": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/68524/carlos-recalde",
+   "licencia": null
+  },
+  "fotmob-735787": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/735787/ezequiel-bustamante",
+   "licencia": null
+  },
+  "fotmob-184741": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/184741/marcelo-mendez",
+   "licencia": null
+  },
+  "fotmob-723318": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/723318/emanuel-diaz",
+   "licencia": null
+  },
+  "fotmob-251790": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/251790/pablo-cortizo",
+   "licencia": null
+  },
+  "fotmob-837844": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/837844/emilio-porro",
+   "licencia": null
+  },
+  "fotmob-687875": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/687875/lucas-algozino",
+   "licencia": null
+  },
+  "fotmob-889763": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/889763/jorge-scolari",
+   "licencia": null
+  },
+  "fotmob-1359226": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/1359226/santiago-flores",
+   "licencia": null
+  },
+  "fotmob-845256": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/845256/joaquin-vivani",
+   "licencia": null
+  },
+  "fotmob-113678": {
+   "txt": "Retrato de FotMob",
+   "url": "https://www.fotmob.com/players/113678/diego-daniel-cardozo",
+   "licencia": null
+  },
+  "commons-ariel-aguero": {
+   "txt": "Tincho GELP, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Ariel_Ag%C3%BCero.jpg",
+   "licencia": "CC BY 3.0"
+  },
+  "commons-franco-quiroga": {
+   "txt": "Javier Fake, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:FrancoQuiroga.png",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-leonardo-abalsamo": {
+   "txt": "Fede.abalsamo, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Leonardoabalsamo.jpg",
+   "licencia": "CC0"
+  },
+  "commons-jose-sand": {
+   "txt": "Hefebreo from Tijuana, Mexico, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Sand.jpg",
+   "licencia": "CC BY 2.0"
+  },
+  "commons-julio-mozzo": {
+   "txt": "PesadosArgentinos, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Julio_Mozzo_2012.JPG",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "commons-jeronimo-morales-neumann": {
+   "txt": "Marco Estrella, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jer%C3%B3nimo_Morales_Neumann.jpg",
+   "licencia": "CC BY 2.0"
+  },
+  "commons-dario-fernandez": {
+   "txt": "רועי ביטון, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:%D7%93%D7%A8%D7%99%D7%95_%D7%A4%D7%A8%D7%A0%D7%A0%D7%93%D7%A1.png",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "commons-juan-carlos-ferreyra": {
+   "txt": "Hazaña17, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Tanque_Ferreyra.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "commons-josimar-mosquera": {
+   "txt": "Santi2000XD, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jossimar_Mosquera.PNG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "nota-mauricio-ferradas": {
+   "txt": "Diario Democracia, 2012",
+   "url": "https://www.diariodemocracia.com/mas-deportivo/futbol/45192-mauricio-ferradas-dice-si-toca-convertir-decidire/",
+   "licencia": null
+  },
+  "commons-leandro-aguirre": {
+   "txt": "Fintas, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Leandro_Aguirre.jpg",
+   "licencia": "CC0"
+  },
+  "commons-luis-salmeron": {
+   "txt": "Javier Fake, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:LuisSalmeron.jpg",
+   "licencia": "CC BY-SA 3.0"
+  },
+  "commons-sebastian-blazquez": {
+   "txt": "Agencia de Noticias ANDES, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Sebasti%C3%A1n_Bl%C3%A1zquez_2015.jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  "commons-leonardo-ramos": {
+   "txt": "Carlos yo, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Uni%C3%B3n_La_Calera_-_Santiago_Wanderers,_29-02-2016_-_Leonardo_Ramos.JPG",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-matias-garcia": {
+   "txt": "Somos Deporte, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Matiasgarcia.jpg",
+   "licencia": "CC0"
+  },
+  "commons-martin-pucheta": {
+   "txt": "Hondureñodecorazon, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Pucheta_Mart%C3%ADn.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-maximiliano-osurak": {
+   "txt": "Hondureñodecorazon, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Osurak_Maxi.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-mario-jorge-alvarez": {
+   "txt": "Pasionher, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Cota_Alvarez.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-jose-mendez": {
+   "txt": "Agencia de Noticias ANDES, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Jos%C3%A9_Alejandro_M%C3%A9ndez.jpg",
+   "licencia": "CC BY-SA 2.0"
+  },
+  "commons-claudio-garcia": {
+   "txt": "Autor desconocido, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Turco_garcia_seleccion_juvenil.jpg",
+   "licencia": "Dominio público"
+  },
+  "commons-rodrigo-diaz": {
+   "txt": "Nicongsta, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Rdiaz.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-emmanuel-torres": {
+   "txt": "Moratobi, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Emmanuel_Torres.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "commons-juan-cruz-real": {
+   "txt": "Programa Satélite, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Juan_Cruz_Real_2021.png",
+   "licencia": "CC BY 3.0"
+  },
+  "commons-leandro-benegas": {
+   "txt": "Carlos yo, Wikimedia Commons",
+   "url": "https://commons.wikimedia.org/wiki/File:Leandro_Benegas_Everton_v_Colo-Colo_20230806_02.jpg",
+   "licencia": "CC BY-SA 4.0"
+  },
+  "blog-augusto-mainguyague": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2015/09/15/mainguyague-augusto/",
+   "licencia": null
+  },
+  "blog-miguel-gonzalez": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2026/05/miguel-osvaldo-gonzalez.html",
+   "licencia": null
+  },
+  "blog-adrian-alvarez": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2026/11/adrian-fabio-alvarez.html",
+   "licencia": null
+  },
+  "blog-adrian-czornomaz": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2026/08/adrian-carlos-czornomaz.html",
+   "licencia": null
+  },
+  "blog-lucas-rodriguez-pagano": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2008/01/29/rodriguez-pagano-lucas/",
+   "licencia": null
+  },
+  "blog-gonzalo-pavone": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2006/12/20/pavone-gonzalo/",
+   "licencia": null
+  },
+  "blog-leonardo-mansilla": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2006/01/03/mansilla-leonardo/",
+   "licencia": null
+  },
+  "blog-leonel-altobelli": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2018/02/21/altobelli-leonel/",
+   "licencia": null
+  },
+  "blog-ezequiel-lazaro": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2017/06/19/lazaro-ezequiel/",
+   "licencia": null
+  },
+  "blog-lionel-coudannes": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2017/02/13/coudannes-lionel/",
+   "licencia": null
+  },
+  "blog-jorge-lepez": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2006/06/27/lepez-jorge/",
+   "licencia": null
+  },
+  "blog-enrique-reggi": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2025/11/enrique-juan-reggi.html",
+   "licencia": null
+  },
+  "blog-cristian-favre": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2005/05/28/favre-cristian/",
+   "licencia": null
+  },
+  "blog-ariel-groothuis": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2009/08/15/groothuis-ariel-2/",
+   "licencia": null
+  },
+  "blog-santiago-villafane": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2021/07/02/villafane-santiago/",
+   "licencia": null
+  },
+  "blog-juan-pastorini": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2025/10/juan-andres-pastorini.html",
+   "licencia": null
+  },
+  "blog-juan-alejandro-abaurre": {
+   "txt": "Blog Futbolistas",
+   "url": "https://futbolistasblogspotcom.blogspot.com/2026/04/juan-alejandro-abaurre.html",
+   "licencia": null
+  },
+  "blog-leonardo-squadrone": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2006/11/04/squadrone-leonardo/",
+   "licencia": null
+  },
+  "blog-patricio-landa": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2009/09/20/landa-garza-patricio/",
+   "licencia": null
+  },
+  "blog-carlos-cordone": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2006/11/16/cordone-carlos/",
+   "licencia": null
+  },
+  "blog-wander-de-almeida": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2009/09/13/under-ladron-wander-de-almeida/",
+   "licencia": null
+  },
+  "blog-nahuel-fioretto": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2010/05/22/fioretto-nahuel/",
+   "licencia": null
+  },
+  "blog-lisandro-sacripanti": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2011/07/17/sacripanti-lisandro/",
+   "licencia": null
+  },
+  "blog-sebastian-ferrero": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2007/07/07/ferrero-sebastian/",
+   "licencia": null
+  },
+  "blog-miguel-abrigo": {
+   "txt": "Blog En Una Baldosa",
+   "url": "http://enunabaldosa.com/2005/02/02/abrigo-miguel/",
+   "licencia": null
+  },
+  "nota-adrian-gabbarini": {
+   "txt": "Sitio Andino, 2020",
+   "url": "https://www.sitioandino.com.ar/n/326537-el-mendocino-adrian-gabbarini-con-la-chance-de-volver-a-jugar-en-el-rojo",
+   "licencia": null
+  },
+  "nota-alberto-garro": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/alberto-garro-gran-parte-99-anos-godoy-cruz-06012020_z7czsSH1F",
+   "licencia": null
+  },
+  "nota-dario-ortiz": {
+   "txt": "0221, 2019",
+   "url": "https://www.0221.com.ar/nota/2019-7-27-7-52-0-dario-ortiz-el-indio-que-lidera-al-lobo-desde-la-sencillez-y-su-amor-por-gimnasia",
+   "licencia": null
+  },
+  "nota-diego-atencio": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/diego-atencio-tiene-la-oportunidad-su-vida-la-lepra-n843968",
+   "licencia": null
+  },
+  "nota-eladio-ramos": {
+   "txt": "Diario UNO, 2022",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/eladio-ramos-debuto-la-lepra-y-quiere-ganarse-un-lugar-n1009952",
+   "licencia": null
+  },
+  "nota-enzo-suraci": {
+   "txt": "Diario UNO, 2020 (foto: Prensa Independiente Rivadavia)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/enzo-suraci-se-siente-feliz-el-debut-que-tendra-titular-n753055",
+   "licencia": null
+  },
+  "nota-gonzalo-vivanco": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/gonzalo-vivanco-y-sus-grandes-ilusiones-independiente-n812966",
+   "licencia": null
+  },
+  "nota-leandro-berti": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/leandro-berti-le-cambio-la-cara-independiente-rivadavia-n831905",
+   "licencia": null
+  },
+  "nota-ignacio-iraneta": {
+   "txt": "Sitio Andino, 2021",
+   "url": "https://www.sitioandino.com.ar/n/351640-ignacio-iraneta-se-descargo-en-radio-andina-voy-a-tomarme-unos-dias-hasta-que-esto-pase",
+   "licencia": null
+  },
+  "nota-juan-pablo-pereyra": {
+   "txt": "Sitio Andino, 2016",
+   "url": "https://www.sitioandino.com.ar/n/209629-juan-pablo-pereyra-indignado-con-independiente-rivadavia",
+   "licencia": null
+  },
+  "nota-lucio-cereseto": {
+   "txt": "La Capital, 2024",
+   "url": "https://www.lacapital.com.ar/ovacion/que-fue-la-vida-lucio-cereseto-campeon-newells-2004-n10160213.html",
+   "licencia": null
+  },
+  "nota-raul-antuna": {
+   "txt": "Diario de Cuyo, 2026",
+   "url": "https://www.diariodecuyo.com.ar/pasion-deportiva/raul-antuna-fue-despedido-del-orense-quedar-eliminado-la-copa-sudamericana-n6567754",
+   "licencia": null
+  },
+  "nota-sebastian-mayorga": {
+   "txt": "Diario UNO, 2019",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/sebastian-mayorga-gran-salto-jugar-independiente-06222019_SkW2Nz2kr",
+   "licencia": null
+  },
+  "nota-andres-molina": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/murio-andres-molina-el-unico-mendocino-que-estuvo-el-debut-maradona-n812769",
+   "licencia": null
+  },
+  "nota-guillermo-franco": {
+   "txt": "Sitio Andino, 2020",
+   "url": "https://www.sitioandino.com.ar/n/324476-guillermo-franco-quiero-jugar-un-federal-a-con-argentino",
+   "licencia": null
+  },
+  "nota-nicolas-aguirre": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/nicolas-aguirre-y-su-ilusion-ascender-al-federal-a-n813108",
+   "licencia": null
+  },
+  "nota-arnaldo-castorino": {
+   "txt": "Sitio Andino, 2014",
+   "url": "https://www.sitioandino.com.ar/n/125992-la-lepra-sumo-a-arnaldo-castorino",
+   "licencia": null
+  },
+  "nota-hector-cardozo": {
+   "txt": "Sitio Andino, 2013",
+   "url": "https://www.sitioandino.com.ar/n/85911-hector-cardozo-es-el-nuevo-refuerzo-de-independiente-rivadavia",
+   "licencia": null
+  },
+  "nota-hernan-bujan": {
+   "txt": "Los Andes",
+   "url": "https://www.losandes.com.ar/hernan-bujan-la-rivalidad-se-la-dejo-a-los-hinchas/",
+   "licencia": null
+  },
+  "nota-lucas-valdemarin": {
+   "txt": "La Nación, en Yahoo (foto: Lucas Valdemarín)",
+   "url": "https://es-us.noticias.yahoo.com/explosi%C3%B3n-r%C3%ADo-tercero-arras%C3%B3-casa-181947827.html",
+   "licencia": null
+  },
+  "nota-daniel-cabana": {
+   "txt": "Sitio Andino, 2017",
+   "url": "https://www.sitioandino.com.ar/n/231888-andes-presentaria-un-solo-cambio-para-enfrentar-a-la-libertad",
+   "licencia": null
+  },
+  "nota-luis-tonelotto": {
+   "txt": "Tiempo de San Juan",
+   "url": "https://www.tiempodesanjuan.com/deportes/a-17-anos-del-historico-ascenso-san-martin-primera-y-el-recuerdo-del-gol-mas-gritado-concepcion-n377554",
+   "licencia": null
+  },
+  "nota-gabriel-roth": {
+   "txt": "Tiempo de San Juan",
+   "url": "https://www.tiempodesanjuan.com/deportes/gabriel-roth-ex-san-martin-el-deseo-ascenso-y-las-palabras-cesar-monasterio-n358268",
+   "licencia": null
+  },
+  "nota-jonathan-belforte": {
+   "txt": "UNO Entre Ríos",
+   "url": "https://www.unoentrerios.com.ar/una-variante-sorprender-al-matador-n961790.html",
+   "licencia": null
+  },
+  "nota-renzo-vera": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/renzo-vera-renovo-vinculo-gimnasia-esgrima-2021-07232020_kHf1QyXbV",
+   "licencia": null
+  },
+  "nota-ramiro-maldonado": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/el-segundo-refuerzo-la-lepra-ya-esta-mendoza-n759462",
+   "licencia": null
+  },
+  "nota-lucas-fernandez": {
+   "txt": "Diario UNO, 2020 (foto: Prensa Independiente Rivadavia)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/lucas-fernandez-y-su-confianza-jugar-nueva-chicago-n752971",
+   "licencia": null
+  },
+  "nota-nicolas-garrasi": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/nicolas-garrasi-es-una-las-promesas-que-asoma-la-lepra-n579561",
+   "licencia": null
+  },
+  "nota-tomas-zavaglia": {
+   "txt": "Diario UNO, 2020 (foto: Prensa Independiente Rivadavia)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/tomas-zavaglia-y-su-gran-alegria-sumarse-independiente-n576940",
+   "licencia": null
+  },
+  "nota-franco-abrego": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/franco-abrego-no-me-queria-ir-independiente-rivadavia-n578770",
+   "licencia": null
+  },
+  "nota-juan-manuel-romero": {
+   "txt": "Diario UNO, 2020 (foto: Prensa Independiente Rivadavia)",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/delantero-lepra-juanma-romero-pasion-ademas-futbol-08012020_AdbSphS0d",
+   "licencia": null
+  },
+  "nota-damian-cebreiro": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/damian-cebreiro-salto-importante-llegar-lepra-08192020_Rd2UpxdTt",
+   "licencia": null
+  },
+  "nota-rodrigo-lugo": {
+   "txt": "Diario UNO, 2019",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/rodrigo-lugo-gimnasia-ecuador-01042019_HkAiX_6b4",
+   "licencia": null
+  },
+  "nota-javier-rossi": {
+   "txt": "Diario UNO, 2014",
+   "url": "https://www.diariouno.com.ar/ovacion/rossi-espera-por-una-nueva-oportunidad-01142014_S1bjPbRWI7",
+   "licencia": null
+  },
+  "nota-agustin-sanfilippo": {
+   "txt": "Diario UNO, 2017",
+   "url": "https://www.diariouno.com.ar/ovacion/federal-a/-agustin-sanfilippo-tenemos-un-equipo-muy-competitivo-08172017_H1-AR5hBxm",
+   "licencia": null
+  },
+  "nota-sergio-sosa": {
+   "txt": "Diario UNO, 2017",
+   "url": "https://www.diariouno.com.ar/ovacion/nacional-b/el-delantero-sergio-sosa-ya-trabaja-bajo-las-ordenes-de-astudillo-01252017_S1-NefxUgm",
+   "licencia": null
+  },
+  "nota-lucas-allosa": {
+   "txt": "Diario UNO, 2013",
+   "url": "https://www.diariouno.com.ar/ovacion/lucas-allosa-le-renovaron-quedo-libre-lepra-29072013_SJf6UzOmJB",
+   "licencia": null
+  },
+  "nota-matias-banco": {
+   "txt": "Diario UNO, 2013",
+   "url": "https://www.diariouno.com.ar/ovacion/no-me-hicieron-sentir-un-extranjero-01102013_SkW4B5h4vm",
+   "licencia": null
+  },
+  "nota-azarias-molina": {
+   "txt": "Diario UNO, 2019",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/azarias-molina-firmo-contrato-nuevo-jugador-independiente-07162019_Skrv08oZr",
+   "licencia": null
+  },
+  "nota-federico-pomba": {
+   "txt": "Diario UNO, 2014",
+   "url": "https://www.diariouno.com.ar/ovacion/el-lobo-ficho-a-federico-pomba-02162014_Bk-GYLDQr7",
+   "licencia": null
+  },
+  "nota-leonardo-carboni": {
+   "txt": "Diario UNO, 2014",
+   "url": "https://www.diariouno.com.ar/ovacion/carboni-creo-que-sera-una-final-anticipada-29052014_B1WJwjTFBX",
+   "licencia": null
+  },
+  "nota-claudio-del-bosco": {
+   "txt": "Diario UNO, 2013",
+   "url": "https://www.diariouno.com.ar/ovacion/del-bosco-destaco-que-independiente-recupero-la-memoria-06152013_rJZMZdbDSX",
+   "licencia": null
+  },
+  "nota-javier-kola": {
+   "txt": "Diario UNO, 2012",
+   "url": "https://www.diariouno.com.ar/ovacion/javier-kola-es-el-nuevo-entrenador-de-gimnasia-y-esgrima-27022012_Sybivij7rX",
+   "licencia": null
+  },
+  "nota-gabriel-solis": {
+   "txt": "Diario UNO, 2011",
+   "url": "https://www.diariouno.com.ar/ovacion/hay-que-poner-la-cara-dice-solis-03062011_HkbNO4ImrQ",
+   "licencia": null
+  },
+  "nota-pablo-moroso": {
+   "txt": "Diario UNO, 2011",
+   "url": "https://www.diariouno.com.ar/ovacion/pablo-moroso-vamos-a-salvar-a-independiente-05172011_rJZUffLMrX",
+   "licencia": null
+  },
+  "nota-ezequiel-medina": {
+   "txt": "Diario UNO, 2011",
+   "url": "https://www.diariouno.com.ar/ovacion/otra-promesa-azul-16062011_Sy-f2nU_rm",
+   "licencia": null
+  },
+  "equipo-2013": {
+   "txt": "Foto de equipo de 2013, Diario UNO; el nombre sale del orden del epígrafe",
+   "url": "https://www.diariouno.com.ar/ovacion/presente-les-sonrie-azules-10112013_SkfPYTIDkH",
+   "licencia": null
+  },
+  "nota-ignacio-castro": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/ignacio-castro-tuvo-un-debut-sonado-la-camiseta-la-lepra-n824657",
+   "licencia": null
+  },
+  "nota-juan-manuel-barrera": {
+   "txt": "Diario UNO, 2020",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/juan-manuel-barrera-la-prueba-talleres-jugar-el-ascenso-italia-n575319",
+   "licencia": null
+  },
+  "nota-juan-pablo-fernandez": {
+   "txt": "Diario UNO, 2011",
+   "url": "https://www.diariouno.com.ar/ovacion/el-pala-fernandez-ya-es-de-huracan-08062011_SyWAAXVfrX",
+   "licencia": null
+  },
+  "nota-alejandro-de-la-riba": {
+   "txt": "Diario UNO, 2011",
+   "url": "https://www.diariouno.com.ar/ovacion/alejandro-de-la-riba-nos-repusimos-de-la-tormenta-18042011_S1Zc_B_fHQ",
+   "licencia": null
+  },
+  "nota-lucas-gomez": {
+   "txt": "Diario UNO, 2021",
+   "url": "https://www.diariouno.com.ar/ovacion/futbol/lucas-gomez-estuve-cerca-volver-la-lepra-n813786",
+   "licencia": null
+  },
+  "nota-gonzalo-bazan": {
+   "txt": "Diario UNO, 2018",
+   "url": "https://www.diariouno.com.ar/ovacion/nacional-b/otro-que-llega-al-lobo-07162018_HyW4AkN5mm",
+   "licencia": null
+  },
+  "nota-agustin-alberione": {
+   "txt": "Interior Futbolero",
+   "url": "https://interiorfutbolero.com.ar/primera-nacional/la-lepra-tiene-a-su-segundo-refuerzo-agustin-alberione",
+   "licencia": null
+  },
+  "nota-franco-piergiacomi": {
+   "txt": "Interior Futbolero",
+   "url": "https://interiorfutbolero.com.ar/jugador/franco-piergiacomi",
+   "licencia": null
+  },
+  "nota-leandro-puig": {
+   "txt": "Interior Futbolero",
+   "url": "https://interiorfutbolero.com.ar/federal-a/leandro-puig-no-sigue-en-deportivo-roca",
+   "licencia": null
+  },
+  "nota-gabriel-bustos": {
+   "txt": "Interior Futbolero",
+   "url": "https://interiorfutbolero.com.ar/regional/gabriel-bustos-el-triunfo-nos-da-tranquilidad",
+   "licencia": null
+  }
+ },
+ "fotos": {
+  "juan-filizzola": "equipo-1967",
+  "norberto-yacomo": "equipo-1967",
+  "antonio-vergara": "equipo-1967",
+  "luis-cortez": "equipo-1967",
+  "jose-cabral": "equipo-1967",
+  "carlos-villarroel": "equipo-1967",
+  "roberto-lopez": "equipo-1967",
+  "miguel-angel-guzman": "equipo-1968",
+  "enzo-acosta": "equipo-1968",
+  "mario-herrera": "equipo-1968",
+  "osvaldo-lamelza": "equipo-1968",
+  "julio-buitrago": "equipo-1968",
+  "juan-fernandez": "equipo-1968",
+  "juan-carlos-soto": "equipo-1971",
+  "armando-real": "equipo-1971",
+  "humberto-diaz": "equipo-1971",
+  "hector-cabaleiro": "equipo-1973",
+  "angel-aguirre": "equipo-1973",
+  "cayetano-guayama": "equipo-1973",
+  "armando-olivera": "equipo-1973",
+  "eduardo-miguel-mendez": "equipo-1973",
+  "eusebio-ibanez": "equipo-1973",
+  "juan-carlos-ibanez": "equipo-1973",
+  "carlos-molina": "equipo-1978",
+  "hector-suarez": "equipo-1978",
+  "ramon-cabrero": "equipo-1978",
+  "eduardo-bazan": "equipo-1978",
+  "juan-carlos-millan": "equipo-1978",
+  "eduardo-velazquez": "equipo-1978",
+  "roberto-medina": "equipo-1980",
+  "roberto-chavero": "equipo-1980",
+  "rafael-giardini": "equipo-1980",
+  "carlos-quiroga": "equipo-1980",
+  "luis-santillan": "equipo-1980",
+  "jorge-funes": "equipo-1980",
+  "enrique-figueroa": "equipo-1980",
+  "jose-carrizo": "equipo-1981",
+  "ernesto-garin": "equipo-1981",
+  "edgar-fernandez": "equipo-1982",
+  "hugo-memoli": "equipo-1982",
+  "manuel-abt": "equipo-1982",
+  "carlos-ereros": "equipo-1982",
+  "antonio-mazza": "equipo-1982",
+  "dante-pralong": "equipo-1982",
+  "julio-pedernera": "equipo-1982",
+  "hugo-olmos": "equipo-1982",
+  "humberto-baigorria": "baigorria",
+  "victor-legrotaglie": "legrotaglie",
+  "dario-felman": "felman",
+  "hector-cuper": "cuper",
+  "eduardo-montilla": "montilla",
+  "gustavo-raggio": "nota-gustavo-raggio",
+  "alexis-viscarra": "nota-alexis-viscarra",
+  "cristian-lucero": "nota-cristian-lucero",
+  "emmanuel-cirrincione": "nota-emmanuel-cirrincione",
+  "alejo-distaulo": "nota-alejo-distaulo",
+  "cristian-varela": "nota-cristian-varela",
+  "luciano-cipriani": "nota-luciano-cipriani",
+  "angel-prudencio": "nota-angel-prudencio",
+  "ezequiel-perez": "nota-ezequiel-perez",
+  "jorge-zules-caicedo": "nota-jorge-zules-caicedo",
+  "facundo-fabello": "nota-facundo-fabello",
+  "hernan-gautier": "nota-hernan-gautier",
+  "nicolas-quiroga": "nota-nicolas-quiroga",
+  "maximiliano-scapparoni": "nota-maximiliano-scapparoni",
+  "paolo-impini": "nota-paolo-impini",
+  "jorge-vivaldo": "nota-jorge-vivaldo",
+  "marcos-sosa": "nota-marcos-sosa",
+  "abel-peralta": "nota-abel-peralta",
+  "cristian-aracena": "nota-cristian-aracena",
+  "leonardo-sanchez": "nota-leonardo-sanchez",
+  "pablo-de-miranda": "nota-pablo-de-miranda",
+  "martin-gomez": "nota-martin-gomez",
+  "alfio-lorenzo": "nota-alfio-lorenzo",
+  "luis-daher": "nota-luis-daher",
+  "federico-guerra": "nota-federico-guerra",
+  "emanuel-reinoso": "nota-emanuel-reinoso",
+  "daniel-imperiale": "nota-daniel-imperiale",
+  "lucas-parisi": "nota-lucas-parisi",
+  "rodrigo-bruera": "nota-rodrigo-bruera",
+  "matias-minich": "nota-matias-minich",
+  "emiliano-fernandez": "nota-emiliano-fernandez",
+  "hernan-ruben": "nota-hernan-ruben",
+  "juan-carrera": "figuritas-2009",
+  "rodrigo-abaurre": "figuritas-2009",
+  "leopoldo-de-la-vega": "figuritas-2009",
+  "walter-ledesma": "figuritas-2009",
+  "ariel-seltzer": "figuritas-2009",
+  "oscar-negri": "figuritas-2009",
+  "diego-caballero": "figuritas-2009",
+  "gabriel-perez-tarifa": "figuritas-2009",
+  "alejandro-re": "equipo-2002",
+  "ezequiel-andreoli": "equipo-2002",
+  "julio-marinilli": "equipo-2002",
+  "marcelo-trimarchi": "equipo-2002",
+  "luis-dario-calvo": "equipo-2002",
+  "daniel-gimenez": "equipo-2002",
+  "carlos-paratore": "equipo-2002",
+  "pablo-salvatierra": "equipo-1999",
+  "ariel-macia": "equipo-1999",
+  "pablo-perez": "equipo-1999",
+  "walter-bernabe": "equipo-1999",
+  "sergio-di-marco": "equipo-1999",
+  "eduardo-moyano": "equipo-1999",
+  "cristian-gautier": "equipo-1999",
+  "felipe-canedo": "equipo-1999",
+  "gaston-martinez": "equipo-1999",
+  "carlos-rosas": "equipo-1999",
+  "valentin-perales": "fotmob-662710",
+  "cesar-monasterio": "fotmob-1457401",
+  "rodrigo-ayala": "fotmob-632076",
+  "laureano-rodriguez": "fotmob-1502744",
+  "gustavo-turraca": "fotmob-888694",
+  "fernando-alloco": "fotmob-18980",
+  "yair-marin": "fotmob-636959",
+  "diego-garcia": "fotmob-281484",
+  "juan-amieva": "fotmob-240792",
+  "jorge-sanguina": "fotmob-834637",
+  "fausto-montero": "fotmob-279760",
+  "francisco-ilarregui": "fotmob-580132",
+  "matias-viguet": "fotmob-1086020",
+  "francisco-galvan": "fotmob-1200768",
+  "matias-valenti": "fotmob-1440175",
+  "carlos-recalde": "fotmob-68524",
+  "ezequiel-bustamante": "fotmob-735787",
+  "marcelo-mendez": "fotmob-184741",
+  "emanuel-diaz": "fotmob-723318",
+  "pablo-cortizo": "fotmob-251790",
+  "emilio-porro": "fotmob-837844",
+  "lucas-algozino": "fotmob-687875",
+  "jorge-scolari": "fotmob-889763",
+  "santiago-flores": "fotmob-1359226",
+  "joaquin-vivani": "fotmob-845256",
+  "diego-cardozo": "fotmob-113678",
+  "ariel-aguero": "commons-ariel-aguero",
+  "franco-quiroga": "commons-franco-quiroga",
+  "leonardo-abalsamo": "commons-leonardo-abalsamo",
+  "jose-sand": "commons-jose-sand",
+  "julio-mozzo": "commons-julio-mozzo",
+  "jeronimo-morales-neumann": "commons-jeronimo-morales-neumann",
+  "dario-fernandez": "commons-dario-fernandez",
+  "juan-carlos-ferreyra": "commons-juan-carlos-ferreyra",
+  "josimar-mosquera": "commons-josimar-mosquera",
+  "mauricio-ferradas": "nota-mauricio-ferradas",
+  "leandro-aguirre": "commons-leandro-aguirre",
+  "luis-salmeron": "commons-luis-salmeron",
+  "sebastian-blazquez": "commons-sebastian-blazquez",
+  "leonardo-ramos": "commons-leonardo-ramos",
+  "matias-garcia": "commons-matias-garcia",
+  "martin-pucheta": "commons-martin-pucheta",
+  "maximiliano-osurak": "commons-maximiliano-osurak",
+  "mario-jorge-alvarez": "commons-mario-jorge-alvarez",
+  "jose-mendez": "commons-jose-mendez",
+  "claudio-garcia": "commons-claudio-garcia",
+  "rodrigo-diaz": "commons-rodrigo-diaz",
+  "emmanuel-torres": "commons-emmanuel-torres",
+  "juan-cruz-real": "commons-juan-cruz-real",
+  "leandro-benegas": "commons-leandro-benegas",
+  "augusto-mainguyague": "blog-augusto-mainguyague",
+  "miguel-gonzalez": "blog-miguel-gonzalez",
+  "adrian-alvarez": "blog-adrian-alvarez",
+  "adrian-czornomaz": "blog-adrian-czornomaz",
+  "lucas-rodriguez-pagano": "blog-lucas-rodriguez-pagano",
+  "gonzalo-pavone": "blog-gonzalo-pavone",
+  "leonardo-mansilla": "blog-leonardo-mansilla",
+  "leonel-altobelli": "blog-leonel-altobelli",
+  "ezequiel-lazaro": "blog-ezequiel-lazaro",
+  "lionel-coudannes": "blog-lionel-coudannes",
+  "jorge-lepez": "blog-jorge-lepez",
+  "enrique-reggi": "blog-enrique-reggi",
+  "cristian-favre": "blog-cristian-favre",
+  "ariel-groothuis": "blog-ariel-groothuis",
+  "santiago-villafane": "blog-santiago-villafane",
+  "juan-pastorini": "blog-juan-pastorini",
+  "juan-alejandro-abaurre": "blog-juan-alejandro-abaurre",
+  "leonardo-squadrone": "blog-leonardo-squadrone",
+  "patricio-landa": "blog-patricio-landa",
+  "carlos-cordone": "blog-carlos-cordone",
+  "wander-de-almeida": "blog-wander-de-almeida",
+  "nahuel-fioretto": "blog-nahuel-fioretto",
+  "lisandro-sacripanti": "blog-lisandro-sacripanti",
+  "sebastian-ferrero": "blog-sebastian-ferrero",
+  "miguel-abrigo": "blog-miguel-abrigo",
+  "adrian-gabbarini": "nota-adrian-gabbarini",
+  "alberto-garro": "nota-alberto-garro",
+  "dario-ortiz": "nota-dario-ortiz",
+  "diego-atencio": "nota-diego-atencio",
+  "eladio-ramos": "nota-eladio-ramos",
+  "enzo-suraci": "nota-enzo-suraci",
+  "gonzalo-vivanco": "nota-gonzalo-vivanco",
+  "leandro-berti": "nota-leandro-berti",
+  "ignacio-iraneta": "nota-ignacio-iraneta",
+  "juan-pablo-pereyra": "nota-juan-pablo-pereyra",
+  "lucio-cereseto": "nota-lucio-cereseto",
+  "raul-antuna": "nota-raul-antuna",
+  "sebastian-mayorga": "nota-sebastian-mayorga",
+  "andres-molina": "nota-andres-molina",
+  "guillermo-franco": "nota-guillermo-franco",
+  "nicolas-aguirre": "nota-nicolas-aguirre",
+  "arnaldo-castorino": "nota-arnaldo-castorino",
+  "hector-cardozo": "nota-hector-cardozo",
+  "hernan-bujan": "nota-hernan-bujan",
+  "lucas-valdemarin": "nota-lucas-valdemarin",
+  "daniel-cabana": "nota-daniel-cabana",
+  "luis-tonelotto": "nota-luis-tonelotto",
+  "gabriel-roth": "nota-gabriel-roth",
+  "jonathan-belforte": "nota-jonathan-belforte",
+  "renzo-vera": "nota-renzo-vera",
+  "ramiro-maldonado": "nota-ramiro-maldonado",
+  "lucas-fernandez": "nota-lucas-fernandez",
+  "nicolas-garrasi": "nota-nicolas-garrasi",
+  "tomas-zavaglia": "nota-tomas-zavaglia",
+  "franco-abrego": "nota-franco-abrego",
+  "juan-manuel-romero": "nota-juan-manuel-romero",
+  "damian-cebreiro": "nota-damian-cebreiro",
+  "rodrigo-lugo": "nota-rodrigo-lugo",
+  "javier-rossi": "nota-javier-rossi",
+  "agustin-sanfilippo": "nota-agustin-sanfilippo",
+  "sergio-sosa": "nota-sergio-sosa",
+  "lucas-allosa": "nota-lucas-allosa",
+  "matias-banco": "nota-matias-banco",
+  "azarias-molina": "nota-azarias-molina",
+  "federico-pomba": "nota-federico-pomba",
+  "leonardo-carboni": "nota-leonardo-carboni",
+  "claudio-del-bosco": "nota-claudio-del-bosco",
+  "javier-kola": "nota-javier-kola",
+  "gabriel-solis": "nota-gabriel-solis",
+  "pablo-moroso": "nota-pablo-moroso",
+  "ezequiel-medina": "nota-ezequiel-medina",
+  "diego-gonzalez-vega": "equipo-2013",
+  "leandro-caballero": "equipo-2013",
+  "ignacio-castro": "nota-ignacio-castro",
+  "juan-manuel-barrera": "nota-juan-manuel-barrera",
+  "juan-pablo-fernandez": "nota-juan-pablo-fernandez",
+  "alejandro-de-la-riba": "nota-alejandro-de-la-riba",
+  "lucas-gomez": "nota-lucas-gomez",
+  "gonzalo-bazan": "nota-gonzalo-bazan",
+  "agustin-alberione": "nota-agustin-alberione",
+  "franco-piergiacomi": "nota-franco-piergiacomi",
+  "leandro-puig": "nota-leandro-puig",
+  "gabriel-bustos": "nota-gabriel-bustos"
+ }
+}

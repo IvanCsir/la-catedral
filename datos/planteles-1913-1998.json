@@ -1,0 +1,1275 @@
+{
+ "nota": "Planteles de Independiente Rivadavia de 1913 a 1998. La Copa usa los de nivel \"completo\" (scripts/historicos.mjs). Año = año en que terminó la temporada. nivel: \"completo\" = plantel entero de un Nacional con partidos y goles; \"formacion\" = una o más formaciones; \"suelto\" = pocos nombres. pos: en los \"completo\" es el lugar que más ocupó en las formaciones, que vienen en orden de cancha (LD, DFC, DFC, LI; MC, VOL, MC; ED, DC, EI); en el resto, sólo la línea (POR, DFC, MC, DC). El de los que sólo salen en una foto se tomó de un Nacional cercano, y null = no se sabe. pj, goles y exp son del Nacional; goles_liga, de la Liga Mendocina. n_fuente = cómo figura en la fuente cuando el nombre completo se dedujo de un Nacional cercano.",
+ "fuentes": {
+  "libro-1968": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1968: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1968.pdf"
+  },
+  "libro-1973": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1973: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1973.pdf"
+  },
+  "libro-1977": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1977: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1977.pdf"
+  },
+  "libro-1979": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1979: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1979.pdf"
+  },
+  "libro-1980": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1980: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1980.pdf"
+  },
+  "libro-1982": {
+   "txt": "Colussi, Guris y Kurhy, \"Fútbol Argentino: Crónicas y Estadísticas\", AFA 1ª División 1982: planilla del plantel y formaciones de todos los partidos",
+   "url": "https://www.historical-lineups.com/wp-content/uploads/2019/11/1982.pdf"
+  },
+  "rsssf": {
+   "txt": "RSSSF, Liga Mendocina año por año (formaciones de los partidos decisivos y goleadores)",
+   "url": "https://rsssf.org/tablesa/arg-mendozachamp.html"
+  },
+  "fotos-historiascoperas": {
+   "txt": "Blog Fútbol en América: fotos de equipos con nombres",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html"
+  },
+  "anotandofutbol": {
+   "txt": "Blog Anotando Fútbol: fotos con nombres",
+   "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html"
+  },
+  "sentimientoazul": {
+   "txt": "Blog Sentimiento Azul: La Historia Grande",
+   "url": "http://sentimientoazul1913.blogspot.com/p/historia.html"
+  },
+  "mendozapost": {
+   "txt": "Mendoza Post (10/11/2023): ídolos del club, con sus años",
+   "url": "https://www.mendozapost.com/deportes/independiente-rivadavia-idolos/"
+  },
+  "wikipedia": {
+   "txt": "Wikipedia: años de cada jugador en el club (CC BY-SA)",
+   "url": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia"
+  }
+ },
+ "temporadas": {
+  "1913": {
+   "nivel": "formacion",
+   "torneos": [
+    "Primeros partidos del club (junio de 1913)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Linner", "pos": "POR", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Romairone", "pos": "DFC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Capretti", "pos": "DFC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Mastrantonio", "pos": "MC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Barreto", "pos": "MC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Macías", "pos": "MC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Burotto", "pos": "DC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Agüero", "pos": "DC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Oliva", "pos": "DC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Franco", "pos": "DC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Bardou", "pos": "DC", "fuentes": [ "sentimientoazul" ] },
+    { "n": "Bossay", "pos": null, "fuentes": [ "sentimientoazul" ] },
+    { "n": "Almandos", "pos": null, "fuentes": [ "sentimientoazul" ] }
+   ]
+  },
+  "1918": {
+   "nivel": "suelto",
+   "torneos": [
+    "Foto del equipo"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Narciso Andía", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Benegas", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Di Lorenzo", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Francisco Franco", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Trotti", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Portillo", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Riarte", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Isaac Agüero", "pos": null, "fuentes": [ "anotandofutbol" ] },
+    { "n": "Bustos", "pos": null, "fuentes": [ "anotandofutbol" ] }
+   ]
+  },
+  "1922": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "F.Robledo", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "F.Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Cerutti", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Chipont", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Oliva", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Boveri", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Portillo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "I.Ávila", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Deibe", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Andía", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1923": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Cerutti", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ávila", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Oliva", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Boveri", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Deibe", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Odino", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "L.Jiménez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Andía", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1924": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "F.Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Fernández", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Antuña", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Ávila", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Figueroa", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Andía", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Sánchez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Deibe", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "L.Jiménez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Boveri", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1925": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "F.Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Carrizo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Durán", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.B.Figueroa", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Portillo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "V.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "I.Ávila", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Portillo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Jiménez", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1927": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Coria", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Arrieta", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "C.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Ávila", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "V.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Conill", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1928": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Gargantini", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Durán", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Arrieta", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Aracena", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Ávila", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "V.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Conill", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1929": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Tejada", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Carrizo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Portillo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "C.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Vázquez", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 17 },
+    { "n": "J.González", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "V.González", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 14 },
+    { "n": "Conill", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1932": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "J.J.Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "J.Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "F.Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Rodríguez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "S.Arrieta", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Suárez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Cabrera", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "L.Asenjo", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 11 },
+    { "n": "Oros", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Vázquez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Conill", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Castro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Pelegrina", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1933": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Médici", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Rodríguez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Arrieta", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Suárez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Cabrera", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Castro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Domínguez", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 14 },
+    { "n": "Vázquez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Conill", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1934": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Asenjo", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 18 }
+   ]
+  },
+  "1935": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Zanelli", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Corsetti", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Garrido", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Fuentes", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Ferreyro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Funes", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Trujillo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Vázquez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Villanueva", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Castro", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1936": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Piva", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Murgana", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Garrido", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Cárdenas", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Malfatti", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Ciano", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Bartolucci", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Flores", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Cuello", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1937": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Salinas", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 10 }
+   ]
+  },
+  "1938": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "E.Piva", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "L.Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.B.Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Paratore", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Garrido", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "V.Murgana", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Bartolucci", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Robledo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "D.Fernández", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 23 },
+    { "n": "D.Flores", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Cuello", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1939": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Piva", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Paratore", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Garrido", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Michelli", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Bartolucci", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Páez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Fernández", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 25 },
+    { "n": "Flores", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Cuello", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1940": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Mateo", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Lodi", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ponce", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Paratore", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Garrido", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Villagra", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "H.Rodríguez", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Bálsamo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Lamas", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Flores", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Belmonte", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Benvenuto", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Rouyere", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1941": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Deandréis", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 14 }
+   ]
+  },
+  "1942": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Deandréis", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 15 }
+   ]
+  },
+  "1945": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "V.Isuani", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "L.Bolognesi", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "J.Benegas", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "J.Bartolucci", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "P.Baglione", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "V.Fernández", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "H.Rodríguez", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "B.Riva", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "C.Gumilla", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "A.López", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "J.Belmonte", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Humberto Coloccini", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Figueroa", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1946": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Martínez", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Bolognesi", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Benegas", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "V.Fernández", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Baglione", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Ortiz", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Leanza", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "L.Figueroa", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 15 },
+    { "n": "C.Gumilla", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 17 },
+    { "n": "A.López", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Brandli", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1947": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "C.Gumilla", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 10 }
+   ]
+  },
+  "1948": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "A.Esteban", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 9 }
+   ]
+  },
+  "1950": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "S.Riofrío", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "S.Matías", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "R.Barraquero", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "S.Fiorenza", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "W.Segura", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "B.Bazán", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "B.Rivas", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "C.Pereyra", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Ortiz", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Romeaux", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Frank", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Escobar", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "V.Fernández", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "J.M.Leurido", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1956": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "mendozapost" ] }
+   ]
+  },
+  "1957": {
+   "nivel": "suelto",
+   "torneos": [
+    "Foto suelta"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "mendozapost" ] },
+    { "n": "Alberto Ortiz", "pos": null, "fuentes": [ "anotandofutbol" ] }
+   ]
+  },
+  "1958": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "mendozapost" ] }
+   ]
+  },
+  "1959": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "R.González", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "D.De Micheli", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Gándola", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Merlo", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "P.Romero", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Barbieri", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Santos", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "B.Sánchez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "P.Jofré", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Bracconi", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "G.Barbosa", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Gómez", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1960": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Raimundo Orsi"
+   ],
+   "jugadores": [
+    { "n": "R.González", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "A.Gándola", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Merlo", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "N.Yácomo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "M.Santos", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "R.Reggio", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Bracconi", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "C.Moyano", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Gómez", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1961": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Raimundo Orsi"
+   ],
+   "jugadores": [
+    { "n": "R.González", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "R.Torres", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Gándola", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Merlo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "J.M.Chan", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "P.Jofré", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Bracconi", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ], "goles_liga": 18 },
+    { "n": "O.Aliendro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.J.Urquiza", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1962": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Raimundo Orsi"
+   ],
+   "jugadores": [
+    { "n": "J.Filizzola", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "R.Torres", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Merlo", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "F.Lombardo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "I.Fernández", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.J.Urquiza", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Aliendro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "C.Villarroel", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Pescetti", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "R.González", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1963": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "Sarmiento", "pos": "DC", "fuentes": [ "rsssf" ], "goles_liga": 14 },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "mendozapost" ] }
+   ]
+  },
+  "1964": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ], "goles_liga": 15 }
+   ]
+  },
+  "1965": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Raimundo Orsi"
+   ],
+   "jugadores": [
+    { "n": "Juan Silverio Filizzola", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "J.Filizzola" },
+    { "n": "R.Torres", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Merlo", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Lezcano", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "rsssf", "mendozapost" ] },
+    { "n": "Carlos Ramón Villarroel", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "C.Villarroel" },
+    { "n": "Domingo de los Milagros Albornoz", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "D.Albornoz" },
+    { "n": "E.Sarmiento", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ], "goles_liga": 19 },
+    { "n": "Raúl Fortunato Gudiño", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "R.Gudiño" },
+    { "n": "G.Cejas", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Adolfo Soto", "pos": "DC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1966": {
+   "nivel": "suelto",
+   "torneos": [
+    "Liga Mendocina (sólo goleadores)"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "mendozapost" ], "goles_liga": 24 },
+    { "n": "Adolfo Soto", "pos": "DC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1967": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "B.Rodolfi"
+   ],
+   "jugadores": [
+    { "n": "Juan Silverio Filizzola", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "Juan S. Filizzola" },
+    { "n": "Agustín Paulino Merlos", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "A.Merlos" },
+    { "n": "Antonio Vergara", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Norberto Yácomo", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Luis Cortez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Alcides Schanz", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "José Antonio Cabral", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "José A. Cabral" },
+    { "n": "Carlos Ramón Villarroel", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "Carlos R. Villarroel" },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "goles_liga": 19, "n_fuente": "Roberto E. López" },
+    { "n": "Daniel Duarte", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Ricardo Funes", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "R.Funes" },
+    { "n": "Osvaldo Dalla Benetta", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Adolfo Soto", "pos": "DC", "fuentes": [ "wikipedia" ] },
+    { "n": "Pedro Lahora", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Luis Pieruz", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1968": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1968 (15 partidos)",
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Pedro Pablo Sará"
+   ],
+   "jugadores": [
+    { "n": "Juan Silverio Filizzola", "pos": "POR", "fuentes": [ "libro-1968", "rsssf" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Juan Alberto Benavente", "pos": "POR", "fuentes": [ "libro-1968" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Enzo Ricardo Acosta", "pos": "DFC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 15, "goles": 0, "exp": 0 },
+    { "n": "Julio Argentino Buitrago", "pos": "LD", "fuentes": [ "libro-1968", "rsssf" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Antonio Segundo Vergara", "pos": "LI", "fuentes": [ "libro-1968", "rsssf" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Luis Armando Cortez", "pos": "DFC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 13, "goles": 0, "exp": 0 },
+    { "n": "Norberto Hermes Yácomo", "pos": "LD", "fuentes": [ "libro-1968", "rsssf" ], "pj": 10, "goles": 0, "exp": 0 },
+    { "n": "Agustín Paulino Merlos", "pos": "DFC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Carlos Ramón Villarroel", "pos": "MC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 10, "goles": 0, "exp": 1 },
+    { "n": "Juan Andrés Pastorini", "pos": "MC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 10, "goles": 1, "exp": 0 },
+    { "n": "Miguel Ángel Guzmán", "pos": "VOL", "fuentes": [ "libro-1968" ], "pj": 10, "goles": 0, "exp": 0 },
+    { "n": "Mario Carmelo Herrera", "pos": "MC", "fuentes": [ "libro-1968" ], "pj": 10, "goles": 2, "exp": 0 },
+    { "n": "Raúl Fortunato Gudiño", "pos": "VOL", "fuentes": [ "libro-1968" ], "pj": 4, "goles": 0, "exp": 0 },
+    { "n": "Dante Luis Garro", "pos": "MC", "fuentes": [ "libro-1968" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Osvaldo José Lamelza", "pos": "DC", "fuentes": [ "libro-1968" ], "pj": 12, "goles": 3, "exp": 0 },
+    { "n": "José Antonio Cabral", "pos": "EI", "fuentes": [ "libro-1968", "rsssf" ], "pj": 10, "goles": 2, "exp": 0 },
+    { "n": "Domingo de los Milagros Albornoz", "pos": "ED", "fuentes": [ "libro-1968", "rsssf" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "libro-1968", "rsssf" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Juan Hilario Fernández", "pos": "EI", "fuentes": [ "libro-1968", "rsssf" ], "pj": 5, "goles": 0, "exp": 0 },
+    { "n": "Alberto Isaías Garro", "pos": "ED", "fuentes": [ "libro-1968" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "José Carlos Pazos", "pos": "DC", "fuentes": [ "libro-1968" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Oscar Genaro Del Duca", "pos": "EI", "fuentes": [ "libro-1968" ], "pj": 1, "goles": 0, "exp": 0 },
+    { "n": "Roberto José Bustamante", "pos": "ED", "fuentes": [ "libro-1968" ], "pj": 1, "goles": 0, "exp": 0 },
+    { "n": "Ricardo Funes", "pos": "ED", "fuentes": [ "libro-1968" ], "pj": 1, "goles": 0, "exp": 0 },
+    { "n": "Ricardo Vergara", "pos": null, "fuentes": [ "libro-1968" ], "pj": 0, "goles": 0 }
+   ]
+  },
+  "1969": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Humberto Taborda", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "Roberto Eulogio López", "pos": "DC", "fuentes": [ "mendozapost" ] }
+   ]
+  },
+  "1970": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Miguel Ángel Converti"
+   ],
+   "jugadores": [
+    { "n": "Galvarne", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Spitalieri", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.González", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Lahora", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Olivera", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Curia", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Yácomo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Benítez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Humberto Taborda", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "Falcioni", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "A.Soto", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Esclavo", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Villarroel", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1971": {
+   "nivel": "formacion",
+   "torneos": [
+    "Foto del equipo"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Enzo Acosta", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Juan Carlos Soto", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "Juan C. Soto" },
+    { "n": "Antonio Vergara", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Hugo Mémoli", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Héctor Alberto Díaz", "pos": "MC", "fuentes": [ "fotos-historiascoperas", "wikipedia" ] },
+    { "n": "Luis Armando Cortez", "pos": "MC", "fuentes": [ "mendozapost" ] },
+    { "n": "José Antonio Cabral", "pos": "DC", "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "José A. Cabral" },
+    { "n": "Armando Real", "pos": "DC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "A.Soto", "pos": "DC", "fuentes": [ "fotos-historiascoperas", "rsssf" ], "goles_liga": 10 },
+    { "n": "Duso", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Héctor Cabaleiro", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Mario Nogara", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1972": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Miguel Ángel Converti"
+   ],
+   "jugadores": [
+    { "n": "H.Cabaleiro", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "H.Mémoli" },
+    { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "A.Vergara" },
+    { "n": "J.Spitalieri", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
+    { "n": "A.Traverso", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Humberto Clemente Díaz", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "H.Díaz" },
+    { "n": "Dante Luis Garro", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "D.Garro" },
+    { "n": "Armando Víctor Real", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "A.Real" },
+    { "n": "A.Pregrasso", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Eusebio Ibáñez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" }
+   ]
+  },
+  "1973": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1973 (15 partidos)"
+   ],
+   "dt": [
+    "Bernardino Prado"
+   ],
+   "jugadores": [
+    { "n": "José Héctor Cabaleiro", "pos": "POR", "fuentes": [ "libro-1973" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Carlos Eduardo Camargo", "pos": "POR", "fuentes": [ "libro-1973" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "libro-1973" ], "pj": 13, "goles": 0, "exp": 0 },
+    { "n": "Hugo Cirilo Mémoli", "pos": "LD", "fuentes": [ "libro-1973" ], "pj": 12, "goles": 0, "exp": 1 },
+    { "n": "Cayetano Alberto Santos Guayama", "pos": "DFC", "fuentes": [ "libro-1973" ], "pj": 12, "goles": 0, "exp": 0 },
+    { "n": "Ángel Ramón Aguirre", "pos": "DFC", "fuentes": [ "libro-1973" ], "pj": 8, "goles": 0, "exp": 1 },
+    { "n": "Juan Carlos Soto", "pos": "DFC", "fuentes": [ "libro-1973" ], "pj": 7, "goles": 1, "exp": 0 },
+    { "n": "Armando Rodolfo Olivera", "pos": "LI", "fuentes": [ "libro-1973" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Juan Carlos Millán", "pos": "LI", "fuentes": [ "libro-1973" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Roberto Pascual Chavero", "pos": "LD", "fuentes": [ "libro-1973" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Juan Carlos Ibáñez", "pos": "VOL", "fuentes": [ "libro-1973" ], "pj": 15, "goles": 2, "exp": 0 },
+    { "n": "Carlos Secundino Benítez", "pos": "MC", "fuentes": [ "libro-1973" ], "pj": 13, "goles": 6, "exp": 0 },
+    { "n": "Víctor Antonio Legrotaglie", "pos": "MC", "fuentes": [ "libro-1973" ], "pj": 12, "goles": 1, "exp": 0 },
+    { "n": "Dante Luis Garro", "pos": "MC", "fuentes": [ "libro-1973" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Darío Luis Felman", "pos": "EI", "fuentes": [ "libro-1973" ], "pj": 15, "goles": 5, "exp": 0 },
+    { "n": "Eusebio Ibáñez", "pos": "EI", "fuentes": [ "libro-1973" ], "pj": 14, "goles": 1, "exp": 0 },
+    { "n": "Humberto Clemente Díaz", "pos": "ED", "fuentes": [ "libro-1973" ], "pj": 9, "goles": 0, "exp": 0 },
+    { "n": "Eduardo Miguel Méndez", "pos": "DC", "fuentes": [ "libro-1973" ], "pj": 8, "goles": 3, "exp": 0 },
+    { "n": "Héctor Alfredo Millicay", "pos": "DC", "fuentes": [ "libro-1973" ], "pj": 5, "goles": 0, "exp": 0 },
+    { "n": "Armando Víctor Real", "pos": "ED", "fuentes": [ "libro-1973" ], "pj": 5, "goles": 1, "exp": 0 },
+    { "n": "Víctor Tomás Cepeda", "pos": "DC", "fuentes": [ "libro-1973" ], "pj": 4, "goles": 1, "exp": 0 },
+    { "n": "Edgardo Fumagalli", "pos": null, "fuentes": [ "libro-1973" ], "pj": 0, "goles": 0 },
+    { "n": "Juan Carlos Leyria", "pos": null, "fuentes": [ "libro-1973" ], "pj": 0, "goles": 0 }
+   ]
+  },
+  "1974": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "mendozapost" ] },
+    { "n": "Darío Felman", "pos": "DC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1975": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Omar Antonietti", "pos": "POR", "fuentes": [ "wikipedia" ] },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "mendozapost" ] },
+    { "n": "Tomás Carlovich", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Oscar Palavecino", "pos": "DC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1976": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "A.Imbelloni"
+   ],
+   "jugadores": [
+    { "n": "Eduardo Daniel Montilla", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Montilla" },
+    { "n": "Omar Antonietti", "pos": "POR", "fuentes": [ "wikipedia" ] },
+    { "n": "Roberto Pascual Chavero", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "R.Chavero" },
+    { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "A.Vergara" },
+    { "n": "P.Sartirana", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "J.C.Millán" },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "mendozapost" ] },
+    { "n": "J.C.Gutiérrez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Bazán", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "R.Claverino", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Eduardo Felipe Velázquez", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "E.Velázquez" },
+    { "n": "Tomás Carlovich", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Oscar Palavecino", "pos": "DC", "fuentes": [ "rsssf", "wikipedia" ] },
+    { "n": "Carlos Alberto Molina", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "C.Molina" },
+    { "n": "Eusebio Ibáñez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "E.Ibáñez" },
+    { "n": "E.Guerrero", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1977": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1977 (14 partidos)"
+   ],
+   "dt": [
+    "Miguel Ángel Converti"
+   ],
+   "jugadores": [
+    { "n": "Eduardo Daniel Montilla", "pos": "POR", "fuentes": [ "libro-1977" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Hugo Cirilo Mémoli", "pos": "LD", "fuentes": [ "libro-1977" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Antonio Segundo Vergara", "pos": "DFC", "fuentes": [ "libro-1977" ], "pj": 13, "goles": 0, "exp": 0 },
+    { "n": "Miguel Ángel Villegas", "pos": "DFC", "fuentes": [ "libro-1977" ], "pj": 11, "goles": 1, "exp": 0 },
+    { "n": "Juan Carlos Millán", "pos": "LI", "fuentes": [ "libro-1977" ], "pj": 9, "goles": 0, "exp": 0 },
+    { "n": "Roberto Pascual Chavero", "pos": "LI", "fuentes": [ "libro-1977" ], "pj": 7, "goles": 0, "exp": 0 },
+    { "n": "Héctor Raúl Cúper", "pos": "DFC", "fuentes": [ "libro-1977" ], "pj": 6, "goles": 2, "exp": 0 },
+    { "n": "Ramón Cabrero", "pos": "MC", "fuentes": [ "libro-1977" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Francisco Nicolás Monárdez", "pos": "MC", "fuentes": [ "libro-1977" ], "pj": 14, "goles": 4, "exp": 0 },
+    { "n": "Raúl Rodolfo Zolorza", "pos": "VOL", "fuentes": [ "libro-1977" ], "pj": 12, "goles": 1, "exp": 0 },
+    { "n": "Francisco Eduardo Bazán", "pos": "MC", "fuentes": [ "libro-1977" ], "pj": 8, "goles": 0, "exp": 0 },
+    { "n": "Héctor Alfredo Suárez", "pos": "MC", "fuentes": [ "libro-1977" ], "pj": 7, "goles": 0, "exp": 0 },
+    { "n": "Eduardo Felipe Velázquez", "pos": "MC", "fuentes": [ "libro-1977" ], "pj": 7, "goles": 2, "exp": 0 },
+    { "n": "Luis Eduardo Ruiz", "pos": "VOL", "fuentes": [ "libro-1977" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Andrés Ángel Molina", "pos": "DC", "fuentes": [ "libro-1977" ], "pj": 13, "goles": 4, "exp": 1 },
+    { "n": "Carlos Alberto Molina", "pos": "EI", "fuentes": [ "libro-1977" ], "pj": 12, "goles": 1, "exp": 0 },
+    { "n": "Manuel David Machuca", "pos": "EI", "fuentes": [ "libro-1977" ], "pj": 11, "goles": 5, "exp": 0 },
+    { "n": "Jorge Alberto Funes", "pos": "ED", "fuentes": [ "libro-1977" ], "pj": 6, "goles": 2, "exp": 1 },
+    { "n": "Víctor Rodolfo Jaime", "pos": "DC", "fuentes": [ "libro-1977" ], "pj": 2, "goles": 2, "exp": 0 },
+    { "n": "Omar Arturo Antonietti", "pos": null, "fuentes": [ "libro-1977" ], "pj": 0, "goles": 0 },
+    { "n": "Alberto José Febre", "pos": null, "fuentes": [ "libro-1977" ], "pj": 0, "goles": 0 }
+   ]
+  },
+  "1978": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Hardan Curi"
+   ],
+   "jugadores": [
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Garín" },
+    { "n": "Manuel Abt", "pos": "POR", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Julio Pedernera", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Hugo Mémoli", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Roberto Pascual Chavero", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "R.Chavero" },
+    { "n": "Juan Carlos Millán", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "Juan C. Millán" },
+    { "n": "Ramón Cabrero", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Eduardo Bazán", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Héctor Suárez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Eduardo Velázquez", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Jorge Funes", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Carlos Molina", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "D.Garro", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "V.Jaimes", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "Rodolfo Domínguez", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1979": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1979 (14 partidos)"
+   ],
+   "dt": [
+    "Enrique Santiago Fernández"
+   ],
+   "jugadores": [
+    { "n": "Enrique Juan Reggi", "pos": "POR", "fuentes": [ "libro-1979" ], "pj": 14, "goles": 0, "exp": 0 },
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "libro-1979" ], "pj": 1, "goles": 0, "exp": 0 },
+    { "n": "Dante José Pralong", "pos": "DFC", "fuentes": [ "libro-1979" ], "pj": 14, "goles": 1, "exp": 1 },
+    { "n": "Hugo Cirilo Mémoli", "pos": "LD", "fuentes": [ "libro-1979" ], "pj": 13, "goles": 0, "exp": 1 },
+    { "n": "José Nicolás Carrizo", "pos": "DFC", "fuentes": [ "libro-1979" ], "pj": 11, "goles": 1, "exp": 0 },
+    { "n": "Roberto Pascual Chavero", "pos": "LI", "fuentes": [ "libro-1979" ], "pj": 11, "goles": 0, "exp": 0 },
+    { "n": "Julio Omar Pedernera", "pos": "LI", "fuentes": [ "libro-1979" ], "pj": 8, "goles": 0, "exp": 2 },
+    { "n": "Carlos Alberto Meyer", "pos": "DFC", "fuentes": [ "libro-1979" ], "pj": 4, "goles": 0, "exp": 1 },
+    { "n": "Carlos Alberto Carrio", "pos": "MC", "fuentes": [ "libro-1979" ], "pj": 14, "goles": 3, "exp": 0 },
+    { "n": "Héctor Alfredo Suárez", "pos": "MC", "fuentes": [ "libro-1979" ], "pj": 12, "goles": 0, "exp": 0 },
+    { "n": "Francisco Eduardo Bazán", "pos": "VOL", "fuentes": [ "libro-1979" ], "pj": 10, "goles": 0, "exp": 0 },
+    { "n": "Carlos Horacio Quiroga", "pos": "EI", "fuentes": [ "libro-1979" ], "pj": 9, "goles": 0, "exp": 0 },
+    { "n": "Ramón Cabrero", "pos": "VOL", "fuentes": [ "libro-1979" ], "pj": 5, "goles": 0, "exp": 0 },
+    { "n": "Miguel Osvaldo González", "pos": "EI", "fuentes": [ "libro-1979" ], "pj": 12, "goles": 2, "exp": 0 },
+    { "n": "Jorge Alberto Funes", "pos": "ED", "fuentes": [ "libro-1979" ], "pj": 11, "goles": 1, "exp": 0 },
+    { "n": "Enrique Abel Figueroa", "pos": "DC", "fuentes": [ "libro-1979" ], "pj": 10, "goles": 3, "exp": 1 },
+    { "n": "Luis Alfredo Santillán", "pos": "ED", "fuentes": [ "libro-1979" ], "pj": 8, "goles": 2, "exp": 0 },
+    { "n": "Luis Ángel Antonio Sullivan", "pos": "ED", "fuentes": [ "libro-1979" ], "pj": 7, "goles": 0, "exp": 0 },
+    { "n": "Jorge Roberto D'Giano", "pos": "DC", "fuentes": [ "libro-1979" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Chamorro", "pos": null, "fuentes": [ "libro-1979" ], "pj": 0, "goles": 0 },
+    { "n": "Luis Alberto Petrucci", "pos": null, "fuentes": [ "libro-1979" ], "pj": 0, "goles": 0 }
+   ]
+  },
+  "1980": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1980 (14 partidos)",
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "Enrique Santiago Fernández"
+   ],
+   "jugadores": [
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "libro-1980" ], "pj": 11, "goles": 0, "exp": 0 },
+    { "n": "Manuel Roberto Abt", "pos": "POR", "fuentes": [ "libro-1980", "rsssf" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Dante José Pralong", "pos": "LD", "fuentes": [ "libro-1980", "rsssf" ], "pj": 11, "goles": 0, "exp": 0 },
+    { "n": "José Nicolás Carrizo", "pos": "DFC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 11, "goles": 0, "exp": 0 },
+    { "n": "Roberto Pascual Chavero", "pos": "LI", "fuentes": [ "libro-1980", "rsssf" ], "pj": 9, "goles": 0, "exp": 0 },
+    { "n": "Rafael Giardini", "pos": "LD", "fuentes": [ "libro-1980", "rsssf" ], "pj": 8, "goles": 0, "exp": 0 },
+    { "n": "Omar José Beccerica", "pos": "DFC", "fuentes": [ "libro-1980" ], "pj": 8, "goles": 0, "exp": 0 },
+    { "n": "Norberto Wilson Molina", "pos": "LI", "fuentes": [ "libro-1980" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Jorge Alejandro Godoy", "pos": "MC", "fuentes": [ "libro-1980" ], "pj": 14, "goles": 2, "exp": 0 },
+    { "n": "Roberto Isidoro Medina", "pos": "VOL", "fuentes": [ "libro-1980", "rsssf" ], "pj": 12, "goles": 0, "exp": 0 },
+    { "n": "Carlos Horacio Quiroga", "pos": "MC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 9, "goles": 0, "exp": 0 },
+    { "n": "Francisco Eduardo Bazán", "pos": "VOL", "fuentes": [ "libro-1980" ], "pj": 7, "goles": 0, "exp": 0 },
+    { "n": "Julio César Donoso", "pos": "MC", "fuentes": [ "libro-1980" ], "pj": 6, "goles": 0, "exp": 0 },
+    { "n": "Julio Omar Pedernera", "pos": "MC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 4, "goles": 1, "exp": 0 },
+    { "n": "Rubén Eduardo Damiani", "pos": "MC", "fuentes": [ "libro-1980" ], "pj": 3, "goles": 1, "exp": 0 },
+    { "n": "Luis Alfredo Santillán", "pos": "MC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 0, "goles": 0 },
+    { "n": "Jorge Ivan Cortez", "pos": "EI", "fuentes": [ "libro-1980", "rsssf" ], "pj": 14, "goles": 1, "exp": 1 },
+    { "n": "Luis Ángel Antonio Sullivan", "pos": "ED", "fuentes": [ "libro-1980", "rsssf" ], "pj": 12, "goles": 1, "exp": 0 },
+    { "n": "Carlos Alberto Molina", "pos": "DC", "fuentes": [ "libro-1980" ], "pj": 10, "goles": 0, "exp": 1 },
+    { "n": "Enrique Abel Figueroa", "pos": "DC", "fuentes": [ "libro-1980", "rsssf" ], "pj": 8, "goles": 1, "exp": 1 },
+    { "n": "Luis Eduardo Ruiz", "pos": "EI", "fuentes": [ "libro-1980" ], "pj": 5, "goles": 1, "exp": 0 },
+    { "n": "Jorge Alberto Funes", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "J.A.Funes" },
+    { "n": "J.C.Cabrera", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "D.Garro", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1981": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Ernesto Garín", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Roberto Chavero", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "rsssf" ], "n_fuente": "Mémoli" },
+    { "n": "José Nicolás Carrizo", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ], "n_fuente": "José N. Carrizo" },
+    { "n": "Molina", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Rafael Giardini", "pos": "DFC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Julio Pedernera", "pos": "DFC", "fuentes": [ "wikipedia" ] },
+    { "n": "Torres", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Dante Pralong", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Enrique Abel Figueroa", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "Figueroa" },
+    { "n": "Ramón Cabrero", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Jorge Alberto Funes", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Funes" },
+    { "n": "Moya", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Miguel Ángel Rodríguez", "pos": "DC", "fuentes": [ "rsssf" ], "n_fuente": "Rodríguez" },
+    { "n": "Carlos Ereros", "pos": "DC", "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Roberto Isidoro Medina", "pos": null, "fuentes": [ "rsssf" ], "n_fuente": "Medina" },
+    { "n": "Cabrera", "pos": null, "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Héctor Alfredo Suárez", "pos": null, "fuentes": [ "fotos-historiascoperas" ], "n_fuente": "Suárez" },
+    { "n": "Daniel Artigue", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Vargas Ríos", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Biondi", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1982": {
+   "nivel": "completo",
+   "torneos": [
+    "Campeonato Nacional 1982 (18 partidos)"
+   ],
+   "dt": [
+    "Hardan Curi"
+   ],
+   "jugadores": [
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "libro-1982" ], "pj": 10, "goles": 0, "exp": 0 },
+    { "n": "Manuel Roberto Abt", "pos": "POR", "fuentes": [ "libro-1982" ], "pj": 8, "goles": 0, "exp": 0 },
+    { "n": "Hugo Cirilo Mémoli", "pos": "DFC", "fuentes": [ "libro-1982" ], "pj": 17, "goles": 0, "exp": 0 },
+    { "n": "Humberto Antonio Baigorria", "pos": "DFC", "fuentes": [ "libro-1982" ], "pj": 15, "goles": 2, "exp": 0 },
+    { "n": "Edgar Oscar Fernández", "pos": "LI", "fuentes": [ "libro-1982" ], "pj": 15, "goles": 1, "exp": 1 },
+    { "n": "Agustín Emilio Lucero", "pos": "LD", "fuentes": [ "libro-1982" ], "pj": 13, "goles": 0, "exp": 0 },
+    { "n": "José Nicolás Carrizo", "pos": "DFC", "fuentes": [ "libro-1982" ], "pj": 10, "goles": 0, "exp": 0 },
+    { "n": "Norberto Wilson Molina", "pos": "DFC", "fuentes": [ "libro-1982" ], "pj": 6, "goles": 0, "exp": 1 },
+    { "n": "Roberto Pascual Chavero", "pos": "LD", "fuentes": [ "libro-1982" ], "pj": 4, "goles": 0, "exp": 1 },
+    { "n": "Rafael Giardini", "pos": "LD", "fuentes": [ "libro-1982" ], "pj": 2, "goles": 0, "exp": 0 },
+    { "n": "Hugo Alberto Olmos", "pos": "MC", "fuentes": [ "libro-1982" ], "pj": 17, "goles": 3, "exp": 0 },
+    { "n": "Carlos Horacio Quiroga", "pos": "MC", "fuentes": [ "libro-1982" ], "pj": 12, "goles": 1, "exp": 0 },
+    { "n": "Julio Omar Pedernera", "pos": "VOL", "fuentes": [ "libro-1982" ], "pj": 11, "goles": 0, "exp": 1 },
+    { "n": "Dante José Pralong", "pos": "VOL", "fuentes": [ "libro-1982" ], "pj": 11, "goles": 0, "exp": 0 },
+    { "n": "Esteban Carlos Soto", "pos": "MC", "fuentes": [ "libro-1982" ], "pj": 11, "goles": 1, "exp": 0 },
+    { "n": "Héctor Alfredo Suárez", "pos": "MC", "fuentes": [ "libro-1982" ], "pj": 11, "goles": 2, "exp": 0 },
+    { "n": "Víctor Hugo Sosa", "pos": "DC", "fuentes": [ "libro-1982" ], "pj": 3, "goles": 0, "exp": 0 },
+    { "n": "Antonio Mazza", "pos": "DC", "fuentes": [ "libro-1982" ], "pj": 17, "goles": 5, "exp": 0 },
+    { "n": "Carlos Adolfo Ereros", "pos": "ED", "fuentes": [ "libro-1982" ], "pj": 17, "goles": 9, "exp": 0 },
+    { "n": "Miguel Ángel Rodríguez", "pos": "EI", "fuentes": [ "libro-1982" ], "pj": 11, "goles": 2, "exp": 0 },
+    { "n": "Néstor Armando Gómez", "pos": "ED", "fuentes": [ "libro-1982" ], "pj": 10, "goles": 2, "exp": 0 },
+    { "n": "Jorge Alberto Funes", "pos": "EI", "fuentes": [ "libro-1982" ], "pj": 1, "goles": 0, "exp": 0 },
+    { "n": "Araya", "pos": null, "fuentes": [ "libro-1982" ], "pj": 0, "goles": 0 },
+    { "n": "Ciriaco Antonio Zapata", "pos": null, "fuentes": [ "libro-1982" ], "pj": 0, "goles": 0 }
+   ]
+  },
+  "1986": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [
+    "S.Vázquez"
+   ],
+   "jugadores": [
+    { "n": "Ernesto Gregorio Garín", "pos": "POR", "fuentes": [ "rsssf" ], "n_fuente": "E.Garín" },
+    { "n": "R.León", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "H.Fernández", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "P.Ucha", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "W.Báez", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "J.A.Miño", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "J.C.Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Esteban Carlos Soto", "pos": "MC", "fuentes": [ "rsssf" ], "n_fuente": "E.Soto" },
+    { "n": "C.Soto", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "H.Moreno", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "O.Vaporaki", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "M.Rosende", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "E.Storani", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "J.Pereyra", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "M.Juárez", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1988": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Garín", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Giménez", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ramis", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ortiz", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Báez", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Soto", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Herrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Naves", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Carrique", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Mariani", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "Straccia", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1989": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Torres", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Beigbeder", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ramis", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Vittor", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Hválica", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Cabrera", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Juárez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Carrique", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Naves", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Nicotra", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "Cortez", "pos": null, "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1993": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina 1992/93"
+   ],
+   "dt": [
+    "O.Cadars"
+   ],
+   "jugadores": [
+    { "n": "Garín", "pos": "POR", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Felipe Canedo", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Luciano Nicotra", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Daniel Oldrá", "pos": "DFC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Paz", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Magallanes", "pos": "MC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "González", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Rodríguez", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Naves", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Juan C. Minotto", "pos": "DC", "fuentes": [ "rsssf", "fotos-historiascoperas" ] },
+    { "n": "Suárez", "pos": null, "fuentes": [ "rsssf" ] },
+    { "n": "Luis Escobedo", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Osvaldo Coloccini", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Ariel Paolorossi", "pos": null, "fuentes": [ "fotos-historiascoperas" ] },
+    { "n": "Carlos E. Pereira", "pos": null, "fuentes": [ "fotos-historiascoperas" ] }
+   ]
+  },
+  "1994": {
+   "nivel": "formacion",
+   "torneos": [
+    "Liga Mendocina 1993/94"
+   ],
+   "dt": [
+    "Roberto Chavero"
+   ],
+   "jugadores": [
+    { "n": "Corrales", "pos": "POR", "fuentes": [ "rsssf" ] },
+    { "n": "Ríos", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Ávila", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Nicotra", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Paz", "pos": "DFC", "fuentes": [ "rsssf" ] },
+    { "n": "Magallanes", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Gizzi", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Juncos", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Canedo", "pos": "MC", "fuentes": [ "rsssf" ] },
+    { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Sauco", "pos": "DC", "fuentes": [ "rsssf" ] },
+    { "n": "Minotto", "pos": "DC", "fuentes": [ "rsssf" ] }
+   ]
+  },
+  "1995": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1996": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Ariel Leyes", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Martín Navarrete", "pos": "MC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1997": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Ricardo Dillon", "pos": "MC", "fuentes": [ "wikipedia" ] },
+    { "n": "Martín Navarrete", "pos": "MC", "fuentes": [ "wikipedia" ] }
+   ]
+  },
+  "1998": {
+   "nivel": "suelto",
+   "torneos": [
+    "Sólo datos sueltos"
+   ],
+   "dt": [],
+   "jugadores": [
+    { "n": "Martín Navarrete", "pos": "MC", "fuentes": [ "wikipedia" ] }
+   ]
+  }
+ }
+}

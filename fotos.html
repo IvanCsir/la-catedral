@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112063">
+<meta name="robots" content="noindex">
+<title>Créditos de las fotos · La Catedral en 3D</title>
+<link rel="icon" type="image/png" href="escudo.png">
+<link rel="apple-touch-icon" href="escudo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{ --bone:#f5f3ec; --royal:#112063; --night:#0a1233; --sky:#4fa3e0; --card:#fffdf8; --line:#dcdad0; --muted:#5d6784 }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--night);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.top{background:linear-gradient(180deg,#071533,#112063);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.top img{height:46px;width:auto;display:block}
+.top .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;font-size:19px}
+.top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
+.top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
+.top a.back:hover{background:rgba(255,255,255,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:22px 20px 50px}
+h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(36px,7vw,54px);line-height:.95;text-transform:uppercase;color:var(--royal)}
+.lead{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.5}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+li img{width:52px;height:52px;border-radius:50%;flex:none;background:#e4e2d8}
+li div{min-width:0;font-size:12.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+li b{display:block;color:var(--royal);font-size:14px}
+a{color:#2576b8}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
+  <div class="brand">La Catedral<span>En 3D</span></div>
+  <a class="back" href="juegos.html">← Juegos</a>
+</header>
+<main class="wrap">
+  <h1>Créditos de las fotos</h1>
+  <p class="lead">La mayoría de los retratos de los juegos son de Transfermarkt. Los que están en esta página salen de las fuentes que figuran al lado de cada nombre: los recortamos a la cara y a algunos los aclaramos. Cada foto es de su autor o del medio que la publicó.</p>
+  <ul id="lista"></ul>
+</main>
+<script src="copa-datos.js"></script>
+<script>
+const LICENCIAS = {
+  'CC0':'https://creativecommons.org/publicdomain/zero/1.0/deed.es',
+  'CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.es',
+  'CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es',
+  'CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.es',
+  'CC BY-SA 2.5':'https://creativecommons.org/licenses/by-sa/2.5/deed.es',
+  'CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/deed.es',
+  'CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es',
+};
+const link = (href, txt) => { const a = document.createElement('a'); a.href = href; a.textContent = txt; return a; };
+const lista = document.getElementById('lista');
+// datos/fotos-jugadores.json: nombre -> fuente, y el detalle de cada fuente
+fetch('datos/fotos-jugadores.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).then(({fuentes, fotos})=>{
+  Object.values(COPA_DATOS.jugadores).filter(j=>j.img && j.img.startsWith('jugadores/'))
+    .sort((a,b)=>a.n.localeCompare(b.n,'es')).forEach(j=>{
+      const f = fuentes[fotos[j.img.slice(10,-4)]]; if(!f) return;
+      const li = document.createElement('li'), img = document.createElement('img'), d = document.createElement('div'), b = document.createElement('b');
+      img.src = j.img; img.alt = ''; img.loading = 'lazy'; img.width = img.height = 52;
+      b.textContent = j.n;
+      d.append(b, link(f.url, f.txt));
+      if(f.licencia) d.append(' · ', LICENCIAS[f.licencia] ? link(LICENCIAS[f.licencia], f.licencia) : f.licencia);
+      li.append(img, d); lista.append(li);
+    });
+}).catch(()=>{ lista.textContent = 'No se pudo cargar la lista. Probá de nuevo más tarde.'; });
+</script>
+</body>
+</html>

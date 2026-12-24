@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral en 3D">
 <meta property="og:title" content="Copa de la Lepra · Armá tu once histórico y jugá la Copa Argentina">
-<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 1999, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
+<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 1968, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/copa.html">
 <meta property="og:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="Copa de la Lepra: armá tu once histórico de Independiente Rivadavia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Copa de la Lepra · Armá tu once histórico">
-<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 1999, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
+<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 1968, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
 <meta name="twitter:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
-<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia de cualquier año desde 1999 y armá tu once ideal para jugar la Copa Argentina.">
+<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia desde 1968 y armá tu once ideal para jugar la Copa Argentina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,6 +76,10 @@ h1 span{color:#2576b8}
 .pl:disabled{opacity:.38;cursor:not-allowed}
 .pl .av{width:30px;height:30px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--royal);overflow:hidden}
 .pl .av img{width:100%;height:100%;object-fit:cover}
+/* retratos de Transfermarkt (300×390, la cara ocupa casi todo): van más chicos para que entre la pera, y los costados se rellenan estirando el borde de la foto */
+.pl .av{position:relative}
+.tmf{position:absolute;inset:0;border-radius:50%;overflow:hidden;container-type:size}
+.tmf.tmf img,.slot .c .tmf .ph{position:absolute;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:109.86%;object-fit:fill;border:0 solid transparent;border-width:0 7.75cqw;border-image-slice:0 2;border-image-repeat:stretch;border-radius:0;background:#fff}
 .pl strong{font-size:13.5px;font-weight:600;line-height:1.15;display:block}
 .pl small{font-size:11px;color:var(--muted)}
 .pl.sel small{color:#b9c8e6}
@@ -537,7 +541,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 </header>
 
 <main class="wrap">
-  <p class="kicker">Independiente Rivadavia · 1999 – 2026</p>
+  <p class="kicker">Independiente Rivadavia · 1968 – 2026</p>
   <h1>Tu once ideal <span>de la Lepra</span></h1>
   <p class="lead">Tirá el dado: te toca el plantel de un año al azar. Elegí un jugador de ese plantel y ponelo en la cancha. Completá los once y jugá la Copa Argentina (64 equipos, eliminación directa) a ver si sos campeón.</p>
 
@@ -624,7 +628,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
   </section>
 
   <footer>
-    Datos: Transfermarkt (planteles, minutos jugados y valores de mercado). La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Los planteles de 1999 a 2008 (2003 a 2006 van juntos) salen de diarios (Los Andes, Canal26), ESPN, blogs de hinchas y <a href="https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia">Wikipedia</a> (CC BY-SA), y están incompletos; como no hay valor de mercado, su fuerza se estima por la categoría de ese año y lo que se sabe de cada jugador (titular, partidos, ídolo). Es un juego de fans, sin relación oficial con el club ni con la AFA.
+    Datos: Transfermarkt (planteles, minutos jugados y valores de mercado). La fuerza de cada jugador sale de su valor de mercado más alto con la Lepra en ese año, ajustada por los minutos que jugó en la temporada; la de cada rival, del valor de su plantel actual. Los de 1968 a 1982, con sus partidos y goles, salen de los libros «Fútbol Argentino: Crónicas y Estadísticas» de Colussi, Guris y Kurhy. Los planteles de 1999 a 2008 (2003 a 2006 van juntos) salen de diarios (Los Andes, Canal26), ESPN, blogs de hinchas y <a href="https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia">Wikipedia</a> (CC BY-SA), y están incompletos; como no hay valor de mercado, su fuerza se estima por la categoría de ese año y lo que se sabe de cada jugador (titular, partidos, ídolo). Las fotos que no son de Transfermarkt salen de blogs, diarios, FotMob y Wikimedia Commons: <a href="fotos.html">créditos de cada una</a>. Es un juego de fans, sin relación oficial con el club ni con la AFA.
   </footer>
 </main>
 
@@ -657,7 +661,7 @@ body.daydone .game,body.daydone #copa{display:none!important}
 <div class="sheet nums help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca el plantel de la Lepra de un año al azar, entre 1999 y 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -709,6 +713,11 @@ const PEN = 3;
 const SPEED = 75; // ms por minuto de partido
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
+// foto de un jugador; los retratos de Transfermarkt vienen muy encuadrados y se achican (ver .tmf)
+const esTM = src => /transfermarkt/.test(src);
+const fotoJug = (src, extra='') => { if(!src) return '';
+  const im = st=>'<img alt=""'+extra+' referrerpolicy="no-referrer" src="'+src+'"'+st+' onerror="this.remove()">';
+  return esTM(src) ? '<span class="tmf">'+im(' style="border-image-source:url('+src+')"')+'</span>' : im(''); };
 const initials = s => s.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 
 // ---------- azar con semilla ----------
@@ -850,18 +859,19 @@ function openFicha(id, opts){
   const pos = Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
   const yrs = c.length ? (c[0].y===c[c.length-1].y ? fy(c[0].y) : parseInt(c[0].y)+' – '+String(c[c.length-1].y).replace(/^(\d\d)\d\d-/, '$1')) : '';
   const v = x => hid ? '?' : x;
-  // en las temporadas históricas un 0 es un dato que no hay
-  const vh = (x, k) => x.h && !x[k] ? '–' : v(x[k]);
+  // en las temporadas históricas un 0 es un dato que no hay, salvo los partidos y goles de los Nacionales (hasta 1982)
+  const falta = (x, k) => x.h && !x[k] && !(parseInt(x.y)<1983 && x.pj && k==='g');
+  const vh = (x, k) => falta(x, k) ? '–' : v(x[k]);
   const hayHist = c.some(x=>x.h), soloHist = c.every(x=>x.h);
-  const tot = k => soloHist && !sum(k) ? '–' : v(sum(k));
+  const tot = k => soloHist && !sum(k) && c.some(x=>falta(x, k)) ? '–' : v(sum(k));
   const rows = c.map(x=>'<tr'+(x.y==opts.year?' class="on"':'')+'><td>'+fy(x.y)+'</td><td>'+(x.num?'#'+x.num:'–')+'</td><td>'+x.pos+'</td><td>'+(x.edad||'–')+'</td><td>'+vh(x,'pj')+'</td><td>'+vh(x,'g')+'</td><td>'+vh(x,'a')+'</td><td>'+(x.h&&!x.min?'–':hid?'?':fmtN(x.min)+"'")+'</td><td class="rt">'+v(x.rt)+'</td></tr>').join('');
-  const ph = '<div class="fx-ph">'+initials(j.n)+(j.img?'<img alt="" referrerpolicy="no-referrer" src="'+j.img+'" onerror="this.remove()">':'')+'</div>';
+  const ph = '<div class="fx-ph">'+initials(j.n)+fotoJug(j.img)+'</div>';
   $('fbox').innerHTML =
     '<div class="fx-h">'+ph+'<div><h3>'+j.n+'</h3><p>'+(POSN[pos]||pos)+'<br>En la Lepra: '+yrs+' · '+c.length+(c.length===1?' temporada':' temporadas')+'</p></div></div>'+
     '<div class="fx-tot"><div><b>'+tot('pj')+'</b>partidos</div><div><b>'+tot('g')+'</b>goles</div><div><b>'+tot('a')+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
     '<table class="fx-t"><thead><tr><th>Año</th><th>Nº</th><th>Pos</th><th>Edad</th><th>PJ</th><th>G</th><th>A</th><th>Min</th><th>Fza</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (hid ? '<p class="fx-note">Modo difícil: los números se ven cuando juegues la Copa.</p>' : '')+
-    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos: la fuerza de esos años es una estimación.</p>' : '')+
+    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (de 1968 a 1982 son los del Nacional): la fuerza de esos años es una estimación.</p>' : '')+
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;
@@ -893,7 +903,7 @@ function render(){
       const b = document.createElement('button');
       b.className = 'pl'+(S.sel===pl.id?' sel':'');
       b.disabled = taken || el.length===0;
-      b.innerHTML = '<span class="av">'+(pl.img?'<img alt="" loading="lazy" referrerpolicy="no-referrer" src="'+pl.img+'" onerror="this.remove()">':'')+initials(pl.n)+'</span>'+
+      b.innerHTML = '<span class="av">'+fotoJug(pl.img,' loading="lazy"')+initials(pl.n)+'</span>'+
         '<span><strong>'+pl.n+'</strong><small>'+(pl.num?'#'+pl.num+' · ':'')+(taken?'ya está en tu equipo':(el.length?'':'sin lugar libre'))+'</small></span>'+
         '<span class="ps">'+pl.pos+'</span>'+(hidden() ? '<span class="rt q">?</span>' : '<span class="rt">'+pl.rt+'</span>');
       b.onclick = ()=>{
@@ -921,7 +931,7 @@ function render(){
     if(tm) cls+=' full';
     else if(selPl){ pen = fitPenalty(selPl,s.pos); cls += pen===null ? ' no' : ' ok'; }
     el.className = cls; el.style.left=s.x+'%'; el.style.top=s.y+'%';
-    if(tm) el.innerHTML = '<div class="c">'+(tm.num||initials(tm.n))+(tm.img?'<img class="ph" alt="" referrerpolicy="no-referrer" src="'+tm.img+'" onerror="this.remove()">':'')+(hidden() ? '' : '<span class="rt">'+tm.eff+'</span>')+'</div><div class="nm">'+tm.n.split(' ').slice(-1)[0]+'</div>';
+    if(tm) el.innerHTML = '<div class="c">'+(tm.num||initials(tm.n))+fotoJug(tm.img,' class="ph"')+(hidden() ? '' : '<span class="rt">'+tm.eff+'</span>')+'</div><div class="nm">'+tm.n.split(' ').slice(-1)[0]+'</div>';
     else el.innerHTML = '<div class="c">'+s.pos+'</div>'+(pen?'<div class="nm">−'+pen+'</div>':'');
     if(!tm && selPl && pen!==null) el.onclick = ()=>place(s, selPl, pen);
     if(tm){ el.onclick = ()=>openFicha(tm.id, {year:tm.year}); el.setAttribute('aria-label', 'Ver ficha de '+tm.n); }
@@ -1689,10 +1699,15 @@ async function drawStory(T){
     c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 40, 0, Math.PI*2); c.fill(); c.restore();
     const face = faces.get(sl.k);
     if(face){
-      // foto recortada en círculo, encuadrada arriba (como object-fit:cover; object-position:top)
-      const r = 37, k = Math.max(2*r/face.width, 2*r/face.height);
+      // foto recortada en círculo, encuadrada arriba (la de Transfermarkt, achicada como en .tmf)
+      const r = 37, tmk = esTM(face.src), k = tmk ? 2*r*1.0986/face.height : Math.max(2*r/face.width, 2*r/face.height);
       c.save(); c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.clip();
-      c.drawImage(face, x - face.width*k/2, y - r, face.width*k, face.height*k);
+      const fw = face.width*k, fh = face.height*k, fx = x - fw/2, lado = r - fw/2 + .5;
+      if(tmk && lado > 0){ // costados: el borde de la foto, estirado
+        c.drawImage(face, 0, 0, 2, face.height, x - r, y - r, lado, fh);
+        c.drawImage(face, face.width - 2, 0, 2, face.height, x + r - lado, y - r, lado, fh);
+      }
+      c.drawImage(face, fx, y - r, fw, fh);
       c.restore();
       // puntaje en una plaquita arriba a la derecha
       c.font = '800 30px '+BC; const tw = c.measureText(String(t.eff)).width + 16;

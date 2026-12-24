@@ -1,5 +1,5 @@
 {
- "nota": "Planteles anteriores a Transfermarkt, armados a mano. Año = año en que terminó la temporada (1999 = 1998/99). S�lo 1999 (Los Andes) y 2008 (ESPN) son planteles enteros; el resto son parciales. pj_paso y goles_paso son del paso entero por el club, no de esa temporada.",
+ "nota": "Planteles anteriores a Transfermarkt, armados a mano. Año = año en que terminó la temporada (1999 = 1998/99). Sólo 1999 (Los Andes) y 2008 (ESPN) son planteles enteros; el resto son parciales. pj_paso y goles_paso son del paso entero por el club, no de esa temporada. Los que tienen pos null no salen en la Copa.",
  "fuentes": [
   {
    "id": "losandes-1999",
@@ -30,6 +30,51 @@
    "id": "wikipedia",
    "txt": "Wikipedia (artículo del jugador, CC BY-SA): años en el club",
    "url": "https://es.wikipedia.org/wiki/Categor%C3%ADa:Futbolistas_del_Club_Sportivo_Independiente_Rivadavia"
+  },
+  {
+   "id": "losandes-2000",
+   "txt": "Los Andes (23/5/2018): La Lepra del efecto 2000",
+   "url": "https://www.losandes.com.ar/la-lepra-del-efecto-2000"
+  },
+  {
+   "id": "losandes-500",
+   "txt": "Los Andes (13/4/2017): La Lepra, 500 veces en la B Nacional",
+   "url": "https://www.losandes.com.ar/la-lepra-500-veces-en-la-b-nacional"
+  },
+  {
+   "id": "losandes-2001",
+   "txt": "Los Andes (13/6/2018): la Lepra que terminó en Leprita",
+   "url": "https://www.losandes.com.ar/historias-nacionales-la-lepra-que-termino-en-leprita"
+  },
+  {
+   "id": "fotos-historiascoperas",
+   "txt": "Blog Fútbol en América: fotos de equipos con nombres",
+   "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html"
+  },
+  {
+   "id": "nft-2005",
+   "txt": "National Football Teams, 2004/05",
+   "url": "https://www.national-football-teams.com/club/7904/2004_1/Independiente_Rivadavia.html"
+  },
+  {
+   "id": "footballdatabase",
+   "txt": "footballdatabase.eu, 2004/05 (visto en el buscador, no en la página)",
+   "url": "https://www.footballdatabase.eu/es/club/equipo/5807-independiente_rivadavia/2004-2005"
+  },
+  {
+   "id": "lanueva-2005",
+   "txt": "La Nueva (29/10/2005): previa con Villa Mitre, equipo probable",
+   "url": "https://www.lanueva.com/nota/2005-10-29-9-0-0-villa-mitre-pretende-dejar-una-buena-imagen-en-mendoza"
+  },
+  {
+   "id": "lanueva-2006",
+   "txt": "La Nueva (3/4/2006): 3-2 a Juventud Unida",
+   "url": "https://www.lanueva.com/nota/2006-4-3-9-0-0-la-lepra-arranco-arriba"
+  },
+  {
+   "id": "river-2006",
+   "txt": "Estadísticas de River Plate: amistoso del 30/7/2006",
+   "url": "http://estadisticasderiverplate.blogspot.com/2006/07/ind-rivadavia-1-river-3.html"
   }
  ],
  "temporadas": {
@@ -398,6 +443,39 @@
     "pj_paso": 15,
     "goles_paso": 8,
     "tm": null
+   },
+   {
+    "n": "Estévez",
+    "pos": null,
+    "fuentes": [
+     "losandes-2000"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Cosme Zaccanti",
+    "pos": "DFC",
+    "fuentes": [
+     "losandes-2000"
+    ],
+    "tm": null,
+    "nota": "puesto según IMDb"
+   },
+   {
+    "n": "Claudio Del Bosco",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-500"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Fernando Wohlfart",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-500"
+    ],
+    "tm": null
    }
   ],
   "2001": [
@@ -528,6 +606,54 @@
     "pj_paso": 15,
     "goles_paso": 5,
     "tm": null
+   },
+   {
+    "n": "Alejandro Re",
+    "pos": "POR",
+    "fuentes": [
+     "losandes-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Quiroga",
+    "pos": null,
+    "fuentes": [
+     "losandes-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Guerra",
+    "pos": null,
+    "fuentes": [
+     "losandes-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Rodríguez",
+    "pos": null,
+    "fuentes": [
+     "losandes-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Claudio Del Bosco",
+    "pos": "DC",
+    "fuentes": [
+     "losandes-2001"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Leonardo Squadrone",
+    "pos": "DFC",
+    "fuentes": [
+     "wikipedia"
+    ],
+    "tm": null
    }
   ],
   "2002": [
@@ -625,6 +751,38 @@
     "paso": "2001–2002",
     "pj_paso": 31,
     "goles_paso": 13,
+    "tm": null
+   },
+   {
+    "n": "Héctor Teri",
+    "pos": null,
+    "fuentes": [
+     "fotos-historiascoperas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Alejandro Re",
+    "pos": "POR",
+    "fuentes": [
+     "fotos-historiascoperas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Mariano de la Fuente",
+    "pos": null,
+    "fuentes": [
+     "fotos-historiascoperas"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Maximiliano Natalicchio",
+    "pos": null,
+    "fuentes": [
+     "fotos-historiascoperas"
+    ],
     "tm": null
    }
   ],
@@ -820,6 +978,30 @@
     ],
     "paso": "2004–2007",
     "tm": null
+   },
+   {
+    "n": "Adrián Gabbarini",
+    "pos": "POR",
+    "fuentes": [
+     "nft-2005"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Leonardo Mansilla",
+    "pos": "DFC",
+    "fuentes": [
+     "footballdatabase"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Andrés Bogado",
+    "pos": "MC",
+    "fuentes": [
+     "footballdatabase"
+    ],
+    "tm": null
    }
   ],
   "2006": [
@@ -917,6 +1099,135 @@
     "paso": "2005–2006",
     "pj_paso": 20,
     "goles_paso": 2,
+    "tm": null
+   },
+   {
+    "n": "Alejandro De la Riba",
+    "pos": "POR",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null,
+    "nota": "la fuente dice \"De la Riba\""
+   },
+   {
+    "n": "Felipe Canedo",
+    "pos": "DFC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null,
+    "nota": "puesto según el orden de la formación"
+   },
+   {
+    "n": "Luciano Ceballos",
+    "pos": "DFC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null,
+    "nota": "puesto según el orden de la formación"
+   },
+   {
+    "n": "Ludueña",
+    "pos": "DFC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null,
+    "nota": "puesto según el orden de la formación"
+   },
+   {
+    "n": "Cristian Gautier",
+    "pos": "DFC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Zúñiga",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null,
+    "nota": "puesto según el orden de la formación"
+   },
+   {
+    "n": "Andrés Bogado",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Raúl Maldonado",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2005"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Manchado",
+    "pos": "POR",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Leonardo Mansilla",
+    "pos": "DFC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Paiva",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Gastón Martínez",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Nicolás Aguirre",
+    "pos": "MC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Cristian Torres",
+    "pos": "DC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "tm": null,
+    "nota": "la fuente dice \"C. Torres\""
+   },
+   {
+    "n": "Martín Gianfelice",
+    "pos": "DC",
+    "fuentes": [
+     "lanueva-2006"
+    ],
+    "paso": "2006–2006",
+    "pj_paso": 13,
+    "goles_paso": 6,
     "tm": null
    }
   ],
@@ -1137,6 +1448,47 @@
     "paso": "2006–2006",
     "pj_paso": 13,
     "goles_paso": 6,
+    "tm": null
+   },
+   {
+    "n": "Julio Marinilli",
+    "pos": "DFC",
+    "fuentes": [
+     "river-2006"
+    ],
+    "paso": "2003–2006",
+    "tm": null
+   },
+   {
+    "n": "Leandro Garciarena",
+    "pos": "MC",
+    "fuentes": [
+     "river-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Leopoldo de la Vega",
+    "pos": "DFC",
+    "fuentes": [
+     "river-2006"
+    ],
+    "tm": "87892"
+   },
+   {
+    "n": "Mariano Lobarbo",
+    "pos": null,
+    "fuentes": [
+     "river-2006"
+    ],
+    "tm": null
+   },
+   {
+    "n": "Nicolás Aguirre",
+    "pos": "MC",
+    "fuentes": [
+     "river-2006"
+    ],
     "tm": null
    }
   ],

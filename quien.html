@@ -86,9 +86,15 @@ h1 span{color:#2576b8}
 .sug button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:8px 12px;text-align:left;border-top:1px solid #efede6}
 .sug button:first-child{border-top:0}
 .sug button:hover,.sug button.act{background:var(--sky2)}
+.sug button.act{flex-direction:row;justify-content:flex-start;border-radius:0;font:inherit;color:inherit} /* que no tome la forma de los botones .act de arriba */
 .sug .av{width:34px;height:34px;border-radius:50%;background:var(--sky2);overflow:hidden;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--royal)}
 .sug .av,.gn .av{position:relative;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--royal)}
 .sug .av img,.gn .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
+/* retratos de Transfermarkt (300×390, la cara ocupa casi todo): van más chicos para que entre la pera, y los costados se rellenan estirando el borde de la foto (igual que en copa.html) */
+.tmf{position:absolute;inset:0;border-radius:50%;overflow:hidden;container-type:size}
+.tmf.tmf img{position:absolute;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:109.86%;object-fit:fill;border:0 solid transparent;border-width:0 7.75cqw;border-image-slice:0 2;border-image-repeat:stretch;background:#fff}
+/* la foto misteriosa sobresale del círculo por los cuatro lados, para que al desenfocarla no se vean los bordes */
+.ph .tmf.tmf img{inset:-12cqw auto auto -12cqw;width:124%;height:125.86%;border-width:12cqw 19.75cqw 4cqw;border-image-slice:2}
 .sug strong{display:block;font-size:14.5px}
 .sug small{color:var(--muted);font-size:12px}
 .sug .none{padding:12px;color:var(--muted);font-size:14px}
@@ -252,7 +258,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <div class="rows" id="rows" data-juego></div>
 
   <footer class="note">
-    Datos: Transfermarkt (temporadas 2008 a 2026). Partidos y goles son los que registra Transfermarkt con la Lepra en esas temporadas, que en algunos años están incompletos. El puesto es en el que más minutos jugó. Es un juego de fans, sin relación oficial con el club.
+    Datos: Transfermarkt (temporadas 2008 a 2026). Partidos y goles son los que registra Transfermarkt con la Lepra en esas temporadas, que en algunos años están incompletos. El puesto es en el que más minutos jugó. Las fotos que no son de Transfermarkt salen de blogs, diarios, FotMob y Wikimedia Commons: <a href="fotos.html">créditos de cada una</a>. Es un juego de fans, sin relación oficial con el club.
   </footer>
 </main>
 
@@ -335,15 +341,22 @@ const ALL = Object.values(P).map(p=>{
 }).sort((a,b)=>a.k.localeCompare(b.k));
 const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 
-// misteriosos posibles: todos los jugadores que tienen foto
-const POOL = ALL.filter(p=>p.img).map(p=>p.id).sort((a,b)=>a-b);
+// misteriosos posibles: los que tienen retrato de Transfermarkt. Las fotos guardadas (jugadores/) no cuentan:
+// sumarlas cambiaría el orden y con eso el misterioso de cada día
+const POOL = ALL.filter(p=>p.img && !p.img.startsWith('jugadores/')).map(p=>p.id).sort((a,b)=>a-b);
 function mysteryOf(k){
   const i = dayNum(k) - 1, n = POOL.length, ciclo = Math.floor(i / n);
   return shuffle(POOL, seeded('QUIEN-'+ciclo))[((i % n) + n) % n];
 }
 
 // ---------- pistas: arranca con una y cada error destapa la siguiente ----------
-const BLUR = [22, 17, 13, 9, 6, 3];
+// los retratos de Transfermarkt vienen muy encuadrados y se achican (ver .tmf)
+const esTM = src => /transfermarkt/.test(src);
+const fotoJug = (src, st) => {
+  const tm = esTM(src), im = '<img src="'+esc(src)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()" style="'+(tm ? 'border-image-source:url('+esc(src)+');' : '')+st+'">';
+  return tm ? '<span class="tmf">'+im+'</span>' : im; };
+// desenfoque en px, proporcional al tamaño de la cara dentro del círculo
+const BLUR = [15, 11.5, 9, 6, 4, 2];
 const MAX = 6;
 const plural = (n, uno, varios) => n+' '+(n===1 ? uno : varios);
 const llegoDesde = m => {
@@ -431,14 +444,14 @@ function guess(id){
 
 // ---------- pintado ----------
 function avatar(p, cls){
-  return '<span class="'+cls+'">'+esc(initials(p.n))+(p.img ? '<img src="'+esc(p.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '')+'</span>';
+  return '<span class="'+cls+'">'+esc(initials(p.n))+(p.img ? fotoJug(p.img, '') : '')+'</span>';
 }
 function render(animLast){
   const m = BY[G.mid];
   const ph = $('ph');
   const blur = G.done ? 0 : BLUR[Math.min(G.guesses.length, MAX-1)];
   ph.innerHTML = m.img
-    ? '<span class="q">?</span><img src="'+esc(m.img)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()" style="filter:blur('+blur+'px)'+(G.done?'':' grayscale(1)')+'">'
+    ? '<span class="q">?</span>'+fotoJug(m.img, 'filter:blur('+blur+'px)'+(G.done?'':' grayscale(1)'))
     : '<span class="q">'+(G.done ? esc(initials(m.n)) : '?')+'</span>';
   $('mt').textContent = G.done ? m.n : '¿Quién es?';
   $('mp').innerHTML = G.done ? esc(PUESTO[m.pos])+' · '+m.rango : (G.guesses.length ? 'Te quedan <b>'+(MAX-G.guesses.length)+'</b> '+(MAX-G.guesses.length===1?'intento':'intentos')+'. Se destapó una pista nueva.' : 'Arrancás con una pista. Cada error destapa otra y aclara la foto.');
