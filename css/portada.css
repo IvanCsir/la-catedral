@@ -120,8 +120,8 @@
 .plano .lugar:focus-visible>:is(path,.toque){stroke:var(--oro);stroke-width:4}
 .vista-fotos{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#174f27}
 .vista-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vista-fotos img.entra{animation:entra .55s var(--curva)}
-@keyframes entra{from{clip-path:circle(0 at var(--dx,50%) var(--dy,50%))}to{clip-path:circle(125% at var(--dx,50%) var(--dy,50%))}}
+.vista-fotos img.foto-abre{animation:foto-abre .55s var(--curva)}
+@keyframes foto-abre{from{clip-path:circle(0 at var(--dx,50%) var(--dy,50%))}to{clip-path:circle(125% at var(--dx,50%) var(--dy,50%))}}
 .vista figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.1rem}
 .vista b{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2}
 .vista .boton{flex:none}

@@ -24,7 +24,7 @@ async function ver(a) {
   // la foto se abre desde el lado del plano donde está el lugar
   const c = a.getBoundingClientRect(), f = fotos.getBoundingClientRect(), lim = v => Math.max(0, Math.min(100, v));
   im.style.setProperty('--dx', lim((c.x + c.width / 2 - f.x) / f.width * 100) + '%'); im.style.setProperty('--dy', lim((c.y + c.height / 2 - f.y) / f.height * 100) + '%');
-  im.className = 'entra'; fotos.append(im); setTimeout(() => { while (fotos.firstElementChild !== im && im.isConnected) fotos.firstElementChild.remove(); }, 600);
+  im.className = 'foto-abre'; fotos.append(im); setTimeout(() => { while (fotos.firstElementChild !== im && im.isConnected) fotos.firstElementChild.remove(); }, 600);
 }
 for (const a of lugares) {
   a.addEventListener('click', () => ver(a));
