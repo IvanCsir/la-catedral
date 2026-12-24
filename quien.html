@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#112063">
+<meta name="theme-color" content="#0d1440">
 <title>¿Quién es? · El jugador misterioso de la Lepra</title>
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
@@ -11,7 +11,7 @@
 <meta name="description" content="Un jugador de Independiente Rivadavia escondido por día. Tenés 6 intentos y cada error destapa una pista nueva: años, puesto, partidos, goles y más.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="La Catedral en 3D">
+<meta property="og:site_name" content="La Catedral">
 <meta property="og:title" content="¿Quién es? · El jugador misterioso de la Lepra">
 <meta property="og:description" content="Un jugador de la Lepra escondido por día. 6 intentos. ¿Lo sacás?">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/quien.html">
@@ -19,224 +19,44 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bone:#f5f3ec; --royal:#112063; --night:#0a1233; --sky:#4fa3e0; --sky2:#cfe6f8;
-  --card:#fffdf8; --line:#dcdad0; --muted:#5d6784; --ok:#1f8a4c; --near:#d9a521; --no:#7c8296;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--night);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.top{background:linear-gradient(180deg,#071533,#112063);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:14px}
-.top img{height:46px;width:auto;display:block}
-.top .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;font-size:19px}
-.top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
-.top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
-.top a.back:hover{background:rgba(255,255,255,.12)}
-.wrap{max-width:760px;margin:0 auto;padding:22px 20px 50px}
-.kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
-h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,8vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:#2576b8}
-.lead{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.chip{border:1.5px solid var(--royal);background:#fff;color:var(--royal);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:600}
-.chip:hover{background:var(--sky2)}
-.bar .tag{margin-right:auto;font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
-.bar .tag small{font-family:Inter;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
-.btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
-.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
-.btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:10px 12px}
-/* foto misteriosa */
-.myst{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.ph{width:112px;height:112px;border-radius:50%;flex:none;overflow:hidden;position:relative;background:var(--sky2);border:3px solid var(--royal);display:grid;place-items:center}
-.ph img{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;object-position:top;background:#fff;transition:filter .6s}
-.ph .q{font:800 54px 'Barlow Condensed';color:var(--royal)}
-.myst .tx{flex:1;min-width:0}
-.myst h2{margin:0;font:800 28px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal);letter-spacing:.5px}
-.myst p{margin:5px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
-.pips{display:flex;gap:5px;margin-top:9px}
-.pips i{width:22px;height:7px;border-radius:4px;background:#e3e0d5}
-.pips i.u{background:var(--royal)}
-.pips i.w{background:var(--ok)}
-@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
-/* pistas */
-.hints{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-bottom:14px}
-.hn{display:flex;gap:11px;align-items:center;padding:9px 0;border-top:1px solid #efede6}
-.hn:first-child{border-top:0}
-.hn .ic{width:36px;height:36px;border-radius:50%;background:var(--sky2);display:grid;place-items:center;font-size:17px;flex:none}
-.hn .tx2{min-width:0}
-.hn .lb{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.hn .vl{font:800 22px/1.1 'Barlow Condensed';color:var(--royal);letter-spacing:.3px}
-.hn .num{margin-left:auto;font:800 14px 'Barlow Condensed';color:#6f6d63;flex:none}
-.hn.lock .ic{background:#efede6;filter:grayscale(1);opacity:.6}
-.hn.lock .vl{font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:#676e88;letter-spacing:0}
-.hn.new{animation:pop .45s both}
-.hn.new .ic{background:#fff4d6;box-shadow:0 0 0 2px #ecd9a0}
-/* buscador */
-.search{position:relative;margin-bottom:14px}
-.search input{width:100%;font:600 17px Inter,system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid var(--royal);background:#fff;color:var(--night);outline:none}
-.search input:focus{box-shadow:0 0 0 4px rgba(79,163,224,.3)}
-.search input:disabled{opacity:.5;border-color:var(--line)}
-.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(10,18,51,.18);z-index:20;overflow:hidden;display:none;max-height:340px;overflow-y:auto}
-.sug.on{display:block}
-.sug button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;padding:8px 12px;text-align:left;border-top:1px solid #efede6}
-.sug button:first-child{border-top:0}
-.sug button:hover,.sug button.act{background:var(--sky2)}
-.sug button.act{flex-direction:row;justify-content:flex-start;border-radius:0;font:inherit;color:inherit} /* que no tome la forma de los botones .act de arriba */
-.sug .av{width:34px;height:34px;border-radius:50%;background:var(--sky2);overflow:hidden;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--royal)}
-.sug .av,.gn .av{position:relative;display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--royal)}
-.sug .av img,.gn .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#fff}
-/* retratos de Transfermarkt (300×390, la cara ocupa casi todo): van más chicos para que entre la pera, y los costados se rellenan estirando el borde de la foto (igual que en copa.html) */
-.tmf{position:absolute;inset:0;border-radius:50%;overflow:hidden;container-type:size}
-.tmf.tmf img{position:absolute;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:109.86%;object-fit:fill;border:0 solid transparent;border-width:0 7.75cqw;border-image-slice:0 2;border-image-repeat:stretch;background:#fff}
-/* la foto misteriosa sobresale del círculo por los cuatro lados, para que al desenfocarla no se vean los bordes */
-.ph .tmf.tmf img{inset:-12cqw auto auto -12cqw;width:124%;height:125.86%;border-width:12cqw 19.75cqw 4cqw;border-image-slice:2}
-.sug strong{display:block;font-size:14.5px}
-.sug small{color:var(--muted);font-size:12px}
-.sug .none{padding:12px;color:var(--muted);font-size:14px}
-/* intentos */
-.heads,.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.heads{margin:0 0 5px;font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);text-align:center}
-.rows{display:flex;flex-direction:column;gap:10px}
-.gr{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:8px}
-.gn{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-weight:700;font-size:14.5px}
-.gn .av{width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--sky2);flex:none}
-.gn small{font-weight:500;color:var(--muted);font-size:12px}
-.gr .gn{margin:0}
-.gn .res{margin-left:auto;font-size:16px;flex:none}
-.gr.new{animation:pop .35s both}
-.gr.win{border-color:var(--ok);box-shadow:0 0 0 2px rgba(31,138,76,.25)}
-.t{border-radius:9px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:var(--no);text-align:center;padding:4px 2px;animation:flip .45s both}
-.t b{font:800 22px/1 'Barlow Condensed';letter-spacing:.3px}
-.t span{font-size:10px;font-weight:600;opacity:.92;margin-top:2px;line-height:1.1}
-.t.ok{background:var(--ok)}
-.t.near{background:var(--near)}
-.t.x{background:#b9bccb}
-@keyframes flip{from{transform:rotateX(90deg);opacity:0}to{transform:none;opacity:1}}
-.empty{border:2px dashed var(--line);border-radius:13px;height:44px}
-.rows{gap:7px}
-/* final */
-.end{display:none;background:var(--royal);color:#fff;border-radius:16px;padding:18px;margin:4px 0 16px;text-align:center}
-.end.on{display:block}
-.end.lost{background:#3a4166}
-.end h3{margin:0;font:800 34px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:1px}
-.end p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#dbe4f7}
-.end .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
-.end .facts div{background:rgba(255,255,255,.1);border-radius:10px;padding:7px 4px;font-size:11px;color:#c8d4ee;font-weight:600}
-.end .facts b{display:block;font:800 26px/1.05 'Barlow Condensed';color:#fff}
-.end .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.end .acts .btn{flex:1 1 160px}
-.end .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
-.end .next{margin-top:12px;font-size:13px;color:#b9c8e6}
-.end .next b{font-variant-numeric:tabular-nums;color:#fff}
-/* hojas */
-.sheet{position:fixed;inset:0;z-index:100;background:rgba(5,10,30,.82);display:none;align-items:center;justify-content:center;padding:16px}
-.sheet.on{display:flex}
-.box2{background:var(--card);border-radius:18px;padding:18px;width:min(440px,100%);max-height:100%;overflow:auto}
-.box2 h3{margin:0 0 10px;font:800 28px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
-.box2 p,.box2 li{font-size:14px;line-height:1.5;color:var(--night)}
-.box2 ul{padding-left:18px;margin:8px 0}
-.lg{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13.5px}
-.lg i{width:22px;height:22px;border-radius:6px;flex:none}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}
-.nums div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
-.nums b{display:block;font:800 28px/1.05 'Barlow Condensed';color:var(--royal)}
-.dist{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
-.dist div{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
-.dist span{width:14px;text-align:right}
-.dist i{display:block;height:20px;border-radius:5px;background:var(--royal);color:#fff;font-style:normal;font-size:12px;padding:0 6px;line-height:20px;text-align:right;min-width:24px}
-.dist i.hl{background:var(--ok)}
-/* ranking */
-.rkq{margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
-.rkq:empty{display:none}
-.rkq .btn{font-size:16px;padding:10px 14px;box-shadow:none;background:#fff;color:var(--royal)}
-.rkq .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-.rkbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.rkbtns .btn{flex:1 1 140px}
-.ck{color:var(--ok);font-weight:800}
-.linkish{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-weight:700;cursor:pointer}
-.tabs{display:flex;justify-content:center;margin-bottom:10px}
-.seg{display:inline-flex;background:#e9e6dc;border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--royal);color:#fff;box-shadow:0 2px 6px rgba(17,32,99,.25)}
-@media (max-width:640px){.seg button{padding:9px 14px;font-size:13.5px}}
-.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.comm div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
-.comm b{display:block;font:800 24px/1.05 'Barlow Condensed';color:var(--royal)}
-.rkt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
-.rkt td{padding:7px 4px;border-bottom:1px solid var(--line)}
-.rkt td:first-child{width:30px;font:800 17px 'Barlow Condensed';color:var(--muted)}
-.rkt td.r{text-align:right;white-space:nowrap}
-.rkt tr.yo td{background:#fff4d6;font-weight:700}
-.rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
-.rkt small{color:var(--muted);font-weight:500}
-.rkt td.r small{margin-left:8px}
-@media (max-width:480px){.rkt td.r small{display:block;margin-left:0}}
-.hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
-.empty2{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
-/* barra de opciones: cómo se juega, ranking, mis números y cuenta */
-.acts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--royal);min-width:0;transition:border-color .12s,background .12s}
-.act:hover{border-color:var(--sky);background:var(--sky2)}
-.act .i{font-size:20px;line-height:1}
-.act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar{margin-bottom:8px}
-@media (max-width:420px){ .act{font-size:11.5px;padding:8px 1px} .act .i{font-size:18px} nav[class^=acts]{gap:6px} .act .l{white-space:normal;text-align:center;line-height:1.15} }
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:200;pointer-events:none}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.pract{background:#fff4d6;border:1px solid #ecd9a0;border-radius:11px;padding:9px 12px;font-size:13.5px;margin-bottom:12px;display:none;color:#5c4500}
-.pract.on{display:block}
-footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
-.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
-.legal p{max-width:760px;margin:0 auto}
-.legal .by{margin-top:8px;color:#8fa0c4;font-size:12px;letter-spacing:.3px}
-.legal .by strong{color:#fff;font-weight:600}
-@media (max-width:560px){
-  .top{padding:10px 14px}.top img{height:38px}.top .brand{font-size:16px}.top a.back{font-size:13px;padding:7px 11px}
-  .wrap{padding:16px 12px 40px}
-  .ph{width:88px;height:88px}.myst h2{font-size:24px}
-  .t{min-height:48px}.t b{font-size:18px}.t span{font-size:9px}
-  .heads{font-size:9px;letter-spacing:0}
-  .end .facts b{font-size:22px}
-  .lead .mas{display:none}
-  /* las pistas sin destapar van en una sola fila, para que el buscador se vea sin bajar */
-  .hints{display:flex;flex-wrap:wrap}
-  .hn{flex:0 0 100%}
-  .hn.lock{flex:1 1 16%;min-width:0;flex-direction:column;gap:3px;border-top:1px solid #efede6}
-  .hn.lock .ic{width:28px;height:28px;font-size:14px}
-  .hn.lock .lb{font-size:10px;letter-spacing:0;white-space:nowrap}
-  .hn.lock .vl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/entradas.css">
+<link rel="stylesheet" href="css/juego.css">
 <script src="js/movimiento.js"></script>
 <script src="js/iconos.js"></script>
 </head>
-<body>
-<header class="top">
-  <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
-  <div class="brand">¿Quién es?<span>el jugador misterioso</span></div>
-  <a class="back" href="juegos.html">← Más juegos</a>
+<body class="j-quien">
+<a class="saltar" href="#juego">Ir al juego</a>
+<header class="barra llena">
+  <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
+  <nav aria-label="Secciones"><a href="juegos.html" aria-current="true">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a></nav>
+  <button class="entra" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
 </header>
 
-<main class="wrap">
-  <p class="kicker">Independiente Rivadavia · 2008 – 2026</p>
-  <h1>¿Quién es <span>el de hoy?</span></h1>
-  <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. <span class="mas">Arrancás con una pista: en qué años jugó. Cada vez que le errás se destapa una pista nueva y la foto se aclara un poco más. </span>Tenés <b>6 intentos de 30 segundos</b>.</p>
+<main>
+<section class="cab">
+  <div class="ancho">
+    <div>
+      <h1>¿Quién es?</h1>
+      <p class="lead">Hay un jugador de la Lepra escondido, el mismo para todos. Con cada error se destapa una pista y la foto se aclara un poco.</p>
+    </div>
+    <div>
+      <p class="tag" id="tag"></p>
+      <nav class="opciones" aria-label="Opciones">
+        <button class="act" id="btnHelp" type="button"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg>Cómo jugar</button>
+        <button class="act" id="btnRank" type="button"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg>Ranking</button>
+        <button class="act" id="btnStats" type="button"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg>Mis números</button>
+      </nav>
+    </div>
+  </div>
+</section>
 
-  <div class="bar"><span class="tag" id="tag"></span></div>
-  <nav class="acts4" aria-label="Opciones">
-    <button class="act" id="btnHelp" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg></span><span class="l">Cómo jugar</span></button>
-    <button class="act" id="btnRank" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span class="l">Ranking</span></button>
-    <button class="act" id="btnStats" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg></span><span class="l">Mis números</span></button>
-    <button class="act" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
-  </nav>
+<div class="ancho zona" id="juego">
   <div class="pract" id="pract"></div>
-
   <div id="reloj" class="rj-caja"></div>
+  <template id="dibujo"><span class="mini m-quien" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></template>
+  <div class="mesa">
   <section class="myst" data-juego>
     <div class="ph" id="ph"><span class="q">?</span></div>
     <div class="tx">
@@ -248,7 +68,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 
   <div class="end" id="end"></div>
 
-  <section class="hints" id="hints" data-juego aria-label="Pistas"></section>
+  <section class="hints fija" id="hints" data-juego aria-label="Pistas"></section>
 
   <div class="search" id="searchBox" data-juego>
     <input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" placeholder="Escribí el nombre de un jugador…" aria-label="Nombre del jugador">
@@ -256,15 +76,19 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   </div>
 
   <div class="rows" id="rows" data-juego></div>
-
-  <footer class="note">
+  </div>
+  <p class="note">
     Datos: Transfermarkt (temporadas 2008 a 2026). Partidos y goles son los que registra Transfermarkt con la Lepra en esas temporadas, que en algunos años están incompletos. El puesto es en el que más minutos jugó. Las fotos que no son de Transfermarkt salen de blogs, diarios, FotMob y Wikimedia Commons: <a href="fotos.html">créditos de cada una</a>. Es un juego de fans, sin relación oficial con el club.
-  </footer>
+  </p>
+</div>
 </main>
 
-<footer class="legal">
-  <p>La Catedral en 3D no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
-  <p class="by">Desarrollado por <strong>Iván Freiberg</strong></p>
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt="">La Catedral</p>
+    <p>La Catedral no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
+    <p class="firma">Desarrollado por <strong>Iván Freiberg</strong><a href="https://www.instagram.com/ivanfreiberg/" target="_blank" rel="noopener" aria-label="Instagram de Iván Freiberg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></svg></a><a href="https://x.com/ivanfreiberg" target="_blank" rel="noopener" aria-label="X de Iván Freiberg"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
 </footer>
 
 <div class="sheet" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
@@ -369,12 +193,12 @@ const llegoDesde = m => {
 function pistas(m){
   const ini = m.n.split(/\s+/).filter(Boolean);
   return [
-    {ic:'calendario', lb:'Jugó en la Lepra', vl:(m.desde===m.hasta ? 'En '+m.desde : 'De '+m.desde+' a '+m.hasta)+' · '+plural(m.temps,'temporada','temporadas')},
+    {ic:'calendario', lb:'Jugó en la Lepra', vl:(m.desde===m.hasta ? 'En '+m.desde : 'De '+m.desde+' a '+m.hasta)+', '+plural(m.temps,'temporada','temporadas')},
     {ic:'camiseta', lb:'Puesto', vl:PUESTO[m.pos]},
-    {ic:'pelota', lb:'Con la Lepra', vl:plural(m.pj,'partido','partidos')+' · '+plural(m.g,'gol','goles')},
+    {ic:'pelota', lb:'Con la Lepra', vl:plural(m.pj,'partido','partidos')+' y '+plural(m.g,'gol','goles')},
     {ic:'valija', lb:'De dónde llegó', vl:llegoDesde(m)},
     m.edad ? {ic:'torta', lb:'Edad al llegar', vl:'Llegó con '+m.edad+' años'} : {ic:'asistencia', lb:'Asistencias', vl:plural(m.a,'asistencia','asistencias')},
-    {ic:'letras', lb:'Iniciales', vl:ini.map(w=>w[0].toUpperCase()+'.').join(' ')+' · '+plural(ini.length,'palabra','palabras')}
+    {ic:'letras', lb:'Iniciales', vl:ini.map(w=>w[0].toUpperCase()+'.').join(' ')+' en '+plural(ini.length,'palabra','palabras')}
   ];
 }
 // filas para el ranking (el servidor espera 6 cuadrados por intento)
@@ -390,7 +214,7 @@ const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()
   vencer(){
     G.guesses.push(TARDE);
     if(G.guesses.length>=MAX){ hideSug(); finish(false); }
-    toast(G.done ? '⏰ ¡Se acabó el tiempo!' : '⏰ Se acabó el tiempo: perdiste un intento');
+    toast(G.done ? '¡Se acabó el tiempo!' : 'Se acabó el tiempo: perdiste un intento');
   }});
 
 function loadStats(){
@@ -407,7 +231,7 @@ function start(){
     const a = store.get('quienarm', null);
     G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, mid:mysteryOf(today), guesses:[], done:false, won:false};
   }
-  $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : '#'+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
+  $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: un jugador al azar. <a href="quien.html">Volver al del día</a>.' : '';
   render(false);
@@ -454,7 +278,7 @@ function render(animLast){
     ? '<span class="q">?</span>'+fotoJug(m.img, 'filter:blur('+blur+'px)'+(G.done?'':' grayscale(1)'))
     : '<span class="q">'+(G.done ? esc(initials(m.n)) : '?')+'</span>';
   $('mt').textContent = G.done ? m.n : '¿Quién es?';
-  $('mp').innerHTML = G.done ? esc(PUESTO[m.pos])+' · '+m.rango : (G.guesses.length ? 'Te quedan <b>'+(MAX-G.guesses.length)+'</b> '+(MAX-G.guesses.length===1?'intento':'intentos')+'. Se destapó una pista nueva.' : 'Arrancás con una pista. Cada error destapa otra y aclara la foto.');
+  $('mp').innerHTML = G.done ? esc(PUESTO[m.pos])+', '+m.rango : (G.guesses.length ? 'Te quedan <b>'+(MAX-G.guesses.length)+'</b> '+(MAX-G.guesses.length===1?'intento':'intentos')+'. Se destapó una pista nueva.' : 'Arrancás con una pista. Cada error destapa otra y aclara la foto.');
   // pistas a la vista: una al empezar y una más por cada error
   const ver = G.done ? MAX : Math.min(G.guesses.length + 1, MAX), nueva = animLast && !G.done ? ver - 1 : -1;
   $('hints').innerHTML = pistas(m).map((h, i)=> i < ver
@@ -466,7 +290,7 @@ function render(animLast){
   const rows = G.guesses.map((id, gi)=>{
     const p = BY[id], anim = animLast && gi===G.guesses.length-1;
     if(!p) return '<div class="gr'+(anim?' new':'')+'"><div class="gn"><span class="av">'+ic('reloj')+'</span><span>Se acabó el tiempo</span><span class="res">'+ic('error')+'</span></div></div>';
-    return '<div class="gr'+(id===G.mid?' win':'')+(anim?' new':'')+'"><div class="gn">'+avatar(p,'av')+'<span>'+esc(p.n)+' <small>'+esc(PUESTO[p.pos])+(G.done ? ' · '+p.rango : '')+'</small></span><span class="res">'+(id===G.mid ? ic('ok') : ic('error'))+'</span></div></div>';
+    return '<div class="gr'+(id===G.mid?' win':'')+(anim?' new':'')+'"><div class="gn">'+avatar(p,'av')+'<span>'+esc(p.n)+' <small>'+esc(PUESTO[p.pos])+(G.done ? ', '+p.rango : '')+'</small></span><span class="res">'+(id===G.mid ? ic('ok') : ic('error'))+'</span></div></div>';
   }).reverse();
   if(!G.done) for(let i=G.guesses.length;i<MAX;i++) rows.push('<div class="empty"></div>');
   $('rows').innerHTML = rows.join('');
@@ -489,7 +313,7 @@ function renderEnd(anim){
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otro de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
       '<a class="btn ghost" href="juegos.html">Más juegos</a>'+
     '</div>'+
-    (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo jugador misterioso en <b id="cd"></b> · <a href="quien.html?practica" style="color:#fff">jugá uno de práctica</a></p>');
+    (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo jugador misterioso en <b id="cd"></b>. <a href="quien.html?practica">Jugá uno de práctica</a></p>');
   if($('eShare')) $('eShare').onclick = share;
   rkInline();
   if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:SUAVE}); };
@@ -527,7 +351,7 @@ function share(){
   } else copy(text);
 }
 function copy(text){
-  const done = ()=>toast('Copiado. Pegalo en el grupo 📋');
+  const done = ()=>toast('Copiado. Pegalo en el grupo.');
   if(navigator.clipboard) navigator.clipboard.writeText(text).then(done, ()=>window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'));
   else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
@@ -591,8 +415,8 @@ function sendPend(){
 function rkInline(aviso){
   const el = $('rkq'); if(!el || practica || !G.done) return;
   const h = loadStats().hist[today], p = store.get('quienpend', null);
-  if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> al terminar · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
-  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'.º de '+h.total+'</b> al terminar. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
   if(!p || p.dia!==today || !Cuenta){ el.innerHTML = ''; return; }
   const conApodo = ()=>Cuenta.pedirApodoLocal().then(a=>{ if(a) rkInline(); });
   const ask = (msg, botones)=>{
@@ -622,7 +446,7 @@ async function openRank(tab){
   RK = tab || RK;
   const box = $('rbox'), s = loadStats();
   openSheet('rank');
-  const head = '<h3>Ranking · ¿Quién es? #'+dayNum(today)+'</h3><div class="tabs"><div class="seg"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
+  const head = '<h3>Ranking de ¿Quién es?</h3><div class="tabs"><div class="seg"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
   const foot = '<button class="btn" style="width:100%" data-close>Cerrar</button>';
   const wire = ()=>{
     box.querySelectorAll('.tabs button').forEach(b=>b.onclick = ()=>openRank(b.dataset.t));
@@ -638,16 +462,16 @@ async function openRank(tab){
       } else {
         const [rows, sum] = await Promise.all([rpc('quien_ranking_dia', {p_dia:today, p_device:Cuenta.device()}), rpc('quien_resumen_dia', {p_dia:today})]);
         body += '<div class="comm"><div><b>'+(sum.total||0)+'</b>jugaron hoy</div><div><b>'+(sum.total ? Math.round(sum.acertaron*100/sum.total) : 0)+'%</b>lo sacó</div><div><b>'+(sum.promedio || '–')+'</b>intentos promedio</div></div>';
-        body += rows.length ? table(rows, r=>r.ok ? r.intentos+'/6' : '✗') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
+        body += rows.length ? table(rows, r=>r.ok ? r.intentos+'/6' : '×') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
         body += '<p class="hint">Primero los que lo sacaron en menos intentos y, si empatan, el que terminó antes.</p>';
       }
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>'+ic('detective')+' '+r.quien+' · '+ic('trofeo')+' '+r.copa+' · '+ic('grilla')+' '+r.grilla+' · '+ic('calendario')+' '+(r.anio||0)+' · '+ic('escudo')+' '+(r.escudo||0)+' · '+ic('camiseta')+' '+(r.camiseta||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
       body += '<p class="hint">Suma '+ic('detective')+' ¿Quién es?, '+ic('trofeo')+' la Copa del Día, '+ic('grilla')+' la grilla, '+ic('calendario')+' ¿De qué año es?, '+ic('escudo')+' el escudo y '+ic('camiseta')+' la camiseta, de lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la camiseta, 10 al primer intento, 8, 6, 4 y 2 al quinto.</p>';
     } else {
       const rows = await rpc('quien_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.dias+(r.dias==1?' día':' días')+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>en '+r.dias+(r.dias==1?' día':' días')+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
       body += '<p class="hint">De lunes a domingo: 6 puntos si lo sacás al primer intento, 5 al segundo… y 1 al sexto.</p>';
     }
     body += '<p class="hint">✓ entró con su cuenta de Google.'+(Cuenta && !Cuenta.user ? ' <button class="linkish" id="rkLogin">Entrá vos también</button>.' : '')+'</p>';

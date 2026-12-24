@@ -25,7 +25,9 @@ function mostrar(k) {
   tela.classList.remove('lista'); $('foto').src = k.foto; $('foto').alt = `${k.nombre}, ${k.t}`;
   $('vidriera').style.setProperty('--tela', k.color);
   $('anio').textContent = k.t; $('nombre').textContent = k.nombre; $('nota').textContent = k.nota;
-  $('verdad').src = k.img; $('verdad').alt = `Foto de la camiseta original (${k.nombre}, ${k.t})`;
+  // las históricas no tienen foto propia: va de qué libro salió
+  $('verdad').hidden = !k.img; $('verdad').alt = k.img ? `Foto de la camiseta original (${k.nombre}, ${k.t})` : ''; if (k.img) $('verdad').src = k.img; else $('verdad').removeAttribute('src');
+  $('deDonde').textContent = k.img ? 'La de verdad' : `Redibujada mirando las fotos de ${k.fuente}.`;
   giro.value = 0; giro.disabled = cerca.disabled = true; cerca.setAttribute('aria-pressed', false);
   // la ficha es un paso del historial, así «atrás» la cierra
   if (ficha.open || location.hash === '#c' + k.id) history.replaceState(history.state, '', '#c' + k.id); else history.pushState({ ficha: true }, '', '#c' + k.id);

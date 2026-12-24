@@ -8,24 +8,7 @@
 //   vencer: anota el intento perdido (o termina la partida), sin dibujar
 //   → {arrancar, otro, revisar}
 (function(){
-  const css = document.createElement('style');
-  css.textContent =
-    '.por-empezar [data-juego]{display:none!important}'+
-    '.rj-caja:empty{display:none}'+
-    '.rj-caja{margin:0 0 12px}'+
-    '.rj-caja.anda{position:sticky;top:6px;z-index:40}'+
-    '.rj-puerta{background:var(--card);border:2px solid var(--royal);border-radius:16px;padding:20px 16px;text-align:center}'+
-    ".rj-puerta h2{margin:0;font:800 30px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}"+
-    '.rj-puerta p{margin:8px auto 14px;max-width:440px;font-size:14.5px;line-height:1.45;color:var(--night)}'+
-    '.rj-puerta .btn{width:100%;max-width:320px}'+
-    '.rj-barra{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--royal);color:#fff;border-radius:12px;padding:7px 12px;box-shadow:0 3px 10px rgba(10,18,51,.25)}'+
-    '.rj-barra i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--sky);transform-origin:left}'+
-    ".rj-t{font:800 24px/1 'Barlow Condensed';font-variant-numeric:tabular-nums;letter-spacing:.5px}"+
-    '.rj-barra small{font-size:12.5px;font-weight:600;opacity:.85}'+
-    '.rj-barra.poco{background:var(--bad)}.rj-barra.poco i{background:#fff}'+
-    ".rj-mini{float:right;font:800 24px/1 'Barlow Condensed';font-variant-numeric:tabular-nums;color:var(--royal)}.rj-mini.poco{color:var(--bad)}.rj-mini:empty{display:none}";
-  document.head.appendChild(css);
-
+  // el dibujo de la entrada lo pone cada página en <template id="dibujo">; estilos en css/juego.css
   const mmss = s => Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 
   function crear(o){
@@ -55,7 +38,7 @@
         document.body.classList.toggle('por-empezar', nuevo === 'puerta');
         caja.className = 'rj-caja'+(nuevo === 'anda' ? ' anda' : '');
         caja.innerHTML = nuevo === 'puerta'
-          ? '<div class="rj-puerta"><h2>'+o.titulo+'</h2><p>'+o.texto+' El reloj arranca al tocar el botón y <b>no se frena</b> si salís o recargás la página.</p><button class="btn" type="button">Empezar</button></div>'
+          ? '<div class="rj-puerta"><div class="papel">'+document.getElementById('dibujo').innerHTML+'<div class="que"><b>'+o.titulo+'</b><span>'+o.texto+' El reloj arranca al tocar Empezar y <b>no se frena</b> si salís o recargás la página.</span></div></div><button class="talon" type="button"><span class="como">Empezar</span></button></div>'
           : nuevo === 'anda' ? '<div class="rj-barra" role="timer"><span class="rj-t"></span><small>'+o.unidad+'</small><i></i></div>' : '';
         if(nuevo === 'puerta') caja.querySelector('button').onclick = ()=>{ otro(); o.guardar(); o.pintar(); dibujar(); caja.scrollIntoView({block:'start', behavior:window.SUAVE || 'auto'}); };
       }

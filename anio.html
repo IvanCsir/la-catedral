@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#112063">
+<meta name="theme-color" content="#0d1440">
 <title>¿De qué año es? · El plantel leproso</title>
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
@@ -11,7 +11,7 @@
 <meta name="description" content="Te damos 4 jugadores de Independiente Rivadavia que compartieron plantel: adiviná de qué año es. Un solo intento por día.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="La Catedral en 3D">
+<meta property="og:site_name" content="La Catedral">
 <meta property="og:title" content="¿De qué año es? · El plantel leproso">
 <meta property="og:description" content="4 jugadores, un año, un intento. ¿Te acordás en qué plantel jugaron juntos?">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/anio.html">
@@ -19,195 +19,71 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bone:#f5f3ec; --royal:#112063; --night:#0a1233; --sky:#4fa3e0; --sky2:#cfe6f8;
-  --card:#fffdf8; --line:#dcdad0; --muted:#5d6784; --ok:#1f8a4c; --okbg:#e3f4ea; --gold:#d9a521; --bad:#c0392b;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--night);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.top{background:linear-gradient(180deg,#071533,#112063);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:14px}
-.top img{height:46px;width:auto;display:block}
-.top .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;font-size:19px}
-.top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
-.top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
-.top a.back:hover{background:rgba(255,255,255,.12)}
-.wrap{max-width:760px;margin:0 auto;padding:22px 20px 50px}
-.kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
-h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(40px,8vw,60px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:#2576b8}
-.lead{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
-.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.bar .tag{margin-right:auto;font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
-.bar .tag small{font-family:Inter;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
-.btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
-.btn.sky{background:#2576b8;box-shadow:0 4px 0 #185384}
-.btn.ghost{background:transparent;color:var(--royal);border:1.5px solid var(--royal);box-shadow:none;font-size:16px;padding:10px 12px}
-.acts3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
-.act .l{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 4px;font:700 13px Inter,system-ui,sans-serif;color:var(--royal);min-width:0;transition:border-color .12s,background .12s}
-.act:hover{border-color:var(--sky);background:var(--sky2)}
-.act .i{font-size:20px;line-height:1}
-@media (max-width:420px){ .act{font-size:11.5px;padding:8px 1px} .act .i{font-size:18px} nav[class^=acts]{gap:6px} .act .l{white-space:normal;text-align:center;line-height:1.15} }
-.pract{background:#fff4d6;border:1px solid #ecd9a0;border-radius:11px;padding:9px 12px;font-size:13.5px;margin-bottom:12px;display:none;color:#5c4500}
-.pract.on{display:block}
-.stat{display:flex;gap:8px;margin-bottom:12px}
-.stat div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
-.stat b{display:block;font:800 28px/1.05 'Barlow Condensed';color:var(--royal);letter-spacing:0}
-/* jugadores */
-.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.pl{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
-.pl.new{animation:pop .45s both;border-color:var(--sky);background:var(--sky2)}
-.pl .ph{width:52px;height:52px;border-radius:50%;background:#e7e4d8 center/cover no-repeat;flex:none;display:grid;place-items:center;font:800 20px 'Barlow Condensed';color:var(--muted);overflow:hidden}
-.pl .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.pl .ph{position:relative}
-/* retratos de Transfermarkt (300×390, la cara ocupa casi todo): van más chicos para que entre la pera, y los costados se rellenan estirando el borde de la foto (igual que en copa.html) */
-.tmf{position:absolute;inset:0;border-radius:50%;overflow:hidden;container-type:size}
-.tmf.tmf img{position:absolute;inset:0 auto auto 0;box-sizing:border-box;width:100%;height:109.86%;object-fit:fill;border:0 solid transparent;border-width:0 7.75cqw;border-image-slice:0 2;border-image-repeat:stretch;background:#fff}
-.pl .tx{min-width:0}
-.pl .nm{font:800 18px/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.3px;color:var(--night);overflow-wrap:anywhere}
-.pl .ps{font-size:12px;color:var(--muted);margin-top:2px}
-@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
-/* años */
-.q{margin:0 0 8px;font:800 22px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
-.years{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.yr{border:2px solid var(--line);background:#fff;border-radius:11px;padding:11px 0;font:800 22px/1 'Barlow Condensed';color:var(--royal);letter-spacing:.5px;transition:border-color .12s,background .12s,transform .1s}
-.yr:not(:disabled):hover{border-color:var(--sky);background:var(--sky2);transform:translateY(-1px)}
-.yr:disabled{cursor:default}
-.yr.bad{background:#fbeeec;border-color:#d8b4ae;color:#a8564c;text-decoration:line-through;text-decoration-thickness:2px}
-.yr.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
-.yr.out{opacity:.35}
-.hist{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.hist div{display:flex;align-items:center;gap:10px;background:#fbeeec;border:1px solid #e6c6c1;border-radius:11px;padding:8px 12px;font-size:14px;line-height:1.35}
-.hist b{font:800 22px/1 'Barlow Condensed';color:#a8564c;min-width:46px}
-.hist .ar{margin-left:auto;font-size:13px;font-weight:700;color:#7a3b34;white-space:nowrap}
-.giveup{display:block;margin:0 auto 6px;border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline}
-/* final */
-.end{display:none;background:var(--royal);color:#fff;border-radius:16px;padding:18px;margin:4px 0 16px;text-align:center}
-.end.on{display:block}
-.end h3{margin:0;font:800 34px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:1px}
-.end p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:#dbe4f7}
-.end .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
-.end .facts div{background:rgba(255,255,255,.1);border-radius:10px;padding:7px 4px;font-size:11px;color:#c8d4ee;font-weight:600}
-.end .facts b{display:block;font:800 26px/1.05 'Barlow Condensed';color:#fff}
-.end .squad{margin:12px 0 0;text-align:left;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
-.end .squad h4{margin:0 0 6px;font:800 16px/1 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:var(--sky)}
-.end .squad ul{margin:0;padding:0;list-style:none;columns:2;column-gap:14px;font-size:13px;line-height:1.55;color:#dbe4f7}
-.end .squad li{break-inside:avoid;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.end .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-.end .acts .btn{flex:1 1 160px}
-.end .btn.ghost{color:#fff;border-color:rgba(255,255,255,.6)}
-.end .next{margin-top:12px;font-size:13px;color:#b9c8e6}
-.end .next b{font-variant-numeric:tabular-nums;color:#fff}
-.end .next a{color:#fff}
-/* hojas */
-.sheet{position:fixed;inset:0;z-index:100;background:rgba(5,10,30,.82);display:none;align-items:center;justify-content:center;padding:16px}
-.sheet.on{display:flex}
-.box2{background:var(--card);border-radius:18px;padding:18px;width:min(440px,100%);max-height:100%;overflow:auto}
-.box2 h3{margin:0 0 10px;font:800 28px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
-.box2 p,.box2 li{font-size:14px;line-height:1.5;color:var(--night)}
-.box2 ul{padding-left:18px;margin:8px 0}
-.box2 table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
-.box2 td{padding:6px 4px;border-bottom:1px solid var(--line)}
-.box2 td:last-child{text-align:right;font-weight:800;color:var(--royal);white-space:nowrap}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px}
-.nums div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
-.nums b{display:block;font:800 28px/1.05 'Barlow Condensed';color:var(--royal)}
-/* ranking */
-.rkq{margin-top:12px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;font-size:14px;color:#fff}
-.rkq:empty{display:none}
-.rkbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-.rkbtns .btn{flex:1 1 140px;font-size:16px;padding:10px 14px;box-shadow:none;background:#fff;color:var(--royal)}
-.rkbtns .btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
-.ck{color:var(--ok);font-weight:800}
-.linkish{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-weight:700;cursor:pointer}
-.tabs{display:flex;justify-content:center;margin-bottom:10px}
-.seg{display:inline-flex;background:#e9e6dc;border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
-.seg button.on{background:var(--royal);color:#fff;box-shadow:0 2px 6px rgba(17,32,99,.25)}
-.comm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
-.comm div{background:var(--sky2);border-radius:10px;padding:7px 4px;text-align:center;font-size:11px;color:var(--muted);font-weight:600}
-.comm b{display:block;font:800 24px/1.05 'Barlow Condensed';color:var(--royal)}
-.rkt{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
-.rkt td{padding:7px 4px;border-bottom:1px solid var(--line)}
-.rkt td:first-child{width:30px;font:800 17px 'Barlow Condensed';color:var(--muted)}
-.rkt td.r{text-align:right;white-space:nowrap}
-.rkt tr.yo td{background:#fff4d6;font-weight:700}
-.rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
-.rkt small{color:var(--muted);font-weight:500}
-.rkt td.r small{margin-left:8px}
-@media (max-width:480px){.rkt td.r small{display:block;margin-left:0}}
-.hint{font-size:12.5px;color:var(--muted);line-height:1.45;margin:0 0 10px}
-.empty2{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--night);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:all .25s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}
-.toast.on{opacity:1;transform:translateX(-50%)}
-.toast.bad{background:var(--bad)}
-footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
-.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
-.legal p{max-width:760px;margin:0 auto}
-.legal .by{margin-top:8px;color:#8fa0c4;font-size:12px;letter-spacing:.3px}
-.legal .by strong{color:#fff;font-weight:600}
-@media (max-width:560px){
-  .top{padding:10px 14px}.top img{height:38px}.top .brand{font-size:16px}.top a.back{font-size:13px;padding:7px 11px}
-  .wrap{padding:16px 10px 40px}
-  .players{grid-template-columns:1fr}
-  .pl .ph{width:46px;height:46px}
-  .years{grid-template-columns:repeat(5,minmax(0,1fr))}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/entradas.css">
+<link rel="stylesheet" href="css/juego.css">
 <script src="js/movimiento.js"></script>
 <script src="js/iconos.js"></script>
 </head>
-<body>
-<header class="top">
-  <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
-  <div class="brand">¿De qué año<span>es el plantel?</span></div>
-  <a class="back" href="juegos.html">← Más juegos</a>
+<body class="j-anio">
+<a class="saltar" href="#juego">Ir al juego</a>
+<header class="barra llena">
+  <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
+  <nav aria-label="Secciones"><a href="juegos.html" aria-current="true">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a></nav>
+  <button class="entra" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
 </header>
 
-<main class="wrap">
-  <p class="kicker">Independiente Rivadavia · 2010 – 2026</p>
-  <h1>¿De qué <span>año es?</span></h1>
-  <p class="lead">Te mostramos <b>4 jugadores que compartieron plantel</b>. Adiviná en qué temporada: tenés <b>un solo intento</b>, <b>45 segundos</b> y sumás solo si acertás. Hay uno por día, igual para todos.</p>
+<main>
+<section class="cab">
+  <div class="ancho">
+    <div>
+      <h1>¿De qué año es?</h1>
+      <p class="lead">Cuatro jugadores que compartieron plantel una sola temporada. Tenés que decir cuál.</p>
+    </div>
+    <div>
+      <p class="tag" id="tag"></p>
+      <nav class="opciones" aria-label="Opciones">
+        <button class="act" id="btnHelp" type="button"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg>Cómo jugar</button>
+        <button class="act" id="btnRank" type="button"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg>Ranking</button>
+        <button class="act" id="btnStats" type="button"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg>Mis números</button>
+      </nav>
+    </div>
+  </div>
+</section>
 
-  <div class="bar"><span class="tag" id="tag"></span></div>
-  <nav class="acts3" aria-label="Opciones">
-    <button class="act" id="btnHelp" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg></span><span class="l">Cómo jugar</span></button>
-    <button class="act" id="btnRank" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span class="l">Ranking</span></button>
-    <button class="act" id="btnStats" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-numeros"/></svg></span><span class="l">Mis números</span></button>
-    <button class="act" id="btnCuenta" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></span><span class="l">Entrar</span></button>
-  </nav>
+<div class="ancho zona" id="juego">
   <div class="pract" id="pract"></div>
-
   <div id="reloj" class="rj-caja"></div>
+  <template id="dibujo"><span class="mini m-anio" aria-hidden="true"><i><b>2 0 2 0</b></i><i><b>0 1 0 0</b></i><i><b>1 0 2 1</b></i><i><b>9 4 5 7</b></i></span></template>
+  <div class="mesa">
   <div class="stat" data-juego>
     <div><b id="sTries">1</b>intento</div>
     <div><b id="sShown">4</b>jugadores</div>
     <div><b id="sPts">10</b>puntos en juego</div>
   </div>
 
-  <div class="players" id="players" data-juego></div>
-  <div class="hist" id="hist"></div>
-
-  <p class="q" id="ask" data-juego>¿De qué temporada?</p>
+  <div class="fija">
+    <div class="players" id="players" data-juego></div>
+    <div class="hist" id="hist"></div>
+  </div>
+  <div class="end" id="end"></div>
+  <p class="ask" id="ask" data-juego>¿De qué temporada?</p>
   <div class="years" id="years" data-juego></div>
   <button class="giveup" id="giveup" type="button">Me rindo</button>
-
-  <div class="end" id="end"></div>
-
-  <footer class="note">
+  </div>
+  <p class="note">
     Datos: Transfermarkt (temporadas 2010 a 2026). Se muestran jugadores que tuvieron minutos en la temporada. Los años anteriores a 2010 no se usan porque el registro está incompleto. Las fotos que no son de Transfermarkt salen de blogs, diarios, FotMob y Wikimedia Commons: <a href="fotos.html">créditos de cada una</a>. Es un juego de fans, sin relación oficial con el club.
-  </footer>
+  </p>
+</div>
 </main>
 
-<footer class="legal">
-  <p>La Catedral en 3D no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
-  <p class="by">Desarrollado por <strong>Iván Freiberg</strong></p>
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt="">La Catedral</p>
+    <p>La Catedral no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
+    <p class="firma">Desarrollado por <strong>Iván Freiberg</strong><a href="https://www.instagram.com/ivanfreiberg/" target="_blank" rel="noopener" aria-label="Instagram de Iván Freiberg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></svg></a><a href="https://x.com/ivanfreiberg" target="_blank" rel="noopener" aria-label="X de Iván Freiberg"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
 </footer>
 
 <div class="sheet" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
@@ -292,7 +168,7 @@ const nombre = id => D.jugadores[id].n;
 const SEG = 45, TARDE = 2100; // TARDE: el "año" que se guarda y se manda si se acabó el tiempo (el servidor pide uno entre 2008 y 2100)
 const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(0),
   unidad:'para elegir el año', titulo:'¿Listo?', texto:'Vas a ver 4 jugadores y tenés <b>'+SEG+' segundos</b> para decir de qué año es el plantel.',
-  vencer(){ G.guesses.push(TARDE); finish(); toast('⏰ ¡Se acabó el tiempo! Era '+G.year, true); }});
+  vencer(){ G.guesses.push(TARDE); finish(); toast('¡Se acabó el tiempo! Era '+G.year, true); }});
 const mostrados = () => R.ids.slice(0, VISTOS);
 const jugoEn = (id, y) => JY[id].has(y);
 
@@ -305,7 +181,7 @@ function start(){
     const a = store.get('anioarm', null);
     G = a && a.day===today && a.year===R.year ? a : {day:today, year:R.year, guesses:[], done:false, ok:false};
   }
-  $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : '#'+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
+  $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
   $('pract').innerHTML = practica ? ic('dado')+' Estás en modo práctica: un plantel al azar. <a href="anio.html">Volver al del día</a>.' : '';
   render(0);
@@ -340,8 +216,8 @@ function adivinar(y){
   if(RELOJ.revisar()) return;
   if(G.done || G.guesses.includes(y)) return;
   G.guesses.push(y);
-  if(y===G.year){ G.ok = true; finish(); toast('✅ ¡Era '+y+'! +'+puntos()+' pts'); }
-  else { finish(); toast('❌ No era '+y+' · era '+G.year, true); }
+  if(y===G.year){ G.ok = true; finish(); toast('¡Era '+y+'! +'+puntos()+' pts'); }
+  else { finish(); toast('No era '+y+'. Era '+G.year, true); }
   render(G.guesses.length-1);
 }
 
@@ -387,13 +263,13 @@ function renderEnd(){
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   const plantel = D.temporadas[G.year].filter(r=>D.jugadores[r[0]]).sort((a,b)=>b[7]-a[7]).slice(0,10);
   e.innerHTML = '<h3>'+titulo+'</h3><p>'+(G.ok ? 'Era el plantel de <b>'+G.year+'</b> y lo sacaste al primer intento.' : 'Era el plantel de <b>'+G.year+'</b> y '+(G.guesses[0]===TARDE ? 'se te acabó el tiempo.' : 'elegiste '+G.guesses[0]+'.'))+racha+'</p>'+
-    '<div class="facts"><div><b>'+G.year+'</b>temporada</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(G.ok ? '✓' : '✗')+'</b>resultado</div></div>'+
+    '<div class="facts"><div><b>'+G.year+'</b>temporada</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(G.ok ? 'Sí' : 'No')+'</b>acertaste</div></div>'+
     '<div class="squad"><h4>Los que más jugaron en '+G.year+'</h4><ul>'+plantel.map(r=>'<li>'+esc(nombre(r[0]))+'</li>').join('')+'</ul></div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otro de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
       '<a class="btn ghost" href="juegos.html">Más juegos</a>'+
     '</div>'+
-    (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo plantel en <b id="cd"></b> · <a href="anio.html?practica">jugá uno de práctica</a></p>');
+    (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próximo plantel en <b id="cd"></b>. <a href="anio.html?practica">Jugá uno de práctica</a></p>');
   if($('eShare')) $('eShare').onclick = share;
   rkInline();
   if($('eAgain')) $('eAgain').onclick = ()=>{ start(); window.scrollTo({top:0,behavior:SUAVE}); };
@@ -428,7 +304,7 @@ function share(){
   } else copy(text);
 }
 function copy(text){
-  const done = ()=>toast('Copiado. Pegalo en el grupo 📋');
+  const done = ()=>toast('Copiado. Pegalo en el grupo.');
   if(navigator.clipboard) navigator.clipboard.writeText(text).then(done, ()=>window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank'));
   else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
 }
@@ -462,8 +338,8 @@ function sendPend(){
 function rkInline(aviso){
   const el = $('rkq'); if(!el || practica || !G.done) return;
   const h = loadStats().hist[today], p = store.get('aniopend', null);
-  if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'° de '+h.total+'</b> · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
-  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy · <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'.º de '+h.total+'</b>. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
+  if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
   if(!p || p.dia!==today || !Cuenta){ el.innerHTML = ''; return; }
   const conApodo = ()=>Cuenta.pedirApodoLocal().then(a=>{ if(a) rkInline(); });
   const ask = (msg, botones)=>{
@@ -493,7 +369,7 @@ async function openRank(tab){
   RK = tab || RK;
   const box = $('rbox'), s = loadStats();
   openSheet('rank');
-  const head = '<h3>Ranking · ¿De qué año es? #'+dayNum(today)+'</h3><div class="tabs"><div class="seg"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
+  const head = '<h3>Ranking de ¿De qué año es?</h3><div class="tabs"><div class="seg"><button data-t="dia"'+(RK==='dia'?' class="on"':'')+'>Hoy</button><button data-t="semana"'+(RK==='semana'?' class="on"':'')+'>Semana</button><button data-t="general"'+(RK==='general'?' class="on"':'')+'>General</button></div></div>';
   const foot = '<button class="btn" style="width:100%" data-close>Cerrar</button>';
   const wire = ()=>{
     box.querySelectorAll('.tabs button').forEach(b=>b.onclick = ()=>openRank(b.dataset.t));
@@ -509,16 +385,16 @@ async function openRank(tab){
       } else {
         const [rows, sum] = await Promise.all([rpc('anio_ranking_dia', {p_dia:today, p_device:Cuenta.device()}), rpc('anio_resumen_dia', {p_dia:today})]);
         body += '<div class="comm"><div><b>'+(sum.total||0)+'</b>jugaron hoy</div><div><b>'+(sum.aciertos||0)+'</b>acertaron</div><div><b>'+(sum.porcentaje||0)+'%</b>de aciertos</div></div>';
-        body += rows.length ? table(rows, r=>r.ok ? '<b>✓ Acertó</b>' : '<small>✗ '+(r.anio===TARDE ? 'sin tiempo' : r.anio)+'</small>') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
+        body += rows.length ? table(rows, r=>r.ok ? '<b>✓ Acertó</b>' : '<small>× '+(r.anio===TARDE ? 'sin tiempo' : r.anio)+'</small>') : '<p class="empty2">Todavía nadie entró al ranking de hoy. ¡Podés ser el primero!</p>';
         body += '<p class="hint">Primero los que acertaron, en orden de llegada.</p>';
       }
     } else if(RK==='general'){
       const rows = await rpc('general_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>'+ic('detective')+' '+r.quien+' · '+ic('trofeo')+' '+r.copa+' · '+ic('grilla')+' '+r.grilla+' · '+ic('calendario')+' '+(r.anio||0)+' · '+ic('escudo')+' '+(r.escudo||0)+' · '+ic('camiseta')+' '+(r.camiseta||0)+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
       body += '<p class="hint">Suma '+ic('detective')+' ¿Quién es?, '+ic('trofeo')+' la Copa del Día, '+ic('grilla')+' la grilla, '+ic('calendario')+' ¿De qué año es?, '+ic('escudo')+' el escudo y '+ic('camiseta')+' la camiseta, de lunes a domingo. Cada juego da hasta 10 puntos por día: acá, 10 si acertás el año.</p>';
     } else {
       const rows = await rpc('anio_ranking_semana', {p_device:Cuenta.device()});
-      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts <small>· '+r.aciertos+(r.aciertos==1?' acierto':' aciertos')+' de '+r.dias+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
+      body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts, <small>'+r.aciertos+(r.aciertos==1?' acierto':' aciertos')+' de '+r.dias+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
       body += '<p class="hint">De lunes a domingo: 10 puntos por cada día que acertaste.</p>';
     }
     body += '<p class="hint">✓ entró con su cuenta de Google.'+(Cuenta && !Cuenta.user ? ' <button class="linkish" id="rkLogin">Entrá vos también</button>.' : '')+'</p>';

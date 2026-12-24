@@ -1,0 +1,52 @@
+/* historia.html: el plano del estadio viejo, etapa por etapa, y el relato con las camisetas de cada época. Usa catedral.css */
+.origen{background:var(--pasto);color:#fff;padding:calc(64px + clamp(2rem,5vw,4rem)) 0 clamp(3rem,6vw,5rem)}
+.origen .ancho{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem clamp(2rem,6vw,6rem);align-items:center}
+.origen-txt>p{margin-top:1.2rem;max-width:36em}
+.etapas{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:2rem}
+.etapas button{min-height:50px;padding:0 1.2rem;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
+.etapas button:hover{background:rgba(255,255,255,.16)}
+.etapas [aria-pressed=true],.etapas [aria-pressed=true]:hover{background:#fff;color:var(--noche-club)}
+.origen-txt>.etapa-nota{min-height:6.2em;font-size:1.15rem}
+
+.viejo{width:100%;max-width:min(26rem,68svh);height:auto;margin-inline:auto}
+.viejo .pista{fill:var(--pintura)}
+.viejo .peralte{fill:none;stroke:rgba(13,20,64,.35);stroke-width:1.500;stroke-dasharray:2 5}
+.viejo .cal{fill:none;stroke:rgba(255,255,255,.8);stroke-width:2}
+.viejo text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle}
+.viejo .tribuna{fill:var(--noche-club);stroke:#fff;stroke-width:2}
+.viejo .suma{opacity:0;visibility:hidden;transform-box:fill-box;transform-origin:center;transform:scale(.7);transition:opacity .35s,transform .45s var(--curva),visibility 0s .45s}
+.viejo .suma :is(rect,path){fill:var(--noche-club);stroke:var(--oro);stroke-width:2}
+.viejo:is([data-etapa="2"],[data-etapa="3"],[data-etapa="4"]) .e2,.viejo:is([data-etapa="3"],[data-etapa="4"]) .e3,.viejo[data-etapa="4"] .e4{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+/* lo que se sumó en la etapa elegida va en dorado; lo anterior, en blanco */
+.viejo[data-etapa="3"] .e2 :is(rect,path),.viejo[data-etapa="4"] :is(.e2,.e3) :is(rect,path){stroke:#fff}
+.viejo[data-etapa="4"] .tribuna{stroke:var(--oro)}
+.origen figcaption{margin-top:1rem;font-size:.98rem;text-align:center;text-wrap:balance}
+
+.relato{background:var(--cielo);padding:clamp(3rem,6vw,5.5rem) 0}
+.epoca{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:1.6rem clamp(1.5rem,4vw,4rem);padding-bottom:clamp(3.4rem,7vw,6.5rem)}
+.cuando{font-weight:900;font-stretch:125%;font-size:clamp(3.6rem,9.5vw,9rem);line-height:.8;letter-spacing:-.04em;color:var(--azul-claro);font-variant-numeric:tabular-nums}
+.relato h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.08}
+.relato .cuenta p,.falta p{margin-top:1rem;max-width:40em}
+.prendas{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.2rem clamp(.4rem,1.4vw,1.4rem)}
+.prendas :is(a,div){display:block;text-align:center;text-decoration:none;color:inherit;border-radius:4px;padding-bottom:.3rem}
+.prendas a:focus-visible{outline-color:var(--azul-claro)}
+.prendas img{width:100%;height:auto;aspect-ratio:585/640;transition:transform .25s var(--curva)}
+.prendas a:hover img{transform:translateY(-2%) scale(1.05)}
+.prendas b{display:block;font-weight:850;font-stretch:112%;font-size:1.25rem;line-height:1.2;margin-top:.3rem;font-variant-numeric:tabular-nums}
+.prendas span{display:block;line-height:1.3;font-size:1rem}
+.falta{border-top:3px solid var(--noche-club);padding-top:2rem}
+.falta .fuente{font-size:.98rem}
+.salidas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+
+@media (max-width:900px){
+  .origen .ancho{grid-template-columns:minmax(0,1fr)}
+  .origen-txt>.etapa-nota{min-height:0}
+  .epoca{grid-template-columns:minmax(0,1fr)}
+  .prendas{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .etapas button{padding:0}
+  .prendas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .salidas .boton{width:100%}
+}

@@ -1,5 +1,5 @@
 // Las camisetas que se muestran en la portada y en camisetas.html: de la más vieja a la más nueva, con cómo se nombran y
-// en qué grupo de los filtros van. Son las mismas del juego (las que tienen foto y ficha 3D y no están marcadas fuera).
+// en qué grupo de los filtros van. Son las del juego (las que tienen foto y ficha 3D y no están marcadas fuera) más las históricas.
 import DISENOS from '../camisetas/disenos.js';
 import { jugables } from './camiseta-dias.js';
 
@@ -7,15 +7,21 @@ export const GRUPOS = { titular: 'Titulares', suplente: 'Suplentes', tercera: 'T
 const grupo = t => /^Titular/.test(t) ? 'titular' : /^Suplente/.test(t) ? 'suplente' : /^Tercera/.test(t) ? 'tercera' : /^Arquero/.test(t) ? 'arquero' : /^(Entrenamiento|Precalentamiento)/.test(t) ? 'practica' : 'especial';
 const nombre = t => t.replace(/^Precalentamiento( \d)?$/, 'Camiseta de precalentamiento$1').replace(/^Entrenamiento$/, 'Camiseta de entrenamiento').replace(/^Arquero$/, 'Camiseta de arquero').replace(/^Especial · /, 'Especial, ').replace(/^Tercera$/, 'Tercera camiseta');
 
+// Las de 1909 a 1967 (camisetas/historicas.json) salen de fotos de libros: no tienen foto propia para mostrar al lado y no
+// entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
+export const historicas = async () => (await (await fetch('camisetas/historicas.json')).json()).camisetas.map(k => ({
+  ...k, id: String(k.id), ficha: DISENOS[k.id], grupo: grupo(k.tipo), foto: `camisetas/3d/${k.id}.webp`,
+  nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base, fuente: `«El campeón del pueblo», de Cristian Minich, tomo ${k.tomo}`,
+}));
+
 export async function catalogo() {
-  const datos = await (await fetch('camisetas/camisetas.json')).json(), orden = Object.keys(GRUPOS);
-  return jugables(datos, DISENOS).map(k => ({
+  const [datos, viejas] = await Promise.all([fetch('camisetas/camisetas.json').then(r => r.json()), historicas()]), orden = Object.keys(GRUPOS);
+  return [...jugables(datos, DISENOS).map(k => ({
     ...k, id: String(k.id), ficha: DISENOS[k.id], grupo: grupo(k.tipo), foto: `camisetas/3d/${k.id}.webp`,
     nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base,
     nota: `${/^Sin marca/.test(k.marca) ? 'Hecha por el club' : 'Marca ' + k.marca}. ${k.torneo}.`,
-  })).sort((a, b) => a.t.localeCompare(b.t) || orden.indexOf(a.grupo) - orden.indexOf(b.grupo));
+  })), ...viejas.filter(k => !k.antecedente)].sort((a, b) => a.t.localeCompare(b.t) || orden.indexOf(a.grupo) - orden.indexOf(b.grupo));
 }
-
 // botones de filtro, con cuántas hay de cada una
 export function filtros(caja, lista, alElegir) {
   for (const g of ['', ...Object.keys(GRUPOS)]) {

@@ -232,8 +232,8 @@ function puno(c, r, f){
 }
 // la tapita con botones del polo, o la abertura entera de la camisa
 function tapita(f){
-  const k = f.cuello || {}; if(k.tipo!=='polo' || !/boton|camisa/.test(M.cuello)) return null;
-  const y0 = M.escote.frente, camisa = M.cuello==='camisa', hasta = camisa ? (k.tapaHasta===0 ? M.largo : 27) : y0+6.5;
+  const k = f.cuello || {}; if(k.tipo!=='polo' || k.cordon || !/boton|camisa/.test(M.cuello)) return null;
+  const y0 = M.escote.frente, camisa = M.cuello==='camisa', hasta = camisa ? (k.tapaHasta===0 ? M.largo : k.tapaHasta || 27) : y0+6.5;
   const en = camisa ? [y0+2.5, ...[18, 27, 36, 45, 54, 63].filter(y=>y < hasta-1)] : [y0+1.9, y0+4.9];
   return {y0, hasta, camisa, w:camisa ? 3 : 2.8, botones:k.botones===false ? null : {tipo:'boton', color:k.botones || (luz(k.c || '#fff') > .3 ? k.c || '#fff' : '#d9d9d6'), en:en.map(y=>[0, -y]), radio:camisa ? .55 : .5}};
 }
@@ -253,6 +253,21 @@ function confeccion(c, r, f, atras, raglan){
   }
 }
 
+// el tajo del cuello cerrado con un cordón, como en los años diez, veinte y treinta (cuello.cordon: el color)
+function acordonar(c, r, f){
+  const k = f.cuello, y0 = M.escote.frente, h = 10, ojales = Array.from({length:5}, (_, i)=>[1.75-i*.27, y0+1.2+i*2]);
+  const tajo = g => { g.beginPath(); g.moveTo(-1.5, y0-2); g.lineTo(1.5, y0-2); g.quadraticCurveTo(.55, y0+h*.6, 0, y0+h); g.quadraticCurveTo(-.55, y0+h*.6, -1.5, y0-2); g.closePath(); };
+  c.save(); r.save(); for(const g of [c, r]){ g.lineCap = g.lineJoin = 'round'; }
+  tajo(c); c.fillStyle = k.interior || oscurecer(f.base, .4); c.fill(); c.strokeStyle = PUNTADA; c.lineWidth = .3; c.stroke();
+  tajo(r); r.fillStyle = REL(70); r.fill();
+  const hilo = p => { for(const [g, col, w] of [[c, 'rgba(0,0,12,.35)', .62], [c, k.cordon, .42], [r, REL(165), .42]]){ g.strokeStyle = col; g.lineWidth = w; g.beginPath(); p(g); g.stroke(); } };
+  for(let i=0;i<4;i++) for(const s of [1, -1]) hilo(g=>{ g.moveTo(s*ojales[i][0], ojales[i][1]); g.lineTo(-s*ojales[i+1][0], ojales[i+1][1]); });
+  hilo(g=>{ g.moveTo(-ojales[0][0], ojales[0][1]); g.lineTo(ojales[0][0], ojales[0][1]); });
+  // las dos puntas, que cuelgan sueltas
+  hilo(g=>{ g.moveTo(.7, y0+9.2); g.bezierCurveTo(2.6, y0+11, 1.2, y0+15, 2, y0+18.5); });
+  hilo(g=>{ g.moveTo(-.7, y0+9.2); g.bezierCurveTo(-2.2, y0+11.5, -.6, y0+14, -1.5, y0+16.8); });
+  c.restore(); r.restore();
+}
 // lo que va por los hombros y las mangas de algunas marcas: las tres tiras de adidas, la cinta y los omini de Kappa
 function adornos(c, f, atras){
   const m = f.marca || {}, col = m.c || '#fff';
@@ -290,7 +305,7 @@ function cargar(src){
 // variantes: 'estrella' (el actual, con la estrella de la Copa Argentina 2025), 'actual' (sin estrella),
 // 'blanco' / 'color' (bordado de un color: 'blanco' deja las partes claras del escudo, 'color' las oscuras),
 // 'monograma' (solo el CSIR del medio con su aro, de un color: el de los años 70-90 y el de 2017-2021).
-// fondo: disco de color detrás · aro: 'estrellas' (la corona de estrellas de 2000-01)
+// sinAro: el monograma suelto, sin el círculo (el del buzo de 1932) · fondo: disco de color detrás · aro: 'estrellas' (la corona de estrellas de 2000-01)
 let ESC_G = null; // el escudo cargado, para las capas que lo usan (marca de agua)
 const EC = {x:223, y:387, r:152}; // el círculo del monograma dentro de escudo.png (446 x 609)
 const tintes = {};
@@ -299,7 +314,7 @@ function tenido(ESC, sx, sy, sw, sh, col, claro){
   if(tintes[key]) return tintes[key];
   const t = document.createElement('canvas'); t.width = sw; t.height = sh;
   const tc = t.getContext('2d');
-  if(sw===sh && sx===EC.x-EC.r){ tc.beginPath(); tc.arc(sw/2, sh/2, sw/2, 0, 7); tc.clip(); }
+  if(sw===sh){ tc.beginPath(); tc.arc(sw/2, sh/2, sw/2, 0, 7); tc.clip(); }
   tc.drawImage(ESC, sx, sy, sw, sh, 0, 0, sw, sh);
   const d = tc.getImageData(0, 0, sw, sh), p = d.data, n = hexN(col || '#ffffff');
   for(let i=0;i<p.length;i+=4){
@@ -309,7 +324,7 @@ function tenido(ESC, sx, sy, sw, sh, col, claro){
   tc.putImageData(d, 0, 0);
   return tintes[key] = t;
 }
-function monograma(col){ return ESC_G ? tenido(ESC_G, EC.x-EC.r, EC.y-EC.r, EC.r*2, EC.r*2, col || '#fff', true) : null; }
+function monograma(col, sinAro){ const r = sinAro ? 134 : EC.r; return ESC_G ? tenido(ESC_G, EC.x-r, EC.y-r, r*2, r*2, col || '#fff', true) : null; }
 function estrella(c, x, y, r){
   c.beginPath();
   for(let i=0;i<10;i++){ const rr = i%2 ? r*0.42 : r, a = -Math.PI/2+i*Math.PI/5; c.lineTo(x+Math.cos(a)*rr, y+Math.sin(a)*rr); }
@@ -322,7 +337,7 @@ function escudo(c, f, ESC){
   if(e.v==='monograma'){
     const r = h*0.5*(e.escala ?? 1);
     if(e.fondo){ c.fillStyle = e.fondo; c.beginPath(); c.arc(px(x), py(y), r*1.06, 0, 7); c.fill(); }
-    c.drawImage(monograma(e.c), px(x)-r, py(y)-r, r*2, r*2);
+    c.drawImage(monograma(e.c, e.sinAro), px(x)-r, py(y)-r, r*2, r*2);
   } else {
     const sinEstrella = e.v!=='estrella';
     const sy = sinEstrella ? 125 : 0, sh = ESC.height - sy, w = h*ESC.width/sh;
@@ -705,6 +720,7 @@ function pintarPano(f, atras, ESC, S, W, H){
     puno(c, r, f); c.restore(); if(r) r.restore();
   }
   confeccion(c, r, f, atras, raglan);
+  if(!atras && f.cuello && f.cuello.cordon) acordonar(c, r, f);
   cuello(c, r, f, atras);
 
   // los logos van en una hoja aparte: su silueta da el relieve del bordado o el brillo del estampado
@@ -751,12 +767,18 @@ export function moldeDe(f){
   const k = f.cuello || {}, corte = f.larga ? 'larga' : f.corte;
   const tipo = k.tipo==='polo' ? (f.tela==='algodon' ? 'camisa' : corte==='entallada' ? 'boton' : 'polo')
     : k.tipo==='cruzado' || (k.tipo==='v' && (k.fondo ?? 1.07) >= 1.1 && corte!=='larga') ? 'cruzado' : k.tipo==='v' ? 'v' : 'redondo';
-  return corte+'-'+tipo;
+  return corte+'-'+(k.molde || tipo);
 }
+// Las letras de los sponsors no son las de la página: se piden acá y se espera a tenerlas antes de pintar (si no llegan, sale con la del sistema).
+const LETRAS = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap';
+let letras = null;
+const cargarLetras = () => letras ||= Promise.race([new Promise(ok=>setTimeout(ok, 5000)), new Promise(ok=>{
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = LETRAS; l.onload = l.onerror = ok; document.head.append(l);
+}).then(()=>Promise.all(['600 40px "Barlow Condensed"', '700 40px "Barlow Condensed"', '800 40px "Barlow Condensed"', '400 40px Inter', '500 40px Inter', '600 40px Inter', '700 40px Inter'].map(x=>document.fonts.load(x)))).catch(()=>{})]);
 export async function cargarRecursos(f){
   ESC_G = await cargar('escudo.png');
   for(const s of [f.sponsor, ...(f.sponsors||[])]) if(s && s.img) imgs[s.img+'!'] = await cargar(s.img);
-  try{ await Promise.all(['800 40px "Barlow Condensed"', '700 40px Inter', '800 40px Inter'].map(x=>document.fonts.load(x))); }catch(e){}
+  await cargarLetras();
   return ESC_G;
 }
 // todo lo que el estudio necesita para vestir el molde · res: píxeles por centímetro

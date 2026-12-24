@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/entradas.css">
 <link rel="stylesheet" href="css/portada.css">
 <script type="importmap">
 { "imports": {
@@ -66,17 +67,17 @@
   <div class="ancho">
     <div class="juegos-txt">
       <h2 id="tJuegos">Los juegos de hoy</h2>
-      <p>Seis por día, iguales para todos. Cada uno que terminás pinta su escalón y suma puntos para el ranking de la semana.</p>
-      <p class="cuenta"><b id="van">0 de 6</b> <span>pintados. Cambian en <time id="falta">--:--:--</time></span></p>
-      <a class="boton claro" href="juegos.html">Todos los juegos</a>
+      <p>Seis por día, iguales para todos. Al terminar uno se corta el talón y sumás puntos para el ranking de la semana.</p>
+      <p class="cuenta"><b id="van">0 de 6</b> <span>jugados. Cambian en <time id="falta">--:--:--</time></span></p>
+      <a class="boton" href="juegos.html">Todos los juegos</a>
     </div>
-    <ol class="escalones" id="escalones">
-      <li><a href="quien.html" data-juego="quien"><span class="mini m-quien" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>¿Quién es? <small id="nQuien"></small></b><span>Un jugador misterioso y seis intentos.</span></span><span class="como">Jugar</span></a></li>
-      <li><a href="copa.html?dia" data-juego="copa"><span class="mini m-copa" aria-hidden="true"><img src="copa-argentina.png" width="251" height="456" alt="" loading="lazy"></span><span class="que"><b>Copa del Día</b><span>Armá tu once histórico y jugá la Copa Argentina.</span></span><span class="como">Jugar</span></a></li>
-      <li><a href="grilla.html" data-juego="grilla"><span class="mini m-grilla" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>La grilla leprosa</b><span>Nueve casilleros, un jugador para cada cruce.</span></span><span class="como">Jugar</span></a></li>
-      <li><a href="anio.html" data-juego="anio"><span class="mini m-anio" aria-hidden="true"><i><b>2 0 2 0</b></i><i><b>0 1 0 0</b></i><i><b>1 0 2 1</b></i><i><b>9 4 5 7</b></i></span><span class="que"><b>¿De qué año es?</b><span>Cuatro jugadores que coincidieron una sola temporada.</span></span><span class="como">Jugar</span></a></li>
-      <li><a href="escudo.html" data-juego="escudo"><span class="mini m-escudo" aria-hidden="true"><canvas width="12" height="14"></canvas><img src="escudo.png" width="38" height="44" alt=""></span><span class="que"><b>¿De quién es el escudo?</b><span>Aparece pixelado y se aclara con cada intento.</span></span><span class="como">Jugar</span></a></li>
-      <li><a href="camiseta.html" data-juego="camiseta"><span class="mini m-camiseta" aria-hidden="true"><img src="caja-camiseta.webp" width="390" height="328" alt="" loading="lazy"></span><span class="que"><b>¿De qué año es la camiseta?</b><span>Girala en 3D y adiviná la temporada.</span></span><span class="como">Jugar</span></a></li>
+    <ol class="entradas">
+      <li><a href="quien.html" data-juego="quien"><span class="papel"><span class="mini m-quien" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>¿Quién es? <small id="nQuien"></small></b><span>Un jugador misterioso y seis intentos.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="copa.html?dia" data-juego="copa"><span class="papel"><span class="mini m-copa" aria-hidden="true"><img src="copa-argentina.png" width="251" height="456" alt="" loading="lazy"></span><span class="que"><b>Copa del Día</b><span>Armá tu once histórico y jugá la Copa Argentina.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="grilla.html" data-juego="grilla"><span class="papel"><span class="mini m-grilla" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>La grilla leprosa</b><span>Nueve casilleros, un jugador para cada cruce.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="anio.html" data-juego="anio"><span class="papel"><span class="mini m-anio" aria-hidden="true"><i><b>2 0 2 0</b></i><i><b>0 1 0 0</b></i><i><b>1 0 2 1</b></i><i><b>9 4 5 7</b></i></span><span class="que"><b>¿De qué año es?</b><span>Cuatro jugadores que coincidieron una sola temporada.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="escudo.html" data-juego="escudo"><span class="papel"><span class="mini m-escudo" aria-hidden="true"><canvas width="12" height="14"></canvas><img src="escudo.png" width="38" height="44" alt=""></span><span class="que"><b>¿De quién es el escudo?</b><span>Aparece pixelado y se aclara con cada intento.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="camiseta.html" data-juego="camiseta"><span class="papel"><span class="mini m-camiseta" aria-hidden="true"><img src="caja-camiseta.webp" width="390" height="328" alt="" loading="lazy"></span><span class="que"><b>¿De qué año es la camiseta?</b><span>Girala en 3D y adiviná la temporada.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
     </ol>
     <div class="ranking" id="ranking">
       <h3>Los que van arriba esta semana</h3>
@@ -101,7 +102,7 @@
     <div class="linea"><span id="lineaDe"></span><input type="range" id="ropaLinea" min="0" max="1" step="1" value="0" aria-label="Elegir por año"><span id="lineaA"></span></div>
     <div class="ropa-pie">
       <div aria-live="polite"><p class="ropa-nombre" id="ropaNombre">Camisetas de 1913 a hoy</p><p id="ropaNota"></p></div>
-      <div class="ropa-botones"><button class="boton" id="girarla" type="button">Girarla en 3D</button><a class="boton hueco" id="ropaTodas" href="camisetas.html">Ver las 98 juntas</a></div>
+      <div class="ropa-botones"><button class="boton" id="girarla" type="button">Girarla en 3D</button><a class="boton hueco" id="ropaTodas" href="camisetas.html">Ver las 113 juntas</a></div>
     </div>
   </div>
   <noscript><p class="ancho">Para ver las camisetas hace falta JavaScript.</p></noscript>
@@ -111,7 +112,7 @@
   <div class="ancho">
     <div class="est-txt">
       <h2 id="tEstadio">El Gargantini por dentro</h2>
-      <p>Tocá un lugar del plano y mirá qué se ve desde ahí. En el estadio 3D los recorrés todos caminando.</p>
+      <p>Tocá un lugar del plano y mirá qué se ve desde ahí. En el estadio 3D los recorrés todos caminando. <a href="historia.html">Cómo era en 1925, con velódromo y todo</a></p>
       <svg class="plano" id="plano" viewBox="0 0 400 470" role="group" aria-label="Plano del estadio">
         <g class="cal" aria-hidden="true">
           <rect x="128" y="112" width="144" height="222"/><path d="M128 223h144"/><circle cx="200" cy="223" r="24"/><circle cx="200" cy="223" r="1.500"/>

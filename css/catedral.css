@@ -1,8 +1,9 @@
-/* Lo común de la portada (index.html) y de camisetas.html: colores, letra, encabezado, botones y pie.
+/* Lo común de la portada, camisetas.html, juegos.html y las páginas de cada juego: colores, letra, encabezado, botones y pie.
    Los colores son los del estadio: el azul de los escalones, la pintura blanca de las letras, el pasto y el cielo. */
 :root{--noche-club:#0d1440;--azul:#17226b;--azul-claro:#2b3f9e;--pintura:#f2f3f5;--gris:#c3cbe4;--cielo:#d5e2f3;--pasto:#1f6b33;--pasto-claro:#2f8a45;--oro:#efbb3a;
   --borde:clamp(1.1rem,4vw,3rem);--curva:cubic-bezier(.2,.8,.3,1)}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.0625rem/1.5 Saira,system-ui,sans-serif;background:var(--noche-club);color:var(--noche-club);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
@@ -35,8 +36,14 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .barra nav a{display:flex;align-items:center;min-height:48px;padding:0 .6rem;font-weight:600;position:relative}
 .barra nav a::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:9px;height:3px;background:var(--pintura);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--curva)}
 .barra nav a:is(:hover,[aria-current])::after{transform:none}
-.apoyo{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:4px;background:var(--pintura);color:var(--noche-club)!important;font-weight:700;white-space:nowrap}
+.apoyo{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:4px;background:var(--pintura);color:var(--noche-club)!important;font-weight:700;white-space:nowrap}
 .apoyo:hover{background:var(--oro)}
+/* entrar o tu apodo (js/cuenta.js) */
+.entra{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;max-width:13rem;padding:0 1rem;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.entra:hover{background:var(--oro)}
+.entra .ico{color:inherit;width:1.3em;height:1.3em}
+.entra .i{display:flex}
+.entra .l{overflow:hidden;text-overflow:ellipsis}
 
 .tipos{display:flex;flex-wrap:wrap;gap:.4rem}
 .tipos button{min-height:46px;padding:0 1rem;border:0;border-radius:4px;background:rgba(255,255,255,.6);color:var(--noche-club);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s}
@@ -49,7 +56,7 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .pie-marca{display:flex;align-items:center;gap:.7rem;color:#fff;font-weight:850;font-stretch:112%;font-size:1.2rem}
 .pie-marca img{height:42px;width:auto}
 .pie p:nth-child(2){max-width:64ch}
-.firma{display:flex;align-items:center;white-space:nowrap}
+.firma{display:flex;flex-wrap:wrap;align-items:center;white-space:nowrap}
 .firma strong{color:#fff;margin:0 .4rem 0 .35rem;font-weight:600}
 .firma a{width:44px;height:44px;display:grid;place-items:center;color:inherit}
 .firma a:hover{color:#fff}
@@ -61,7 +68,15 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
   .barra nav{margin:0 auto}
   .barra nav a{font-size:1rem;padding:0 .55rem}
   .apoyo{width:46px;padding:0;justify-content:center}
+  .marca{flex:none}
+  .entra{width:46px;padding:0;justify-content:center;gap:0;font-size:0}
+  .entra .ico{width:1.4rem;height:1.4rem}
   .tipos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--borde)*-1);padding:4px var(--borde);overscroll-behavior-x:contain}
   .tipos::-webkit-scrollbar{display:none}
   .tipos button{flex:none}
+}
+@media (max-width:350px){
+  .barra nav a{font-size:.95rem;padding:0 .35rem}
+  .barra nav a::after{left:.35rem;right:.35rem}
+  .marca img{height:36px}
 }

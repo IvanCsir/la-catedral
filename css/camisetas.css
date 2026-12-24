@@ -1,6 +1,7 @@
 /* camisetas.html: la grilla con todas las camisetas y la ficha con la tela en 3D. Usa catedral.css */
 .todas{background:var(--cielo);padding:calc(64px + clamp(2rem,5vw,4rem)) 0 clamp(3rem,6vw,5rem);min-height:80vh}
 .bajada{margin-top:.9rem;max-width:44em}
+.bajada a{color:inherit;font-weight:700;text-underline-offset:.2em}
 .controles{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin:1.8rem 0 2rem}
 .orden{font-weight:600;display:flex;align-items:center;gap:.7rem}
 .orden select{font-weight:600;height:46px;border:0;border-radius:4px;padding:0 .8rem;background:var(--noche-club);color:#fff}
@@ -37,6 +38,8 @@
 .verdad figcaption{font-size:.98rem;color:#46527b}
 .etiqueta nav{display:flex;gap:.6rem;justify-content:space-between}
 
+/* las históricas no tienen foto al lado: que la tela no se achique */
+@media (min-width:761px){.vidriera{min-height:min(calc(100dvh - 3rem),38rem)}}
 @media (max-width:1100px){.perchero{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){
   .perchero{grid-template-columns:repeat(3,minmax(0,1fr))}

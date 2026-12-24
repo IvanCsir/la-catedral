@@ -1,4 +1,4 @@
-// Cuenta para los rankings. La usan copa.html, quien.html y juegos.html.
+// Cuenta para los rankings. La usan la portada, juegos.html y las páginas de los juegos (con css/catedral.css).
 // Se puede entrar al ranking de dos formas:
 //   - con Google (botón propio de Google + Supabase Auth): marcado con ✓, misma racha en todos los dispositivos
 //   - solo con apodo: queda atado a este navegador (código al azar guardado acá)
@@ -126,26 +126,25 @@ const nombreGoogle = ()=>{
 // ---------- ventanas ----------
 const css = document.createElement('style');
 css.textContent = `
-.cta-sheet{position:fixed;inset:0;z-index:300;background:rgba(5,10,30,.82);display:none;align-items:center;justify-content:center;padding:16px}
+.cta-sheet{position:fixed;inset:0;z-index:300;background:rgba(6,10,38,.78);display:none;align-items:center;justify-content:center;padding:.8rem}
 .cta-sheet.on{display:flex}
-.cta-box{background:#fffdf8;color:#0a1233;border-radius:18px;padding:18px;width:min(400px,100%);max-height:100%;overflow:auto;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:10px}
-.cta-box h3{margin:0;font:800 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#112063}
-.cta-box p{margin:0;font-size:14px;line-height:1.5;color:#3a4266}
-.cta-box small{color:#5d6784;font-size:12.5px;line-height:1.45}
-.cta-box input{width:100%;font:600 17px Inter,system-ui,sans-serif;padding:12px 14px;border-radius:11px;border:2px solid #112063;outline:none}
-.cta-box input:focus{box-shadow:0 0 0 4px rgba(79,163,224,.3)}
-.cta-err{color:#c2392b;font-size:13px;font-weight:600;min-height:1em;text-align:center}
-.cta-btn{border:0;border-radius:11px;padding:12px 14px;font:800 18px 'Barlow Condensed',sans-serif;letter-spacing:1.2px;text-transform:uppercase;background:#112063;color:#fff;cursor:pointer;box-shadow:0 4px 0 #0a1233;width:100%}
-.cta-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0a1233}
-.cta-btn.ghost{background:transparent;color:#112063;border:1.5px solid #112063;box-shadow:none;font-size:15px}
-.cta-g{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border:1.5px solid #c9ccd6;box-shadow:none;font:600 16px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.cta-box{background:#fff;color:var(--noche-club);border-radius:6px;padding:1.4rem;width:min(420px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:.7rem}
+.cta-box h3{font-weight:850;font-stretch:110%;font-size:1.7rem;line-height:1.1;letter-spacing:-.01em}
+.cta-box p,.cta-box small{font-size:1rem;color:#36416e;text-wrap:pretty}
+.cta-box input{width:100%;height:54px;padding:0 1rem;border:2px solid var(--noche-club);border-radius:4px;font-weight:600;font-size:1.1rem}
+.cta-err{color:#b3261e;font-weight:600;min-height:1.5em;text-align:center}
+.cta-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:50px;padding:.3rem 1rem;border:2px solid var(--noche-club);border-radius:4px;background:var(--noche-club);color:#fff;font-weight:700;cursor:pointer}
+.cta-btn:hover{background:var(--azul-claro);border-color:var(--azul-claro)}
+.cta-btn.ghost{background:none;color:var(--noche-club)}
+.cta-btn.ghost:hover{background:var(--noche-club);border-color:var(--noche-club);color:#fff}
+.cta-g,.cta-g:hover{background:#fff;color:#1f1f1f;border-color:#c9ccd6}
 .cta-gbtn{display:flex;justify-content:center;min-height:44px;align-items:center}
-.cta-o{display:flex;align-items:center;gap:10px;color:#8a90a8;font-size:12.5px;font-weight:600}
-.cta-o::before,.cta-o::after{content:"";flex:1;height:1px;background:#dcdad0}
-.cta-me{display:flex;align-items:center;gap:10px;background:#cfe6f8;border-radius:12px;padding:10px 12px}
-.cta-me img{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover}
-.cta-me b{display:block;font-size:15px;color:#112063}
-.cta-me span{font-size:12.5px;color:#5d6784;word-break:break-all}
+.cta-o{display:flex;align-items:center;gap:.7rem;color:#4a5480}
+.cta-o::before,.cta-o::after{content:"";flex:1;height:2px;background:#d5dae8}
+.cta-me{display:flex;align-items:center;gap:.8rem;background:var(--cielo);border-radius:4px;padding:.7rem .9rem}
+.cta-me img{width:44px;height:44px;border-radius:4px;flex:none;object-fit:cover}
+.cta-me b{display:block}
+.cta-me span{font-size:.95rem;color:#36416e;word-break:break-all}
 `;
 document.head.appendChild(css);
 const sheet = document.createElement('div');

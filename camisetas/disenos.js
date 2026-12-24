@@ -2,7 +2,7 @@
 // Armadas mirando las fotos de camisetas/<id>.webp: colores, dibujo, cuello, puños, escudo, marca y sponsors.
 //
 // base: color de la tela · mangas: color de las mangas (si cambia) · capas: dibujos encima (ver capa() en camiseta3d.js)
-// cuello: {tipo: redondo | v | polo | cruzado, c, ribete, interior, w, abierto} · punos / ribetePuno / anchoPuno
+// cuello: {tipo: redondo | v | polo | cruzado, c, ribete, interior, w, abierto, molde: fuerza el escote (camisa, boton...), cordon: color} · punos / ribetePuno / anchoPuno
 // escudo: {v: estrella | actual | blanco | color | monograma | no, c, x, y, h, fondo, aro}
 // marca: {n: adidas | kappa | puma | topper | mitre | lyon | onefit | ilossso | reusch | dimen | culmen | dana | megal, c, ...}
 // sponsor / sponsors: {n: macro | uno | sportsbet | ..., c, fondo, x, y, ancho, manga, hombro, lado} (o {txt} para un texto)
@@ -11,6 +11,7 @@
 // capa {t:'raglan', c, w}: la costura de la manga ranglan · {t:'borde', c, w, d}: una línea por el hombro y la manga, a d del filo
 const COSTURAS = [[[0.405,0.92],[0.405,-0.05]], [[-0.405,0.92],[-0.405,-0.05]]]; // costuras de los costados
 const PANEL_BAJO = s => [[s*0.45,0.42],[s*0.4,0.4],[s*0.3,0.26],[s*0.2,0.1],[s*0.13,-0.1],[s*0.45,-0.1]]; // paneles curvos de abajo
+const BOLSILLO = [[0.1,0.99],[0.3,0.99],[0.3,0.84],[0.2,0.81],[0.1,0.84]]; // el bolsillo de las camisas
 const INTER = 'Inter, sans-serif';
 const D = {
   // ---- 2026 · OneFit · Sports.bet.ar (la estrella de la Copa Argentina 2025 en el escudo)
@@ -210,6 +211,25 @@ const D = {
   236442: {larga:true, base:'#2a2d3a', cuello:{tipo:'polo', c:'#f0f0f0', botones:'#f0f0f0', fondo:1.06, tapaHasta:0}, punos:'#f0f0f0', anchoPuno:0.06, escudo:{v:'no'}, numero:{c:'#e8e8e8', n:'5'}},
   232626: {larga:true, base:'#e6d6ae', capas:[{t:'rayas', c:'#7a3428', n:7, w:0.32}, {t:'rayas', c:'#3e6a3a', n:7, w:0.18, off:0.5}], cuello:{tipo:'polo', c:'#e6d6ae'}, escudo:{v:'no'}, numero:false},
 
+  // ---- 1909 a 1967 · las que no están en Football Kit Archive, redibujadas mirando las fotos de los libros de Cristian Minich
+  // («El campeón del pueblo»). Los datos están en camisetas/historicas.json; el número es el año y un orden.
+  19091: {larga:true, base:'#f1f0ea', capas:[{t:'rayas', c:'#86b4d8', n:7, w:0.5}], cuello:{tipo:'polo', molde:'camisa', c:'#f1f0ea', cordon:'#f4f1e6'}, escudo:{v:'no'}, numero:false},
+  19191: {base:'#2b4684', cuello:{tipo:'polo', molde:'camisa', c:'#2b4684', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'no'}, numero:false},
+  19321: {larga:true, base:'#1f2f63', cuello:{tipo:'polo', molde:'camisa', c:'#1f2f63', cordon:'#f0ece0'}, escudo:{v:'no'}, numero:false},
+  19322: {larga:true, tela:'punto', base:'#1c2130', cuello:{tipo:'polo', molde:'camisa', c:'#1c2130', botones:'#d9d4c4'}, punos:'#1c2130', escudo:{v:'monograma', c:'#ece8dc', sinAro:true, x:0.2, y:0.93, h:0.17}, numero:false},
+  19351: {larga:true, base:'#2c4a88', cuello:{tipo:'polo', molde:'camisa', c:'#2c4a88', botones:'#ece6d4', tapaHasta:33}, escudo:{v:'no'}, numero:false},
+  19381: {base:'#2f4f8e', cuello:{tipo:'polo', molde:'camisa', c:'#2f4f8e', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'no'}, numero:false},
+  19421: {base:'#263f78', cuello:{tipo:'polo', molde:'camisa', c:'#263f78', botones:'#1a2c57', tapaHasta:0}, escudo:{v:'monograma', c:'#263f78', fondo:'#ece8dc', x:0.2, y:0.74, h:0.095}, numero:false},
+  19441: {base:'#2b3c68', cuello:{tipo:'polo', molde:'camisa', c:'#2b3c68', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'monograma', c:'#2b3c68', fondo:'#f0ede4', x:0.19, y:0.8, h:0.125}, numero:false},
+  19442: {tela:'punto', base:'#262a50', cuello:{tipo:'redondo', c:'#20244a', w:0.03}, escudo:{v:'monograma', c:'#262a50', fondo:'#f0ede4', x:0.19, y:0.98, h:0.17}, numero:false},
+  19501: {base:'#2c5a8c', cuello:{tipo:'polo', molde:'camisa', c:'#efece3', botones:'#efece3', tapaHasta:0}, escudo:{v:'monograma', c:'#2c5a8c', fondo:'#efece3', x:0.19, y:0.8, h:0.11}, numero:false},
+  19531: {base:'#27385f', capas:[{t:'poligono', c:'#1d2b4c', p:BOLSILLO, soloFrente:true, zona:'cuerpo'}], cuello:{tipo:'polo', molde:'camisa', c:'#27385f', botones:'#141c33', tapaHasta:0},
+    escudo:{v:'monograma', c:'#e8e4d8', sinAro:true, x:0.2, y:0.905, h:0.12}, numero:false},
+  19541: {base:'#19233f', cuello:{tipo:'polo', molde:'camisa', c:'#19233f', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'no'}, numero:{c:'#ece8dc'}},
+  19571: {tela:'punto', base:'#191d40', cuello:{tipo:'polo', molde:'boton', c:'#f2f0ea', botones:false}, ribetePuno:'#f2f0ea', punos:'#191d40', escudo:{v:'monograma', c:'#191d40', fondo:'#f2f0ea', x:0.14, y:0.96, h:0.15}, numero:{c:'#f2f0ea'}},
+  19601: {tela:'punto', base:'#17174a', cuello:{tipo:'polo', molde:'boton', c:'#f4f3ee', tapa:'#f4f3ee', botones:'#f4f3ee'}, punos:'#f4f3ee', anchoPuno:0.05, escudo:{v:'monograma', c:'#17174a', fondo:'#f4f3ee', x:0, y:0.905, h:0.17}, numero:{c:'#f4f3ee'}},
+  19651: {larga:true, tela:'punto', base:'#2d4a7a', cuello:{tipo:'redondo', c:'#2a4572', w:0.036}, punos:'#2a4572', escudo:{v:'monograma', c:'#2d4a7a', fondo:'#f4f3ee', x:0.2, y:0.98, h:0.17}, numero:{c:'#f4f3ee'}},
+  19671: {larga:true, tela:'punto', base:'#22254a', cuello:{tipo:'polo', c:'#1c1f40'}, punos:'#1c1f40', escudo:{v:'no'}, numero:{c:'#f4f3ee'}},
   // ---- agregadas con la segunda copia de la página (las fotos que faltaban)
   310304: {larga:true, base:'#4a3fb8', capas:[{t:'degradado', c:'#2a8fd8', desde:'arriba', hasta:0.7}, {t:'rombos', c:'#1a1a3a', tam:0.05, y0:1.0, y1:1.3, alfa:0.6}], cuello:{tipo:'redondo', c:'#1a1a3a'},
     escudo:{v:'blanco', h:0.14}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.93}, sponsor:{n:'uno', fondo:'#4a8fd6', borde:'#fff', ancho:0.38, y:0.68, sub:false}, numero:{c:'#fff', n:'1'}},
@@ -281,6 +301,7 @@ const D = {
 // Las que no están en ninguna lista son de 2007 en adelante: entalladas, de malla. Una ficha puede traer su propio corte o tela.
 const EPOCAS = [
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [232626, 236442, 455659]], // 1913 y 1975, de camisa
+  [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671]],
   [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624]],
   [{corte:'ancha', tela:'brillo'}, [232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
   [{corte:'ancha', tela:'malla'}, [235130, 463496, 467185, 487812, 487813, 487814, 463495, 535319, 535320, 463494, 535316, 235131, 168078, 544336, 53164, 53165]],

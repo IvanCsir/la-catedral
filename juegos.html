@@ -3,315 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#112063">
+<meta name="theme-color" content="#0d1440">
 <title>Los juegos de la Catedral · Independiente Rivadavia</title>
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
 <link rel="canonical" href="https://ivancsir.github.io/la-catedral/juegos.html">
-<meta name="description" content="Juegos diarios de Independiente Rivadavia: adiviná el jugador misterioso y armá tu once histórico para ganar la Copa.">
+<meta name="description" content="Seis juegos diarios de Independiente Rivadavia: el jugador misterioso, la Copa, la grilla, el año, el escudo y la camiseta. Con ranking semanal.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:site_name" content="La Catedral en 3D">
+<meta property="og:site_name" content="La Catedral">
 <meta property="og:title" content="Los juegos de la Catedral">
-<meta property="og:description" content="¿Quién es? y la Copa del Día: juegos nuevos de la Lepra todos los días.">
+<meta property="og:description" content="Seis juegos nuevos de la Lepra todos los días, con ranking semanal.">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/juegos.html">
 <meta property="og:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bone:#f5f3ec;--royal:#112063;--night:#0a1233;--sky:#4fa3e0;--sky2:#cfe6f8;--card:#fffdf8;--line:#dcdad0;--muted:#5d6784;--ok:#1f8a4c;--gold:#d9a521}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--night);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-.top{background:linear-gradient(180deg,#071533,#112063);color:#fff;padding:14px 28px;display:flex;align-items:center;gap:14px}
-.top img{height:46px;width:auto;display:block}
-.top .brand{font-family:'Barlow Condensed';font-weight:800;letter-spacing:2px;text-transform:uppercase;line-height:1;font-size:19px}
-.top .brand span{display:block;color:var(--sky);font-size:13px;letter-spacing:3px}
-.top a.back{margin-left:auto;color:#cfe0fa;text-decoration:none;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.3);padding:8px 14px;border-radius:999px;white-space:nowrap}
-.top a.back:hover{background:rgba(255,255,255,.12)}
-.top .acct{flex:none;margin-left:auto;background:#2576b8;color:#fff;border:0;font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
-.top .acct + a.back{margin-left:0}
-.top .sht{display:none}
-@media (max-width:360px){.top .lng{display:none}.top .sht{display:inline}}
-.wrap{max-width:900px;margin:0 auto;padding:26px 20px 50px}
-.kicker{margin:0 0 4px;font-family:'Barlow Condensed';font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);font-size:15px}
-h1{margin:0 0 6px;font-family:'Barlow Condensed';font-weight:800;font-size:clamp(42px,8vw,66px);line-height:.95;text-transform:uppercase;color:var(--royal)}
-h1 span{color:#2576b8}
-.lead{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.5}
-.clock{margin:0 0 20px;font-size:13.5px;color:var(--muted)}
-.clock b{color:var(--royal);font-variant-numeric:tabular-nums}
-.sec{margin:22px 0 10px;font-family:'Barlow Condensed';font-weight:800;font-size:22px;letter-spacing:1.5px;text-transform:uppercase;color:var(--royal)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.card{position:relative;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s,border-color .12s;overflow:hidden}
-.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(10,18,51,.12);border-color:var(--sky)}
-.card.daily{background:linear-gradient(160deg,#112063,#1d3590);color:#fff;border:0}
-.card .ic{font-size:34px;line-height:1;color:var(--royal)}
-.card.daily .ic{color:var(--gold)}
-.card .ic .ico{width:38px;height:38px;display:block}
-.card h2{margin:0;font:800 30px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
-.card.daily h2{color:#fff}
-.card p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
-.card.daily p{color:#c9d6f2}
-/* años de planteles que usa cada juego */
-.card p.yrs{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--royal)}
-.card.daily p.yrs{color:var(--sky2)}
-.card .st{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
-.pill{border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700}
-.pill.todo{background:var(--gold);color:#3a2a00}
-.pill.ok{background:#2fae67;color:#fff}
-.pill.bad{background:rgba(255,255,255,.18);color:#fff}
-.pill.streak{background:rgba(255,255,255,.14);color:#fff}
-.card:not(.daily) .pill.streak{background:var(--sky2);color:var(--royal)}
-.card .em{letter-spacing:1px}
-.card .go{position:absolute;right:16px;top:16px;font:800 15px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;opacity:.75}
-.rank{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin:22px 0 6px}
-.rank .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-.rank .rh h2{margin:0;font:800 26px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
-.rank .rh small{color:var(--muted);font-size:13px}
-.rkt{width:100%;border-collapse:collapse;font-size:14.5px}
-.rkt td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.rkt tr:last-child td{border-bottom:0}
-.rkt td:first-child{width:34px;font:800 18px 'Barlow Condensed';color:var(--muted)}
-.rkt tr.top1 td:first-child{color:#8a6100}
-.rkt td.r{text-align:right;white-space:nowrap}
-.rkt tr.yo td{background:#fff4d6;font-weight:700}
-.rkt tr.sep td{text-align:center;color:var(--muted);border:0;padding:2px}
-.rkt small{color:var(--muted);font-weight:500}
-.bd-m{display:none}
-.bd-d span+span:before{content:'· '}
-.bd-d span{margin-right:4px}
-.rkt td.md{font-size:20px}
-.rkt tr.top1 td,.rkt tr.top2 td,.rkt tr.top3 td{font-weight:600}
-.rkt tr.yo td:first-child{color:var(--royal);box-shadow:inset 4px 0 var(--gold)}
-.rk-yo{display:flex;align-items:center;gap:10px;background:#fff4d6;border:1px solid #f0dc9c;border-radius:12px;padding:8px 12px;margin:2px 0 8px;font-size:14px}
-.rk-yo b.n{font:800 24px/1 'Barlow Condensed';color:var(--royal)}
-.rk-yo small{color:var(--muted)}
-.rk-all{display:block;width:100%;margin:10px 0 2px;border:1.5px solid var(--royal);background:transparent;color:var(--royal);border-radius:12px;font:800 17px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase;padding:10px;cursor:pointer}
-.rk-all:hover{background:var(--royal);color:#fff}
-/* pop-up con el ranking completo */
-.rkpop{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,10,30,.72);backdrop-filter:blur(3px)}
-.rkpop.on{display:flex}
-.rkpop .box{background:var(--card);border-radius:18px;width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;animation:popIn .25s ease-out}
-.rkpop .hd{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
-.rkpop .hd h3{margin:0;font:800 24px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
-.rkpop .hd small{display:block;margin-top:3px;color:var(--muted);font-size:12.5px}
-.rkpop .x{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--royal);font-size:18px;cursor:pointer}
-.rkpop .tools{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}
-.rkpop .tools input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:500 14.5px Inter,system-ui,sans-serif;color:var(--night);background:#fff}
-.rkpop .tools input:focus{outline:none;border-color:var(--sky)}
-.rkpop .tools button{flex:none;border:0;border-radius:10px;background:var(--gold);color:#2b1f00;font:700 13.5px Inter,system-ui,sans-serif;padding:8px 12px;cursor:pointer}
-.rkpop .lst{overflow-y:auto;padding:0 16px 10px;-webkit-overflow-scrolling:touch}
-.rkpop .lst .rkt td{padding:9px 4px}
-.rkpop .lst .rkt thead td{position:sticky;top:0;background:var(--card);font:700 12px Inter,system-ui,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 4px 6px;border-bottom:1.5px solid var(--line)}
-.rkpop .none{margin:16px 0;text-align:center;color:var(--muted);font-size:14px}
-.ck{color:#1b7a43;font-weight:800}
-.rank .empty{margin:10px 0;color:var(--muted);font-size:14px}
-.rank .hint{margin:8px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}
-.linkish{background:none;border:0;padding:0;color:var(--royal);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
-.mio{display:none;align-items:center;gap:14px;background:linear-gradient(135deg,#f6d36b,#d9a521);color:#2b1f00;border-radius:16px;padding:14px 18px;margin-bottom:12px;box-shadow:0 8px 22px rgba(217,165,33,.28)}
-.mio.on{display:flex}
-.mio .md{font-size:42px;line-height:1}
-.mio b{display:block;font:800 25px/1.05 'Barlow Condensed';text-transform:uppercase;letter-spacing:.4px}
-.mio span{font-size:13.5px;font-weight:600}
-.mio.plata{background:linear-gradient(135deg,#eef1f6,#c3cad6);color:#1d2433;box-shadow:0 8px 22px rgba(60,70,90,.18)}
-.mio.bronce{background:linear-gradient(135deg,#f0c49a,#c98a52);color:#2e1702;box-shadow:0 8px 22px rgba(160,95,40,.22)}
-.camp{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff7dd;border:1px solid #f0dc9c;border-radius:12px;padding:9px 12px;margin:4px 0 10px;font-size:14px}
-.camp .t{font:800 16px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:#8a6500}
-.camp small{color:var(--muted)}
-.hof{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px 12px;margin-top:24px}
-.hof .rh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.hof .rh h2{margin:0;font:800 26px/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:.5px;color:var(--royal)}
-.hof .rh small{color:var(--muted);font-size:13px}
-.hof h3{margin:14px 0 4px;font:800 17px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
-.hof h3 small{font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
-.hof .rkt td:first-child{font-size:20px;width:34px}
-.hof .empty{margin:10px 0;color:var(--muted);font-size:14px}
-.mio .ver{margin-left:auto;flex:none;border:0;border-radius:999px;background:rgba(0,0,0,.82);color:#fff;font:700 13.5px Inter,system-ui,sans-serif;padding:9px 14px;cursor:pointer}
-.mio .ver:hover{background:#000}
-.hof .shr{border:0;background:none;padding:0 0 0 6px;font-size:15px;cursor:pointer;vertical-align:middle}
-/* pop-up del podio, con la imagen para compartir */
-.pop{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,10,30,.72);backdrop-filter:blur(3px)}
-.pop.on{display:flex}
-.pop .box{position:relative;background:var(--card);border-radius:20px;padding:16px;width:min(420px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:popIn .35s cubic-bezier(.2,1.4,.4,1)}
-@keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
-.pop h3{margin:2px 0 0;font:800 30px/1 'Barlow Condensed';text-transform:uppercase;color:var(--royal)}
-.pop .sub{margin:0;font-size:14px;color:var(--muted)}
-.pop .ph{width:min(100%,calc(min(52vh,560px)*9/16));width:min(100%,calc(min(52dvh,560px)*9/16));aspect-ratio:9/16;flex:none;border-radius:12px;background:#0a1233 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='14' fill='none' stroke='%234fa3e0' stroke-width='4' stroke-dasharray='60 30'/%3E%3C/svg%3E") center no-repeat;overflow:hidden}
-.pop img{display:block;width:100%;height:100%;object-fit:contain;-webkit-touch-callout:default}
-.pop img:not([src]){visibility:hidden}
-.pop .tip{margin:0;font-size:12.5px;color:var(--muted);line-height:1.4}
-.pop .tip.warn{background:#fff4d6;color:#6b4e00;border-radius:10px;padding:8px 10px}
-.pop .btns{display:flex;gap:8px;width:100%}
-.pop .b{flex:1;border:0;border-radius:12px;font:800 18px 'Barlow Condensed';letter-spacing:.8px;text-transform:uppercase;padding:12px 10px;cursor:pointer}
-.pop .b.main{background:var(--royal);color:#fff}
-.pop .b.wa{background:#25d366;color:#fff}
-.pop .b.x{flex:none;background:transparent;color:var(--royal);border:1.5px solid var(--line)}
-.confeti{position:fixed;inset:0;pointer-events:none;z-index:51}.legal{margin:0;background:#0b1d42;color:#c9d3e8;text-align:center;padding:22px 20px;font-size:12.5px;line-height:1.55}
-.legal p{max-width:760px;margin:0 auto}
-.legal .by{margin-top:8px;color:#8fa0c4;font-size:12px}
-.legal .by strong{color:#fff;font-weight:600}
-@media (max-width:640px){
-  .top{padding:10px 14px;gap:8px}.top img{height:38px}.top .brand{font-size:16px}.top a.back,.top .acct{font-size:13px;padding:7px 11px}.top .acct{max-width:110px}
-  .wrap{padding:18px 12px 40px}
-  .grid{grid-template-columns:1fr}
-  .rank{padding:14px 12px 10px}
-  .rkt{font-size:14px}
-  .bd-d{display:none}
-  .bd-m{display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:3px;font-size:12.5px}
-  .bd-m span{white-space:nowrap}
-  .rkt td:nth-child(2){word-break:break-word}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/entradas.css">
+<link rel="stylesheet" href="css/juegos.css">
 <script src="js/movimiento.js"></script>
 <script src="js/iconos.js"></script>
 </head>
 <body>
-<header class="top">
-  <img src="escudo.png" alt="Escudo de Independiente Rivadavia">
-  <div class="brand">Los juegos<span>de la Catedral</span></div>
-  <button class="acct" id="btnCuenta" type="button"><svg class="ico" aria-hidden="true"><use href="#i-usuario"/></svg></button>
-  <a class="back" href="index.html">← <span class="lng">La Catedral</span><span class="sht">Inicio</span></a>
+<a class="saltar" href="#hoy">Ir a los juegos</a>
+<header class="barra llena">
+  <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
+  <nav aria-label="Secciones"><a href="juegos.html" aria-current="page">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a></nav>
+  <button class="entra" id="btnCuenta" type="button">Entrar</button>
 </header>
 
-<main class="wrap">
-  <p class="kicker">Independiente Rivadavia · juegos de hinchas</p>
-  <h1>Los juegos <span>de la Catedral</span></h1>
-  <p class="lead">Todos los días hay un jugador misterioso, una grilla, un plantel, un escudo, una camiseta y una Copa nuevos, iguales para todos. Jugá, mantené la racha y compartí el resultado con el grupo.</p>
-  <p class="clock">Juegos nuevos en <b id="cd">–</b> (0 h, hora argentina)</p>
-
-  <div class="mio" id="mio" aria-live="polite"></div>
-
-
-  <div class="sec">Del día</div>  <div class="grid">
-    <a class="card daily" href="quien.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-detective-d"/></svg></span>
-      <h2>¿Quién es?</h2>
-      <p>Adiviná el jugador de la Lepra escondido en 6 intentos: cada error destapa una pista nueva.</p>
-      <p class="yrs">Jugadores de 2008 a 2026</p>
-      <div class="st" id="stQuien"></div>
-    </a>
-    <a class="card daily" href="grilla.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-grilla-d"/></svg></span>
-      <h2>La grilla leprosa</h2>
-      <p>Nueve casilleros, nueve intentos: nombrá un jugador de la Lepra que cumpla las dos pistas de cada uno.</p>
-      <p class="yrs">Jugadores de 2008 a 2026</p>
-      <div class="st" id="stGrilla"></div>
-    </a>
-    <a class="card daily" href="anio.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-calendario-d"/></svg></span>
-      <h2>¿De qué año es?</h2>
-      <p>Te damos 4 jugadores que compartieron plantel: adiviná de qué temporada es. Un solo intento.</p>
-      <p class="yrs">Temporadas de 2010 a 2026</p>
-      <div class="st" id="stAnio"></div>
-    </a>
-    <a class="card daily" href="escudo.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-escudo-d"/></svg></span>
-      <h2>¿De quién es el escudo?</h2>
-      <p>Un escudo pixelado del fútbol argentino: adiviná el club en 6 intentos. Cada error lo aclara un poco más.</p>
-      <p class="yrs">Primera, Nacional, Federal A y B Metro</p>
-      <div class="st" id="stEscudo"></div>
-    </a>
-    <a class="card daily" href="camiseta.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camiseta-d"/></svg></span>
-      <h2>¿De qué año es la camiseta?</h2>
-      <p>Una camiseta de la Lepra en 3D: girala y adiviná la temporada en 5 intentos. Solo te decimos si le pegaste.</p>
-      <p class="yrs">Camisetas de 1913 a 2026</p>
-      <div class="st" id="stCamiseta"></div>
-    </a>
-    <a class="card daily" href="copa.html?dia">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-trofeo-d"/></svg></span>
-      <h2>Copa del Día</h2>
-      <p>Mismos planteles y misma Copa para todos. Armá tu once histórico y llegá lo más lejos posible.</p>
-      <p class="yrs">Planteles de 1968 a 2026</p>
-      <div class="st" id="stCopa"></div>
-    </a>
+<main>
+<section class="dia-hoy" id="hoy" aria-labelledby="tHoy">
+  <div class="ancho">
+    <h1 id="tHoy">Los juegos de la Catedral</h1>
+    <p class="bajada">Seis juegos nuevos por día, iguales para todos. Jugá, mantené la racha y compartí el resultado con el grupo.</p>
+    <p class="cuenta"><b id="van">0 de 6</b> jugados hoy. Cambian en <time id="falta">--:--:--</time></p>
+    <div class="mio" id="mio" aria-live="polite"></div>
+    <ol class="entradas">
+      <li><a href="quien.html" data-juego="quien"><span class="papel"><span class="mini m-quien" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>¿Quién es? <small id="nQuien"></small></b><span>Un jugador de la Lepra, de 2008 a 2026. Tenés seis intentos y cada error destapa una pista.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="copa.html?dia" data-juego="copa"><span class="papel"><span class="mini m-copa" aria-hidden="true"><img src="copa-argentina.png" width="251" height="456" alt="" loading="lazy"></span><span class="que"><b>Copa del Día</b><span>Los mismos planteles para todos, de 1968 a 2026. Armá tu once y llegá lo más lejos posible.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="grilla.html" data-juego="grilla"><span class="papel"><span class="mini m-grilla" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>La grilla leprosa</b><span>Nueve casilleros y nueve intentos: un jugador, de 2008 a 2026, para cada cruce de pistas.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="anio.html" data-juego="anio"><span class="papel"><span class="mini m-anio" aria-hidden="true"><i><b>2 0 2 0</b></i><i><b>0 1 0 0</b></i><i><b>1 0 2 1</b></i><i><b>9 4 5 7</b></i></span><span class="que"><b>¿De qué año es?</b><span>Cuatro jugadores que coincidieron una sola temporada, de 2010 a 2026. Un solo intento.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="escudo.html" data-juego="escudo"><span class="papel"><span class="mini m-escudo" aria-hidden="true"><canvas width="12" height="14"></canvas><img src="escudo.png" width="38" height="44" alt=""></span><span class="que"><b>¿De quién es el escudo?</b><span>Un club de Primera, Nacional, Federal A o B Metro, pixelado. Se aclara con cada error.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="camiseta.html" data-juego="camiseta"><span class="papel"><span class="mini m-camiseta" aria-hidden="true"><img src="caja-camiseta.webp" width="390" height="328" alt="" loading="lazy"></span><span class="que"><b>¿De qué año es la camiseta?</b><span>Una de la Lepra, de 1913 a 2026. Girala en 3D y adiviná la temporada en cinco intentos.</span><small class="vale"></small></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+    </ol>
   </div>
+</section>
 
-  <section class="rank" id="rank" aria-live="polite">
-    <div class="rh"><h2><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg> Ranking general</h2><small>de la semana · <svg class="ico" aria-hidden="true"><use href="#i-detective"/></svg> ¿Quién es? + <svg class="ico" aria-hidden="true"><use href="#i-trofeo"/></svg> Copa del Día + <svg class="ico" aria-hidden="true"><use href="#i-grilla"/></svg> Grilla + <svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> ¿De qué año es? + <svg class="ico" aria-hidden="true"><use href="#i-escudo"/></svg> El escudo + <svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> La camiseta</small></div>
-    <div id="campUlt"></div>
-    <div id="rkBody"><p class="empty">Cargando…</p></div>
-    <p class="hint">De lunes a domingo. Cada juego da hasta 10 puntos por día: en ¿Quién es?, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la Copa, campeón 10, final 7, semi 5, cuartos 3, octavos 2 y 16avos 1; en la grilla, 1 por casillero lleno y 1 más si la completás; en ¿De qué año es?, 10 si acertás; en el escudo, 10 al primer intento, 8, 6, 4, 3 y 2 al sexto; en la camiseta, 10 al primer intento, 8, 6, 4 y 2 al quinto. <span class="ck">✓</span> entró con su cuenta de Google.</p>
-  </section>
-
-  <div class="sec">Cuando quieras</div>
-  <div class="grid">
-    <a class="card" href="copa.html">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-dado-d"/></svg></span>
-      <h2>Copa libre</h2>
-      <p>Sorteá planteles, armá tu once y jugá la Copa Argentina todas las veces que quieras.</p>
-      <p class="yrs">Planteles de 1968 a 2026</p>
-    </a>
-    <a class="card" href="quien.html?practica">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-objetivo-d"/></svg></span>
-      <h2>¿Quién es? · Práctica</h2>
-      <p>Un jugador misterioso al azar, sin límite. Ideal para entrenar antes del del día.</p>
-      <p class="yrs">Jugadores de 2008 a 2026</p>
-    </a>
-    <a class="card" href="escudo.html?practica">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-escudo-d"/></svg></span>
-      <h2>El escudo · Práctica</h2>
-      <p>Un escudo pixelado al azar, todas las veces que quieras. No cuenta para la racha ni el ranking.</p>
-      <p class="yrs">Primera, Nacional, Federal A y B Metro</p>
-    </a>
-    <a class="card" href="camiseta.html?practica">
-      <span class="go">Jugar →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camiseta-d"/></svg></span>
-      <h2>La camiseta · Práctica</h2>
-      <p>Una camiseta de la Lepra al azar, en 3D, todas las veces que quieras. No cuenta para la racha ni el ranking.</p>
-      <p class="yrs">Camisetas de 1913 a 2026</p>
-    </a>
-    <a class="card" href="camisetas.html">
-      <span class="go">Ver →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-camiseta-d"/></svg></span>
-      <h2>Las camisetas</h2>
-      <p>Todas las de la Lepra, de 1913 a hoy, en 3D y con la foto de verdad.</p>
-    </a>
-    <a class="card" href="estadio.html">
-      <span class="go">Ver →</span>
-      <span class="ic"><svg class="ico" aria-hidden="true"><use href="#i-cubo-d"/></svg></span>
-      <h2>La Catedral en 3D</h2>
-      <p>Recorré el estadio Bautista Gargantini tribuna por tribuna.</p>
-    </a>
+<section class="semana" aria-labelledby="tSemana">
+  <div class="ancho">
+    <div class="rank" id="rank">
+      <div class="rank-txt">
+        <h2 id="tSemana">Ranking de la semana</h2>
+        <p>Se suman los seis juegos, de lunes a domingo. Cada uno da hasta 10 puntos por día.</p>
+        <div id="campUlt"></div>
+        <details class="puntaje" id="puntaje" open>
+          <summary>Cómo se suman los puntos</summary>
+          <dl>
+            <dt>¿Quién es? y el escudo</dt><dd>10 al primer intento y después 8, 6, 4, 3 y 2.</dd>
+            <dt>La camiseta</dt><dd>10 al primer intento y después 8, 6, 4 y 2.</dd>
+            <dt>Copa del Día</dt><dd>Campeón 10, final 7, semis 5, cuartos 3, octavos 2 y 16avos 1.</dd>
+            <dt>La grilla</dt><dd>1 por casillero y 1 más si la completás.</dd>
+            <dt>¿De qué año es?</dt><dd>10 si acertás.</dd>
+          </dl>
+        </details>
+        <p><span class="ck">✓</span> Entró con su cuenta de Google.</p>
+      </div>
+      <div id="rkBody" aria-live="polite"><p>Cargando el ranking…</p></div>
+    </div>
+    <div class="hof" id="hof" hidden>
+      <div class="rank-txt"><h2>Campeones</h2><p>El podio de cada semana.</p></div>
+      <div id="hofBody"></div>
+    </div>
   </div>
-  <section class="hof" id="hof" hidden>
-    <div class="rh"><h2><svg class="ico" aria-hidden="true"><use href="#i-trofeo"/></svg> Campeones</h2><small>el podio del ranking general de cada semana</small></div>
-    <div id="hofBody"></div>
-  </section>
+</section>
+
+<section class="libre" aria-labelledby="tLibre">
+  <div class="ancho">
+    <h2 id="tLibre">Para jugar cuando quieras</h2>
+    <p class="bajada">Sin límite de partidas. No cuentan para la racha ni para el ranking.</p>
+    <ol class="entradas">
+      <li><a href="copa.html"><span class="papel"><span class="mini m-copa" aria-hidden="true"><img src="copa-argentina.png" width="251" height="456" alt="" loading="lazy"></span><span class="que"><b>Copa libre</b><span>Sorteá planteles de 1968 a 2026, armá tu once y jugá la Copa Argentina.</span></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="quien.html?practica"><span class="papel"><span class="mini m-quien" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="que"><b>Practicá ¿Quién es?</b><span>Un jugador misterioso al azar, para entrenar antes del de hoy.</span></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="escudo.html?practica"><span class="papel"><span class="mini m-escudo" aria-hidden="true"><canvas width="12" height="14"></canvas><img src="escudo.png" width="38" height="44" alt=""></span><span class="que"><b>Practicá el escudo</b><span>Un escudo pixelado al azar, de Primera, Nacional, Federal A o B Metro.</span></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+      <li><a href="camiseta.html?practica"><span class="papel"><span class="mini m-camiseta" aria-hidden="true"><img src="caja-camiseta.webp" width="390" height="328" alt="" loading="lazy"></span><span class="que"><b>Practicá la camiseta</b><span>Una camiseta al azar, de 1913 a 2026, para girar en 3D.</span></span></span><span class="talon"><span class="como">Jugar</span></span></a></li>
+    </ol>
+  </div>
+</section>
 </main>
 
-<footer class="legal">
-  <p>La Catedral en 3D no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
-  <p class="by">Desarrollado por <strong>Iván Freiberg</strong></p>
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt="">La Catedral</p>
+    <p>La Catedral no está afiliada, patrocinada ni respaldada por ninguna liga, federación ni club. Los escudos y marcas pertenecen a sus dueños y se muestran solo para identificar a los equipos.</p>
+    <p class="firma">Desarrollado por <strong>Iván Freiberg</strong><a href="https://www.instagram.com/ivanfreiberg/" target="_blank" rel="noopener" aria-label="Instagram de Iván Freiberg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></svg></a><a href="https://x.com/ivanfreiberg" target="_blank" rel="noopener" aria-label="X de Iván Freiberg"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
 </footer>
 
 <div class="pop" id="pop" role="dialog" aria-modal="true" aria-labelledby="popT">
   <div class="box">
     <h3 id="popT"></h3>
-    <p class="sub" id="popSub"></p>
+    <p id="popSub"></p>
     <div class="ph"><img id="popImg" alt="Imagen de tu podio para compartir"></div>
     <p class="tip" id="popTip">Preparando la imagen…</p>
     <div class="btns">
-      <button class="b main" id="popShare" type="button"><svg class="ico" aria-hidden="true"><use href="#i-camara"/></svg> Compartir</button>
-      <button class="b x" id="popClose" type="button">Cerrar</button>
+      <button class="boton" id="popShare" type="button">Compartir</button>
+      <button class="boton hueco" id="popClose" type="button">Cerrar</button>
+      <button class="boton wa" id="popWa" type="button">Contalo en el grupo</button>
     </div>
-    <button class="b wa" id="popWa" type="button" style="width:100%"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg> Contalo en el grupo</button>
   </div>
 </div>
 <div class="rkpop" id="rkPop" role="dialog" aria-modal="true" aria-labelledby="rkPopT">
   <div class="box">
-    <div class="hd"><div><h3 id="rkPopT"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg> Ranking general</h3><small id="rkPopSub"></small></div><button class="x" id="rkPopX" type="button" aria-label="Cerrar">✕</button></div>
-    <div class="tools"><input id="rkQ" type="search" placeholder="Buscar un apodo…" aria-label="Buscar un apodo" autocomplete="off"><button id="rkIr" type="button" hidden><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Ir a mi puesto</button></div>
+    <div class="hd"><div><h3 id="rkPopT">Ranking de la semana</h3><small id="rkPopSub"></small></div><button class="x" id="rkPopX" type="button" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <div class="tools"><input id="rkQ" type="search" placeholder="Buscar un apodo" aria-label="Buscar un apodo" autocomplete="off"><button class="boton" id="rkIr" type="button" hidden>Ir a mi puesto</button></div>
     <div class="lst" id="rkLst"></div>
   </div>
 </div>
@@ -320,325 +126,6 @@ h1 span{color:#2576b8}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/dialogos.js"></script>
 <script src="js/cuenta.js"></script>
-<script>
-(function(){
-const $ = id => document.getElementById(id);
-if(window.Cuenta) Cuenta.chip($('btnCuenta')); else $('btnCuenta').style.display = 'none';
-const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(d || new Date());
-const keyUTC = k => Date.UTC(+k.slice(0,4), +k.slice(5,7)-1, +k.slice(8,10));
-const addDays = (k, n) => new Date(keyUTC(k) + n*864e5).toISOString().slice(0,10);
-const get = k => { try{ const v = localStorage.getItem('lepra.'+k); return v ? JSON.parse(v) : null; }catch(e){ return null; } };
-const today = dayKey(), ayer = addDays(today, -1);
-const live = (ult, racha) => ult && (ult===today || ult===ayer) ? racha : 0;
-const streak = n => n ? '<span class="pill streak">'+ic('fuego')+' '+n+(n===1?' día':' días')+'</span>' : '';
-const ROUNDS = ['32avos','16avos','Octavos','Cuartos','Semifinal','Final'];
-
-// ¿Quién es?
-const q = get('quien') || {}, qh = (q.hist||{})[today], qa = get('quienarm');
-$('stQuien').innerHTML =
-  (qh ? (qh.ok ? '<span class="pill ok">✓ Lo sacaste en '+qh.n+'/6</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
-      : qa && qa.day===today && qa.guesses && qa.guesses.length ? '<span class="pill todo">En juego · '+qa.guesses.length+'/6</span>'
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(q.ult, q.racha||0));
-
-// La grilla leprosa
-const g = get('grilla') || {}, gh = (g.hist||{})[today], ga = get('grillaarm');
-$('stGrilla').innerHTML =
-  (gh ? '<span class="pill '+(gh.n===9?'ok':'bad')+'">'+(gh.n===9 ? ic('trofeo')+' Grilla completa' : gh.n+'/9 casilleros')+' · '+gh.pts+' pts</span>'
-      : ga && ga.day===today && ga.tries ? '<span class="pill todo">En juego · '+ga.tries+'/9 intentos</span>'
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(g.ult, g.racha||0));
-
-// ¿De qué año es?
-const a = get('anio') || {}, ah = (a.hist||{})[today], aa = get('anioarm');
-$('stAnio').innerHTML =
-  (ah ? (ah.ok ? '<span class="pill ok">✓ Acertaste · 10 pts</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(a.ult, a.racha||0));
-
-// ¿De quién es el escudo?
-const e = get('escudo') || {}, eh = (e.hist||{})[today], ea = get('escudoarm');
-$('stEscudo').innerHTML =
-  (eh ? (eh.ok ? '<span class="pill ok">✓ Lo sacaste en '+eh.n+'/6</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
-      : ea && ea.day===today && ea.guesses && ea.guesses.length ? '<span class="pill todo">En juego · '+ea.guesses.length+'/6</span>'
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(e.ult, e.racha||0));
-
-// ¿De qué año es la camiseta?
-const k = get('camiseta') || {}, kh = (k.hist||{})[today], ka = get('camisetaarm');
-$('stCamiseta').innerHTML =
-  (kh ? (kh.ok ? '<span class="pill ok">✓ La sacaste en '+kh.n+'/5</span>' : '<span class="pill bad">✗ Hoy no salió</span>')
-      : ka && ka.day===today && ka.guesses && ka.guesses.length ? '<span class="pill todo">En juego · '+ka.guesses.length+'/5</span>'
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(k.ult, k.racha||0));
-
-// Copa del Día
-const c =(get('stats') || {}).dia || {}, ch = (c.hist||{})[today];
-$('stCopa').innerHTML =
-  (ch ? '<span class="pill '+(ch.reach===6?'ok':'bad')+'">'+(ch.reach===6 ? ic('trofeo')+' Campeón' : 'Afuera en '+ROUNDS[ch.reach])+'</span><span class="em">'+(ch.em||'')+'</span>'
-      : '<span class="pill todo">Te falta jugar hoy</span>') + streak(live(c.ult, c.racha||0));
-
-function tick(){
-  const now = Date.now(), off = 3*36e5, next = (Math.floor((now-off)/864e5)+1)*864e5 + off;
-  const t = Math.max(0, Math.floor((next-now)/1000));
-  $('cd').textContent = Math.floor(t/3600)+':'+String(Math.floor(t%3600/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
-  if(t===0) location.reload();
-}
-// Ranking general de la semana
-const esc = s => String(s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const RK_TOP = 10;
-let rkRows = [];
-const rkMed = p => p===1 ? '🥇' : p===2 ? '🥈' : p===3 ? '🥉' : p;
-const rkFila = r => {
-  const bd = [['detective',r.quien],['trofeo',r.copa],['grilla',r.grilla],['calendario',r.anio||0],['escudo',r.escudo||0],['camiseta',r.camiseta||0]].map(x=>'<span>'+ic(x[0])+' '+x[1]+'</span>').join('');
-  const cls = [r.yo?'yo':'', r.puesto<=3?'top'+r.puesto:''].join(' ').trim();
-  return '<tr'+(cls?' class="'+cls+'"':'')+(r.yo?' data-yo':'')+'><td'+(r.puesto<=3?' class="md"':'')+'>'+rkMed(r.puesto)+'</td><td>'+esc(r.apodo||'—')+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' <small>(vos)</small>':'')+'<small class="bd bd-m">'+bd+'</small></td><td class="r"><b>'+r.puntos+'</b> pts <small class="bd bd-d">'+bd+'</small></td></tr>';
-};
-async function cargarRanking(){
-  const el = $('rkBody');
-  if(!window.Cuenta){ el.innerHTML = '<p class="empty">No se pudo cargar el ranking.</p>'; return; }
-  try{
-    await Cuenta.ready;
-    const rows = await Cuenta.rpc('general_ranking_semana', {p_device:Cuenta.device()});
-    rkRows = rows || [];
-    if(!rkRows.length){ el.innerHTML = '<p class="empty">Todavía no hay resultados esta semana. ¡Jugá y arrancá primero!</p>'; return; }
-    // en la página: los 10 primeros y, si estás más abajo, tu fila aparte
-    const top = rkRows.slice(0, RK_TOP), yo = rkRows.find(r=>r.yo), yoFuera = yo && !top.includes(yo);
-    let h = '';
-    if(yo) h += '<div class="rk-yo">Tu puesto: <b class="n">'+yo.puesto+'°</b> <span>de '+rkRows.length+' · <b>'+yo.puntos+'</b> pts</span>'+
-      (yo.puesto>1 ? '<small>· a '+(rkRows[0].puntos-yo.puntos)+' del 1°</small>' : '<small>· ¡vas primero!</small>')+'</div>';
-    h += '<table class="rkt">'+top.map(rkFila).join('');
-    if(yoFuera) h += '<tr class="sep"><td colspan="3">⋯</td></tr>'+rkFila(yo);
-    h += '</table>';
-    if(rkRows.length > RK_TOP) h += '<button class="rk-all" id="rkAll" type="button">Ver todo el ranking · '+rkRows.length+' hinchas</button>';
-    el.innerHTML = h;
-    if($('rkAll')) $('rkAll').onclick = abrirRanking;
-    if($('rkPop').classList.contains('on')) pintarRanking();
-  }catch(e){
-    el.innerHTML = '<p class="empty">No se pudo cargar el ranking. <button class="linkish" id="rkRetry" type="button">Reintentar</button></p>';
-    $('rkRetry').onclick = ()=>{ el.innerHTML = '<p class="empty">Cargando…</p>'; cargarRanking(); };
-  }
-}
-function pintarRanking(){
-  const q = $('rkQ').value.trim().toLowerCase();
-  const rows = q ? rkRows.filter(r=>String(r.apodo||'').toLowerCase().includes(q)) : rkRows;
-  $('rkPopSub').textContent = 'de la semana · '+rkRows.length+' hinchas';
-  $('rkIr').hidden = !rkRows.some(r=>r.yo);
-  $('rkLst').innerHTML = rows.length
-    ? '<table class="rkt"><thead><tr><td>#</td><td>Hincha</td><td class="r">Puntos</td></tr></thead><tbody>'+rows.map(rkFila).join('')+'</tbody></table>'
-    : '<p class="none">Nadie con ese apodo esta semana.</p>';
-}
-function irAMiPuesto(){
-  if($('rkQ').value){ $('rkQ').value = ''; pintarRanking(); }
-  const tr = $('rkLst').querySelector('tr[data-yo]'); if(!tr) return;
-  const lst = $('rkLst'); lst.scrollTop = tr.offsetTop - lst.clientHeight/2 + tr.offsetHeight/2;
-}
-function abrirRanking(){
-  $('rkQ').value = ''; pintarRanking();
-  $('rkPop').classList.add('on'); document.body.style.overflow = 'hidden';
-  $('rkLst').scrollTop = 0;
-  // si estás más abajo de lo que se ve, te lleva a tu puesto
-  const yo = rkRows.find(r=>r.yo); if(yo && yo.puesto > RK_TOP) irAMiPuesto();
-}
-function cerrarRanking(){ $('rkPop').classList.remove('on'); document.body.style.overflow = ''; }
-$('rkPopX').onclick = cerrarRanking;
-$('rkPop').addEventListener('click', e=>{ if(e.target.id==='rkPop') cerrarRanking(); });
-$('rkQ').addEventListener('input', pintarRanking);
-$('rkIr').onclick = irAMiPuesto;
-// Campeones: el podio de cada semana cerrada (y el tuyo, si estuviste)
-const MED = ['','🥇','🥈','🥉'];
-const INICIO = '2026-12-14';
-const semNum = l => Math.round((keyUTC(l) - keyUTC(INICIO)) / (7*864e5)) + 1;
-const fmt = (k, o) => new Date(keyUTC(k)).toLocaleDateString('es-AR', Object.assign({timeZone:'UTC'}, o));
-// la primera semana arrancó el viernes 18, cuando salieron los rankings
-const semFechas = l => { const d = l===INICIO ? '2026-12-18' : l, h = addDays(l, 6);
-  const dd = k => fmt(k,{weekday:'short'}).replace('.','')+' '+fmt(k,{day:'numeric'});
-  return dd(d)+' al '+dd(h)+' de '+fmt(h,{month:'long'}); };
-async function cargarCampeones(){
-  if(!window.Cuenta) return;
-  let rows;
-  try{ await Cuenta.ready; rows = await Cuenta.rpc('campeones', {p_device:Cuenta.device()}) || []; }catch(e){ return; }
-  const mio = $('mio'), ult = $('campUlt'), hof = $('hof');
-  mio.className = 'mio'; mio.innerHTML = ''; ult.innerHTML = ''; hof.hidden = true;
-  if(!rows.length) return;
-  const semanas = [];
-  rows.forEach(r=>{ let s = semanas.find(x=>x.lunes===r.lunes); if(!s) semanas.push(s = {lunes:r.lunes, prov:r.provisorio, rows:[]}); s.rows.push(r); });
-  semanas.sort((a,b)=>a.lunes < b.lunes ? 1 : -1);
-  const pasada = semanas[0], pasadaEsLaUltima = pasada.lunes === addDays(today, -7 - ((new Date(keyUTC(today)).getUTCDay()+6)%7));
-  const nombre = r => esc(r.apodo)+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'');
-
-  // tu podio: el de la semana pasada (durante toda la semana siguiente) y tu palmarés
-  const yo = rows.filter(r=>r.yo);
-  if(yo.length){
-    const enUlt = pasadaEsLaUltima && pasada.rows.find(r=>r.yo);
-    const t = [1,2,3].map(p=>[p, yo.filter(r=>r.puesto===p && !r.provisorio).length]).filter(x=>x[1]);
-    const palm = t.map(x=>MED[x[0]]+(x[1]>1?'×'+x[1]:'')).join(' ');
-    if(enUlt){
-      const p = enUlt.puesto, sn = 'la Semana '+semNum(pasada.lunes);
-      mio.classList.add(p===2?'plata':p===3?'bronce':'oro');
-      mio.innerHTML = '<div class="md">'+MED[p]+'</div><div><b>'+(p===1 ? '¡Saliste campeón de '+sn+'!' : '¡Terminaste '+p+'° en '+sn+'!')+'</b>'+
-        '<span>'+enUlt.puntos+' pts en el ranking general'+(pasada.prov ? ' · se confirma a las 00:15' : '')+(t.length && (t.length>1 || t[0][1]>1) ? ' · Tus podios: '+palm : '')+'</span></div>'+
-        (pasada.prov ? '' : '<button class="ver" type="button" id="mioVer">'+ic('camara')+' Compartir</button>');
-      if(!pasada.prov){
-        $('mioVer').onclick = ()=>abrirPodio(enUlt, false);
-        // el pop-up sale solo la primera vez que entrás después del cierre
-        const visto = pasada.lunes+':'+enUlt.jugador;
-        if(get('campvisto')!==visto){ try{ localStorage.setItem('lepra.campvisto', JSON.stringify(visto)); }catch(e){} abrirPodio(enUlt, true); }
-      }
-    }else if(t.length){
-      mio.classList.add(t[0][0]===1?'oro':t[0][0]===2?'plata':'bronce');
-      mio.innerHTML = '<div class="md">'+MED[t[0][0]]+'</div><div><b>Tus podios: '+palm+'</b><span>Mirá la tabla de campeones más abajo.</span></div>';
-    }
-    if(mio.innerHTML) mio.classList.add('on');
-  }
-
-  // el campeón de la semana pasada, arriba del ranking
-  if(pasadaEsLaUltima){
-    const c = pasada.rows.filter(r=>r.puesto===1);
-    ult.innerHTML = '<div class="camp"><span class="t">'+ic('trofeo')+' Campeón'+(c.length>1?'es':'')+' de la Semana '+semNum(pasada.lunes)+'</span><span>'+
-      c.map(r=>'<b>'+nombre(r)+'</b>').join(', ')+' · '+c[0].puntos+' pts</span>'+(pasada.prov?'<small>(se confirma a las 00:15)</small>':'')+'</div>';
-  }
-
-  // tabla de campeones
-  let h = '';
-  semanas.forEach(s=>{
-    h += '<h3>Semana '+semNum(s.lunes)+'<small>'+semFechas(s.lunes)+(s.prov?' · se confirma a las 00:15':'')+'</small></h3><table class="rkt">';
-    s.rows.forEach(r=>{
-      const sh = r.yo && !r.provisorio ? '<button class="shr" type="button" data-l="'+r.lunes+'" title="Compartir tu podio" aria-label="Compartir tu podio">'+ic('compartir')+'</button>' : '';
-      h += '<tr class="'+(r.yo?'yo':'')+'"><td>'+MED[r.puesto]+'</td><td>'+nombre(r)+(r.yo?' <small>(vos)</small>':'')+sh+'</td><td class="r"><b>'+r.puntos+'</b> pts</td></tr>';
-    });
-    h += '</table>';
-  });
-  // más títulos (cuando ya hay varias semanas)
-  if(semanas.length > 1){
-    const tit = {};
-    rows.filter(r=>r.puesto===1 && !r.provisorio).forEach(r=>{ const t = tit[r.jugador] || (tit[r.jugador] = {r, n:0}); t.n++; if(r.lunes > t.r.lunes) t.r = r; });
-    const lista = Object.values(tit).sort((a,b)=>b.n-a.n).slice(0,10);
-    if(lista.length){
-      h += '<h3>Más títulos</h3><table class="rkt">' + lista.map(t=>'<tr class="'+(rows.some(r=>r.yo && r.jugador===t.r.jugador)?'yo':'')+'"><td>'+ic('trofeo')+'</td><td>'+nombre(t.r)+'</td><td class="r"><b>'+t.n+'</b> '+(t.n===1?'título':'títulos')+'</td></tr>').join('') + '</table>';
-    }
-  }
-  $('hofBody').innerHTML = h; hof.hidden = false;
-  $('hofBody').querySelectorAll('.shr').forEach(b=>b.onclick = ()=>abrirPodio(rows.find(r=>r.yo && r.lunes===b.dataset.l), false));
-}
-
-// ---------- pop-up del podio e imagen para compartir (1080x1920, formato historia) ----------
-const BC = '"Barlow Condensed", "Arial Narrow", sans-serif', IN = 'Inter, system-ui, sans-serif';
-const CANON = 'ivancsir.github.io/la-catedral/juegos.html';
-const siteLink = () => (!/^https?:$/.test(location.protocol) || /claude|usercontent|localhost|127\.0\.0\.1/.test(location.host)) ? CANON : (location.host + location.pathname).replace(/\/$/,'');
-const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-const METAL = {1:{c:'#e8b931', a:'#fff1b8', b:'#a87a05', bg:['#3d2c00','#1c1607']}, 2:{c:'#d5dbe6', a:'#ffffff', b:'#8a93a6', bg:['#262d3d','#111a33']}, 3:{c:'#de9a5c', a:'#ffd9b0', b:'#8f5222', bg:['#3a1f08','#1d1209']}};
-const TITULO = {1:'¡CAMPEÓN!', 2:'¡SUBCAMPEÓN!', 3:'¡TERCER PUESTO!'};
-const rr = (c,x,y,w,h,r)=>{ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
-const fit = (c, t, max, size, w, fam)=>{ do{ c.font = w+' '+size+'px '+fam; size -= 2; } while(c.measureText(t).width > max && size > 10); };
-const loadImg = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>ok(i); i.onerror = ()=>ok(null); i.src = src; });
-function textoPodio(r){
-  const n = semNum(r.lunes), que = r.puesto===1 ? '🏆 Salí campeón' : r.puesto===2 ? '🥈 Salí segundo' : '🥉 Terminé tercero';
-  return que+' de la Semana '+n+' de Los juegos de la Catedral con '+r.puntos+' pts'+(r.jugadores>1 ? ', entre '+r.jugadores+' hinchas' : '')+
-    ' (🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+r.anio+' · 🛡️ '+(r.escudo||0)+' · 👕 '+(r.camiseta||0)+'). ¿Me ganás esta semana? https://'+siteLink();
-}
-async function dibujarPodio(r){
-  try{ await Promise.all(['800 150px '+BC,'700 40px '+BC,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
-  const escudo = await loadImg('escudo.png');
-  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), M = METAL[r.puesto] || METAL[3], sky = '#4fa3e0';
-  let g = c.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, M.bg[0]); g.addColorStop(.45, M.bg[1]); g.addColorStop(1, '#112063');
-  c.fillStyle = g; c.fillRect(0,0,W,H);
-  c.save(); c.globalAlpha = .05; c.fillStyle = '#fff';
-  for(let x=-H; x<W; x+=90){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+40,0); c.lineTo(x+40+H,H); c.lineTo(x+H,H); c.fill(); }
-  c.restore();
-  // encabezado
-  if(escudo){ const h = 130, w = escudo.width*h/escudo.height; c.drawImage(escudo, 76, 100, w, h); }
-  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.fillStyle = '#fff'; fit(c, 'LOS JUEGOS DE LA CATEDRAL', W-226-76, 58, 800, BC); c.fillText('LOS JUEGOS DE LA CATEDRAL', 226, 170);
-  c.fillStyle = sky; c.font = '600 28px '+IN; c.fillText('Independiente Rivadavia · ranking general', 228, 214);
-  // medalla con cinta
-  const mx = W/2, my = 560, R = 170;
-  c.fillStyle = '#4fa3e0'; c.beginPath(); c.moveTo(mx-150, 270); c.lineTo(mx-40, 270); c.lineTo(mx+30, my-R+30); c.lineTo(mx-80, my-R+30); c.fill();
-  c.fillStyle = '#1d3590'; c.beginPath(); c.moveTo(mx+150, 270); c.lineTo(mx+40, 270); c.lineTo(mx-30, my-R+30); c.lineTo(mx+80, my-R+30); c.fill();
-  c.save(); c.shadowColor = M.c; c.shadowBlur = 70;
-  g = c.createRadialGradient(mx-60, my-70, 20, mx, my, R); g.addColorStop(0, M.a); g.addColorStop(.55, M.c); g.addColorStop(1, M.b);
-  c.fillStyle = g; c.beginPath(); c.arc(mx, my, R, 0, Math.PI*2); c.fill(); c.restore();
-  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 6; c.beginPath(); c.arc(mx, my, R-26, 0, Math.PI*2); c.stroke();
-  c.fillStyle = 'rgba(40,25,0,.78)'; c.textAlign = 'center'; c.font = '800 230px '+BC; c.fillText(String(r.puesto), mx, my+82);
-  // título
-  c.fillStyle = M.c; fit(c, TITULO[r.puesto], W-152, 150, 800, BC); c.fillText(TITULO[r.puesto], W/2, 900);
-  c.fillStyle = '#fff'; c.font = '800 66px '+BC; c.fillText('DE LA SEMANA '+semNum(r.lunes), W/2, 980);
-  c.fillStyle = '#c9d6f0'; c.font = '600 34px '+IN; c.fillText(semFechas(r.lunes), W/2, 1036);
-  // apodo
-  c.fillStyle = 'rgba(255,255,255,.1)'; rr(c, 120, 1086, W-240, 130, 65); c.fill();
-  c.strokeStyle = M.c; c.lineWidth = 4; rr(c, 120, 1086, W-240, 130, 65); c.stroke();
-  c.fillStyle = '#fff'; fit(c, r.apodo, W-320, 84, 800, BC); c.fillText(r.apodo, W/2, 1180);
-  // puntos
-  c.fillStyle = M.c; c.font = '800 130px '+BC; c.fillText(r.puntos+' PTS', W/2, 1370);
-  if(r.jugadores > 1){ c.fillStyle = '#c9d6f0'; c.font = '600 34px '+IN; c.fillText('entre '+r.jugadores+' hinchas', W/2, 1424); }
-  // desglose
-  const filas = [['🕵️','¿Quién es?',r.quien],['🏆','Copa del Día',r.copa],['🔲','La grilla leprosa',r.grilla],['📅','¿De qué año es?',r.anio],['🛡️','El escudo',r.escudo||0],['👕','La camiseta',r.camiseta||0]];
-  let y = 1446;
-  for(const [em, nm, v] of filas){
-    c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, 120, y, W-240, 50, 13); c.fill();
-    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '600 28px '+IN; c.fillText(em+'  '+nm, 150, y+35);
-    c.textAlign = 'right'; c.fillStyle = M.c; c.font = '800 37px '+BC; c.fillText(v+' pts', W-150, y+38);
-    y += 57;
-  }
-  // pie
-  c.textAlign = 'center';
-  c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '700 34px '+IN; c.fillText('¿Me ganás esta semana?', W/2, 1832);
-  c.fillStyle = sky; fit(c, siteLink(), W-152, 30, 700, IN); c.fillText(siteLink(), W/2, 1878);
-  return new Promise(ok=>{ try{ cv.toBlob(ok, 'image/png'); }catch(e){ ok(null); } });
-}
-let podio = null;
-async function abrirPodio(r, auto){
-  if(!r) return;
-  const n = semNum(r.lunes), st = podio = {r, text:textoPodio(r)};
-  $('popT').textContent = MED[r.puesto]+' '+(r.puesto===1 ? '¡Campeón!' : r.puesto===2 ? '¡Subcampeón!' : '¡Tercer puesto!');
-  $('popSub').innerHTML = 'Semana '+n+' · <b>'+esc(r.apodo)+'</b> · '+r.puntos+' pts'+(r.jugadores>1 ? ' entre '+r.jugadores+' hinchas' : '');
-  $('popImg').removeAttribute('src'); $('popTip').className = 'tip'; $('popTip').textContent = 'Preparando la imagen…';
-  $('pop').classList.add('on');
-  if(auto) confeti(r.puesto);
-  const blob = await dibujarPodio(r).catch(()=>null);
-  if(podio!==st) return;
-  if(!blob){ $('popTip').textContent = 'No se pudo generar la imagen en este navegador. Igual podés contarlo en el grupo.'; return; }
-  st.url = URL.createObjectURL(blob);
-  try{ st.file = new File([blob], 'podio-semana-'+n+'.png', {type:'image/png'}); }catch(e){}
-  // con data: URL el "mantener apretado → guardar imagen" funciona también en navegadores internos
-  await new Promise(ok=>{ const fr = new FileReader(); fr.onload = ()=>{ st.data = fr.result; ok(); }; fr.onerror = ok; fr.readAsDataURL(blob); });
-  if(podio!==st) return;
-  $('popImg').src = st.data || st.url;
-  const can = !inApp && st.file && navigator.canShare && navigator.canShare({files:[st.file]});
-  $('popShare').innerHTML = can ? ic('camara')+' Compartir' : ic('descargar')+' Descargar';
-  $('popTip').classList.toggle('warn', inApp);
-  $('popTip').textContent = inApp ? 'Mantené apretada la imagen y elegí "Guardar imagen". Si no aparece, abrí esta página en Chrome o Safari (menú ⋯ → Abrir en el navegador).'
-    : can ? 'Tocá Compartir y elegí Instagram → Historia, o mandala por WhatsApp.' : 'Descargala o mantené apretada la imagen para guardarla.';
-}
-function cerrarPodio(){ $('pop').classList.remove('on'); }
-$('popClose').onclick = cerrarPodio;
-$('pop').addEventListener('click', e=>{ if(e.target.id==='pop') cerrarPodio(); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ cerrarPodio(); cerrarRanking(); } });
-$('popShare').onclick = async ()=>{
-  const st = podio; if(!st || !st.url) return;
-  if(!inApp && st.file && navigator.canShare && navigator.canShare({files:[st.file]})){
-    try{ await navigator.share({files:[st.file], text:st.text}); return; }catch(e){ if(e && e.name==='AbortError') return; }
-  }
-  const a = document.createElement('a'); a.href = st.url; a.download = st.file ? st.file.name : 'podio.png';
-  document.body.appendChild(a); a.click(); a.remove();
-  $('popTip').textContent = 'Si no se descargó, mantené apretada la imagen para guardarla.';
-};
-$('popWa').onclick = ()=>{ if(podio) window.open('https://wa.me/?text='+encodeURIComponent(podio.text), '_blank'); };
-// papelitos al abrir el pop-up la primera vez
-function confeti(p){
-  const cv = $('confeti'); if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const c = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
-  cv.hidden = false; cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; c.scale(dpr, dpr);
-  const cols = [METAL[p].c, '#4fa3e0', '#ffffff', '#112063', METAL[p].a];
-  const ps = Array.from({length:140}, ()=>({x:Math.random()*innerWidth, y:-20-Math.random()*innerHeight*.6, vx:(Math.random()-.5)*2.4, vy:2+Math.random()*3.5, r:Math.random()*6, w:6+Math.random()*6, h:8+Math.random()*8, vr:(Math.random()-.5)*.3, col:cols[Math.random()*cols.length|0]}));
-  const t0 = performance.now();
-  (function f(t){
-    c.clearRect(0,0,innerWidth,innerHeight);
-    ps.forEach(q=>{ q.x += q.vx; q.y += q.vy; q.r += q.vr; c.save(); c.translate(q.x, q.y); c.rotate(q.r); c.fillStyle = q.col; c.fillRect(-q.w/2, -q.h/2, q.w, q.h*Math.abs(Math.cos(q.r*2))); c.restore(); });
-    if(t - t0 < 4500) requestAnimationFrame(f); else { c.clearRect(0,0,innerWidth,innerHeight); cv.hidden = true; }
-  })(t0);
-}
-cargarRanking(); cargarCampeones();
-if(window.Cuenta) Cuenta.onChange(()=>{ cargarRanking(); cargarCampeones(); });
-tick(); setInterval(tick, 1000);
-})();
-</script>
+<script type="module" src="js/juegos.js"></script>
 </body>
 </html>

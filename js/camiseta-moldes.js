@@ -26,6 +26,8 @@ export const MOLDES = {
   'entallada-cruzado': junta('entallada', 'cruzado', 27),
   'entallada-boton': junta('entallada', 'boton', 31),
   'ochentas-redondo': junta('ochentas', 'redondo', 5),
+  'ochentas-camisa': junta('ochentas', 'camisa', 37),
+  'ochentas-boton': junta('ochentas', 'boton', 43),
   'ancha-redondo': junta('ancha', 'redondo', 3),
   'ancha-v': junta('ancha', 'v', 13),
   'ancha-cruzado': junta('ancha', 'cruzado', 61),
