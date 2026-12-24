@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { $, camera, canvas, clamp, lerp, renderer, scene, viewer } from './nucleo.js';
+import { $, camera, canvas, clamp, lerp, renderer, scene, smooth, viewer } from './nucleo.js';
 import { sky, skyU } from './cielo.js';
 import { grounds } from './entorno.js';
 import { pitch } from './cancha.js';
@@ -506,22 +506,47 @@ function updateLabels() {
 }
 
 // ---------- Entrada desde la portada ----------
-// estadio.html?entrar&min=…&f=…&y=…: la portada (js/portada.js) abre el estadio encima de su foto. Se arranca con la
-// cámara calcada de la foto (scripts/toma-portada.js) y, cuando la portada avisa que terminó el fundido, sube a la
-// altura de los ojos. f: distancia focal; y: altura del horizonte; las dos en fracción del alto de la pantalla.
+// estadio.html?entrar&min=…: la portada (js/portada.js) abre el estadio encima de su foto. Se llega como con un dron: desde
+// lo alto del parque, al noroeste, bajando hasta el playón; entra por la punta norte de la Platea Oeste, pasa bajo el techo
+// (entre las columnas y los palcos, por encima de las butacas), sale a la cancha entre dos columnas y queda parado de
+// frente al CSIR 1913. Tocar la pantalla o una tecla apura el vuelo.
 const params = new URLSearchParams(location.search);
-const entrada = params.has('entrar') ? { f: +params.get('f') || 1, y: +params.get('y') || .5, t0: 0, cuadros: 0 } : null;
+const entrada = params.has('entrar') ? { t: 0, ult: 0, va: false, prisa: false, cuadros: 0 } : null;
+// [segundo, dónde está la cámara, hacia dónde mira]
+const VUELO = [
+  [0, -540, 420, -400, -60, 0, 0],
+  [2.9, -290, 205, -235, -60, 0, 0],
+  [4.5, -130, 75, -110, -55, 0, 0],
+  [5.5, -78, 32, -58, -50, 5, 0],
+  [6.4, -57.5, 13.5, -27, -50, 7.5, 6],
+  [7.2, -55, 10.9, -14.5, -50, 7.5, 10],     // entra bajo el techo
+  [8.1, -54.8, 10.7, -5, -42, 6, 12],
+  [8.9, -53.6, 10.3, 1, -30, 4.5, 11],
+  [9.6, -49.5, 8.6, 3.6, 5, 0, 5],           // sale entre las columnas de z 0,6 y 6,8
+  [10.4, -38, 4, 2.4, 35, -.5, 1],
+  [11.5, -22, 1.7, 0, 40, 1.7 - 62 * Math.tan(.04), 0],
+];
+const DURA = VUELO[VUELO.length - 1][0];
+const ruta = new THREE.CubicInterpolant(VUELO.map(p => p[0]), VUELO.flatMap(p => p.slice(1)), 6);
+ruta.settings = { endingStart: THREE.ZeroSlopeEnding, endingEnd: THREE.ZeroSlopeEnding };   // arranca y frena de a poco
 function moverEntrada() {
-  const E = entrada, w = viewer.clientWidth, h = viewer.clientHeight;
-  const t = E.t0 ? Math.min(1, (performance.now() - E.t0) / (calma.matches ? 1 : 2200)) : 0, k = ease(t);
-  camera.position.set(-22, lerp(.35, 1.7, k), 0); camera.rotation.set(lerp(0, -.04, k), -Math.PI / 2, 0);
-  camera.fov = lerp(2 * Math.atan(.5 / E.f) * 180 / Math.PI, 66, k);
-  if (t < 1) { camera.setViewOffset(w, h, 0, lerp((.5 - E.y) * h, 0, k), w, h); return; }
-  camera.clearViewOffset(); camera.aspect = w / h; camera.updateProjectionMatrix();
-  Object.assign(fp, { yaw: -Math.PI / 2, pitch: -.04, y: 1.7 }); mode = 'field'; ui(); document.documentElement.classList.add('llego');
+  const E = entrada, ya = performance.now();
+  // el tiempo avanza de a cuadros: si el 3D se traba un instante, el vuelo espera en vez de saltar
+  if (E.va) E.t = Math.min(DURA, E.t + Math.min(250, ya - E.ult) / 1000 * (E.prisa ? 4 : 1));
+  E.ult = ya;
+  // el primer cuadro (tapado por la foto) se dibuja desde la llegada, así esa vista ya está preparada al aterrizar
+  const t = calma.matches || !E.cuadros ? DURA : E.t, r = ruta.evaluate(t), k = smooth(3, 7, t);
+  camera.position.set(r[0], r[1], r[2]); camera.lookAt(r[3], r[4], r[5]);
+  camera.fov = lerp(camera.aspect < 1 ? 74 : 55, 66, k); camera.updateProjectionMatrix();
+  scene.fog.near = lerp(650, 520, k); scene.fog.far = lerp(1350, 1000, k);   // de tan alto, la niebla común taparía medio parque
+  if (!E.va || t < DURA) return;
+  camera.rotation.set(fp.pitch, fp.yaw, 0); mode = 'field'; ui(); document.documentElement.classList.add('llego');
 }
 if (entrada) {
-  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'estadio-entrar') entrada.t0 = performance.now(); });
+  Object.assign(fp, { yaw: -Math.PI / 2, pitch: -.04, y: 1.7 });
+  const apurar = () => { if (entrada.va) entrada.prisa = true; };
+  canvas.addEventListener('pointerdown', apurar); addEventListener('keydown', apurar);
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'estadio-entrar') entrada.va = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape' && parent !== window) parent.postMessage('estadio-salir', location.origin); });
 }
 
@@ -566,7 +591,7 @@ function loop() {
   if (Math.abs(nearWanted - camera.near) > .02) { camera.near = nearWanted; camera.updateProjectionMatrix(); }
   if (enVista) { updateLabels(); renderer.render(scene, camera); }
   // la portada espera a que haya un par de cuadros dibujados para fundir la foto; si no hay portada, se entra directo
-  if (entrada && ++entrada.cuadros === 3) { if (parent !== window) parent.postMessage('estadio-listo', location.origin); else entrada.t0 = performance.now(); }
+  if (entrada && ++entrada.cuadros === 3) { if (parent !== window) parent.postMessage('estadio-listo', location.origin); else entrada.va = true; }
   requestAnimationFrame(loop);
 }
 

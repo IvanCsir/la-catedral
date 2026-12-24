@@ -86,7 +86,7 @@
 
   // ---------- Entrar al estadio ----------
   // Deslizando la foto hacia un costado o con el botón, la foto pasa a pantalla completa, abajo se arma el estadio 3D
-  // (estadio.html?entrar, en un marco) y cuando está listo la foto se funde con él: la cámara arranca en el mismo lugar.
+  // (estadio.html?entrar, en un marco) y cuando está listo la foto se funde con él, que llega volando desde arriba del parque.
   // El 3D se carga recién ahí, porque armarlo tarda unos segundos y mientras tanto la página no responde.
   const escena = hero.querySelector('.escena'), entrar = hero.querySelector('.entrar'), angosta = matchMedia('(max-aspect-ratio:4/5)');
   const resto = () => document.querySelectorAll('header.barra,main,footer,.cafecito');   // al correr esto todavía no están en la página
@@ -111,9 +111,9 @@
     yo.aviso = crear('div', 'est-aviso', 'Entrando a La Catedral…'); yo.aviso.setAttribute('role', 'status');
     await espera(calma.matches ? 0 : 300); if (dentro !== yo) return;
 
-    // la foto, de donde está a cubrir la pantalla. eje: altura del horizonte en la foto; foco: distancia focal, las dos
-    // en fracción de su alto (salen de la cámara de scripts/toma-portada.js: 1.08 es el alto extra de la toma)
-    const cel = angosta.matches, prop = cel ? 3 / 4 : 16 / 9, eje = 1.08 * (cel ? .74 : .67), foco = 1.08 * .5 / Math.tan((cel ? 76 : 53) * Math.PI / 360);
+    // la foto, de donde está a cubrir la pantalla. eje: altura del horizonte en la foto, en
+    // fracción de su alto (sale de la cámara de scripts/toma-portada.js: 1.08 es el alto extra de la toma)
+    const cel = angosta.matches, prop = cel ? 3 / 4 : 16 / 9, eje = 1.08 * (cel ? .74 : .67);
     const vw = innerWidth, vh = innerHeight, alto = Math.max(vh, vw / prop), arriba = Math.min(0, Math.max(vh - alto, vh * .62 - eje * alto));
     const r = escena.getBoundingClientRect(), hr = hero.getBoundingClientRect(), ancho = alto * prop, izq = (vw - ancho) / 2, s = r.width / ancho;
     document.documentElement.style.overflow = 'hidden'; hero.classList.add('dentro');
@@ -125,16 +125,15 @@
     if (dentro !== yo) return;
     await espera(60); if (dentro !== yo) return;   // que se pinte el último cuadro antes de que el 3D ocupe el procesador
 
-    const q = new URLSearchParams({ entrar: '', min: minuto(), f: (foco * alto / vh).toFixed(4), y: ((arriba + eje * alto) / vh).toFixed(4) });
+    const q = new URLSearchParams({ entrar: '', min: minuto() });
     yo.marco = document.createElement('iframe'); yo.marco.className = 'est3d'; yo.marco.title = 'Estadio Bautista Gargantini en 3D';
     yo.marco.src = 'estadio.html?' + q; document.body.appendChild(yo.marco);
     yo.tope = setTimeout(mostrar, 45000);   // si nunca avisa, se muestra lo que haya
   }
-  async function mostrar(){
+  function mostrar(){
     const yo = dentro; if (!yo || !yo.marco || yo.visto) return;
     yo.visto = true; clearTimeout(yo.tope);
     yo.marco.classList.add('listo'); yo.aviso.style.opacity = 0; yo.marco.focus();
-    await espera(calma.matches ? 0 : 950); if (dentro !== yo) return;
     yo.marco.contentWindow.postMessage('estadio-entrar', location.origin);
   }
   function cerrar(){
