@@ -196,7 +196,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bone);color:var(--n
 <main class="wrap">
   <nav class="boxes" aria-label="Secciones de La Catedral">
     <a class="box games" href="juegos.html">
-      <div class="art" aria-hidden="true"><img src="caja-camiseta.webp" width="300" height="328" alt=""><img src="escudo.png" alt=""><img src="copa-argentina.png" width="251" height="456" alt=""></div>
+      <div class="art" aria-hidden="true"><img src="caja-camiseta.webp" width="390" height="328" alt=""><img src="escudo.png" alt=""><img src="copa-argentina.png" width="251" height="456" alt=""></div>
       <div class="body">
         <h2>Juegos</h2>
         <p>Un jugador misterioso, una Copa, una grilla, un escudo y una camiseta nuevos cada día, iguales para todos. Sumá puntos en el ranking general de la semana.</p>
@@ -311,23 +311,10 @@ try{
   const pag = Math.max(0, Math.floor((Math.min(dayNum(today), ORDEN.length)-1)/12));
   const h = i => { const n = pag*12 + i + 1; if(n > ORDEN.length) return '<div class="h"></div>';
     const id = ORDEN[n-1];
-    if(n <= N) return '<div class="h fig" data-id="'+id+'"></div>';
+    if(n <= N) return '<div class="h fig"><img src="camisetas/3d/'+id+'.webp" alt="" loading="lazy"></div>'; // las pegadas, como en el álbum
     return '<div class="h'+(addDays(DAY0, n-1)===today ? ' hoy' : '')+'">'+n+'</div>'; };
   $('aIzq').innerHTML = [0,1,2,3,4,5].map(h).join('');
   $('aDer').innerHTML = [6,7,8,9,10,11].map(h).join('');
-  // las pegadas, como en el álbum: el frente del modelo 3D, sacado con un visor fuera de la pantalla
-  const figs = [...document.querySelectorAll('.mini .fig')];
-  if(figs.length){
-    const { crearVisor } = await import('./js/camiseta3d.js');
-    const taller = document.createElement('div');
-    taller.style.cssText = 'position:fixed;left:-4000px;top:0;width:300px;height:400px';
-    document.body.appendChild(taller);
-    const cap = crearVisor(taller, {captura:true, quieta:true});
-    for(const el of figs){
-      try{ await cap.mostrar(DISENOS[el.dataset.id]); cap.frente(); el.innerHTML = '<img src="'+cap.captura()+'" alt="">'; }catch(e){}
-    }
-    cap.destruir(); taller.remove();
-  }
 }catch(e){ $('aCnt').textContent = '98 figuritas para llenar'; }
 </script>
 </body>

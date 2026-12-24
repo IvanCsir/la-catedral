@@ -70,7 +70,6 @@ button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation;-webk
 .fig .cara{position:relative;flex:1;min-height:0;border-radius:4px 4px 0 0;overflow:hidden;
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 9px,transparent 9px 20px),linear-gradient(165deg,#e4effa,#a9c8ea)}
 .fig .cara img{position:absolute;inset:4% 2% 0;width:96%;height:96%;object-fit:contain;animation:ent .35s both}
-.fig .cara.cargando::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);background-size:200% 100%;animation:foil 1.2s linear infinite}
 @keyframes ent{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .fig .n{position:absolute;top:5px;left:5px;z-index:1;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--royal);color:#fff;font:800 13px/22px 'Barlow Condensed';letter-spacing:.3px}
 .fig .ok{position:absolute;top:5px;right:5px;z-index:1;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font-size:12px}
@@ -173,7 +172,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   .ficha h3{font-size:36px}
 }
 @media (prefers-reduced-motion:reduce){
-  .fig .cara img,.fig.pega,.slot.hoy .hueco,.fig.brilla .cara::after,.fig .cara.cargando::after{animation:none}
+  .fig .cara img,.fig.pega,.slot.hoy .hueco,.fig.brilla .cara::after{animation:none}
 }
 </style>
 <script type="importmap">
@@ -226,10 +225,9 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
     </div>
   </div>
 </div>
-<div style="position:fixed;left:-4000px;top:0;width:450px;height:600px" id="taller" aria-hidden="true"></div>
 
 <script type="module">
-import { crearVisor } from './js/camiseta3d.js';
+import { crearVisor, fotoDe } from './js/camiseta3d.js';
 import DISENOS from './camisetas/disenos.js';
 import { dayKey, addDays, DAY0, dayNum, jugables, ordenDias, idDelDia, destapadas, ALBUM } from './js/camiseta-dias.js';
 
@@ -290,7 +288,7 @@ function slot(f){
     const nueva = f.id===NUEVA && !pegada;
     return '<div class="slot"><div class="hueco">'+
       '<button type="button" class="fig'+(especial(k) ? ' brilla' : '')+(nueva ? ' pega' : '')+'" data-id="'+f.id+'" style="--r:'+r.toFixed(2)+'deg" aria-label="Figurita '+f.num+': '+esc(k.tipo)+' '+esc(k.t)+'">'+
-        '<span class="cara'+(FOTO[f.id] ? '' : ' cargando')+'">'+(FOTO[f.id] ? '<img src="'+FOTO[f.id]+'" alt="">' : '')+'<span class="n">'+f.num+'</span>'+
+        '<span class="cara"><img src="'+fotoDe(f.id)+'" alt=""><span class="n">'+f.num+'</span>'+
         (m && m.ok ? '<span class="ok" title="Acertaste el año">'+ic('ok')+'</span>' : '')+'</span>'+
         '<span class="banda"><b>'+esc(k.t)+'</b><small>'+esc(k.tipo)+' · '+esc(k.marca)+'</small></span>'+
       '</button></div><div class="pie">Salió el '+fechaCorta(f.dia)+'</div></div>';
@@ -369,31 +367,10 @@ libro.addEventListener('touchend', e=>{
 }, {passive:true});
 libro.addEventListener('click', e=>{ const b = e.target.closest('.fig[data-id]'); if(b) abrir(+b.dataset.id); });
 
-// ---------- las fotos de las figuritas: un solo visor de three.js, fuera de la pantalla ----------
-const FOTO = {}; const cola = []; let cap = null, trabajando = false;
-function fotos(){
-  const ids = [...document.querySelectorAll('.fig[data-id]')].map(b=>+b.dataset.id);
-  // después de las que se ven, las de las páginas de al lado, así al pasar ya están
-  const cerca = [pag-2, pag-1, pag+2, pag+3].filter(p=>p>0 && p<PAGS).flatMap(p=>FIG.slice((p-1)*POR_PAG, p*POR_PAG)).filter(f=>f.abierta).map(f=>f.id);
-  for(const id of [...ids, ...cerca]) if(!FOTO[id] && !cola.includes(id)) cola.push(id);
-  ids.forEach(id=>{ if(FOTO[id]) poner(id); });
-  trabajar();
-}
-function poner(id){
-  document.querySelectorAll('.fig[data-id="'+id+'"] .cara').forEach(c=>{
-    c.classList.remove('cargando');
-    if(!c.querySelector('img')) c.insertAdjacentHTML('afterbegin', '<img src="'+FOTO[id]+'" alt="">');
-  });
-}
-async function trabajar(){
-  if(trabajando || !cola.length) return; trabajando = true;
-  try{ if(!cap) cap = crearVisor($('taller'), {captura:true, quieta:true}); }catch(e){ trabajando = false; return; }
-  while(cola.length){
-    const id = cola.shift();
-    try{ await cap.mostrar(DISENOS[id]); cap.frente(); FOTO[id] = cap.captura(); poner(id); }catch(e){}
-    await new Promise(r=>setTimeout(r));
-  }
-  trabajando = false;
+// ---------- las fotos de las figuritas: las de camisetas/3d, sacadas del modelo (scripts/camisetas/taller.html) ----------
+function fotos(){ // las de las páginas de al lado se van trayendo, así al pasar ya están
+  for(const p of [pag-2, pag-1, pag+2, pag+3]) if(p > 0 && p < PAGS)
+    for(const f of FIG.slice((p-1)*POR_PAG, p*POR_PAG)) if(f.abierta) new Image().src = fotoDe(f.id);
 }
 
 // ---------- la ficha, con la camiseta girando ----------

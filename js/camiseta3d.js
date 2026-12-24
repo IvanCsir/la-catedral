@@ -1,72 +1,50 @@
-// Camiseta en 3D para ¿De qué año es la camiseta?
+// Camisetas en 3D: para ¿De qué año es la camiseta?, el álbum y la portada.
 //
-// La forma (cuerpo hueco con pliegues, mangas en tubo y cuello con volumen) está en camiseta-malla.js. Acá se pinta la
-// tela en canvas a partir de una ficha (camisetas/disenos.js): colores, dibujo (rayas, franjas, bandas, degradés...),
-// puños, escudo, marca y sponsors. Van tres telas: frente, espalda y mangas (cortas, o largas con larga: true).
+// La prenda es un molde de costura de verdad (js/camiseta-moldes.js), cosido y colgado de un maniquí por simulación
+// (scripts/camisetas/coser.mjs) y alumbrado como en un estudio de fotos (js/camiseta-tela.js). Acá se pinta la tela sobre
+// ese molde a partir de una ficha (camisetas/disenos.js): colores, dibujo (rayas, franjas, bandas, degradés...), cuello,
+// puños, costuras, escudo, marca y sponsors.
 //
-//   import { crearVisor, pintarTela } from './js/camiseta3d.js';
+//   import { crearVisor } from './js/camiseta3d.js';
 //   const v = crearVisor(elemento);  v.mostrar(ficha);
 //
 // Los logos de marcas y sponsors están redibujados acá con formas y letras parecidas (no son los archivos
 // oficiales). Si una ficha trae `img` en un logo (por ejemplo 'camisetas/logos/macro.png'), se usa esa imagen.
 
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { prenda, largoManga } from './camiseta-malla.js';
+import { Estudio, cargarMolde } from './camiseta-tela.js';
+import { MOLDES, puntos, escoteFrente, escoteAtras } from './camiseta-moldes.js';
 
-// ---------- silueta plana (medio lado derecho, de arriba al centro hacia abajo al centro), para cuando no hay WebGL ----------
-// unidades: el cuerpo va de x = -0.41 a 0.41 y de y = 0 (ruedo) a 1.27 (cuello); las mangas llegan a x = ±0.79
-const MEDIA = [
-  [0, 1.2], [0.07, 1.212], [0.14, 1.236], [0.2, 1.262], [0.31, 1.232], [0.43, 1.19], [0.52, 1.125], [0.62, 1.025],
-  [0.71, 0.925], [0.795, 0.84], [0.735, 0.785], [0.672, 0.732], [0.6, 0.79], [0.52, 0.858], [0.425, 0.925],
-  [0.405, 0.8], [0.397, 0.6], [0.397, 0.35], [0.404, 0.12], [0.41, 0.02], [0.3, 0.006], [0.15, 0], [0, 0]
-];
-function chaikin(pts, n){
-  for(let k=0;k<n;k++){
-    const o = [];
-    for(let i=0;i<pts.length;i++){
-      const a = pts[i], b = pts[(i+1)%pts.length];
-      o.push([a[0]*.75+b[0]*.25, a[1]*.75+b[1]*.25], [a[0]*.25+b[0]*.75, a[1]*.25+b[1]*.75]);
-    }
-    pts = o;
-  }
-  return pts;
+// ---------- medidas ----------
+// Las fichas están en unidades "lógicas": el cuerpo va de x = -0.41 a 0.41 y de y = 0 (ruedo) a 1.262 (hombro), y los dibujos
+// usan píxeles lógicos (PXU por unidad). Al pintar, el lienzo está en centímetros del molde y enUnidades() hace el pase.
+const TELA_W = 1024, TELA_H = 1200, PXU = TELA_W/1.7, YN = 1.262, YT = 1.29;
+let M = null, PT = null, EU = 1;   // el molde que se está pintando, sus puntos y cuántas unidades hay en un centímetro
+let ANCLA = null;                  // la altura de un logo: alrededor de ella, las distancias no se deforman
+// de la altura lógica a la parte del largo (0 en el hombro, 1 en el ruedo), medida sobre las fotos: el escudo a un 27%, el sponsor a la mitad
+const ALTURAS = [[YN, 0], [0.985, 0.27], [0.72, 0.48], [0.4, 0.74], [0, 1]];
+let PAREJO = false;                // los renglones van parejos, sin acomodarse a las fotos
+function parte(y){
+  if(PAREJO || y >= YN) return (YN-y)/YN;
+  const i = Math.max(1, ALTURAS.findIndex(([v])=>v <= y)), [a, p] = ALTURAS[y < 0 ? 4 : i-1], [b, q] = y < 0 ? [-0.4, 1.28] : ALTURAS[i];
+  return p+(q-p)*(a-y)/(a-b);
 }
-const CONTORNO = chaikin([...MEDIA, ...MEDIA.slice(1, -1).reverse().map(([x,y])=>[-x,y])], 2);
-// Todo se describe en unidades "lógicas" (el ruedo en y = 0); de la axila para abajo el cuerpo se estira
-// LARGO veces al armar la malla y al pintar, así la camiseta queda con las proporciones de una de verdad.
-const AXILA = 0.6, LARGO = 1.3;
-const Y = y => y < AXILA ? AXILA-(AXILA-y)*LARGO : y;
-const BX0 = -0.85, BX1 = 0.85, BYL0 = -0.02, BY0 = Y(BYL0), BY1 = 1.29; // caja de la tela
-export const TELA_W = 1024, TELA_H = Math.round(TELA_W*(BY1-BY0)/(BX1-BX0));
-const PXU = TELA_W/(BX1-BX0); // píxeles por unidad
-const px = x => (x-BX0)*PXU, py = y => (BY1-Y(y))*PXU;
+const alto = y => YN-parte(y)*M.largo*EU;
+const Y = y => ANCLA===null ? alto(y) : alto(ANCLA)+(y-ANCLA);
+const px = x => TELA_W/2+x*PXU, py = y => (YT-Y(y))*PXU;
+const enAncla = (y, f) => { const a = ANCLA; ANCLA = y; try{ f(); } finally{ ANCLA = a; } };
+const hondo = y => parte(y)*M.largo; // de la altura lógica a los centímetros desde el hombro
+function usarMolde(m){ M = m; PT = puntos(m); EU = 0.82/m.pecho; }
 
 // ---------- utilidades de pintura ----------
 function camino(c, pts){ c.beginPath(); pts.forEach(([x,y],i)=>i ? c.lineTo(px(x), py(y)) : c.moveTo(px(x), py(y))); c.closePath(); }
-let PLANO = false; // true: la remera plana (sin WebGL), recortada a la silueta; false: los paños sueltos, sin recorte
-function silueta(c){ if(PLANO) return camino(c, CONTORNO); c.beginPath(); c.rect(-TELA_W*2, -TELA_H*2, TELA_W*5, TELA_H*5); }
-// zonas: cuerpo (sin mangas), mangas, todo
-function recortar(c, zona){
-  if(!PLANO) return;
-  silueta(c); c.clip();
-  // las mangas: por fuera del cuerpo (±0.414 arriba de la axila, ±0.43 abajo, donde la manga baja hasta el puño)
-  const A = py(0.925);
-  if(zona==='mangas'){ c.beginPath(); c.rect(px(0.414), 0, TELA_W, A); c.rect(px(0.43), A, TELA_W, TELA_H); c.rect(0, 0, px(-0.414), A); c.rect(0, A, px(-0.43), TELA_H); c.clip(); }
-  else if(zona==='cuerpo'){ c.beginPath(); c.rect(px(-0.414), 0, px(0.414)-px(-0.414), A); c.rect(px(-0.43), A, px(0.43)-px(-0.43), TELA_H); c.clip(); }
-}
 const U = v => v*PXU; // largo en unidades -> píxeles
 const hexN = h => parseInt(h.length===4 ? h[1]+h[1]+h[2]+h[2]+h[3]+h[3] : h.slice(1), 16); // '#fff' o '#ffffff' -> número
 function luz(hex){ const n = hexN(hex); return ((n>>16)*0.3+(n>>8&255)*0.59+(n&255)*0.11)/255; }
-function oscurecer(hex, f){
-  const n = hexN(hex), r = n>>16, g = n>>8&255, b = n&255;
-  const m = v => Math.round(Math.max(0, Math.min(255, f<1 ? v*f : v+(255-v)*(f-1))));
-  return 'rgb('+m(r)+','+m(g)+','+m(b)+')';
-}
+function oscurecer(hex, f){ return '#'+[16, 8, 0].map(s=>Math.round(Math.min(255, (hexN(hex)>>s&255)*f)).toString(16).padStart(2, '0')).join(''); }
 
 // dibujos de la tela: cada capa {t, c, ...}; zona: 'todo' (por defecto), 'cuerpo' o 'mangas'
 function capa(c, k, atras){
-  c.save(); recortar(c, k.zona || 'todo');
+  c.save();
   c.fillStyle = c.strokeStyle = k.c || '#fff';
   if(k.alfa!=null) c.globalAlpha = k.alfa;
   const X0 = px(-0.41), X1 = px(0.41), Wc = X1-X0;
@@ -87,12 +65,13 @@ function capa(c, k, atras){
       break;
     }
     case 'franjas': { // horizontales: n franjas desde el ruedo hasta y1, w = proporción
-      const y0 = k.y0 ?? 0, y1 = k.y1 ?? 1.3, n = k.n || 6, p = (y1-y0)/n, w = k.w ?? .5;
-      for(let i=0;i<n;i++) c.fillRect(0, py(y0+(i+1)*p-(1-w)*p/2), TELA_W, U(p*w));
+      const y0 = k.y0 ?? 0, y1 = k.y1 ?? 1.3, n = k.n || 6, p = (y1-y0)/n, w = k.w ?? .5; PAREJO = true;
+      for(let i=0;i<n;i++) { const a = py(y0+(i+1)*p-(1-w)*p/2); c.fillRect(-TELA_W, a, TELA_W*3, py(y0+(i+(1-w)/2)*p)-a); }
+      PAREJO = false;
       break;
     }
     case 'franja': // una franja horizontal entre y0 e y1
-      c.fillRect(0, py(k.y1), TELA_W, U(k.y1-k.y0)); break;
+      c.fillRect(-TELA_W, py(k.y1), TELA_W*3, py(k.y0)-py(k.y1)); break;
     case 'banda': { // diagonal (del hombro izquierdo de quien la lleva a la cadera derecha), w de ancho
       const s = atras ? -1 : 1, a = k.ang ?? 40;
       c.translate(px(0), py(0.62)); c.rotate(s*a*Math.PI/180*(k.inv?-1:1)); c.fillRect(-TELA_W, -U((k.w||0.2)/2), TELA_W*2, U(k.w||0.2));
@@ -140,7 +119,7 @@ function capa(c, k, atras){
     case 'puntos': { // lunares o estrellitas sueltas, entre y0 e y1
       const r = U(k.r || 0.008), p = U(k.paso || 0.06), ya = py(k.y1 ?? 1.3), yb = py(k.y0 ?? -0.1);
       // guion: rayitas horizontales en vez de puntos (filas de guiones)
-      for(let j=0, y=ya; y<yb; j++, y+=p) for(let x=(j%2 ? p/2 : 0); x<TELA_W; x+=p){
+      for(let j=0, y=ya; y<yb; j++, y+=p) for(let x=(j%2 ? p/2 : 0)-Math.ceil(TELA_W/2/p)*p; x<TELA_W*1.5; x+=p){
         const rr = r*(k.crece ? 0.4+0.9*(y-ya)/(yb-ya) : 1);
         c.beginPath(); c.ellipse(x, y, rr*(k.guion || 1), rr, 0, 0, 7); c.fill();
       }
@@ -149,7 +128,7 @@ function capa(c, k, atras){
     case 'ondas': { // líneas onduladas horizontales (o en zigzag con angular)
       const p = U(k.paso || 0.06), L = U(k.largo||0.12), A = U(k.alto||0.02); c.lineWidth = U(k.w || 0.012);
       const f = x => k.angular ? (2*Math.abs(((x/L)%2+2)%2-1)-1)*A : Math.sin(x/L*Math.PI)*A;
-      for(let y=py(k.y1 ?? 1.3); y<py(k.y0 ?? 0); y+=p){ c.beginPath(); for(let x=0;x<=TELA_W;x+=8) c.lineTo(x, y+f(x)); c.stroke(); }
+      for(let y=py(k.y1 ?? 1.3); y<py(k.y0 ?? 0); y+=p){ c.beginPath(); for(let x=-TELA_W;x<=TELA_W*2;x+=8) c.lineTo(x, y+f(x)); c.stroke(); }
       break;
     }
     case 'marcaAgua': { // el monograma CSIR del escudo, grande y tenue (x, y, r en unidades)
@@ -174,63 +153,133 @@ function capa(c, k, atras){
   c.restore();
 }
 
-// ---------- cuello y puños ----------
-function cuello(c, f, atras){
-  const k = f.cuello || {}, col = k.c || '#fff', tipo = k.tipo || 'redondo';
-  c.save(); silueta(c); c.clip();
-  c.lineJoin = 'round'; c.lineCap = 'butt';
-  if(atras){
-    c.strokeStyle = col; c.lineWidth = U(tipo==='polo' ? 0.07 : 0.032);
-    c.beginPath(); c.moveTo(px(-0.21), py(1.27)); c.quadraticCurveTo(px(0), py(1.205), px(0.21), py(1.27)); c.stroke();
-    if(k.ribete){ c.strokeStyle = k.ribete; c.lineWidth = U(0.008); c.beginPath(); c.moveTo(px(-0.21), py(1.245)); c.quadraticCurveTo(px(0), py(1.18), px(0.21), py(1.245)); c.stroke(); }
-    c.restore(); return;
-  }
-  const interior = k.interior || oscurecer(f.base, 0.55);
-  if(tipo==='v' || tipo==='cruzado'){
-    const fondo = k.fondo ?? 1.07;
-    c.fillStyle = interior; c.beginPath(); c.moveTo(px(-0.16), py(1.3)); c.lineTo(px(0), py(fondo+0.03)); c.lineTo(px(0.16), py(1.3)); c.fill();
-    c.strokeStyle = col; c.lineWidth = U(k.w || 0.034);
-    c.beginPath(); c.moveTo(px(-0.18), py(1.29)); c.lineTo(px(0), py(fondo)); c.lineTo(px(0.18), py(1.29)); c.stroke();
-    if(tipo==='cruzado'){ c.lineWidth = U(0.03); c.beginPath(); c.moveTo(px(-0.04), py(fondo+0.03)); c.lineTo(px(0.05), py(fondo+0.11)); c.stroke(); }
-    if(k.ribete){ c.strokeStyle = k.ribete; c.lineWidth = U(0.008); c.beginPath(); c.moveTo(px(-0.2), py(1.27)); c.lineTo(px(0), py(fondo-0.03)); c.lineTo(px(0.2), py(1.27)); c.stroke(); }
-  } else if(tipo==='polo'){
-    c.fillStyle = interior; c.beginPath(); c.moveTo(px(-0.15), py(1.3)); c.quadraticCurveTo(px(0), py(1.15), px(0.15), py(1.3)); c.fill();
-    if(k.abierto){ // sin botones: el escote en V bajo el cuello
-      c.beginPath(); c.moveTo(px(-0.07), py(1.2)); c.lineTo(px(0), py(k.fondo ?? 1.1)); c.lineTo(px(0.07), py(1.2)); c.fill();
-      if(k.ribete){ c.strokeStyle = k.ribete; c.lineWidth = U(0.007); c.beginPath(); c.moveTo(px(-0.075), py(1.2)); c.lineTo(px(0), py((k.fondo ?? 1.1)-0.01)); c.lineTo(px(0.075), py(1.2)); c.stroke(); }
-    } else { // tapita con botones
-      c.fillStyle = k.tapa || f.base; c.fillRect(px(-0.03), py(1.17), U(0.06), U(0.13));
-      c.strokeStyle = oscurecer(f.base, 0.7); c.lineWidth = U(0.004); c.strokeRect(px(-0.03), py(1.17), U(0.06), U(0.13));
-      if(k.botones !== false){ c.fillStyle = k.botones || col; [1.12, 1.06].forEach(y=>{ c.beginPath(); c.arc(px(0), py(y), U(0.009), 0, 7); c.fill(); }); }
+// ---------- la prenda, en centímetros del molde (x hacia la derecha de quien mira, y hacia abajo desde el hombro) ----------
+const bez = (a, b, c, d, t) => { const u = 1-t; return [u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0], u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1]]; };
+function sisa(raglan){ // la costura de la manga derecha, de arriba a la axila
+  const {S, U:A, N} = PT, ax = [A.x, -A.y];
+  const q = raglan ? [[N.x+1.2, 0.6], [N.x+6, 7], [A.x-7, -A.y-7], ax] : [[S.x, -S.y], [S.x-2.2, 7-S.y], [S.x-2.4, -A.y-5], ax];
+  return Array.from({length:41}, (_, i)=>bez(...q, i/40));
+}
+function recorteCuerpo(c, raglan){
+  const q = sisa(raglan); c.moveTo(-q[0][0], -3); q.forEach(([x, y])=>c.lineTo(-x, y)); c.lineTo(-PT.U.x, 200); c.lineTo(PT.U.x, 200);
+  [...q].reverse().forEach(([x, y])=>c.lineTo(x, y)); c.lineTo(q[0][0], -3); c.closePath();
+}
+const recortarCuerpo = (c, raglan) => { c.beginPath(); recorteCuerpo(c, raglan); c.clip(); };
+function recortarManga(c, l, raglan){ // l: 1 la de la derecha de quien mira, -1 la otra
+  c.beginPath(); c.rect(-200, -5, 400, 300); recorteCuerpo(c, raglan); c.clip('evenodd');
+  c.beginPath(); c.rect(l > 0 ? 0 : -200, -5, 200, 300); c.clip();
+}
+const enManga = (c, l) => { c.translate(l*PT.S.x, -PT.S.y); c.scale(l, 1); c.rotate(PT.A); }; // x: del hombro al puño · y: del filo de arriba hacia abajo
+function enMangaColgada(c, l){ // en píxeles lógicos: hacia abajo va el largo de la manga y a los costados la distancia al filo
+  const s = Math.sin(PT.A), k = Math.cos(PT.A);
+  c.transform(s, -l*k, l*k, s, l*PT.S.x, -PT.S.y); c.scale(1/(PXU*EU), 1/(PXU*EU));
+}
+function enUnidades(c, f){ c.save(); c.scale(1/(PXU*EU), 1/(PXU*EU)); c.translate(-px(0), -(YT-YN)*PXU); f(); c.restore(); }
+function borde(d, hasta = 1){ // el filo de arriba, del cuello al puño, corrido d cm hacia adentro
+  const {N, S, C1} = PT, n = p => [p.x, p.y], q = [], o = [];
+  for(let i=0;i<=24;i++) q.push(bez(n(N), [N.x+(S.x-N.x)*.4, S.y*.3], [S.x-3, S.y+1], n(S), i/24));
+  for(let i=1;i<=40;i++) q.push(bez(n(S), [S.x+(C1.x-S.x)*.2, S.y+(C1.y-S.y)*.12], [(S.x+C1.x)/2, (S.y+C1.y)/2], n(C1), i/40));
+  const fin = Math.max(2, Math.round(q.length*hasta));
+  for(let i=0;i<fin;i++){ const a = q[Math.max(0, i-1)], b = q[Math.min(q.length-1, i+1)], dx = b[0]-a[0], dy = b[1]-a[1], l = Math.hypot(dx, dy); o.push([q[i][0]+dy/l*d, -(q[i][1]-dx/l*d)]); }
+  return o;
+}
+function lineaBorde(c, d, w, col){
+  c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'butt'; c.lineJoin = 'round';
+  for(const l of [1, -1]){ c.beginPath(); borde(d).forEach(([x, y], i)=>i ? c.lineTo(l*x, y) : c.moveTo(l*x, y)); c.stroke(); }
+}
+const escote = atras => Array.from({length:61}, (_, i)=>{ const p = (atras ? escoteAtras : escoteFrente)(M, i/60); return [p.x, -p.y]; });
+function trazarEscote(c, atras){
+  const q = escote(atras); c.beginPath(); c.moveTo(q[0][0]+1, q[0][1]-3); q.forEach(p=>c.lineTo(...p)); [...q].reverse().forEach(([x, y])=>c.lineTo(-x, y)); c.lineTo(-q[0][0]-1, q[0][1]-3);
+  c.lineJoin = !atras && M.escote.forma==='v' ? 'miter' : 'round'; c.miterLimit = 6;
+}
+const REL = v => 'rgb('+v+',0,0)'; // relieve: 110 es la tela lisa; más es más alto (el verde es el brillo del vinilo)
+const PUNTADA = 'rgba(0,0,12,.24)';
+
+// el tejido acanalado de cuellos y puños: rayitas en el relieve
+function canale(r, segmentos){ r.save(); r.strokeStyle = REL(118); r.lineWidth = .07; r.beginPath(); for(const [a, b] of segmentos){ r.moveTo(...a); r.lineTo(...b); } r.stroke(); r.restore(); }
+function cuello(c, r, f, atras){
+  const k = f.cuello || {}, col = k.c || '#fff', polo = k.tipo==='polo', w = polo ? 1.5 : (k.w || 0.034)/EU;
+  const tira = (g, color, ancho) => { trazarEscote(g, atras); g.strokeStyle = color; g.lineWidth = ancho*2; g.stroke(); };
+  tira(c, col, w);
+  if(k.ribete && !polo){ tira(c, k.ribete, w*0.94); tira(c, col, w*0.72); }
+  const q = escote(atras), todo = [...q, ...q.slice(0, -1).reverse().map(([x, y])=>[-x, y])];
+  if(r){
+    tira(r, REL(66), w+.13); tira(r, REL(150), w);
+    if(!polo){ // las canaletas, perpendiculares al borde
+      const seg = [];
+      for(let i=1;i<todo.length-1;i++) for(const u of [0, .33, .66]){
+        const a = todo[i-1], b = todo[i], d = todo[i+1], x = b[0]+(d[0]-b[0])*u, y = b[1]+(d[1]-b[1])*u, tx = d[0]-a[0], ty = d[1]-a[1], l = Math.hypot(tx, ty) || 1;
+        seg.push([[x, y], [x+ty/l*w*.92, y-tx/l*w*.92]]);
+      }
+      r.save(); trazarEscote(r, atras); canale(r, seg.map(([a, b])=>[a, [2*a[0]-b[0], 2*a[1]-b[1]]])); canale(r, seg); r.restore();
     }
-    // solapas
-    c.fillStyle = col;
-    // solapas: echadas sobre el pecho, del cuello hasta la punta
-    const sol = s => { c.beginPath(); c.moveTo(px(s*0.02), py(1.19)); c.quadraticCurveTo(px(s*0.1), py(1.2), px(s*0.2), py(1.28)); c.lineTo(px(s*0.24), py(1.26)); c.lineTo(px(s*0.13), py(1.09)); c.closePath(); };
-    [-1, 1].forEach(s=>{ sol(s); c.fill(); c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = U(0.004); c.stroke(); });
-    if(k.ribete){ c.strokeStyle = k.ribete; c.lineWidth = U(0.007); [-1, 1].forEach(s=>{ c.beginPath(); c.moveTo(px(s*0.225), py(1.25)); c.lineTo(px(s*0.125), py(1.1)); c.stroke(); }); }
-  } else { // redondo
-    c.fillStyle = interior; c.beginPath(); c.moveTo(px(-0.17), py(1.3)); c.quadraticCurveTo(px(0), py(1.13), px(0.17), py(1.3)); c.fill();
-    c.strokeStyle = col; c.lineWidth = U(k.w || 0.034);
-    c.beginPath(); c.moveTo(px(-0.19), py(1.285)); c.quadraticCurveTo(px(0), py(1.13), px(0.19), py(1.285)); c.stroke();
-    if(k.ribete){ c.strokeStyle = k.ribete; c.lineWidth = U(0.008); c.beginPath(); c.moveTo(px(-0.21), py(1.27)); c.quadraticCurveTo(px(0), py(1.1), px(0.21), py(1.27)); c.stroke(); }
   }
-  c.restore();
+  if(k.tipo==='cruzado' && !atras){ // una punta pasa por encima de la otra
+    const y = M.escote.frente, lin = (g, color, a) => { g.save(); g.strokeStyle = color; g.lineWidth = a; g.beginPath(); g.moveTo(-.2, y+w*1.25); g.lineTo(w*.9, y-w*.2); g.stroke(); g.restore(); };
+    lin(c, PUNTADA, .16); if(r) lin(r, REL(60), .2);
+  }
 }
-function punos(c, f){
-  if(!f.punos) return;
-  c.save(); silueta(c); c.clip();
-  [1, -1].forEach(s=>{
-    // banda del puño: franja paralela al borde de la manga
-    const e1 = [s*0.795, 0.84], e2 = [s*0.672, 0.732]; // extremos del borde
-    const nx = -s*0.6, ny = 0.8, w = f.anchoPuno || 0.045;
-    c.fillStyle = f.punos;
-    c.beginPath(); c.moveTo(px(e1[0]+s*0.03), py(e1[1]+0.02)); c.lineTo(px(e2[0]+s*0.03), py(e2[1]-0.03));
-    c.lineTo(px(e2[0]+nx*w), py(e2[1]+ny*w)); c.lineTo(px(e1[0]+nx*w), py(e1[1]+ny*w)); c.closePath(); c.fill();
-    if(f.ribetePuno){ c.strokeStyle = f.ribetePuno; c.lineWidth = U(0.007); c.beginPath(); c.moveTo(px(e2[0]+nx*w*1.15), py(e2[1]+ny*w*1.15)); c.lineTo(px(e1[0]+nx*w*1.15), py(e1[1]+ny*w*1.15)); c.stroke(); }
-  });
-  c.restore();
+function puno(c, r, f){
+  const largo = M.manga, w = (f.anchoPuno || 0.045)*(f.larga ? 1.35 : 1)/EU, alto = M.puno+14;
+  if(f.punos){ c.fillStyle = f.punos; c.fillRect(largo-w, -6, w+8, alto); }
+  if(f.ribetePuno){ c.fillStyle = f.ribetePuno; c.fillRect(largo-w-.65, -6, .65, alto); }
+  const costura = f.punos ? largo-w : largo-1.8;
+  c.fillStyle = PUNTADA; c.fillRect(costura-.07, -6, .14, alto);
+  if(r){
+    if(f.punos){ r.fillStyle = REL(144); r.fillRect(largo-w, -6, w+8, alto); if(w > 1.6) canale(r, Array.from({length:Math.ceil(alto/.2)}, (_, i)=>[[largo-w+.1, -6+i*.2], [largo+4, -6+i*.2]])); }
+    r.fillStyle = REL(62); r.fillRect(costura-.1, -6, .2, alto);
+  }
 }
+// la tapita con botones del polo, o la abertura entera de la camisa
+function tapita(f){
+  const k = f.cuello || {}; if(k.tipo!=='polo' || !/boton|camisa/.test(M.cuello)) return null;
+  const y0 = M.escote.frente, camisa = M.cuello==='camisa', hasta = camisa ? (k.tapaHasta===0 ? M.largo : 27) : y0+6.5;
+  const en = camisa ? [y0+2.5, ...[18, 27, 36, 45, 54, 63].filter(y=>y < hasta-1)] : [y0+1.9, y0+4.9];
+  return {y0, hasta, camisa, w:camisa ? 3 : 2.8, botones:k.botones===false ? null : {tipo:'boton', color:k.botones || (luz(k.c || '#fff') > .3 ? k.c || '#fff' : '#d9d9d6'), en:en.map(y=>[0, -y]), radio:camisa ? .55 : .5}};
+}
+function confeccion(c, r, f, atras, raglan){
+  const rayo = (g, col, w, traza, punt) => { g.save(); g.strokeStyle = col; g.lineWidth = w; if(punt) g.setLineDash([.3, .15]); g.beginPath(); traza(g); g.stroke(); g.restore(); };
+  const costura = (traza, punt) => { rayo(c, PUNTADA, punt ? .12 : .16, traza, punt); if(r) rayo(r, REL(62), .2, traza); };
+  for(const l of [1, -1]) costura(g=>sisa(raglan).forEach(([x, y], i)=>i ? g.lineTo(l*x, y) : g.moveTo(l*x, y)));
+  const ruedo = d => g => { g.moveTo(-60, M.largo-d); g.quadraticCurveTo(0, M.largo-d+.8, 60, M.largo-d); };
+  costura(ruedo(2.2), true);
+  rayo(c, PUNTADA, .1, ruedo(1.85), true);
+  const t = !atras && tapita(f);
+  if(t){
+    const k = f.cuello, x = t.w/2, caja = g => { g.rect(-x, t.y0-1, t.w, t.hasta-t.y0+1); };
+    if(k.tapa){ c.fillStyle = k.tapa; c.beginPath(); caja(c); c.fill(); }
+    if(r){ r.fillStyle = REL(140); r.beginPath(); caja(r); r.fill(); }
+    costura(caja); rayo(c, PUNTADA, .1, g=>{ g.moveTo(-x+.3, t.y0); g.lineTo(-x+.3, t.hasta); g.moveTo(x-.3, t.y0); g.lineTo(x-.3, t.hasta); }, true);
+  }
+}
+
+// lo que va por los hombros y las mangas de algunas marcas: las tres tiras de adidas, la cinta y los omini de Kappa
+function adornos(c, f, atras){
+  const m = f.marca || {}, col = m.c || '#fff';
+  if(m.n==='adidas' && m.tiras !== false) for(let i=0;i<3;i++) lineaBorde(c, .8+i*1.7, .95, m.cTiras || col);
+  if(m.n==='kappa' && m.cinta){
+    lineaBorde(c, atras ? .8 : 2.9, atras ? 1.8 : 6, m.cinta);
+    if(!atras) for(const l of [1, -1]){ const q = borde(3.3); let s = 0;
+      for(let i=1;i<q.length;i++){ const dx = q[i][0]-q[i-1][0], dy = q[i][1]-q[i-1][1]; s += Math.hypot(dx, dy); if(s < (i < 6 ? 3 : 5)) continue; s = 0;
+        if(q[i][0] > PT.C1.x-6) break;
+        enPunto(c, l*q[i][0], q[i][1], l*(Math.atan2(dy, dx)-Math.PI/2)+(l > 0 ? Math.PI/2 : -Math.PI/2), ()=>omini(c, 0, 0, 3.6*EU, m.cintaLetra || col)); } }
+  }
+  if(m.n==='kappa' && m.costado) enUnidades(c, ()=>enAncla(0.42, ()=>[-1, 1].forEach(s=>omini(c, s*0.35, 0.42, 0.15, m.costado))));
+}
+// dibuja con las funciones lógicas alrededor de un punto en centímetros
+function enPunto(c, x, y, ang, f){ c.save(); c.translate(x, y); c.rotate(ang); c.scale(1/(PXU*EU), 1/(PXU*EU)); enAncla(0, ()=>{ c.translate(-px(0), -py(0)); f(); }); c.restore(); }
+
+// los detalles que van en el medio, arriba del pecho, bajan lo que haga falta para no quedar debajo del cuello
+let CORRIDO = 0;
+function medirCorrido(f){
+  const k = f.cuello || {}, piso = M.escote.frente+(k.tipo==='polo' ? 1.5 : (k.w || 0.034)/EU)+3, medio = [];
+  if(f.marca && f.marca.x===0 && !f.marca.banda) medio.push(f.marca.y ?? 1);
+  if(f.escudo && f.escudo.x===0) medio.push((f.escudo.y ?? 0.985)+0.06);
+  for(const s of f.sponsors || []) if(s.chico && Math.abs(s.x || 0) < 0.1 && s.y > 0.95) medio.push(s.y);
+  const h = medio.length ? hondo(Math.max(...medio)) : piso;
+  CORRIDO = Math.max(0, piso-h)/M.largo*1.1;
+}
+const bajar = (x, y) => Math.abs(x) < 0.1 && y > 0.9 ? y-CORRIDO : y;
 
 // ---------- escudo ----------
 const imgs = {};
@@ -268,7 +317,7 @@ function estrella(c, x, y, r){
 }
 function escudo(c, f, ESC){
   const e = f.escudo; if(!e || e.v==='no' || !ESC) return;
-  const x = e.x ?? 0.2, y = e.y ?? 0.985, h = U((e.h ?? 0.15)*1.15);
+  const x = e.x ?? 0.2, y = bajar(x, e.y ?? 0.985), h = U((e.h ?? 0.15)*0.95);
   c.save();
   if(e.v==='monograma'){
     const r = h*0.5*(e.escala ?? 1);
@@ -487,67 +536,44 @@ const SPONSORS = {
     T(c, a, 'ROSA', 0, -w*0.3, w*0.6, {c:col, alto:w*0.17, fuente:SERIF, peso:400}); },
   campeones(c, s){ const col = s.c || '#d9b54a'; texto(c, s.n || 'CAMPEONES', s.x, s.y, s.ancho||0.3, {c:col, alto:0.05, peso:700, italica:true}); },
 };
-// en las mangas (de costado, a lo largo de la manga) o en los hombros (cerca del cuello, a los dos lados);
-// lado: 'izq' o 'der' (de quien mira el frente) para una sola manga
+
+// en los hombros (cerca del cuello, a los dos lados); lado: 'izq' o 'der' (de quien mira el frente) para uno solo
 function enLados(c, s, dibujar, x, y, ang){
   const lados = s.lado ? [(s.lado==='izq' ? -1 : 1)*(s.atras ? -1 : 1)] : [1, -1];
   lados.forEach(l=>{
-    c.save(); silueta(c); c.clip();
-    c.translate(px(l*x), py(y)); c.rotate(l*ang*Math.PI/180); c.translate(-px(0), -py(0));
-    dibujar(l); c.restore();
+    c.save(); c.translate(px(l*x), py(y)); c.rotate(l*ang*Math.PI/180);
+    enAncla(0, ()=>{ c.translate(-px(0), -py(0)); dibujar(l); }); c.restore();
   });
 }
 function sponsor(c, s){
-  if(!s) return;
-  if(s.manga && !PLANO) return; // va en la tela de las mangas
-  if(s.manga) return enLados(c, s, ()=>sponsor(c, {...s, manga:false, lado:null, chico:true, x:0, y:0, ancho:s.ancho || 0.16}), s.mx ?? 0.6, s.my ?? 0.985, s.mang ?? 47);
-  if(s.hombro) return enLados(c, s, ()=>sponsor(c, {...s, hombro:false, lado:null, chico:true, x:0, y:0, ancho:s.ancho || 0.12}), s.mx ?? 0.3, s.my ?? 1.16, s.mang ?? -18);
+  if(!s || s.manga) return; // los de las mangas, en logosManga()
+  if(s.hombro) return enLados(c, s, ()=>sponsor(c, {...s, hombro:false, chico:true, x:0, y:0, ancho:s.ancho || 0.12}), s.mx ?? 0.25, s.my ?? 1.12, s.mang ?? 20);
   const o = {x:0, y:0.72, ...s};
-  if(!s.chico){ const k = o.n==='macro' ? 1.25 : 1.4; o.ancho = (o.ancho || 0.36)*k; if(o.alto) o.alto *= k; }
+  if(!s.chico){ const k = o.n==='macro' ? 1.12 : 1.2; o.ancho = (o.ancho || 0.36)*k; if(o.alto) o.alto *= k; }
+  if(ANCLA===null){ o.y = bajar(o.x, o.y); return enAncla(o.y, ()=>dibujarSponsor(c, o)); }
+  dibujarSponsor(c, o);
+}
+function dibujarSponsor(c, o){
   if(o.img && imgs[o.img + '!']) { const i = imgs[o.img + '!']; const w = U(o.ancho || 0.4), h = w*i.height/i.width; c.drawImage(i, px(o.x)-w/2, py(o.y)-h/2, w, h); return; }
   if(SPONSORS[o.n]) return SPONSORS[o.n](c, o);
+  if(o.fondo && !o.alto && o.chico) o.alto = (o.ancho||0.16)*0.26;
   if(o.fondo) caja(c, o.x, o.y, (o.ancho||0.4)*1.08, o.alto ? o.alto*1.5 : (o.ancho||0.4)*0.3, o.fondo, 0.015);
   texto(c, o.txt || o.n, o.x, o.y, o.ancho || 0.4, {c:o.c || '#fff', alto:o.alto || 0.08, peso:o.peso || 800, fuente:o.fuente, italica:o.italica, esp:o.esp, borde:o.borde, bordeW:0.005, rotar:o.rotar});
 }
 
-// líneas pegadas a la costura del hombro (a `ds` unidades por debajo), del cuello a la manga
-function alHombro(c, ds, w, col){
-  c.save(); c.strokeStyle = col; c.lineWidth = U(w);
-  for(const d of ds) [-1, 1].forEach(s=>{ c.beginPath(); c.moveTo(px(s*0.16), py(1.266-d)); c.lineTo(px(s*0.3), py(1.23-d)); c.lineTo(px(s*0.45), py(1.184-d)); c.stroke(); });
-  c.restore();
-}
-// marcas: logo chico en el pecho (del lado de quien mira, a la izquierda) y, en algunas, adornos en mangas/hombros
+// marcas: logo chico en el pecho (del lado de quien mira, a la izquierda); los adornos de hombros y mangas, en adornos()
 const MARCAS = {
   adidas(c, m, f){ const col = m.c || '#fff';
-    if(m.tiras !== false && !PLANO) alHombro(c, [0, 0.024], 0.011, m.cTiras || col);
-    if(m.tiras !== false && PLANO){ // las tres tiras sobre hombros y mangas
-      c.save(); silueta(c); c.clip(); c.strokeStyle = m.cTiras || col; c.lineWidth = U(0.011);
-      [-1, 1].forEach(s=>{ for(let k=0;k<3;k++){ const o = (k-1)*0.024; c.beginPath(); c.moveTo(px(s*(0.22+o*0.3)), py(1.262 - Math.abs(o)*0.2 + o*0.1)); c.lineTo(px(s*(0.43+o*0.35)), py(1.19+o*0.6)); c.lineTo(px(s*(0.745+o*0.75)), py(0.82+o*0.85)); c.stroke(); } });
-      c.restore();
-    }
-    if(m.atras) return;
     const x = m.x ?? -0.2, y = m.y ?? 1.0, r = 0.022; c.save(); c.fillStyle = col;
     if(m.soloTexto){ c.restore(); texto(c, 'adidas', x, y, 0.1, {c:col, alto:0.035, fuente:INTER, peso:700}); return; }
     [[-1.3, -0.2, -0.6], [0, 0.6, 0], [1.3, -0.2, 0.6]].forEach(([dx, dy, rot])=>{ c.save(); c.translate(px(x+dx*r), py(y+dy*r)); c.rotate(rot); c.beginPath(); c.ellipse(0, 0, U(r*0.55), U(r*1.15), 0, 0, 7); c.fill(); c.restore(); });
     c.fillRect(px(x-r*2), py(y-r*0.95), U(r*4), U(r*0.22));
     c.restore(); if(m.texto !== false) texto(c, 'adidas', x, y-r*1.75, 0.09, {c:col, alto:0.03, fuente:INTER, peso:700}); },
-  // Kappa: cinta (la tira de omini por hombros y mangas), ominiManga / ominiHombro (un omini grande en cada manga u hombro),
+  // Kappa: cinta (la tira de omini por hombros y mangas), ominiHombro (un omini grande en cada hombro),
   // costado (omini grandes en los costados del cuerpo), texto (solo la palabra Kappa), sinTexto (solo el omini),
   // banda (la tira cruzada al lado del cuello con la palabra Kappa, 2015): {c, letra}
   kappa(c, m, f){ const col = m.c || '#fff', x = m.x ?? -0.2, y = m.y ?? 0.995;
-    if(m.cinta && !PLANO){ alHombro(c, [0], 0.07, m.cinta); [-1, 1].forEach(s=>[0.25, 0.33, 0.41].forEach(x=>{ c.save(); c.translate(px(s*x), py(1.262-0.072*(x-0.175)/0.255)); c.rotate(s*(0.27+Math.PI/2)); c.translate(-px(0), -py(0)); omini(c, 0, 0, 0.05, m.cintaLetra || col); c.restore(); })); }
-    if(m.cinta && PLANO){
-      c.save(); silueta(c); c.clip(); c.strokeStyle = m.cinta; c.lineWidth = U(0.035);
-      [-1, 1].forEach(s=>{ c.beginPath(); c.moveTo(px(s*0.21), py(1.262)); c.lineTo(px(s*0.43), py(1.19)); c.lineTo(px(s*0.74), py(0.83)); c.stroke(); });
-      c.strokeStyle = m.cintaLetra || col; c.lineWidth = U(0.005); c.setLineDash([U(0.012), U(0.018)]);
-      [-1, 1].forEach(s=>{ c.beginPath(); c.moveTo(px(s*0.21), py(1.262)); c.lineTo(px(s*0.43), py(1.19)); c.lineTo(px(s*0.74), py(0.83)); c.stroke(); });
-      c.restore();
-    }
-    if(m.ominiManga && PLANO) enLados(c, m, ()=>omini(c, 0, 0, 0.11, m.ominiManga), 0.6, 0.985, 47);
-    if(m.ominiHombro) enLados(c, m, ()=>omini(c, 0, 0, 0.1, m.ominiHombro), 0.36, 1.17, -25);
-    if(m.costado){ c.save(); silueta(c); c.clip(); [-1, 1].forEach(s=>omini(c, s*0.375, 0.42, 0.15, m.costado)); c.restore(); }
-    if(m.atras) return;
-    if(m.banda){ c.save(); silueta(c); c.clip(); c.translate(px(-0.19), py(1.205)); c.rotate(-0.33); c.fillStyle = m.banda.c;
+    if(m.banda){ c.save(); c.translate(px(-0.19), py(1.205)); c.rotate(-0.33); c.fillStyle = m.banda.c;
       c.fillRect(-U(0.13), -U(0.022), U(0.24), U(0.044)); c.restore();
       c.save(); c.translate(px(-0.2), py(1.2)); c.rotate(-0.33); c.translate(-px(-0.2), -py(1.2)); texto(c, 'Kappa', -0.2, 1.2, 0.1, {c:m.banda.letra || col, alto:0.03, fuente:INTER, peso:800}); c.restore();
       return;
@@ -573,10 +599,8 @@ const MARCAS = {
       texto(c, 'T', x, y+0.02*k, 0.03*k, {c:col, alto:0.03*k, fuente:INTER, peso:800});
       texto(c, 'TOPPER', x, y-0.03*k, 0.09*k, {c:col, alto:0.026*k, fuente:INTER, peso:800, italica:true}); };
     if(m.enManga) return logo(0, 0, 1.3);
-    if(m.manga && PLANO) enLados(c, m, ()=>logo(0, 0, 1.3), 0.6, 0.985, 47);
-    if(m.atras) return;
     logo(x, y, 1.3); },
-  mitre(c, m){ if(!m.atras) texto(c, 'mitre', m.x ?? -0.2, m.y ?? 1.0, 0.1, {c:m.c || '#fff', alto:0.04, fuente:INTER, peso:800}); },
+  mitre(c, m){ texto(c, 'mitre', m.x ?? -0.2, m.y ?? 1.0, 0.1, {c:m.c || '#fff', alto:0.04, fuente:INTER, peso:800}); },
   // Lyon: el león rampante con LYON abajo (2017-2019) o, con cabeza: true, la cabeza de león en un escudito (2024-2025)
   lyon(c, m){ const col = m.c || '#fff', x = m.x ?? -0.2, y = m.y ?? 1.0, a = ancla(x, y+0.012), k = 0.06;
     c.save(); c.fillStyle = col; c.strokeStyle = col; c.lineCap = 'round';
@@ -626,228 +650,185 @@ function omini(c, x, y, h, col){ // dos figuras sentadas espalda con espalda
   });
   c.restore();
 }
+
 function marca(c, m, f){
   if(!m) return;
-  if(MARCAS[m.n]) return MARCAS[m.n](c, m, f);
-  if(m.atras) return;
-  texto(c, m.txt || m.n, m.x ?? -0.2, m.y ?? 1.0, m.ancho || 0.11, {c:m.c || '#fff', alto:m.alto || 0.032, peso:800, fuente:m.fuente, italica:m.italica, rotar:m.rotar});
+  const y = bajar(m.x ?? -0.2, m.y ?? 1.0), k = {...m, y};
+  enAncla(y, ()=>MARCAS[m.n] ? MARCAS[m.n](c, k, f) : texto(c, m.txt || m.n, m.x ?? -0.2, y, m.ancho || 0.11, {c:m.c || '#fff', alto:m.alto || 0.032, peso:800, fuente:m.fuente, italica:m.italica, rotar:m.rotar}));
 }
 
-// ---------- la tela entera ----------
-export async function cargarRecursos(f){
-  const ESC = await cargar('escudo.png');
-  for(const s of [f.sponsor, ...(f.sponsors||[])]) if(s && s.img) imgs[s.img+'!'] = await cargar(s.img);
-  try{ await Promise.all(['800 40px "Barlow Condensed"', '700 40px Inter', '800 40px Inter'].map(x=>document.fonts.load(x))); }catch(e){}
-  return ESC;
-}
-// lo que va sobre el paño debajo del escote: la tapita con botones del polo y la costura del ruedo
-function confeccion(c, f, atras){
-  const k = f.cuello || {}, osc = luz(f.base) > 0.5 ? 'rgba(0,0,0,.2)' : 'rgba(0,0,0,.38)';
-  c.save(); c.strokeStyle = osc; c.lineWidth = U(0.0035);
-  c.beginPath(); c.moveTo(0, py(0.022)); c.lineTo(TELA_W, py(0.022)); c.stroke();
-  if(!atras && k.tipo==='polo' && !k.abierto){
-    const y0 = k.tapaHasta ?? 1.0, y1 = k.fondo ?? 1.14, w = 0.056;
-    if(k.tapa){ c.fillStyle = k.tapa; c.fillRect(px(-w/2), py(y1+0.03), U(w), py(y0)-py(y1+0.03)); }
-    c.strokeRect(px(-w/2), py(y1+0.03), U(w), py(y0)-py(y1+0.03));
-    if(k.botones !== false){
-      const n = k.tapaHasta != null ? 6 : 2, paso = (y1-y0-0.03)/n;
-      for(let i=0;i<n;i++){ const X = px(0), V = py(y1-0.03-i*paso), r = U(0.0095);
-        c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.arc(X+1, V+2, r*1.1, 0, 7); c.fill();
-        c.fillStyle = k.botones || k.c || '#fff'; c.beginPath(); c.arc(X, V, r, 0, 7); c.fill();
-        c.fillStyle = 'rgba(0,0,0,.35)'; [-1, 1].forEach(d=>{ c.beginPath(); c.arc(X+d*r*0.3, V, r*0.16, 0, 7); c.fill(); }); }
-    }
-  }
-  c.restore();
-}
-export function pintarTela(f, atras, ESC, plano){
-  PLANO = !!plano;
-  const cv = document.createElement('canvas'); cv.width = TELA_W; cv.height = TELA_H;
-  const c = cv.getContext('2d');
-  ESC_G = ESC; BASE_G = f.base;
-  c.fillStyle = PLANO ? oscurecer(f.base, 0.8) : f.base; c.fillRect(0, 0, TELA_W, TELA_H);
-  c.save(); silueta(c); c.clip();
-  c.fillStyle = f.base; c.fillRect(0, 0, TELA_W, TELA_H);
-  if(f.mangas && PLANO){ c.save(); recortar(c, 'mangas'); c.fillStyle = f.mangas; c.fillRect(0, 0, TELA_W, TELA_H); c.restore(); }
-  c.restore();
-  for(const k of f.capas || []) if(!(atras ? k.soloFrente : k.soloEspalda) && (PLANO || k.zona!=='mangas') && k.t!=='tira') capa(c, k, atras);
-  if(PLANO){ punos(c, f); cuello(c, f, atras); } else confeccion(c, f, atras);
-  if(!atras){
-    escudo(c, f, ESC);
-    marca(c, f.marca, f);
-    sponsor(c, f.sponsor);
-    for(const s of f.sponsors || []) if(!s.espalda) sponsor(c, s);
-  } else {
-    if(f.marca && f.marca.n==='adidas') MARCAS.adidas(c, {...f.marca, x:-9}, f); // tiras también atrás
-    if(f.marca && f.marca.n==='kappa') MARCAS.kappa(c, {...f.marca, x:-9, atras:true}, f);
-    if(f.marca && f.marca.manga && MARCAS[f.marca.n]) MARCAS[f.marca.n](c, {...f.marca, x:-9, atras:true}, f);
-    for(const s of f.sponsors || []) if(s.manga || s.hombro) sponsor(c, {...s, atras:true});
-    for(const s of f.sponsors || []) if(s.espalda) sponsor(c, {...s, y:s.y ?? 1.08});
-    // número: false = sin número; si no dice color, blanco sobre telas oscuras y azul sobre claras
-    const n = f.numero ?? {};
-    if(n!==false) texto(c, n.n || '10', 0, 0.62, 0.4, {c:n.c || (luz(f.base) > 0.55 ? '#1b2346' : '#fff'), alto:0.5, peso:800, borde:n.borde, bordeW:0.01});
-  }
-  if(!PLANO) return cv;
-  // sombras suaves de tela: pliegues y costuras
-  c.save(); silueta(c); c.clip();
-  const g = c.createLinearGradient(px(-0.41), 0, px(0.41), 0);
-  g.addColorStop(0, 'rgba(0,0,0,.10)'); g.addColorStop(0.18, 'rgba(0,0,0,0)'); g.addColorStop(0.82, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.10)');
-  c.fillStyle = g; c.fillRect(0, 0, TELA_W, TELA_H);
-  c.strokeStyle = 'rgba(0,0,0,.12)'; c.lineWidth = 2;
-  [-1, 1].forEach(s=>{ c.beginPath(); c.moveTo(px(s*0.43), py(1.19)); c.quadraticCurveTo(px(s*0.4), py(1.05), px(s*0.425), py(0.925)); c.stroke(); });
-  c.restore();
-  return cv;
-}
-
-// ---------- la tela de las mangas ----------
-// Un canvas con las dos mangas desplegadas, la derecha de quien mira en la mitad izquierda. En cada una, hacia abajo va el
-// largo (t, desde el hombro) y a los costados la distancia a la línea de arriba de la manga (q: + adelante, - atrás).
-const MANGA = 1024, SM = 620, TM = 24; // tamaño, píxeles por unidad y margen de arriba
-const uvManga = (lado, t, q) => [((lado > 0 ? 0.25 : 0.75)*MANGA - lado*q*SM)/MANGA, 1-(TM+t*SM)/MANGA];
+// ---------- los paños enteros ----------
+// lo que sigue a la manga en vez de al cuerpo: se dibuja con la manga colgada (x = 0 es el filo de arriba)
 const LOCALES = {
   rayas(c, k, L){ if(k.unica) return; const p = 0.82/(k.n || 5), w = p*(k.w ?? .5); for(let i=-9;i<=9;i++) c.fillRect(U((i+(k.off ?? 0))*p-w/2), U(-0.1), U(w), U(L+0.2)); },
   finas(c, k, L, lado){ c.rotate(-lado*(k.ang || 0)*Math.PI/180); const p = k.paso || 0.05, w = k.w || 0.006; for(let x=-2+(k.off || 0); x<2; x+=p) c.fillRect(U(x), U(-2), U(w), U(5)); },
-  franjas(c, k, L){ const p = ((k.y1 ?? 1.3)-(k.y0 ?? 0))/(k.n || 6), w = p*(k.w ?? .5); for(let t=p*0.5; t<L; t+=p) c.fillRect(U(-1), U(t), U(2), U(w)); },
-  puntos(c, k, L){ const p = k.paso || 0.06, r = k.r || 0.008; for(let j=0; j*p<L; j++) for(let i=-9;i<=9;i++){ c.beginPath(); c.ellipse(U((i+(j%2)/2)*p), U(j*p), U(r*(k.guion || 1)), U(r), 0, 0, 7); c.fill(); } },
+  franjas(c, k, L){ const p = ((k.y1 ?? 1.3)-(k.y0 ?? 0))/(k.n || 6)*M.largo*EU/YN, w = p*(k.w ?? .5); for(let t=p*0.5; t<L; t+=p) c.fillRect(U(-1), U(t), U(2), U(w)); },
+  puntos(c, k, L){ const p = k.paso || 0.06, r = k.r || 0.008; for(let j=-2; j*p<L; j++) for(let i=-12;i<=12;i++){ c.beginPath(); c.ellipse(U((i+(Math.abs(j)%2)/2)*p), U(j*p), U(r*(k.guion || 1)), U(r), 0, 0, 7); c.fill(); } },
   tira(c, k, L, lado){ const q = k.q || 0; c.fillRect(U(-lado*q-(k.w || 0.05)/2), U(k.desde ?? -0.1), U(k.w || 0.05), U((k.hasta ?? L)-(k.desde ?? -0.1))); } // una tira a lo largo de toda la manga
 };
-export function pintarMangas(f, ESC){
-  PLANO = false; ESC_G = ESC; BASE_G = f.mangas || f.base;
-  const cv = document.createElement('canvas'); cv.width = cv.height = MANGA;
-  const c = cv.getContext('2d'), L = largoManga(!!f.larga);
-  c.fillStyle = BASE_G; c.fillRect(0, 0, MANGA, MANGA);
-  for(const lado of [1, -1]){
-    c.save();
-    c.beginPath(); c.rect(lado > 0 ? 0 : MANGA/2, 0, MANGA/2, MANGA); c.clip();
-    c.translate(MANGA*(lado > 0 ? 0.25 : 0.75), TM); c.scale(SM/PXU, SM/PXU); // de acá en más, U(1) = una unidad
-    for(const k of f.capas || []){
-      if(k.zona==='cuerpo' || (k.t==='trazo' && k.lineas.every(l=>l.every(([x])=>Math.abs(x) <= 0.43)))) continue; // las costuras del cuerpo no siguen en la manga
-      if(LOCALES[k.t]){
-        c.save(); c.fillStyle = k.c || '#fff'; if(k.alfa!=null) c.globalAlpha = k.alfa; LOCALES[k.t](c, k, L, lado); c.restore();
-      } else for(const atras of [false, true]){ // el resto se dibuja en el plano de la remera, girado para seguir la manga
-        if(atras ? k.soloFrente : k.soloEspalda) continue;
-        const s = atras ? -lado : lado, A = 0.692, B = 0.722;
-        c.save(); c.beginPath(); c.rect(s > 0 ? U(-2) : -0.5, U(-1), U(2)+0.5, U(4)); c.clip();
-        const u0 = -s*(-A*(s*BX0-0.43)-B*(BY1-1.19)), v0 = B*(s*BX0-0.43)-A*(BY1-1.19);
-        c.transform(A, B*s, -B*s, A, U(u0), U(v0));
-        capa(c, k, atras); c.restore();
-      }
+function logosManga(c, f, l, lado, atras){
+  const L = M.manga*EU, corta = Math.min(0.27, L*0.58), m = f.marca || {};
+  const en = (t, q, dibujar) => { c.save(); enMangaColgada(c, l); c.translate(U(-lado*q), U(t)); enAncla(0, ()=>{ c.translate(-px(0), -py(0)); dibujar(); }); c.restore(); };
+  if(m.n==='kappa' && m.ominiHombro && !atras) en(0.05, 0.06, ()=>omini(c, 0, 0, 0.1, m.ominiHombro));
+  if(m.n==='topper' && m.manga) en(corta, 0.06, ()=>MARCAS.topper(c, {...m, enManga:true}));
+  for(const s of f.sponsors || []) if(s.manga && !(s.lado && (s.lado==='izq' ? -1 : 1) !== lado)){
+    let t = corta, q = 0.065;
+    if(s.mx != null){ const X = s.mx-0.43, V = (s.my ?? 0.985)-1.19; t = Math.min(corta, 0.722*X-0.692*V); q = Math.max(0.05, -0.692*X-0.722*V); }
+    en(t, q, ()=>sponsor(c, {...s, manga:false, lado:null, chico:true, x:0, y:0, ancho:s.ancho || 0.16}));
+  }
+}
+// un paño: el color y, adelante, el relieve (costuras, bordados y vinilos). La espalda se pinta como la ve quien la mira de atrás.
+function pintarPano(f, atras, ESC, S, W, H){
+  const lienzo = () => { const cv = document.createElement('canvas'); cv.width = W*S; cv.height = H*S; const c = cv.getContext('2d'); c.scale(S, S); c.translate(W/2, 2); if(atras) c.scale(-1, 1); return c; };
+  const c = lienzo(), r = atras ? null : lienzo(), raglan = (f.capas || []).some(k=>k.t==='raglan'), L = M.manga*EU;
+  c.fillStyle = f.base; c.fillRect(-W/2, -2, W, H);
+  if(r){ r.fillStyle = REL(110); r.fillRect(-W/2, -2, W, H); }
+  const capas = (f.capas || []).filter(k=>!(atras ? k.soloFrente : k.soloEspalda) && k.t!=='raglan' && k.t!=='borde');
+  BASE_G = f.base;
+  c.save(); recortarCuerpo(c, raglan); enUnidades(c, ()=>{ for(const k of capas) if(k.zona!=='mangas' && k.t!=='tira') capa(c, k, atras); }); c.restore();
+  for(const l of [1, -1]){
+    const lado = atras ? -l : l;
+    c.save(); recortarManga(c, l, raglan);
+    if(f.mangas){ c.fillStyle = f.mangas; c.fillRect(-W/2, -2, W, H); }
+    for(const k of capas){
+      if(k.zona==='cuerpo' || (k.t==='trazo' && k.lineas.every(q=>q.every(([x])=>Math.abs(x) <= 0.43)))) continue; // las costuras del cuerpo no siguen en la manga
+      if(!LOCALES[k.t]){ enUnidades(c, ()=>capa(c, k, atras)); continue; }
+      c.save(); enMangaColgada(c, l); c.fillStyle = k.c || '#fff'; if(k.alfa!=null) c.globalAlpha = k.alfa; LOCALES[k.t](c, k, L, lado); c.restore();
     }
-    // logos: centrados en la línea de arriba de la manga, como se ven de costado
-    const en = (t, q, dibujar) => { c.save(); c.translate(U(-lado*q), U(t)); c.translate(-px(0), -py(0)); dibujar(); c.restore(); };
-    const m = f.marca || {}, col = m.c || '#fff';
-    if(m.n==='adidas' && m.tiras !== false){ c.fillStyle = m.cTiras || col; [-1, 0, 1].forEach(k=>c.fillRect(U(k*0.034-0.007), U(-0.1), U(0.014), U(L+0.2))); }
-    if(m.n==='kappa' && m.cinta){ c.fillStyle = m.cinta; c.fillRect(U(-0.05), U(-0.1), U(0.1), U(L+0.2));
-      for(let t=0.05; t<L-0.06; t+=0.1) en(t, 0, ()=>omini(c, 0, 0, 0.075, m.cintaLetra || col)); }
-    if(m.n==='kappa' && m.ominiManga) en(0.25, 0, ()=>omini(c, 0, 0, 0.13, m.ominiManga));
-    if(m.n==='topper' && m.manga) en(0.24, 0.05, ()=>MARCAS.topper(c, {...m, enManga:true}));
-    for(const s of f.sponsors || []) if(s.manga && !(s.lado && (s.lado==='izq' ? -1 : 1) !== lado)){
-      let t = 0.27, q = s.n==='uno' ? 0.02 : 0.065;
-      if(s.mx != null){ const X = s.mx-0.43, V = (s.my ?? 0.985)-1.19; t = 0.722*X-0.692*V; q = Math.max(0.04, -0.692*X-0.722*V); }
-      en(t, q, ()=>sponsor(c, {...s, manga:false, lado:null, chico:true, x:0, y:0, ancho:s.ancho || 0.16}));
-    }
-    // puño (o la costura del dobladillo) y sombra de la costura del hombro
-    const w = (f.anchoPuno || 0.045)*(f.larga ? 1.35 : 1);
-    if(f.punos){
-      c.fillStyle = f.punos; c.fillRect(U(-1), U(L-w), U(2), U(w+0.2));
-      if(f.larga && w > 0.05){ c.fillStyle = 'rgba(0,0,0,.09)'; for(let x=-0.5; x<0.5; x+=0.009) c.fillRect(U(x), U(L-w), U(0.004), U(w+0.2)); }
-    }
-    if(f.ribetePuno){ c.fillStyle = f.ribetePuno; c.fillRect(U(-1), U(L-w-0.01), U(2), U(0.01)); }
-    c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(U(-1), U(f.punos ? L-w-0.002 : L-0.024), U(2), U(0.0035));
     c.restore();
   }
-  return cv;
+  for(const k of f.capas || []) if(k.t==='borde') lineaBorde(c, ((k.d || 0)+k.w/2)/EU, k.w/EU, k.c);
+  adornos(c, f, atras);
+  for(const k of f.capas || []) if(k.t==='raglan') for(const l of [1, -1]){ c.strokeStyle = k.c; c.lineWidth = k.w/EU; c.beginPath(); sisa(true).forEach(([x, y], i)=>i ? c.lineTo(l*x, y) : c.moveTo(l*x, y)); c.stroke(); }
+  for(const l of [1, -1]){
+    for(const g of [c, r]) if(g){ g.save(); recortarManga(g, l, raglan); enManga(g, l); }
+    puno(c, r, f); c.restore(); if(r) r.restore();
+  }
+  confeccion(c, r, f, atras, raglan);
+  cuello(c, r, f, atras);
+
+  // los logos van en una hoja aparte: su silueta da el relieve del bordado o el brillo del estampado
+  const hoja = lienzo(), estampar = (dibujar, alto, brillo, bordado) => {
+    hoja.save(); hoja.setTransform(1, 0, 0, 1, 0, 0); hoja.clearRect(0, 0, W*S, H*S); hoja.restore(); hoja.save(); dibujar(hoja); hoja.restore();
+    const pegar = g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(hoja.canvas, 0, 0); g.restore(); };
+    pegar(c); if(!r) return;
+    hoja.save(); hoja.globalCompositeOperation = 'source-in'; hoja.fillStyle = 'rgb('+alto+','+brillo+',0)'; hoja.fillRect(-W/2, -2, W, H);
+    if(bordado){ hoja.globalCompositeOperation = 'source-atop'; hoja.strokeStyle = REL(alto-14); hoja.lineWidth = .06; hoja.beginPath(); for(let x=-W; x<W; x+=.16){ hoja.moveTo(x, -2); hoja.lineTo(x+H*.5, H); } hoja.stroke(); } // las puntadas
+    hoja.restore(); pegar(r);
+  };
+  const mangas = (g, f) => { for(const l of [1, -1]) logosManga(g, f, l, atras ? -l : l, atras); };
+  if(!atras){
+    estampar(g=>enUnidades(g, ()=>{ escudo(g, f, ESC); marca(g, f.marca, f); }), 158, 0, true);
+    estampar(g=>{ enUnidades(g, ()=>{ sponsor(g, f.sponsor); for(const s of f.sponsors || []) if(!s.espalda) sponsor(g, s); }); mangas(g, f); }, f.moderna ? 115 : 126, f.moderna ? 90 : 190);
+  } else estampar(g=>{
+    enUnidades(g, ()=>{
+      for(const s of f.sponsors || []) if(s.espalda) sponsor(g, {...s, y:s.y ?? 1.08});
+      // número: false = sin número; si no dice color, blanco sobre telas oscuras y azul sobre claras
+      const n = f.numero ?? {};
+      if(n!==false) enAncla(0.7, ()=>texto(g, n.n || '10', 0, 0.7, 0.4, {c:n.c || (luz(f.base) > 0.55 ? '#1b2346' : '#fff'), alto:0.5, peso:800, borde:n.borde, bordeW:0.01}));
+    });
+    mangas(g, f);
+  });
+  return {color:c.canvas, relieve:r && r.canvas};
 }
-// la tira del cuello: acanalada, con el ribete cerca del borde de afuera (el canvas va de adentro hacia afuera)
-function pintarCuello(f){
-  const k = f.cuello || {}, polo = k.tipo==='polo', cv = document.createElement('canvas'); cv.width = 128; cv.height = 64;
-  const c = cv.getContext('2d'); c.fillStyle = k.c || '#fff'; c.fillRect(0, 0, 128, 64);
-  if(!polo) for(let y=0;y<64;y+=8){ c.fillStyle = 'rgba(0,0,0,.10)'; c.fillRect(8, y, 120, 3); }
-  if(k.ribete){ c.fillStyle = k.ribete; c.fillRect(polo ? 106 : 94, 0, polo ? 10 : 24, 64); }
-  c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(polo ? 118 : 121, 0, 2, 64);
-  return cv;
-}
-// el tejido: una trama chiquita que se repite, solo relieve
-function trama(){
-  const cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d');
-  c.fillStyle = '#999'; c.fillRect(0, 0, 64, 64);
-  for(let y=0;y<8;y++) for(let x=0;x<8;x++){ c.fillStyle = (x+y)%2 ? '#d8d8d8' : '#5c5c5c'; c.beginPath(); c.ellipse(x*8+4, y*8+4, 2.6, 3.4, 0, 0, 7); c.fill(); }
+// la solapa del polo, estirada: a lo ancho da la vuelta al cuello, y hacia abajo va del pie al filo
+function pintarSolapa(f){
+  const k = f.cuello, cv = document.createElement('canvas'); cv.width = 1024; cv.height = 128;
+  const c = cv.getContext('2d'); c.fillStyle = k.c || '#fff'; c.fillRect(0, 0, 1024, 128);
+  if(k.ribete){ c.fillStyle = k.ribete; c.fillRect(0, 108, 1024, 10); c.fillRect(2.2, 50, 2.2, 68); c.fillRect(1019.6, 50, 2.2, 68); }
+  c.fillStyle = PUNTADA; c.fillRect(0, 121, 1024, 1.5);
   return cv;
 }
 
+// las telas: trama (ver trama() en camiseta-tela.js), paso en cm, fuerza del relieve, aspereza, pelusa y cuánta luz dejan pasar
+const TELAS = {
+  algodon: {trama:'algodon', paso:1.5, fuerza:.05, aspereza:.85, fibra:.5, traslucida:.02},
+  punto: {trama:'punto', paso:1.2, fuerza:.035, aspereza:.72, fibra:.35, traslucida:.04},
+  brillo: {trama:'brillo', paso:1.3, fuerza:.018, aspereza:.43, fibra:.2, traslucida:.05},
+  malla: {trama:'malla', paso:1.5, fuerza:.03, aspereza:.56, fibra:.2, traslucida:.06},
+};
+export function moldeDe(f){
+  const k = f.cuello || {}, corte = f.larga ? 'larga' : f.corte;
+  const tipo = k.tipo==='polo' ? (f.tela==='algodon' ? 'camisa' : corte==='entallada' ? 'boton' : 'polo')
+    : k.tipo==='cruzado' || (k.tipo==='v' && (k.fondo ?? 1.07) >= 1.1 && corte!=='larga') ? 'cruzado' : k.tipo==='v' ? 'v' : 'redondo';
+  return corte+'-'+tipo;
+}
+export async function cargarRecursos(f){
+  ESC_G = await cargar('escudo.png');
+  for(const s of [f.sponsor, ...(f.sponsors||[])]) if(s && s.img) imgs[s.img+'!'] = await cargar(s.img);
+  try{ await Promise.all(['800 40px "Barlow Condensed"', '700 40px Inter', '800 40px Inter'].map(x=>document.fonts.load(x))); }catch(e){}
+  return ESC_G;
+}
+// todo lo que el estudio necesita para vestir el molde · res: píxeles por centímetro
+export function estampar(f, ESC, res = 24){
+  usarMolde(MOLDES[moldeDe(f)]); ESC_G = ESC; medirCorrido(f);
+  const W = Math.ceil((PT.C1.x+2)*2), H = M.largo+6, S = Math.min(res, Math.floor(4096/W)), k = f.cuello || {}, t = tapita(f);
+  const a = pintarPano(f, false, ESC, S, W, H), b = pintarPano(f, true, ESC, Math.min(S, 18), W, H);
+  return {frente:a.color, atras:b.color, relieve:a.relieve, solapa:M.solapa ? pintarSolapa(f) : null, caja:{x:-W/2, y:2, w:W, h:-H},
+    interior:k.interior || oscurecer(f.base, .62), etiqueta:f.etiqueta===undefined ? '#d9d9d6' : f.etiqueta, tela:TELAS[f.tela] || TELAS.malla, accesorios:t && t.botones ? [t.botones] : []};
+}
+
 // ---------- visor ----------
+// Quieta, la imagen se va afinando hasta TOPE luces y ahí deja de gastar batería; mientras se mueve usa las que alcance a hacer.
+const TOPE = 220;
 export function crearVisor(el, op = {}){
-  let renderer;
-  try{ renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, preserveDrawingBuffer:!!op.captura}); }
-  catch(e){ return visorPlano(el); }
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.NoToneMapping; // sin mapeo de tonos: los azules oscuros quedan como en las fotos
-  el.appendChild(renderer.domElement);
-  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  const DIST = 3.3;
-  const scene = new THREE.Scene();
-  const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(0, 0.05, DIST);
-  // las luces van con la cámara: al girarla parece que gira la camiseta, siempre bien iluminada desde arriba a la izquierda
-  scene.add(cam, new THREE.HemisphereLight(0xffffff, 0x8f95a8, 1.12));
-  const luces = [], sol = new THREE.DirectionalLight(0xffffff, 2.5); luces.push([sol, -1.9, 1.9, 1.9]);
-  const relleno = new THREE.DirectionalLight(0xdfe8ff, 0.55); luces.push([relleno, 2.4, 0.2, 1.6]);
-  for(const [l] of luces) cam.add(l, l.target);
-  const alumbrar = d => luces.forEach(([l, x, y, z])=>{ l.position.set(x, y, z-d); l.target.position.set(0, 0, -d); }); // d: distancia de la cámara a la camiseta
-  sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 5; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.012;
-  Object.assign(sol.shadow.camera, {left:-1.1, right:1.1, top:1.1, bottom:-1.1, near:0.5, far:6});
-  const grupo = new THREE.Group(); scene.add(grupo);
-  const tex = cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const relieve = (rx, ry) => { const t = new THREE.CanvasTexture(trama()); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 8; return t; };
-  const tela = (o = {}) => new THREE.MeshStandardMaterial({roughness:0.6, metalness:0, ...o});
-  const bCuerpo = relieve(26, 24), bMangas = relieve(26, 26);
-  const mats = {
-    frente: tela({vertexColors:true, bumpMap:bCuerpo, bumpScale:0.08}), espalda: tela({vertexColors:true, bumpMap:bCuerpo, bumpScale:0.08}),
-    mangas: tela({vertexColors:true, bumpMap:bMangas, bumpScale:0.08}), cuello: tela({side:THREE.DoubleSide}),
-    adentro: tela({side:THREE.BackSide, roughness:0.95}), adentroMangas: tela({side:THREE.BackSide, roughness:0.95})
-  };
-  const vacia = new THREE.BufferGeometry(), pieza = m => { const x = new THREE.Mesh(vacia, m); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; grupo.add(x); return x; };
-  const P = {frente:pieza(mats.frente), espalda:pieza(mats.espalda), mangas:[pieza(mats.mangas), pieza(mats.mangas)], cuello:pieza(mats.cuello),
-    dentro:[pieza(mats.adentro), pieza(mats.adentro), pieza(mats.adentroMangas), pieza(mats.adentroMangas)]};
-  function vestir(f, ESC){
-    const g = prenda(f, {Y, uvManga, uvCuerpo:(x, y, atras)=>[((atras ? -x : x)-BX0)/(BX1-BX0), (Y(y)-BY0)/(BY1-BY0)]});
-    P.frente.geometry = P.dentro[0].geometry = g.frente; P.espalda.geometry = P.dentro[1].geometry = g.espalda;
-    g.mangas.forEach((m, i)=>{ P.mangas[i].geometry = P.dentro[2+i].geometry = m; });
-    P.cuello.geometry = g.cuello;
-    const poner = (m, cv) => { if(m.map) m.map.dispose(); const nuevo = !m.map; m.map = tex(cv); if(nuevo) m.needsUpdate = true; return m.map; };
-    poner(mats.frente, pintarTela(f, false, ESC)); poner(mats.espalda, pintarTela(f, true, ESC)); poner(mats.mangas, pintarMangas(f, ESC));
-    const tc = poner(mats.cuello, pintarCuello(f)); tc.wrapT = THREE.RepeatWrapping;
-    // por adentro la tela se ve más apagada, del color de la base (o el que diga la ficha)
-    mats.adentro.color.set((f.cuello && f.cuello.interior) || f.base).multiplyScalar(0.5); mats.adentroMangas.color.set(f.mangas || f.base).multiplyScalar(0.4);
+  const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;height:100%;display:block;touch-action:pan-y';
+  let E;
+  try{ E = new Estudio(cv, {ancho:300, alto:300, sombra:op.captura ? 2048 : 1536}); } catch(e){ return visorFoto(el); }
+  const calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vivo = true, visible = true, vestida = false, turno = 0, cuadro = 0, antes = 0, tanda = 6, entrada = 0, impulso = 0, agarre = null, suplente = null;
+  cv.style.opacity = 0; if(!calmo) cv.style.transition = 'opacity .25s';
+  if(el.querySelector('.gira')) cv.style.height = 'calc(100% - 26px)'; // abajo queda el lugar del cartelito
+  el.appendChild(cv);
+  function tam(){
+    const w = cv.clientWidth || 300, h = cv.clientHeight || 300, k = Math.min(op.captura ? 2 : window.devicePixelRatio || 1, 2, Math.sqrt(1.5e6/(w*h)));
+    const W = Math.round(w*k), H = Math.round(h*k); if(W!==E.w || H!==E.h) E.medida(W, H);
+    andar();
   }
-  const ctl = new OrbitControls(cam, renderer.domElement);
-  ctl.enableZoom = false; ctl.enablePan = false; ctl.enableDamping = true; ctl.dampingFactor = 0.08;
-  ctl.minPolarAngle = Math.PI*0.32; ctl.maxPolarAngle = Math.PI*0.68;
-  ctl.autoRotate = !op.quieta; ctl.autoRotateSpeed = 1.6;
-  ctl.addEventListener('start', ()=>{ ctl.autoRotate = false; });
-  const quieto = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(quieto) ctl.autoRotate = false;
-  function tam(){ const w = el.clientWidth || 300, h = el.clientHeight || 300; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); const d = DIST*Math.max(1, 1.05*h/w); cam.position.setLength(d); alumbrar(d); }
-  const ro = new ResizeObserver(tam); ro.observe(el); tam();
-  let vivo = true, visible = true;
-  const io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; }); io.observe(el);
-  (function loop(){ if(!vivo) return; requestAnimationFrame(loop); if(!visible) return; ctl.update(); renderer.render(scene, cam); })();
+  function andar(){ if(vivo && vestida && visible && !op.captura) cuadro = cuadro || requestAnimationFrame(paso); }
+  function mover(g, e = E.cabeceo){ E.giro = g; E.cabeceo = Math.max(-.35, Math.min(.35, e)); E.n = 0; }
+  function paso(t){
+    cuadro = 0; if(!vivo || !visible) return;
+    const d = t-antes; antes = t;
+    if(d < 24) tanda = Math.min(16, tanda+1); else if(d > 40 && d < 1000) tanda = Math.max(3, Math.floor(tanda*.7));
+    if(entrada){ // se presenta de costado y gira hasta quedar de frente
+      if(entrada < 0) entrada = t; const p = Math.min(1, (t-entrada)/1500);
+      mover(-1.1*Math.pow(1-p, 3), 0); if(p===1) entrada = 0;
+    } else if(Math.abs(impulso) > .0015 && !agarre){ mover(E.giro+impulso); impulso *= .92; }
+    E.acumular(cv.style.opacity==='0' ? 16 : tanda); cv.style.opacity = 1;
+    if(entrada || E.n < TOPE || Math.abs(impulso) > .0015) andar();
+  }
+  const presentar = () => { if(op.quieta || calmo) return; entrada = -1; impulso = 0; andar(); };
+  const ro = new ResizeObserver(tam), io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; andar(); });
+  if(!op.captura){ ro.observe(el); io.observe(el); }
+  tam();
+  cv.addEventListener('pointerdown', e=>{ if(e.button) return; entrada = 0; impulso = 0; agarre = {x:e.clientX, y:e.clientY, raton:e.pointerType==='mouse'}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e=>{
+    if(!agarre) return; const dx = (e.clientX-agarre.x)/el.clientWidth*3.8, dy = agarre.raton ? (e.clientY-agarre.y)/el.clientHeight*1.6 : 0;
+    agarre.x = e.clientX; agarre.y = e.clientY; impulso = impulso*.4-dx*.6; mover(E.giro-dx, E.cabeceo+dy); andar();
+  });
+  for(const n of ['pointerup', 'pointercancel']) cv.addEventListener(n, ()=>{ agarre = null; if(calmo) impulso = 0; impulso = Math.max(-.12, Math.min(.12, impulso)); andar(); });
+  cv.addEventListener('webglcontextlost', ()=>{ if(!vivo) return; cv.style.display = 'none'; suplente = visorFoto(el); if(actual) suplente.mostrar(actual); });
+  let actual = null;
   return {
-    async mostrar(f){ vestir(f, await cargarRecursos(f)); },
-    frente(){ ctl.autoRotate = false; cam.position.set(0, 0.05, cam.position.length()); ctl.update(); },
-    angulo(a){ ctl.autoRotate = false; const L = cam.position.length(); cam.position.set(Math.sin(a)*L, 0.05, Math.cos(a)*L); ctl.update(); },
-    girar(on){ ctl.autoRotate = on && !quieto; },
-    captura(){ cam.updateMatrixWorld(); renderer.render(scene, cam); return renderer.domElement.toDataURL('image/png'); },
-    destruir(){ vivo = false; ro.disconnect(); io.disconnect(); ctl.dispose(); Object.values(mats).forEach(m=>{ if(m.map) m.map.dispose(); m.dispose(); }); bCuerpo.dispose(); bMangas.dispose(); renderer.dispose(); renderer.domElement.remove(); }
+    async mostrar(f){
+      actual = f; if(suplente) return suplente.mostrar(f);
+      const yo = ++turno, [ESC, molde] = await Promise.all([cargarRecursos(f), cargarMolde(moldeDe(f))]);
+      if(yo!==turno || !vivo) return;
+      E.vestir(molde, estampar(f, ESC, op.res || (el.clientWidth > 340 ? 26 : 20))); vestida = true;
+      mover(0, 0); presentar(); andar();
+    },
+    frente(){ entrada = 0; impulso = 0; mover(0, 0); andar(); },
+    angulo(a){ entrada = 0; impulso = 0; mover(a, 0); andar(); },
+    girar(on){ if(on) presentar(); else { entrada = 0; andar(); } },
+    captura(muestras = 110, tipo = 'image/png', calidad){ while(E.n < muestras) E.acumular(Math.min(32, muestras-E.n)); return cv.toDataURL(tipo, calidad); },
+    lienzo:cv, estudio:E,
+    destruir(){ vivo = false; cancelAnimationFrame(cuadro); ro.disconnect(); io.disconnect(); E.desechar(); cv.remove(); if(suplente) suplente.destruir(); }
   };
 }
-// sin WebGL: el frente pintado, plano
-function visorPlano(el){
-  const cv = document.createElement('canvas'); cv.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block';
-  el.appendChild(cv);
-  return {
-    async mostrar(f){ const ESC = await cargarRecursos(f); const t = pintarTela(f, false, ESC, true); cv.width = t.width; cv.height = t.height;
-      const c = cv.getContext('2d'); c.save(); silueta(c); c.clip(); c.drawImage(t, 0, 0); c.restore(); },
-    frente(){}, girar(){}, captura(){ return cv.toDataURL(); }, destruir(){ cv.remove(); }
-  };
+// si el equipo no puede con el 3D: la foto del modelo, de frente (camisetas/3d/, la saca scripts/camisetas/taller.html)
+export const fotoDe = id => 'camisetas/3d/'+id+'.webp';
+function visorFoto(el){
+  const im = document.createElement('img'); im.alt = ''; im.style.cssText = 'width:100%;height:100%;object-fit:contain;display:block'; el.appendChild(im);
+  return { async mostrar(f){ im.src = fotoDe(f.id); }, frente(){}, angulo(){}, girar(){}, captura(){ return im.src; }, destruir(){ im.remove(); } };
 }

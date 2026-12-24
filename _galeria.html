@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galería de camisetas 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<style>
+  :root{--azul:#1b2346;--fondo:#eef0f5;--tinta:#1b2346;--suave:#5c6580}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:15px Inter,sans-serif}
+  header{background:var(--azul);color:#fff;padding:16px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header img{height:42px}
+  h1{font:800 28px "Barlow Condensed",sans-serif;margin:0;letter-spacing:.5px;text-transform:uppercase}
+  header p{margin:0;opacity:.75;font-size:13px}
+  #prog{font-size:12px;opacity:.8}
+  .filtros{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  .filtros button{background:#2c3766;color:#fff;border:0;border-radius:99px;padding:6px 12px;font:600 13px Inter;cursor:pointer}
+  .filtros button.on{background:#fff;color:var(--azul)}
+  main{padding:20px 24px 60px;max-width:1600px;margin:auto}
+  h2{font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;margin:28px 0 10px;color:var(--suave);letter-spacing:.5px}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+  .k{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 3px rgba(20,30,60,.12);cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .k:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,30,60,.18)}
+  .fila{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr;gap:6px;align-items:center}
+  .fila>*{width:100%;aspect-ratio:5/6;object-fit:contain;border-radius:8px;background:radial-gradient(#fff 30%,#dfe3ec)}
+  .fila img.foto{object-fit:cover;background:#f4f5f8}
+  .et{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;font-size:13px;gap:8px}
+  .et b{font:700 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+  .et span{color:var(--suave);text-align:right}
+  .cols{display:grid;grid-template-columns:.8fr 1fr 1fr 1fr;gap:6px;font-size:11px;color:var(--suave);text-align:center;margin:0 10px 4px;text-transform:uppercase;letter-spacing:.5px}
+  dialog{border:0;border-radius:16px;padding:0;width:min(1100px,96vw);background:#fff;overflow:hidden}
+  dialog::backdrop{background:rgba(10,15,35,.75)}
+  .modal{display:grid;grid-template-columns:1fr 2fr;height:min(78vh,680px)}
+  .modal img{width:100%;height:100%;object-fit:contain;background:#f4f5f8}
+  #visor{background:radial-gradient(#fff 35%,#d6dbe6);position:relative}
+  #visor .ayuda{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--suave);pointer-events:none}
+  .info{padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .info button{background:var(--azul);color:#fff;border:0;border-radius:99px;padding:8px 16px;font:600 14px Inter;cursor:pointer}
+  .info button.sec{background:#e4e7ef;color:var(--azul)}
+  #captura{position:fixed;left:-3000px;top:0;width:500px;height:600px}
+  @media(max-width:760px){.modal{grid-template-columns:1fr;height:auto}.modal img{height:28vh}#visor{height:52vh}.grilla{grid-template-columns:1fr}}
+</style></head><body>
+<header><img src="escudo.png" alt=""><div><h1>Camisetas en 3D</h1><p>El modelo de three.js de cada una al lado de la foto · tocá una para girarla <span id="prog"></span></p></div><div class="filtros" id="filtros"></div></header>
+<main id="o"></main>
+<div id="captura"></div>
+<dialog id="dlg"><div class="modal"><img id="foto" alt=""><div id="visor"><div class="ayuda">Arrastrá para girarla</div></div></div>
+  <div class="info"><div id="titulo"></div><div><button class="sec" id="ant">‹ Anterior</button> <button class="sec" id="sig">Siguiente ›</button> <button id="cerrar">Cerrar</button></div></div></dialog>
+<script type="module">
+import { crearVisor } from './js/camiseta3d.js';
+import D from './camisetas/disenos.js';
+const J = await (await fetch('camisetas/camisetas.json')).json();
+const ks = J.camisetas.filter(k=>k.img && D[k.id]);
+const decada = k => { const a = parseInt(k.t); return a < 1990 ? 'Hasta 1989' : (Math.floor(a/10)*10)+'s'; };
+const grupos = {}; for(const k of ks) (grupos[decada(k)] ||= []).push(k);
+const o = document.getElementById('o'), filtros = document.getElementById('filtros'), prog = document.getElementById('prog');
+const secciones = {}, tarjetas = [];
+for(const [g, lista] of Object.entries(grupos)){
+  const s = document.createElement('section');
+  s.innerHTML = `<h2>${g} · ${lista.length}</h2><div class="cols"><div>Foto</div><div>Frente</div><div>Tres cuartos</div><div>Espalda</div></div><div class="grilla"></div>`;
+  o.appendChild(s); secciones[g] = s;
+  const b = document.createElement('button'); b.textContent = g; filtros.appendChild(b);
+  b.onclick = () => { const on = !b.classList.contains('on'); filtros.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    if(on) b.classList.add('on'); Object.entries(secciones).forEach(([n, el])=>el.hidden = on && n!==g); };
+  for(const k of lista){
+    const d = document.createElement('div'); d.className = 'k';
+    d.innerHTML = `<div class="fila"><img class="foto" src="${k.img}" loading="lazy" alt=""><img alt=""><img alt=""><img alt=""></div><div class="et"><b>${k.t} · ${k.tipo}</b><span>${k.marca}</span></div>`;
+    s.querySelector('.grilla').appendChild(d);
+    d.onclick = () => abrir(tarjetas.indexOf(k));
+    tarjetas.push(k); k._el = d;
+  }
+}
+// un solo renderer de three.js saca las fotos del modelo de cada camiseta desde tres ángulos
+const cap = crearVisor(document.getElementById('captura'), {captura:true, quieta:true});
+let n = 0;
+for(const k of tarjetas){
+  await cap.mostrar(D[k.id]);
+  const ims = k._el.querySelectorAll('.fila img:not(.foto)');
+  [0, 0.6, Math.PI].forEach((a, i)=>{ cap.angulo(a); ims[i].src = cap.captura(); });
+  prog.textContent = `· ${++n}/${tarjetas.length}`;
+  await new Promise(r=>setTimeout(r));
+}
+prog.textContent = '';
+cap.destruir();
+// el visor girable
+let visor, actual = 0;
+const dlg = document.getElementById('dlg');
+async function abrir(i){
+  actual = (i + tarjetas.length) % tarjetas.length; const k = tarjetas[actual];
+  document.getElementById('foto').src = k.img;
+  document.getElementById('titulo').innerHTML = `<b>${k.t} · ${k.tipo}</b> — ${k.marca}`;
+  if(!dlg.open) dlg.showModal();
+  if(!visor) visor = crearVisor(document.getElementById('visor'));
+  await visor.mostrar(D[k.id]); visor.frente(); visor.girar(true);
+}
+document.getElementById('cerrar').onclick = () => dlg.close();
+document.getElementById('ant').onclick = () => abrir(actual-1);
+document.getElementById('sig').onclick = () => abrir(actual+1);
+dlg.onclick = e => { if(e.target===dlg) dlg.close(); };
+addEventListener('keydown', e => { if(!dlg.open) return; if(e.key==='ArrowRight') abrir(actual+1); if(e.key==='ArrowLeft') abrir(actual-1); });
+</script></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<title>Taller de camisetas</title>
+<base href="../../">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.min.js"}}</script>
+<body style="margin:0;padding:20px;background:#cdd6e4;font:16px sans-serif">
+<p id="p">Preparando…</p>
+<img id="i" height="620" alt="">
+<script type="module">
+// Se abre desde scripts/camisetas/taller.mjs, que es quien guarda. ?solo=id,id · ?a=0&n=50: de la número a, n camisetas
+import { Estudio, cargarMolde } from './js/camiseta-tela.js';
+import { cargarRecursos, estampar, moldeDe } from './js/camiseta3d.js';
+import DISENOS from './camisetas/disenos.js';
+
+const W = 585, H = 640, MUESTRAS = 260;
+const p = document.getElementById('p'), q = new URLSearchParams(location.search), solo = q.get('solo') && q.get('solo').split(',');
+const a = +q.get('a') || 0, todas = Object.values(DISENOS), lista = solo ? todas.filter(f=>solo.includes(String(f.id))) : todas.slice(a, a+(+q.get('n') || 999));
+const lienzo = document.createElement('canvas'), fallas = [], E = new Estudio(lienzo, {ancho:W*1.5, alto:H*1.5, sombra:2048});
+
+// la sombra suave va en la misma imagen: con muchas figuritas a la vista, un filtro de CSS sería lento
+function foto(w, h, calidad, sombra = true){
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), k = w/1000;
+  g.imageSmoothingQuality = 'high'; if(sombra){ g.shadowColor = 'rgba(12,20,50,.34)'; g.shadowBlur = 34*k; g.shadowOffsetY = 14*k; }
+  g.drawImage(lienzo, 0, 0, w, h);
+  return new Promise(r=>c.toBlob(r, 'image/webp', calidad));
+}
+// la de la portada: sin sombra y recortada al ras de la prenda
+function justa(calidad){
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = lienzo.width; c.height = lienzo.height; g.drawImage(lienzo, 0, 0);
+  const d = g.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, x1 = 0, y0 = c.height, y1 = 0;
+  for(let y=0; y<c.height; y++) for(let x=0; x<c.width; x++) if(d[(y*c.width+x)*4+3] > 8){ x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const w = x1-x0+1, h = y1-y0+1, r = document.createElement('canvas'); r.height = 328; r.width = Math.round(328*w/h);
+  const q = r.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, x0, y0, w, h, 0, 0, r.width, r.height);
+  return new Promise(ok=>r.toBlob(ok, 'image/webp', calidad));
+}
+const guardar = async (nombre, b) => { const r = await fetch('/guardar/'+nombre, {method:'POST', body:b}); if(!r.ok) throw new Error('no se guardó: '+r.status); };
+
+for(const [i, f] of lista.entries()){
+  try{
+    const [ESC, molde] = await Promise.all([cargarRecursos(f), cargarMolde(moldeDe(f))]);
+    E.vestir(molde, estampar(f, ESC, 26));
+    for(let k=0; k<MUESTRAS; k+=65){ E.acumular(65); await new Promise(r=>setTimeout(r)); }
+    const b = await foto(W, H, .86); await guardar(f.id, b);
+    if(f.id===232626) await guardar('caja-camiseta', await justa(.88));
+    const img = document.getElementById('i'); URL.revokeObjectURL(img.src); img.src = URL.createObjectURL(b);
+  }catch(e){ fallas.push(f.id+': '+e.message); }
+  p.textContent = (i+1)+' de '+lista.length+' · '+f.id;
+}
+p.textContent = 'Listo: '+(lista.length-fallas.length)+' camisetas. '+(fallas.length ? 'Fallaron: '+fallas.join('; ') : 'Sin fallas.');
+document.title = 'LISTO '+fallas.length;
+</script>
+</html>
