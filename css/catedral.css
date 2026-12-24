@@ -1,7 +1,7 @@
 /* Lo común de la portada, camisetas.html, juegos.html y las páginas de cada juego: colores, letra, encabezado, botones y pie.
    Los colores son los del estadio: el azul de los escalones, la pintura blanca de las letras, el pasto y el cielo. */
 :root{--noche-club:#0d1440;--azul:#17226b;--azul-claro:#2b3f9e;--pintura:#f2f3f5;--gris:#c3cbe4;--cielo:#d5e2f3;--pasto:#1f6b33;--pasto-claro:#2f8a45;--oro:#efbb3a;
-  --borde:clamp(1.1rem,4vw,3rem);--curva:cubic-bezier(.2,.8,.3,1)}
+  --borde:max(clamp(1.1rem,4vw,3rem),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--curva:cubic-bezier(.2,.8,.3,1)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
@@ -30,7 +30,7 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .barra.llena{background:var(--noche-club)}
 .barra.llena::before{opacity:0}
 .barra a{color:inherit;text-decoration:none}
-.marca{display:flex;align-items:center;gap:.7rem;font-weight:850;font-stretch:112%;font-size:1.2rem;letter-spacing:-.01em;min-height:48px}
+.marca{display:flex;align-items:center;gap:.7rem;font-weight:850;font-stretch:112%;font-size:1.2rem;letter-spacing:-.01em;min-height:48px;white-space:nowrap}
 .marca img{height:42px;width:auto}
 .barra nav{display:flex;gap:clamp(.1rem,1.4vw,1.2rem);margin-left:auto}
 .barra nav a{display:flex;align-items:center;min-height:48px;padding:0 .6rem;font-weight:600;position:relative}
@@ -62,12 +62,16 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .firma a:hover{color:#fff}
 
 @media (max-width:900px){.pie .ancho{grid-template-columns:1fr;gap:1.2rem}}
+/* un celular acostado: el botón de apoyo queda en el corazón */
+@media (max-width:880px){
+  .apoyo span{display:none}
+  .apoyo{width:46px;padding:0;justify-content:center}
+}
 @media (max-width:720px){
   .barra{gap:.3rem;height:58px;padding-inline:.8rem}
-  .marca span,.apoyo span{display:none}
+  .marca span{display:none}
   .barra nav{margin:0 auto}
   .barra nav a{font-size:1rem;padding:0 .55rem}
-  .apoyo{width:46px;padding:0;justify-content:center}
   .marca{flex:none}
   .entra{width:46px;padding:0;justify-content:center;gap:0;font-size:0}
   .entra .ico{width:1.4rem;height:1.4rem}
@@ -75,8 +79,19 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
   .tipos::-webkit-scrollbar{display:none}
   .tipos button{flex:none}
 }
-@media (max-width:350px){
-  .barra nav a{font-size:.95rem;padding:0 .35rem}
-  .barra nav a::after{left:.35rem;right:.35rem}
+/* con cuatro secciones, el menú se aprieta para entrar en un celular de 360 */
+@media (max-width:430px){
+  .barra{padding-inline:.5rem;gap:.1rem}
+  .barra nav a{font-size:.95rem;padding:0 .29rem}
+  .barra nav a::after{left:.29rem;right:.29rem}
   .marca img{height:36px}
+}
+@media (max-width:374px){
+  .barra nav a{font-size:.86rem;padding:0 .24rem}
+  .barra nav a::after{left:.24rem;right:.24rem}
+  .marca img{height:36px}
+}
+@media (max-width:349px){
+  .barra nav a{font-size:.78rem;padding:0 .14rem}
+  .barra nav a::after{left:.14rem;right:.14rem}
 }

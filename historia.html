@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
 <link rel="canonical" href="https://ivancsir.github.io/la-catedral/historia.html">
-<meta name="description" content="Cómo nació y cómo creció el estadio de Independiente Rivadavia, de 1907 a 1967: el velódromo, la inauguración con Peñarol, las visitas ilustres y las camisetas de cada época.">
+<meta name="description" content="Recorré en 3D cómo nació y creció el estadio de Independiente Rivadavia, de 1907 a 1967: el velódromo, la inauguración con Peñarol, las visitas ilustres y las camisetas de cada época.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral">
@@ -21,170 +21,260 @@
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/catedral.css">
 <link rel="stylesheet" href="css/historia.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.min.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
 <script src="js/movimiento.js"></script>
 </head>
 <body>
 <a class="saltar" href="#relato">Ir al relato</a>
 <header class="barra llena">
   <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
-  <nav aria-label="Secciones"><a href="juegos.html">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a></nav>
+  <nav aria-label="Secciones"><a href="juegos.html">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a><a href="historia.html" aria-current="page">Historia</a></nav>
   <a class="apoyo" href="https://mpago.la/1GPie7f" target="_blank" rel="noopener" aria-label="Apoyá el proyecto por Mercado Pago"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.4 10.6 20C5.400 15.300 2 12.200 2 8.500 2 5.400 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.400 22 8.500c0 3.700-3.400 6.800-8.600 11.500z"/></svg><span>Apoyá el proyecto</span></a>
 </header>
 
 <main>
-<section class="origen" aria-labelledby="titulo">
-  <div class="ancho">
-    <div class="origen-txt">
-      <h1 id="titulo">Antes de la Catedral hubo un velódromo</h1>
-      <p>El Gargantini abrió el 5 de abril de 1925 y le decían el Stadium del parque. La cancha estaba metida adentro de una pista de hormigón donde se corría en bicicleta y en moto.</p>
-      <div class="etapas" id="etapas" role="group" aria-label="Ver el estadio en otro año">
-        <button type="button" data-etapa="1" aria-pressed="true">1925</button>
-        <button type="button" data-etapa="2" aria-pressed="false">1932</button>
-        <button type="button" data-etapa="3" aria-pressed="false">1940</button>
-        <button type="button" data-etapa="4" aria-pressed="false">1962</button>
-      </div>
-      <p class="etapa-nota" id="etapaNota" aria-live="polite">La pista medía unos 450 metros y en las curvas llegaba a los 34 grados: se podía andar a más de 100 kilómetros por hora. A un costado, la tribuna oficial.</p>
-      <figure class="etapa-foto" id="etapaFoto"><a href="historia/aerea-1925.webp"><img src="historia/aerea-1925.webp" width="738" height="479" alt="El Stadium visto desde el aire en 1925, con la pista clara alrededor de la cancha y los cerros al fondo"></a><figcaption>El Stadium en 1925. Álbum de Mendoza, 1939.</figcaption></figure>
-    </div>
-    <figure class="plano">
-      <svg class="viejo" id="viejo" data-etapa="1" viewBox="0 0 400 520" role="img" aria-label="Plano del estadio: la cancha rodeada por el velódromo, con la tribuna oficial a un costado">
-        <path class="pista" fill-rule="evenodd" d="M84 165.500a116 116 0 0 1 232 0v209a116 116 0 0 1-232 0zM102 165.500v209a98 98 0 0 0 196 0v-209a98 98 0 0 0-196 0z"/>
-        <path class="peralte" d="M93 165.500a107 107 0 0 1 214 0M93 374.500a107 107 0 0 0 214 0"/>
-        <g class="cal"><rect x="122" y="150" width="156" height="240"/><path d="M122 270h156"/><circle cx="200" cy="270" r="21"/><path d="M154 150v38h92v-38M179 150v13h42v-13M154 390v-38h92v38M179 390v-13h42v13"/></g>
-        <text x="200" y="240">Cancha</text>
-        <g><path class="tribuna" d="M38 172h34v196H38z"/><text transform="translate(60 270) rotate(-90)">Tribuna oficial</text></g>
-        <text class="curva" x="200" y="100">Velódromo</text>
-        <g class="suma e2"><rect x="166" y="407" width="68" height="36"/><text x="200" y="430">Básquet</text></g>
-        <g class="suma e3"><rect x="158" y="10" width="84" height="24"/><text x="200" y="27">Bochas</text></g>
-        <g class="suma e4"><path d="M328 172h34v196h-34z"/><text transform="translate(340 270) rotate(90)">Diez escalones más</text></g>
-      </svg>
-      <figcaption>Dibujo aproximado, hecho a partir de las fotos aéreas y los datos de la época. El norte está arriba.</figcaption>
-    </figure>
+<div class="viaje" id="viaje">
+<div class="escenario" id="escenario" tabindex="-1">
+  <canvas id="lienzo" role="img" aria-label="Reconstrucción en 3D del viejo estadio con velódromo, que cambia con cada época del relato"></canvas>
+  <div class="ventana" id="ventana"><img id="ventanaFoto" alt=""><input type="range" id="ventanaBarra" min="0" max="100" value="100" disabled aria-label="Comparar la foto con la reconstrucción"></div>
+  <div id="chinches" hidden></div>
+  <div class="moto" id="panelMoto" hidden>
+    <p class="km"><b data-ver="km">0</b> km/h</p>
+    <dl><div><dt>Vuelta</dt><dd data-ver="tiempo">0,0 s</dd></div><div><dt>Última</dt><dd data-ver="vuelta">–</dd></div><div><dt>Tu mejor</dt><dd data-ver="mejor">–</dd></div><div><dt>Mejor salto</dt><dd data-ver="salto">–</dd></div></dl>
+    <div class="mandos"><button type="button" data-tecla="adentro" aria-label="Bajar en la pista"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" data-tecla="afuera" aria-label="Subir en la pista"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button><button type="button" data-tecla="gas">Acelerar</button></div>
+    <button type="button" class="redondo" id="himnoMoto" data-himno aria-pressed="false" aria-label="Escuchar el himno"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200"/><path class="tacha" d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button>
   </div>
-</section>
+  <div class="libre" id="panelLibre" hidden>
+    <div class="anios" id="libreAnios" role="group" aria-label="Ver el estadio en otro año"><button type="button" data-anio="1925" aria-pressed="true">1925</button><button type="button" data-anio="1932" aria-pressed="false">1932</button><button type="button" data-anio="1940" aria-pressed="false">1940</button><button type="button" data-anio="1962" aria-pressed="false">1962</button></div>
+    <p id="libreNota" aria-live="polite"></p>
+  </div>
+  <p class="aviso" id="aviso" role="status"></p>
+  <button type="button" class="redondo salir" id="salir" hidden aria-label="Volver al recorrido"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+</div>
+<div class="tomas" id="relato">
 
-<section class="relato" id="relato" aria-label="La historia, época por época">
+<section class="toma inicio" data-toma="inicio" data-lado="izq" aria-labelledby="titulo"><div class="tarjeta">
+  <h1 id="titulo">Antes de la Catedral hubo un velódromo</h1>
+  <p>Bajá y mirá cómo el parque se convierte en estadio, de 1907 a 1967.</p>
+  <div class="acciones"><a class="boton claro" href="#e1907">Empezar en 1907</a><button class="boton oscuro solo-3d" type="button" data-entrar="moto">Correr en la pista</button></div>
+  <p class="por-anio">Si buscás un campeonato o un jugador, están en <a href="temporadas.html">la Lepra, año por año</a>.</p>
+</div></section>
+
+<section class="toma" data-toma="belgrano" data-lado="izq" id="e1907"><div class="tarjeta">
+  <figure><a href="historia/equipo-1913.webp" data-foto><img src="historia/equipo-1913.webp" width="523" height="324" alt="Equipo de Independiente con la camiseta a rayas finas, posando contra una pared de ladrillo" loading="lazy" decoding="async"></a><figcaption>Los campeones de 1913 en el Colegio Nacional. Los Andes, 8 de abril de 1914.</figcaption></figure>
+  <p class="cuando">1907</p>
+  <h2>Un club sin cancha propia</h2>
+  <p>Todo empieza con Belgrano, un club de barrio que se armó a fines de 1907. Cuando le cerraron la cancha del Colegio Nacional, don Luis Burotto consiguió un terreno en la calle Coronel Plaza y lo estrenó un 9 de julio.</p>
+  <p>Belgrano no duró mucho más, pero varios de los suyos estuvieron entre los que fundaron Independiente el 24 de enero de 1913. Los primeros partidos se jugaron en el Colegio Nacional, sobre la calle Godoy Cruz.</p>
+</div></section>
+
+<section class="toma" data-toma="azul" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/equipo-1920.webp" data-foto><img src="historia/equipo-1920.webp" width="543" height="350" alt="Equipo de Independiente Rivadavia con camisa azul y pantalón blanco" loading="lazy" decoding="async"></a><figcaption>El equipo de 1920, ya de azul, que empató 1 a 1 con la Liga Rosarina.</figcaption></figure>
+  <h2>Y llegó el azul</h2>
+  <p>La primera camiseta tenía rayas finas verdes, bordó y blancas. En 1919 el club se unió con Sportivo Rivadavia, puso de presidente a Bautista Gargantini y se vistió de azul.</p>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa1" data-lado="izq"><div class="soga">
+  <h3>Con qué se jugaba antes del estadio</h3>
+  <ul><li><div><img src="camisetas/3d/19091.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1909</b><span>Belgrano</span></div></li><li><a href="camisetas.html#c232626"><img src="camisetas/3d/232626.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1913</b><span>La tricolor</span></a></li><li><a href="camisetas.html#c19191"><img src="camisetas/3d/19191.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1919</b><span>La primera azul</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="terreno" data-lado="izq" id="e1922"><div class="tarjeta">
+  <figure class="retrato"><a href="historia/gargantini.webp" data-foto><img src="historia/gargantini.webp" width="335" height="358" alt="Retrato de Bautista Gargantini, de saco y corbata" loading="lazy" decoding="async"></a><figcaption>Bautista Gargantini.</figcaption></figure>
+  <p class="cuando">1922</p>
+  <h2>Un pedazo del parque</h2>
+  <p>En julio de 1922 Gargantini, que era vicegobernador, mandó un proyecto a la Legislatura para pedir un terreno en el Parque General San Martín. Al año siguiente se lo dieron.</p>
+  <p>El arquitecto Edmundo Romero presentó la idea completa: cancha de fútbol, pista de ciclismo, cancha de tenis y una tribuna para tres mil personas.</p>
+</div></section>
+
+<section class="toma" data-toma="obra" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/obra-3.webp" data-foto><img src="historia/obra-3.webp" width="561" height="308" alt="Obreros entre tablas y tierra, con la cancha y la tribuna techada al fondo" loading="lazy" decoding="async"></a><figcaption>El Stadium en construcción. Gentileza Roberto D’Agostino.</figcaption></figure>
+  <div class="dos"><figure><a href="historia/obra-1.webp" data-foto><img src="historia/obra-1.webp" width="561" height="272" alt="La tribuna vista de costado, con el peralte de la pista recién hecho a la derecha" loading="lazy" decoding="async"></a><figcaption>La tribuna, de atrás.</figcaption></figure><figure><a href="historia/obra-2.webp" data-foto><img src="historia/obra-2.webp" width="568" height="307" alt="Obreros con carretillas al pie de la curva inclinada" loading="lazy" decoding="async"></a><figcaption>La curva, a pala y carretilla.</figcaption></figure></div>
+  <h2>Cemento a pala y carretilla</h2>
+  <p>La pista se levantó en cemento armado, apoyada en postes. Para sembrar el pasto trajeron a Félix Teutone, el canchero de Independiente de Avellaneda.</p>
+  <p>Mientras tanto se jugaba de prestado, en la cancha de la Asociación Sportiva Italiana, en San Martín 570.</p>
+</div></section>
+
+<section class="toma" data-toma="aerea25" data-lado="izq" id="e1925"><div class="tarjeta">
+  <p class="cuando">1925</p>
+  <h2>El Stadium del parque</h2>
+  <p>La cancha quedó metida adentro de una pista de unos 450 metros. En las curvas llegaba a los 34 grados: se podía andar a más de 100 kilómetros por hora.</p>
+  <p>La estrenaron los ciclistas el 11 de enero de 1925, casi tres meses antes que el fútbol.</p>
+  <p class="solo-3d pista-uso">Corré la barra para pasar de la foto a la reconstrucción.</p>
+  <figure class="calza"><a href="historia/aerea-1925.webp" data-foto data-pie="El Stadium desde el aire, en 1925. Álbum de Mendoza, 1939."><img src="historia/aerea-1925.webp" width="738" height="479" alt="El Stadium visto desde el aire en 1925, con la pista clara alrededor de la cancha y los cerros al fondo" loading="lazy" decoding="async"></a><figcaption>La foto es de 1925. Álbum de Mendoza, 1939.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="desfile" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/desfile-1925.webp" data-foto><img src="historia/desfile-1925.webp" width="861" height="525" alt="Fila de deportistas desfilando con banderas por el borde de la cancha" loading="lazy" decoding="async"></a><figcaption>El desfile de los clubes. Los Andes, 6 de abril de 1925.</figcaption></figure>
+  <h2>Peñarol en la inauguración</h2>
+  <p>El domingo 5 de abril, a las 14:30, los clubes desfilaron por la pista. Después jugó Peñarol de Montevideo, que ganó 2 a 0 con goles de Sacco y Piendibene.</p>
+  <p>En la revancha volvió a ganar, 2 a 1, y Manuel Portillo hizo el primer gol azul en la cancha nueva.</p>
+</div></section>
+
+<section class="toma" data-toma="gaudino" data-lado="izq"><div class="tarjeta">
+  <figure><a href="historia/gaudino-1925.webp" data-foto><img src="historia/gaudino-1925.webp" width="773" height="476" alt="Un hombre en moto en el aire, con el público detrás" loading="lazy" decoding="async"></a><figcaption>El salto de Antonio Gaudino. Los Andes, 6 de abril de 1925.</figcaption></figure>
+  <h2>El loco de las piruetas</h2>
+  <p>El más aplaudido de la fiesta fue Antonio Gaudino, un italiano de Turín que hacía acrobacias en moto. Voló sobre una rampa antes de que empezara el partido.</p>
+  <button class="boton claro solo-3d" type="button" data-entrar="moto">Subirte a la moto</button>
+  <p class="solo-3d chica">Una vuelta contra reloj por la pista de 1925, con rampa y todo.</p>
+</div></section>
+
+<section class="toma" data-toma="parque" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/velodromo-1926.webp" data-foto><img src="historia/velodromo-1926.webp" width="874" height="571" alt="Ciclistas corriendo por la curva inclinada del velódromo" loading="lazy" decoding="async"></a><figcaption>La pista en 1926. La Libertad, 11 de octubre.</figcaption></figure>
+  <h2>Los Azules del Parque</h2>
+  <p>El estreno por los puntos fue el 26 de abril: 7 a 0 a Sportivo Godoy Cruz. El primer clásico contra Gimnasia en el parque, el 31 de mayo, terminó 2 a 2. Desde entonces fueron «los Azules del Parque».</p>
+</div></section>
+
+<section class="toma" data-toma="basquet" data-lado="izq" id="e1932"><div class="tarjeta">
+  <figure><a href="historia/basquet-1932.webp" data-foto><img src="historia/basquet-1932.webp" width="1255" height="333" alt="La cancha de básquet rodeada de gente, dentro de la curva del velódromo" loading="lazy" decoding="async"></a><figcaption>El estreno. La Libertad, 14 de noviembre de 1932.</figcaption></figure>
+  <p class="cuando">1932</p>
+  <h2>Mucho más que fútbol</h2>
+  <p>En noviembre de 1932 se estrenó una cancha de básquet adentro de la curva, donde hoy está la Popular Sur. La gente miraba sentada en el peralte.</p>
+</div></section>
+
+<section class="toma" data-toma="aerea33" data-lado="izq"><div class="tarjeta">
+  <h2>El estadio y la ciudad</h2>
+  <p>En 1933 ya se veían las casas del otro lado de Boulogne Sur Mer y la cancha de básquet en la curva sur.</p>
+  <p>Al año siguiente Gimnasia abrió su cancha, también en el parque, y el partido pasó a ser el Clásico del Parque.</p>
+  <p class="solo-3d pista-uso">Corré la barra para pasar de la foto a la reconstrucción.</p>
+  <figure class="calza"><a href="historia/aerea-1933.webp" data-foto data-pie="El estadio desde el aire. La Libertad, 26 de junio de 1933. Gentileza Rubén Lloveras."><img src="historia/aerea-1933.webp" width="704" height="410" alt="El estadio desde el aire, con la cancha de básquet dentro de la curva del velódromo" loading="lazy" decoding="async"></a><figcaption>La foto es de La Libertad, 26 de junio de 1933. Gentileza Rubén Lloveras.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="cabrito" data-lado="izq"><div class="tarjeta">
+  <figure><a href="historia/garrido-1935.webp" data-foto><img src="historia/garrido-1935.webp" width="509" height="647" alt="Ángel Garrido agachado junto a un cabrito negro" loading="lazy" decoding="async"></a><figcaption>Garrido y el cabrito. Tapa de La Libertad Deportiva, 28 de abril de 1935.</figcaption></figure>
+  <h2>El encargado de cortar el pasto</h2>
+  <p>En abril de 1935 La Libertad Deportiva puso en la tapa a Ángel Garrido con el que cortaba el pasto: un cabrito.</p>
+  <p class="solo-3d pista-uso">Tocá la cancha y el cabrito va para allá.</p>
+  <button class="boton claro solo-3d" type="button" id="cabraAca">Mandarlo a otro lado</button>
+</div></section>
+
+<section class="toma" data-toma="cali" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/cali-1937.webp" data-foto><img src="historia/cali-1937.webp" width="867" height="396" alt="Equipo con camiseta de franjas anchas celestes y blancas delante de una tribuna" loading="lazy" decoding="async"></a><figcaption>De celeste y blanco, en 1937. Gentileza Sebastián Garrido.</figcaption></figure>
+  <h2>De gira por Colombia y Venezuela</h2>
+  <p>En 1937 el parque quedó vacío un tiempo: el equipo se fue de gira. En los Panamericanos de Cali jugó de celeste y blanco y salió subcampeón.</p>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa2" data-lado="izq"><div class="soga">
+  <h3>Las de los años treinta</h3>
+  <ul><li><a href="camisetas.html#c19321"><img src="camisetas/3d/19321.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1932</b><span>Con cordón</span></a></li><li><a href="camisetas.html#c19322"><img src="camisetas/3d/19322.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1932</b><span>El buzo de Médicce</span></a></li><li><a href="camisetas.html#c19351"><img src="camisetas/3d/19351.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1935</b><span>Arremangada</span></a></li><li><a href="camisetas.html#c19371"><img src="camisetas/3d/19371.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1937</b><span>La de Cali</span></a></li><li><a href="camisetas.html#c19381"><img src="camisetas/3d/19381.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1938</b><span>Manga corta</span></a></li><li><a href="camisetas.html#c19421"><img src="camisetas/3d/19421.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1942</b><span>El primer escudo</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="torres" data-lado="izq"><div class="tarjeta">
+  <figure><a href="historia/torres.webp" data-foto><img src="historia/torres.webp" width="1124" height="705" alt="Ocho personas y una nena en la cancha, con la tribuna oficial y una torre de luz detrás" loading="lazy" decoding="async"></a><figcaption>La familia Torres, años después, delante de la tribuna oficial. Bodas de oro azul.</figcaption></figure>
+  <h2>Una familia que vivía en la cancha</h2>
+  <p>Desde enero de 1938 el estadio también fue una casa. Evaristo Torres, el canchero, se mudó ahí con su familia. Su hijo Tito jugó en la primera de 1953 a 1966.</p>
+</div></section>
+
+<section class="toma" data-toma="clasico" data-lado="izq"><div class="tarjeta">
+  <h2>El Clásico del Parque</h2>
+  <p>Así se veía desde atrás del arco en 1939: sombreros, el alambrado de postes doblados y la tribuna oficial repleta.</p>
+  <p class="solo-3d pista-uso">Corré la barra para pasar de la foto a la reconstrucción.</p>
+  <figure class="calza"><a href="historia/clasico-1939.webp" data-foto data-pie="El clásico desde atrás del arco. Álbum de Mendoza, 1939."><img src="historia/clasico-1939.webp" width="912" height="584" alt="Partido visto desde atrás de un arco, con público de sombrero y la tribuna techada al fondo" loading="lazy" decoding="async"></a><figcaption>La foto es del Álbum de Mendoza, 1939.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="bochas" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/bochas-1940.webp" data-foto><img src="historia/bochas-1940.webp" width="672" height="441" alt="Un hombre tira una bocha mientras otros tres miran, detrás de la curva de la pista" loading="lazy" decoding="async"></a><figcaption>Ángel Garrido juega a las bochas en 1940. Gentileza Sebastián Garrido.</figcaption></figure>
+  <h2>Bochas atrás de la curva</h2>
+  <p>Detrás de la curva norte se jugaba a las bochas. Y en la pista se seguía corriendo: en 1939 Andrés Petazzi ganó ahí el campeonato de velocidad.</p>
+  <figure><a href="historia/ciclistas-1939.webp" data-foto><img src="historia/ciclistas-1939.webp" width="435" height="301" alt="Ciclistas en fila sobre la pista, con la tribuna oficial llena detrás" loading="lazy" decoding="async"></a><figcaption>Festival ciclista con la tribuna llena. Los Andes, 24 de julio de 1939.</figcaption></figure>
+</div></section>
+
+<section class="toma callada" data-toma="lodi" data-lado="der"><div class="tarjeta">
+  <h2>Un arco vacío</h2>
+  <p>En febrero de 1943 salió del estadio el cortejo de Herminio Lodi, el arquero que no había podido volver a jugar después de una lesión contra Maipú. Tenía 24 años.</p>
+  <p>Ese año el club no se presentó al torneo.</p>
+</div></section>
+
+<section class="toma" data-toma="evita" data-lado="izq" id="e1949"><div class="tarjeta">
+  <p class="cuando">1949</p>
+  <h2>Quince años sin salir campeón</h2>
+  <p>Después del título de 1945 vino la sequía, pero el estadio no paró. En 1949 se abrieron ahí los Juegos Evita, con unas cien delegaciones y mil doscientos chicos. En las tribunas, los escolares fueron de guardapolvo blanco.</p>
+</div></section>
+
+<section class="toma" data-toma="color" data-lado="der"><div class="tarjeta">
+  <figure class="pintar"><a href="historia/equipo-1950.webp" data-foto><img src="historia/equipo-1950.webp" width="777" height="461" alt="Foto coloreada del equipo, con camisa azul y cuello blanco" loading="lazy" decoding="async"></a><figcaption>El equipo, en una foto coloreada. Mundo Deportivo, 4 de mayo de 1950.</figcaption></figure>
+  <label class="solo-3d tinta"><span>Del gris al color</span><input type="range" id="tinta" min="0" max="100" value="0"></label>
+  <h2>Los Azules, a todo color</h2>
+  <p>En mayo de 1950 la revista Mundo Deportivo publicó al equipo coloreado. Es la primera foto en la que se ve de verdad el azul de la camiseta.</p>
+  <p>En 1951 un combinado mendocino le empató 2 a 2 a Racing, y a fines de 1952 hubo un triangular nocturno con Gimnasia y Alianza de San Juan.</p>
+  <figure><a href="historia/saque-1950.webp" data-foto><img src="historia/saque-1950.webp" width="674" height="699" alt="Página de revista a color: el gobernador camina hacia la pelota frente a los jugadores" loading="lazy" decoding="async"></a><figcaption>El gobernador Blas Brisoli da el puntapié inicial de un clásico. Mundo Deportivo, 4 de mayo de 1950.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="jazz" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/jazz-casino.webp" data-foto><img src="historia/jazz-casino.webp" width="858" height="581" alt="Nueve músicos de traje posan sonrientes" loading="lazy" decoding="async"></a><figcaption>La Jazz Casino, la orquesta que tocó la marcha en 1958.</figcaption></figure>
+  <h2>La noche que sonó la marcha</h2>
+  <p>En los carnavales de 1958 la Jazz Casino subió al escenario con una sorpresa: la marcha de Los Azules, que quedó como himno del club.</p>
+  <p>Ese mismo año clausuraron la cancha por unos incidentes contra Murialdo.</p>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa3" data-lado="izq"><div class="soga">
+  <h3>De la camisa al cuello en V</h3>
+  <ul><li><a href="camisetas.html#c19441"><img src="camisetas/3d/19441.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1944</b><span>De camisa</span></a></li><li><a href="camisetas.html#c19442"><img src="camisetas/3d/19442.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1944</b><span>Sin botones</span></a></li><li><a href="camisetas.html#c19501"><img src="camisetas/3d/19501.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1950</b><span>Cuello blanco</span></a></li><li><a href="camisetas.html#c19531"><img src="camisetas/3d/19531.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1953</b><span>Con bolsillo</span></a></li><li><a href="camisetas.html#c19541"><img src="camisetas/3d/19541.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1954</b><span>La más oscura</span></a></li><li><a href="camisetas.html#c19571"><img src="camisetas/3d/19571.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1957</b><span>Cuello en V</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="luces" data-lado="izq" id="e1960"><div class="tarjeta">
+  <figure><a href="historia/delantera-1960.webp" data-foto><img src="historia/delantera-1960.webp" width="725" height="567" alt="Tres jugadores en cuclillas, con cuello blanco y el escudo en el medio del pecho" loading="lazy" decoding="async"></a><figcaption>Orlando Braconi, Roberto López y Osvaldo Aliendro.</figcaption></figure>
+  <p class="cuando">1960</p>
+  <h2>Tricampeones con luz propia</h2>
+  <p>Con Raimundo «Mumo» Orsi de técnico llegaron los títulos de 1960, 1961 y 1962. Con Salvador Iúdica de presidente, las luces de la cancha, 1.600 asientos para la tribuna oficial y diez escalones para la del este.</p>
+  <p>Hay quienes dicen que en 1960 se tiraron los primeros papelitos.</p>
+  <div class="acciones solo-3d"><button class="boton claro" type="button" id="luces" aria-pressed="false">Prender las luces</button><button class="boton oscuro" type="button" id="papelitos">Tirar papelitos</button></div>
+</div></section>
+
+<section class="toma" data-toma="botafogo" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/botafogo-1961.webp" data-foto><img src="historia/botafogo-1961.webp" width="565" height="223" alt="Los dos equipos formados en fila en la cancha" loading="lazy" decoding="async"></a><figcaption>Botafogo e Independiente, formados. Los Andes, 6 de noviembre de 1961.</figcaption></figure>
+  <h2>Garrincha en el parque</h2>
+  <p>El 5 de noviembre de 1961 el Botafogo de Garrincha, Didí, Nilton Santos y Zagallo se fue con un 1 a 1.</p>
+  <p>En junio de 1962 Vittorio Pozzo, el técnico italiano que ganó dos Mundiales, vino a ver al equipo de Orsi.</p>
+  <figure class="retrato"><a href="historia/pozzo-1962.webp" data-foto><img src="historia/pozzo-1962.webp" width="281" height="342" alt="Dos hombres mayores de sobretodo entre la gente" loading="lazy" decoding="async"></a><figcaption>Vittorio Pozzo y Raimundo Orsi. Los Andes, 24 de junio de 1962.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="lluvia" data-lado="izq"><div class="tarjeta">
+  <h2>El primer partido por televisión</h2>
+  <p>En octubre de 1963 se televisó desde acá el primer partido de la Liga Mendocina. Duró un tiempo: en el entretiempo se suspendió por lluvia.</p>
+</div></section>
+
+<section class="toma" data-toma="yashin" data-lado="der"><div class="tarjeta">
+  <figure><a href="historia/sovieticos-1966.webp" data-foto><img src="historia/sovieticos-1966.webp" width="555" height="295" alt="Los capitanes se dan la mano e intercambian un banderín ante los árbitros" loading="lazy" decoding="async"></a><figcaption>Luis Cortez y Voronin, los capitanes. Los Andes, 5 de marzo de 1966.</figcaption></figure>
+  <h2>Desde el asiento de Yashin</h2>
+  <p>En marzo de 1966 la Unión Soviética ganó 5 a 1. Lev Yashin estaba lesionado y lo miró desde la platea. En junio vino la Fiorentina.</p>
+  <figure><a href="historia/fiorentina-1966.webp" data-foto><img src="historia/fiorentina-1966.webp" width="530" height="492" alt="Los dos capitanes y el árbitro en el centro de la cancha" loading="lazy" decoding="async"></a><figcaption>Kurt Hamrin, de la Fiorentina, y Cortez. Los Andes, 11 de junio de 1966.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="gol" data-lado="izq"><div class="tarjeta">
+  <figure><a href="historia/hinchas-1967.webp" data-foto><img src="historia/hinchas-1967.webp" width="919" height="632" alt="Tribuna repleta, con un hincha subido al alambrado" loading="lazy" decoding="async"></a><figcaption>El festejo del título de 1967. Los Andes, 24 de noviembre.</figcaption></figure>
+  <h2>El gol de la última jugada</h2>
+  <p>En noviembre de 1967, contra Godoy Cruz, Arbolito López metió un gol en la última jugada. Ese gol forzó las finales con San Martín, que terminaron en otro título.</p>
+  <div class="acciones solo-3d"><button class="boton claro" type="button" id="patear">Hacer el gol</button><button class="boton oscuro" type="button" id="festejo">Festejar</button></div>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa4" data-lado="izq"><div class="soga">
+  <h3>Las del tricampeón y las que siguieron</h3>
+  <ul><li><a href="camisetas.html#c19601"><img src="camisetas/3d/19601.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1960</b><span>La del tricampeón</span></a></li><li><a href="camisetas.html#c19651"><img src="camisetas/3d/19651.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1965</b><span>Cuello redondo</span></a></li><li><a href="camisetas.html#c19671"><img src="camisetas/3d/19671.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1967</b><span>Sin escudo</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="libre" data-lado="izq"><div class="tarjeta">
+  <h2>Ahora recorrelo vos</h2>
+  <p>Dalo vuelta, acercate, elegí el año y tocá las fotos en el lugar donde pasó cada cosa.</p>
+  <div class="acciones"><button class="boton claro solo-3d" type="button" data-entrar="libre">Mirar el Stadium de cerca</button><button class="boton oscuro solo-3d" type="button" data-entrar="moto">Correr en la pista</button></div>
+  <p class="chica">Es una reconstrucción aproximada, con medidas sacadas de las fotos de 1925, 1933 y 1939 y datos de los libros. La gente, los árboles y los colores son a ojo.</p>
+</div></section>
+
+</div>
+<nav class="regla" aria-label="Épocas"><div><a href="#e1907">1907</a><a href="#e1922">1922</a><a href="#e1925">1925</a><a href="#e1932">1932</a><a href="#e1949">1949</a><a href="#e1960">1960</a></div><button type="button" class="redondo solo-3d" data-himno aria-pressed="false" aria-label="Escuchar el himno"><span>Himno</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200"/><path class="tacha" d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></nav>
+</div>
+
+<section class="relato" aria-label="Lo que falta y las fuentes">
   <div class="ancho">
-
-    <article class="epoca">
-      <p class="cuando">1907</p>
-      <div class="cuenta">
-        <h2>Un club sin cancha propia</h2>
-        <p>Todo empieza con Belgrano, un club de barrio que se armó a fines de 1907. Cuando le cerraron la cancha del Colegio Nacional, don Luis Burotto consiguió un terreno en la calle Coronel Plaza y lo estrenó un 9 de julio. Belgrano no duró mucho más, pero varios de los suyos estuvieron entre los que fundaron Independiente el 24 de enero de 1913.</p>
-        <p>Los primeros partidos se jugaron en el Colegio Nacional, sobre la calle Godoy Cruz, con una camiseta de rayas finas verdes, bordó y blancas. En 1919 el club se unió con Sportivo Rivadavia, puso de presidente a Bautista Gargantini y se vistió de azul.</p>
-      </div>
-      <div class="fotos">
-        <figure style="--r:1.614"><a href="historia/equipo-1913.webp"><img src="historia/equipo-1913.webp" width="523" height="324" alt="Equipo de Independiente con la camiseta a rayas finas, posando contra una pared de ladrillo" loading="lazy" decoding="async"></a><figcaption>Los campeones de 1913 en el Colegio Nacional. Los Andes, 8 de abril de 1914.</figcaption></figure>
-        <figure style="--r:1.551"><a href="historia/equipo-1920.webp"><img src="historia/equipo-1920.webp" width="543" height="350" alt="Equipo de Independiente Rivadavia con camisa azul y pantalón blanco" loading="lazy" decoding="async"></a><figcaption>El equipo de 1920, ya de azul, que empató 1 a 1 con la Liga Rosarina.</figcaption></figure>
-      </div>
-      <ul class="prendas">
-        <li><div><img src="camisetas/3d/19091.webp" width="585" height="640" alt="" loading="lazy"><b>1909</b><span>Belgrano</span></div></li>
-        <li><a href="camisetas.html#c232626"><img src="camisetas/3d/232626.webp" width="585" height="640" alt="" loading="lazy"><b>1913</b><span>La tricolor</span></a></li>
-        <li><a href="camisetas.html#c19191"><img src="camisetas/3d/19191.webp" width="585" height="640" alt="" loading="lazy"><b>1919</b><span>La primera azul</span></a></li>
-      </ul>
-    </article>
-
-    <article class="epoca">
-      <p class="cuando">1922</p>
-      <figure class="retrato" style="--r:0.936"><a href="historia/gargantini.webp"><img src="historia/gargantini.webp" width="335" height="358" alt="Retrato de Bautista Gargantini, de saco y corbata" loading="lazy" decoding="async"></a><figcaption>Bautista Gargantini.</figcaption></figure>
-      <div class="cuenta">
-        <h2>Un pedazo del parque</h2>
-        <p>En julio de 1922 Gargantini, que era vicegobernador, mandó un proyecto a la Legislatura para pedir un terreno en el Parque General San Martín. Al año siguiente se lo dieron.</p>
-        <p>El arquitecto Edmundo Romero presentó la idea completa: cancha de fútbol, pista de ciclismo, cancha de tenis y una tribuna para tres mil personas. Para sembrar el pasto trajeron a Félix Teutone, el canchero de Independiente de Avellaneda. Mientras tanto se jugaba de prestado, en la cancha de la Asociación Sportiva Italiana, en San Martín 570.</p>
-      </div>
-    </article>
-
-    <article class="epoca">
-      <p class="cuando">1925</p>
-      <div class="cuenta">
-        <h2>Peñarol, un desfile y el loco de las piruetas</h2>
-        <p>El domingo 5 de abril, a las 14:30, los clubes desfilaron por la pista. Hubo carreras, y el italiano Antonio Gaudino, «el loco de las piruetas», saltó con la moto. Después jugó Peñarol de Montevideo, que ganó 2 a 0 con goles de Sacco y Piendibene. En la revancha volvió a ganar, 2 a 1, y Manuel Portillo hizo el primer gol azul en la cancha nueva.</p>
-        <p>El estreno por los puntos fue el 26 de abril: 7 a 0 a Sportivo Godoy Cruz. El primer clásico contra Gimnasia en el parque, el 31 de mayo, terminó 2 a 2. Desde entonces fueron «los Azules del Parque».</p>
-      </div>
-      <div class="fotos">
-        <figure style="--r:1.640"><a href="historia/desfile-1925.webp"><img src="historia/desfile-1925.webp" width="861" height="525" alt="Fila de deportistas desfilando con banderas por el borde de la cancha" loading="lazy" decoding="async"></a><figcaption>El desfile de los clubes en la inauguración. Los Andes, 6 de abril de 1925.</figcaption></figure>
-        <figure style="--r:1.624"><a href="historia/gaudino-1925.webp"><img src="historia/gaudino-1925.webp" width="773" height="476" alt="Un hombre en moto en el aire, con el público detrás" loading="lazy" decoding="async"></a><figcaption>El salto de Antonio Gaudino. Los Andes, 6 de abril de 1925.</figcaption></figure>
-        <figure style="--r:1.531"><a href="historia/velodromo-1926.webp"><img src="historia/velodromo-1926.webp" width="874" height="571" alt="Ciclistas corriendo por la curva inclinada del velódromo" loading="lazy" decoding="async"></a><figcaption>La pista en 1926. La Libertad, 11 de octubre.</figcaption></figure>
-      </div>
-    </article>
-
-    <article class="epoca">
-      <p class="cuando">1932</p>
-      <div class="cuenta">
-        <h2>Mucho más que fútbol</h2>
-        <p>En noviembre de 1932 se estrenó una cancha de básquet donde hoy está la Popular Sur. En 1934 Gimnasia abrió su cancha, también en el parque, y el partido pasó a ser el Clásico del Parque. En abril de 1935 La Libertad Deportiva puso en la tapa a Ángel Garrido con el encargado de cortar el pasto, un cabrito.</p>
-        <p>En 1937 el equipo se fue de gira a Colombia y Venezuela. En los Panamericanos de Cali jugó de celeste y blanco y salió subcampeón.</p>
-        <p>Desde enero de 1938 el estadio también fue una casa. Evaristo Torres, el canchero, se mudó ahí con su familia, y su hijo Tito jugó en la primera de 1953 a 1966. En 1939 Andrés Petazzi ganó en la pista el campeonato de velocidad, y detrás de la curva norte se jugaba a las bochas.</p>
-        <p>También hubo un día muy triste. En febrero de 1943 salió del estadio el cortejo de Herminio Lodi, el arquero que no había podido volver a jugar después de una lesión contra Maipú. Tenía 24 años. Ese año el club no se presentó al torneo.</p>
-      </div>
-      <div class="fotos">
-        <figure style="--r:1.717"><a href="historia/aerea-1933.webp"><img src="historia/aerea-1933.webp" width="704" height="410" alt="El estadio desde el aire, con la cancha de básquet dentro de la curva del velódromo" loading="lazy" decoding="async"></a><figcaption>El Stadium con la cancha de básquet en la curva. La Libertad, 26 de junio de 1933. Gentileza Rubén Lloveras.</figcaption></figure>
-        <figure style="--r:0.787"><a href="historia/garrido-1935.webp"><img src="historia/garrido-1935.webp" width="509" height="647" alt="Ángel Garrido agachado junto a un cabrito negro" loading="lazy" decoding="async"></a><figcaption>Garrido y el cabrito. Tapa de La Libertad Deportiva, 28 de abril de 1935.</figcaption></figure>
-        <figure style="--r:2.189"><a href="historia/cali-1937.webp"><img src="historia/cali-1937.webp" width="867" height="396" alt="Equipo con camiseta de franjas anchas celestes y blancas delante de una tribuna" loading="lazy" decoding="async"></a><figcaption>De celeste y blanco, en 1937. Gentileza Sebastián Garrido.</figcaption></figure>
-        <figure style="--r:1.445"><a href="historia/ciclistas-1939.webp"><img src="historia/ciclistas-1939.webp" width="435" height="301" alt="Ciclistas en fila sobre la pista, con la tribuna oficial llena detrás" loading="lazy" decoding="async"></a><figcaption>Festival ciclista con la tribuna oficial llena. Los Andes, 24 de julio de 1939.</figcaption></figure>
-        <figure style="--r:1.562"><a href="historia/clasico-1939.webp"><img src="historia/clasico-1939.webp" width="912" height="584" alt="Partido visto desde atrás de un arco, con público de sombrero y la tribuna techada al fondo" loading="lazy" decoding="async"></a><figcaption>Un clásico con Gimnasia en el parque. Álbum de Mendoza, 1939.</figcaption></figure>
-      </div>
-      <ul class="prendas">
-        <li><a href="camisetas.html#c19321"><img src="camisetas/3d/19321.webp" width="585" height="640" alt="" loading="lazy"><b>1932</b><span>Con cordón</span></a></li>
-        <li><a href="camisetas.html#c19322"><img src="camisetas/3d/19322.webp" width="585" height="640" alt="" loading="lazy"><b>1932</b><span>El buzo de Médicce</span></a></li>
-        <li><a href="camisetas.html#c19351"><img src="camisetas/3d/19351.webp" width="585" height="640" alt="" loading="lazy"><b>1935</b><span>Arremangada</span></a></li>
-        <li><a href="camisetas.html#c19371"><img src="camisetas/3d/19371.webp" width="585" height="640" alt="" loading="lazy"><b>1937</b><span>La de Cali</span></a></li>
-        <li><a href="camisetas.html#c19381"><img src="camisetas/3d/19381.webp" width="585" height="640" alt="" loading="lazy"><b>1938</b><span>Manga corta</span></a></li>
-        <li><a href="camisetas.html#c19421"><img src="camisetas/3d/19421.webp" width="585" height="640" alt="" loading="lazy"><b>1942</b><span>El primer escudo</span></a></li>
-      </ul>
-    </article>
-
-    <article class="epoca">
-      <p class="cuando">1944</p>
-      <div class="cuenta">
-        <h2>Quince años sin salir campeón</h2>
-        <p>Después del título de 1945 vino la sequía, pero el estadio no paró. En 1949 se abrieron ahí los Juegos Evita, con unas cien delegaciones y mil doscientos chicos. En 1951 un combinado mendocino le empató 2 a 2 a Racing, y a fines de 1952 hubo un triangular nocturno con Gimnasia y Alianza de San Juan.</p>
-        <p>En los carnavales de 1958 la Jazz Casino subió al escenario con una sorpresa: la marcha de Los Azules, que quedó como himno del club. Ese mismo año clausuraron la cancha por unos incidentes contra Murialdo.</p>
-      </div>
-      <div class="fotos">
-        <figure style="--r:1.685"><a href="historia/equipo-1950.webp"><img src="historia/equipo-1950.webp" width="777" height="461" alt="Foto coloreada del equipo, con camisa azul y cuello blanco" loading="lazy" decoding="async"></a><figcaption>El equipo, en una foto coloreada. Mundo Deportivo, 4 de mayo de 1950.</figcaption></figure>
-        <figure style="--r:0.964"><a href="historia/saque-1950.webp"><img src="historia/saque-1950.webp" width="674" height="699" alt="Página de revista a color: el gobernador camina hacia la pelota frente a los jugadores" loading="lazy" decoding="async"></a><figcaption>El gobernador Blas Brisoli da el puntapié inicial de un clásico. Mundo Deportivo, 4 de mayo de 1950.</figcaption></figure>
-        <figure style="--r:1.477"><a href="historia/jazz-casino.webp"><img src="historia/jazz-casino.webp" width="858" height="581" alt="Nueve músicos de traje posan sonrientes" loading="lazy" decoding="async"></a><figcaption>La Jazz Casino, la orquesta que tocó la marcha en 1958.</figcaption></figure>
-      </div>
-      <ul class="prendas">
-        <li><a href="camisetas.html#c19441"><img src="camisetas/3d/19441.webp" width="585" height="640" alt="" loading="lazy"><b>1944</b><span>De camisa</span></a></li>
-        <li><a href="camisetas.html#c19442"><img src="camisetas/3d/19442.webp" width="585" height="640" alt="" loading="lazy"><b>1944</b><span>Sin botones</span></a></li>
-        <li><a href="camisetas.html#c19501"><img src="camisetas/3d/19501.webp" width="585" height="640" alt="" loading="lazy"><b>1950</b><span>Cuello blanco</span></a></li>
-        <li><a href="camisetas.html#c19531"><img src="camisetas/3d/19531.webp" width="585" height="640" alt="" loading="lazy"><b>1953</b><span>Con bolsillo</span></a></li>
-        <li><a href="camisetas.html#c19541"><img src="camisetas/3d/19541.webp" width="585" height="640" alt="" loading="lazy"><b>1954</b><span>La más oscura</span></a></li>
-        <li><a href="camisetas.html#c19571"><img src="camisetas/3d/19571.webp" width="585" height="640" alt="" loading="lazy"><b>1957</b><span>Cuello en V</span></a></li>
-      </ul>
-    </article>
-
-    <article class="epoca">
-      <p class="cuando">1960</p>
-      <div class="cuenta">
-        <h2>Garrincha, Pozzo y Yashin en el parque</h2>
-        <p>Con Raimundo «Mumo» Orsi de técnico llegó el tricampeonato de 1960, 1961 y 1962. Con Salvador Iúdica de presidente llegaron las luces de la cancha, la cantina, 1.600 asientos para la tribuna oficial, diez escalones para la del este y el comienzo de dos piletas. Hay quienes dicen que en 1960 se tiraron los primeros papelitos. La platea tenía un sector sólo para mujeres.</p>
-        <p>El 5 de noviembre de 1961 el Botafogo de Garrincha, Didí, Nilton Santos y Zagallo se fue del parque con un 1 a 1. En junio de 1962 Vittorio Pozzo, el técnico italiano que ganó dos Mundiales, vino a ver al equipo de Orsi. En octubre de 1963 se televisó desde acá el primer partido de la Liga Mendocina, y se suspendió por lluvia en el entretiempo.</p>
-        <p>En marzo de 1966 la Unión Soviética ganó 5 a 1. Lev Yashin estaba lesionado y lo miró desde la platea. En junio vino la Fiorentina. Y en noviembre de 1967 un gol de Arbolito López en la última jugada, contra Godoy Cruz, forzó las finales con San Martín que terminaron en otro título.</p>
-      </div>
-      <div class="fotos">
-        <figure style="--r:1.279"><a href="historia/delantera-1960.webp"><img src="historia/delantera-1960.webp" width="725" height="567" alt="Tres jugadores en cuclillas, con cuello blanco y el escudo en el medio del pecho" loading="lazy" decoding="async"></a><figcaption>Orlando Braconi, Roberto López y Osvaldo Aliendro.</figcaption></figure>
-        <figure style="--r:2.534"><a href="historia/botafogo-1961.webp"><img src="historia/botafogo-1961.webp" width="565" height="223" alt="Los dos equipos formados en fila en la cancha" loading="lazy" decoding="async"></a><figcaption>Botafogo e Independiente, formados. Los Andes, 6 de noviembre de 1961.</figcaption></figure>
-        <figure style="--r:0.822"><a href="historia/pozzo-1962.webp"><img src="historia/pozzo-1962.webp" width="281" height="342" alt="Dos hombres mayores de sobretodo entre la gente" loading="lazy" decoding="async"></a><figcaption>Vittorio Pozzo y Raimundo Orsi. Los Andes, 24 de junio de 1962.</figcaption></figure>
-        <figure style="--r:1.881"><a href="historia/sovieticos-1966.webp"><img src="historia/sovieticos-1966.webp" width="555" height="295" alt="Los capitanes se dan la mano e intercambian un banderín ante los árbitros" loading="lazy" decoding="async"></a><figcaption>Luis Cortez y Voronin, los capitanes. Los Andes, 5 de marzo de 1966.</figcaption></figure>
-        <figure style="--r:1.077"><a href="historia/fiorentina-1966.webp"><img src="historia/fiorentina-1966.webp" width="530" height="492" alt="Los dos capitanes y el árbitro en el centro de la cancha" loading="lazy" decoding="async"></a><figcaption>Kurt Hamrin, de la Fiorentina, y Cortez. Los Andes, 11 de junio de 1966.</figcaption></figure>
-        <figure style="--r:1.454"><a href="historia/hinchas-1967.webp"><img src="historia/hinchas-1967.webp" width="919" height="632" alt="Tribuna repleta, con un hincha subido al alambrado" loading="lazy" decoding="async"></a><figcaption>El festejo del título de 1967. Los Andes, 24 de noviembre.</figcaption></figure>
-      </div>
-      <ul class="prendas">
-        <li><a href="camisetas.html#c19601"><img src="camisetas/3d/19601.webp" width="585" height="640" alt="" loading="lazy"><b>1960</b><span>La del tricampeón</span></a></li>
-        <li><a href="camisetas.html#c19651"><img src="camisetas/3d/19651.webp" width="585" height="640" alt="" loading="lazy"><b>1965</b><span>Cuello redondo</span></a></li>
-        <li><a href="camisetas.html#c19671"><img src="camisetas/3d/19671.webp" width="585" height="640" alt="" loading="lazy"><b>1967</b><span>Sin escudo</span></a></li>
-      </ul>
-    </article>
-
-    <div class="falta">
-      <h2>La camiseta que sigue perdida</h2>
-      <p>En 1964 un hincha, Walter Bragagnini, trajo desde Udine dos juegos iguales a los de la selección de Italia. No apareció una foto que deje ver cómo quedaban, así que esa no está redibujada.</p>
-      <p class="fuente">Los datos y las fotos salen de «El campeón del pueblo», de Cristian Minich, tomos 1907–1929, 1930–1943 y 1944–1967, y se publican con su permiso. Los libros llegan hasta 1967, y esta página también.</p>
-      <div class="salidas"><a class="boton" href="camisetas.html">Ver todas las camisetas</a><a class="boton hueco" href="estadio.html">Entrar al estadio de hoy</a></div>
-    </div>
+    <h2>La camiseta que sigue perdida</h2>
+    <p>En 1964 un hincha, Walter Bragagnini, trajo desde Udine dos juegos iguales a los de la selección de Italia. No apareció una foto que deje ver cómo quedaban, así que esa no está redibujada.</p>
+    <p class="fuente">Los datos y las fotos salen de «El campeón del pueblo», de Cristian Minich, tomos 1907–1929, 1930–1943 y 1944–1967, y se publican con su permiso. Los libros llegan hasta 1967, y esta página también.</p>
+    <div class="salidas"><a class="boton" href="temporadas.html">Ver los partidos año por año</a><a class="boton hueco" href="camisetas.html">Ver todas las camisetas</a><a class="boton hueco" href="estadio.html">Entrar al estadio de hoy</a></div>
   </div>
 </section>
 </main>
@@ -199,7 +289,7 @@
 <footer class="pie">
   <div class="ancho">
     <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt="">La Catedral</p>
-    <p>El plano y las camisetas son dibujos propios, hechos a partir de fotos de época. La Catedral no está afiliada, patrocinada ni respaldada por ningún club, liga ni marca.</p>
+    <p>El estadio en 3D y las camisetas son dibujos propios, hechos a partir de fotos de época. La Catedral no está afiliada, patrocinada ni respaldada por ningún club, liga ni marca.</p>
     <p class="firma">Desarrollado por <strong>Iván Freiberg</strong></p>
   </div>
 </footer>

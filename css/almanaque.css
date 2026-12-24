@@ -1,0 +1,49 @@
+/* «Un día como hoy», en la portada: el almanaque a la izquierda y lo que pasó ese día al lado. Usa catedral.css */
+.almanaque{background:var(--azul-claro);color:var(--pintura);padding:clamp(3.4rem,5.5vw,5.4rem) 0;overflow:hidden}
+.alm{display:grid;grid-template-columns:clamp(14rem,20vw,18rem) minmax(0,1fr) minmax(0,1.25fr);gap:1.6rem clamp(2rem,4vw,4rem);align-items:center;margin-top:clamp(1.6rem,3vw,2.6rem);visibility:hidden}
+.lista .alm{visibility:visible}
+.taco{position:relative}
+/* el canto de las hojas que quedan */
+.hoja-dia{display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:1/1.16;background:#fff;color:var(--azul);text-align:center;border-radius:3px;box-shadow:0 4px 0 #dbe2f3,0 5px 0 #98a6d0,0 9px 0 #eef1f9,0 10px 0 #98a6d0,0 14px 0 #dbe2f3,0 15px 0 #7c8bbd}
+.hoja-dia.suelta{position:absolute;inset:0;z-index:2;box-shadow:none;transform-origin:20% 0;pointer-events:none}
+.hoja-dia :first-child{background:var(--noche-club);color:var(--pintura);font-weight:700;font-size:1.3rem;padding:.55rem 0;border-radius:3px 3px 0 0;background-image:radial-gradient(circle at 50% 0,var(--azul-claro) 0 7px,transparent 7.5px);background-size:33.3% 100%;padding-top:.95rem}
+.hoja-dia :nth-child(2){align-self:center;font-weight:900;font-stretch:125%;font-size:clamp(7.4rem,11.5vw,10.4rem);line-height:.8;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.hoja-dia :last-child{font-weight:850;font-stretch:112%;font-size:1.7rem;line-height:1;padding-bottom:1.1rem;font-variant-numeric:tabular-nums}
+.taco-pasos{display:flex;gap:.5rem;margin-top:2rem}
+.taco-pasos button{flex:1;min-height:52px;border:0;border-radius:4px;background:var(--noche-club);color:var(--pintura);display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
+.taco-pasos button:hover{background:var(--pintura);color:var(--noche-club)}
+.alm-txt h3{font-weight:850;font-stretch:110%;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;outline:0}
+.alm-txt p{margin-top:.8rem;font-size:1.15rem;max-width:32em;text-wrap:pretty}
+.alm-txt .boton{margin-top:1.4rem}
+.alm-txt .alm-cuando{color:#dfe5f7;font-size:1.0625rem}
+.alm-cuando:empty{display:none}
+#almHoy:not([hidden]){display:block;margin-top:.4rem}
+.alm-otros:not([hidden]){display:grid;justify-items:start;gap:.1rem;margin-top:1.2rem}
+.alm-otros button,#almHoy{min-height:44px;padding:.2rem 0;border:0;background:none;color:inherit;font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.alm-otros button:hover,#almHoy:hover{color:var(--oro)}
+.alm figure{margin:0}
+.alm figure>div{height:clamp(17rem,27vw,24rem);display:flex;align-items:flex-end}
+.alm img{width:100%;height:auto;max-height:100%;object-fit:contain;object-position:left bottom;border-radius:3px}
+.alm img.prenda{object-position:center bottom;height:100%}
+.alm figcaption{margin-top:.7rem;min-height:3em;font-size:.98rem;color:#dfe5f7;max-width:60ch}
+.alm-fuente{margin-top:1.6rem;font-size:.98rem;color:#dfe5f7}
+
+@media (max-width:1050px){
+  .alm{grid-template-columns:14rem minmax(0,1fr);align-items:start}
+  .alm figure{grid-column:1/-1}
+  .alm figure>div{height:auto}
+  .alm img{max-height:26rem}
+  .alm img.prenda{height:22rem}
+}
+@media (max-width:620px){
+  .alm{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+  .taco{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:1.2rem;align-items:end}
+  .hoja-dia{width:11rem}
+  .hoja-dia.suelta{inset:0 auto auto 0}
+  .hoja-dia :first-child{font-size:1.1rem}
+  .hoja-dia :nth-child(2){font-size:6rem}
+  .hoja-dia :last-child{font-size:1.4rem;padding-bottom:.8rem}
+  .taco-pasos{margin:0;flex-direction:column}
+  .alm-txt{margin-top:.5rem}
+  .alm-txt .boton{width:100%}
+}
