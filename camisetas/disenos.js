@@ -218,6 +218,7 @@ const D = {
   19321: {larga:true, base:'#1f2f63', cuello:{tipo:'polo', molde:'camisa', c:'#1f2f63', cordon:'#f0ece0'}, escudo:{v:'no'}, numero:false},
   19322: {larga:true, tela:'punto', base:'#1c2130', cuello:{tipo:'polo', molde:'camisa', c:'#1c2130', botones:'#d9d4c4'}, punos:'#1c2130', escudo:{v:'monograma', c:'#ece8dc', sinAro:true, x:0.2, y:0.93, h:0.17}, numero:false},
   19351: {larga:true, base:'#2c4a88', cuello:{tipo:'polo', molde:'camisa', c:'#2c4a88', botones:'#ece6d4', tapaHasta:33}, escudo:{v:'no'}, numero:false},
+  19371: {larga:true, base:'#f3f2ec', capas:[{t:'rayas', c:'#6aa3d3', n:1.9, w:0.47, off:0.45, zona:'cuerpo'}, {t:'rayas', c:'#6aa3d3', n:2.3, w:0.46, zona:'mangas'}], cuello:{tipo:'v', c:'#6aa3d3', w:0.02}, escudo:{v:'no'}, numero:false},
   19381: {base:'#2f4f8e', cuello:{tipo:'polo', molde:'camisa', c:'#2f4f8e', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'no'}, numero:false},
   19421: {base:'#263f78', cuello:{tipo:'polo', molde:'camisa', c:'#263f78', botones:'#1a2c57', tapaHasta:0}, escudo:{v:'monograma', c:'#263f78', fondo:'#ece8dc', x:0.2, y:0.74, h:0.095}, numero:false},
   19441: {base:'#2b3c68', cuello:{tipo:'polo', molde:'camisa', c:'#2b3c68', botones:'#ece6d4', tapaHasta:0}, escudo:{v:'monograma', c:'#2b3c68', fondo:'#f0ede4', x:0.19, y:0.8, h:0.125}, numero:false},

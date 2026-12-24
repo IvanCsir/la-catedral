@@ -6,7 +6,34 @@
 .etapas button{min-height:50px;padding:0 1.2rem;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s}
 .etapas button:hover{background:rgba(255,255,255,.16)}
 .etapas [aria-pressed=true],.etapas [aria-pressed=true]:hover{background:#fff;color:var(--noche-club)}
-.origen-txt>.etapa-nota{min-height:6.2em;font-size:1.15rem}
+.origen-txt>.etapa-nota{min-height:3em;font-size:1.15rem}
+.etapa-foto{margin-top:1.4rem;max-width:30rem}
+.etapa-foto img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.origen .etapa-foto figcaption{text-align:left;margin-top:.6rem;min-height:3em}
+
+/* las fotos: cada renglón queda parejo de alto porque cada una crece según su proporción (--r = ancho / alto) */
+figure>a{display:block;overflow:hidden;border-radius:3px;cursor:zoom-in}
+figure>a img{transition:transform .35s var(--curva)}
+figure>a:hover img{transform:scale(1.03)}
+.fotos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:1.4rem 1rem;align-items:flex-start}
+.fotos figure{flex:var(--r) 1 calc(var(--r)*15.5rem);max-width:min(100%,calc(var(--r)*28rem))}
+.fotos img,.retrato img{width:100%;height:auto}
+.relato figcaption{margin-top:.5rem;font-size:.98rem;line-height:1.35;text-wrap:pretty}
+.relato figure>a:focus-visible{outline-color:var(--azul-claro)}
+.retrato{max-width:15rem}
+.epoca:has(.retrato){grid-template-rows:auto 1fr}
+.epoca:has(.retrato) .cuenta{grid-area:1/2/3/3}
+
+.lupa{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060a26;color:#fff}
+.lupa[open]{display:grid;place-items:center}
+.lupa figure{display:grid;justify-items:center;gap:.9rem;padding:4.2rem 1rem 1.2rem}
+.lupa img{max-width:min(100%,calc(100vw - 2rem));max-height:calc(100dvh - 11rem);width:auto;height:min(46rem,calc(100dvh - 11rem));object-fit:contain}
+.lupa figcaption{max-width:40em;min-height:3em;text-align:center;text-wrap:balance}
+.lupa-b{position:absolute;width:48px;height:48px;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.lupa-b:hover{background:var(--oro)}
+#lupaCerrar{right:.8rem;top:.6rem}
+#lupaAntes{left:.8rem;top:.6rem}
+#lupaDespues{left:4.4rem;top:.6rem}
 
 .viejo{width:100%;max-width:min(26rem,68svh);height:auto;margin-inline:auto}
 .viejo .pista{fill:var(--pintura)}
@@ -42,11 +69,13 @@
   .origen .ancho{grid-template-columns:minmax(0,1fr)}
   .origen-txt>.etapa-nota{min-height:0}
   .epoca{grid-template-columns:minmax(0,1fr)}
+  .epoca:has(.retrato) .cuenta{grid-area:auto}
   .prendas{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:620px){
   .etapas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .etapas button{padding:0}
   .prendas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fotos figure{flex-basis:calc(var(--r)*11rem)}
   .salidas .boton{width:100%}
 }
