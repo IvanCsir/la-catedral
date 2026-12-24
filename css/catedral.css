@@ -128,3 +128,15 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
   .barra:has(.entra) nav a{font-stretch:78%}
   .entra{width:44px}
 }
+
+/* La ventana de fotos de historia.html */
+.lupa{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060a26;color:#fff}
+.lupa[open]{display:grid;place-items:center}
+.lupa figure{display:grid;justify-items:center;gap:.9rem;padding:4.2rem 1rem 1.2rem}
+.lupa img{max-width:min(100%,calc(100vw - 2rem));max-height:calc(100dvh - 11rem);width:auto;height:min(46rem,calc(100dvh - 11rem));object-fit:contain}
+.lupa figcaption{max-width:40em;min-height:3em;text-align:center;text-wrap:balance}
+.lupa-b{position:absolute;width:48px;height:48px;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.lupa-b:hover{background:var(--oro)}
+#lupaCerrar{right:.8rem;top:.6rem}
+#lupaAntes{left:.8rem;top:.6rem}
+#lupaDespues{left:4.4rem;top:.6rem}

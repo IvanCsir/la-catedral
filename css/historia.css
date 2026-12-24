@@ -16,8 +16,10 @@ html:not(.con-3d) :is(.escenario,.solo-3d){display:none!important}
 html:not(.con-3d) .tarjeta,.activa .tarjeta{opacity:1}
 .tarjeta :is(h2,h1)+p{margin-top:.8rem}
 .tarjeta p+p{margin-top:.75rem}
+.tarjeta .chica a{color:#fff;font-weight:700}
 .tarjeta h2{font-size:clamp(1.55rem,2.3vw,2.1rem);line-height:1.06}
 .cuando{font-weight:900;font-stretch:125%;font-size:3.2rem;line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:.5rem}
+.cuando span{display:block;margin-top:.45rem;font-size:1.05rem;font-weight:600;font-stretch:100%;line-height:1.2;letter-spacing:0;color:var(--gris)}
 .tarjeta .cuando+h2{margin-top:0}
 .tarjeta figure>a{display:block;overflow:hidden;cursor:zoom-in;border-radius:2px}
 .tarjeta img{width:100%;height:auto;max-height:44svh;object-fit:cover;object-position:50% 12%}
@@ -89,10 +91,23 @@ input[type=range]{accent-color:var(--oro)}
 .ventana input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:3px}
 .ventana input:focus-visible::-moz-range-thumb{outline:3px solid #fff;outline-offset:3px}
 
+/* ---------- El estadio de hoy, de 1993 en adelante ---------- */
+.hoy{--x:50%;--y:28%;--n:0%;--mx:0%;--my:0%;position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#4a5273}
+.en-modo .hoy{display:none}
+.hoy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hoy>div{position:absolute;inset:-2%;transform:translate(var(--mx),var(--my))}
+#hoyCielos{transform:none}
+#hoyAnio{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:900;font-stretch:125%;font-size:min(22.5vw,46svh);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,#3550b4 var(--n),#fff)}
+.camino{margin-top:1.1rem;max-width:34rem}
+.camino li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-top:1px solid rgba(255,255,255,.24)}
+.camino b{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.camino small{display:block;font-weight:400;font-size:.95rem;color:var(--gris)}
+
 /* ---------- La regla de los años ---------- */
 :is(.cafecito,.pie){--piso:56px}
 .regla{position:sticky;z-index:3;bottom:0;height:var(--regla);background:var(--noche-club);display:flex;align-items:stretch;padding:0 var(--borde) env(safe-area-inset-bottom,0px);gap:1rem}
-.regla>div{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.regla>div{flex:1;min-width:0;position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(4rem,1fr);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.regla>div::-webkit-scrollbar{display:none}
 .regla a{--k:0;position:relative;display:flex;align-items:center;color:var(--gris);text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.15rem;font-variant-numeric:tabular-nums}
 .regla a::before,.regla a::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#2a3677}
 .regla a::after{background:var(--oro);transform-origin:0 0;transform:scaleX(var(--k))}
@@ -132,21 +147,41 @@ input[type=range]{accent-color:var(--oro)}
 .chinche img{width:100%;height:100%;object-fit:cover}
 .chinche:hover{z-index:1;border-color:#fff}
 
-/* ---------- La foto en grande ---------- */
-.lupa{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#060a26;color:#fff}
-.lupa[open]{display:grid;place-items:center}
-.lupa figure{display:grid;justify-items:center;gap:.9rem;padding:4.2rem 1rem 1.2rem}
-.lupa img{max-width:min(100%,calc(100vw - 2rem));max-height:calc(100dvh - 11rem);width:auto;height:min(46rem,calc(100dvh - 11rem));object-fit:contain}
-.lupa figcaption{max-width:40em;min-height:3em;text-align:center;text-wrap:balance}
-.lupa-b{position:absolute;width:48px;height:48px;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
-.lupa-b:hover{background:var(--oro)}
-#lupaCerrar{right:.8rem;top:.6rem}
-#lupaAntes{left:.8rem;top:.6rem}
-#lupaDespues{left:4.4rem;top:.6rem}
+/* ---------- Los Nacionales, partido por partido ---------- */
+.planilla{background:var(--pintura);padding:clamp(2.6rem,5vw,4.5rem) 0}
+.planilla h2+p{margin-top:.8rem}
+.planilla h2+p a{color:var(--azul);font-weight:700}
+.planilla .tipos{margin-top:1.4rem}
+.planilla .tipos button:not([aria-pressed=true]){background:#dfe5f2}
+.planilla .tipos button:not([aria-pressed=true]):hover{background:#cbd5ea}
+.nac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.6rem clamp(1.6rem,4vw,4rem);align-items:start;margin-top:1.8rem}
+.nac{grid-template-rows:auto 1fr}
+.nac .fechas{grid-column:2;grid-row:1/span 2}
+.nac-res h3{font-weight:850;font-stretch:108%;font-size:clamp(1.4rem,2.2vw,1.9rem);line-height:1.12;text-wrap:balance}
+.nac-res p{margin-top:.7rem;max-width:34em}
+.fechas li{display:grid;grid-template-columns:5.4rem 4.6rem minmax(0,1.2fr) minmax(0,1fr);gap:.1rem 1rem;align-items:center;min-height:46px;padding:.42rem 0;border-top:1px solid rgba(23,34,107,.18)}
+.fechas .e,.fechas small,.fechas .q{color:#3c4872;font-size:.98rem}
+.fechas .e{font-variant-numeric:tabular-nums}
+.fechas .r{font-weight:700;line-height:1.2}
+.fechas small{font-weight:400;white-space:nowrap}
+.fechas .m{display:grid;place-items:center;min-height:32px;border-radius:3px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;box-shadow:inset 0 0 0 2px var(--azul)}
+.fechas .g .m{background:var(--azul);color:#fff}
+.fechas .p .m{background:#c3cde2;box-shadow:none}
 
 .relato{background:var(--cielo);padding:clamp(3rem,6vw,5.5rem) 0}
 .relato p{margin-top:1rem;max-width:40em}
 .salidas{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+
+@media (max-width:980px){
+  .nac{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .nac .fechas{grid-column:1;grid-row:auto}
+}
+@media (max-width:720px){
+  .fechas li{grid-template-columns:4.2rem minmax(0,1fr);gap:.1rem .9rem;align-items:start;padding:.6rem 0}
+  .fechas .m{grid-column:1;grid-row:1/span 3}
+  .fechas :is(.e,.r,.q){grid-column:2}
+  .fechas .r{grid-row:1}
+}
 
 /* sin 3D: una columna, con las fotos */
 html:not(.con-3d) .toma{min-height:0;padding-block:1.6rem;justify-content:center}
@@ -177,6 +212,7 @@ html:not(.con-3d) .tarjeta{width:min(44rem,100%);height:auto}
   .regla{padding-inline:.8rem .5rem;gap:.4rem}
   .regla a{font-size:1rem}
   .inicio .acciones .boton{flex:1 1 auto}
+  .hoy #hoyAnio{font-size:32vw}
   .soga ul{justify-content:flex-start}
   .soga li{flex:0 0 9.5rem}
   .salidas .boton{width:100%}
