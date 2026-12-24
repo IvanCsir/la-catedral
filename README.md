@@ -4,7 +4,7 @@ Estadio Bautista Gargantini en 3D (HTML + Three.js, sin build). Se sirve la carp
 
 ## Estructura
 
-- `index.html`: la portada "La Catedral" (`css/catedral.css`, `css/portada.css`): la foto de la tribuna, de día o de noche (`js/portada.js`), los juegos de hoy con su estado y el ranking (`js/hoy.js`), la percha con todas las camisetas (`js/percha.js`) y el plano del estadio (`js/plano.js`, con las capturas de `vistas/`).
+- `index.html`: la portada "La Catedral" (`css/catedral.css`, `css/portada.css`): la foto de la tribuna, de día o de noche, con el título detrás de las torres (`js/portada.js`; la máscara `portada-frente*.webp` sale de `scripts/mascara-portada.js`), los juegos de hoy con su estado y el ranking (`js/hoy.js`), la percha con todas las camisetas (`js/percha.js`) y el plano del estadio (`js/plano.js`, con las capturas de `vistas/`).
 - `camisetas.html`: todas las camisetas en grilla, con filtros y la ficha en 3D al lado de la foto de verdad (`js/camisetas.js`, `css/camisetas.css`); `camisetas.html#c<id>` abre una. El catálogo que comparte con la portada está en `js/catalogo.js`.
 - `juegos.html`: los juegos, el ranking general de la semana, el campeón de la semana pasada, tu podio si estuviste (con un pop-up la primera vez y una imagen 1080x1920 para compartir) y la tabla de campeones (`supabase/campeones.sql`).
 - `estadio.html`: la página del estadio en 3D; carga `css/estilo.css` y `js/main.js`.

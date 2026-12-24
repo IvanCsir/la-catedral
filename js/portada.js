@@ -1,7 +1,7 @@
 // Portada viva: de noche en Mendoza el cielo se oscurece y se prenden las torres, y la bandera flamea.
 // Las fotos de día y de noche salen del modelo 3D (scripts/toma-portada.js), sin la bandera, que se dibuja acá.
 (function(){
-  const hero = document.querySelector('.hero'), noche = hero.querySelector('.noche'), boton = hero.querySelector('.luz');
+  const hero = document.querySelector('.hero'), noches = hero.querySelectorAll('.noche'), noche = noches[0], boton = hero.querySelector('.luz');
   const calma = matchMedia('(prefers-reduced-motion: reduce)');
   const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
@@ -27,7 +27,7 @@
     const mostrar = () => {
       if (n !== v) return;
       hero.style.setProperty('--noche', v);
-      if (v >= .5 && antes < .5) { noche.classList.remove('prende'); void noche.offsetWidth; noche.classList.add('prende'); }
+      if (v >= .5 && antes < .5) { noches.forEach(e => e.classList.remove('prende')); void noche.offsetWidth; noches.forEach(e => e.classList.add('prende')); }
     };
     if (!v) return mostrar();
     const img = new Image(); img.onload = img.onerror = mostrar;
@@ -36,6 +36,16 @@
   const segunHora = () => { if (!aMano) poner(oscuridad(new Date())); };
   segunHora(); setInterval(segunHora, 60000);
   boton.onclick = () => { aMano = true; poner(n >= .5 ? 0 : 1); };
+
+  // ---------- Título ----------
+  // Asoma detrás de la tribuna cuando ya está la máscara (si no, se vería por delante). Con el mouse se corre distinto que
+  // las torres, porque está más lejos, y al bajar la página se esconde
+  const tapa = new Image(); tapa.onload = tapa.onerror = () => hero.classList.add('armada');
+  tapa.src = getComputedStyle(hero.querySelector('.frente')).maskImage.slice(5, -2);
+  if (!calma.matches) {
+    hero.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hero.style.setProperty('--mira', (1 - 2 * e.clientX / innerWidth).toFixed(3)); });
+    addEventListener('scroll', () => { if (scrollY < hero.offsetHeight) hero.style.setProperty('--baja', (scrollY / hero.offsetHeight).toFixed(3)); }, { passive: true });
+  }
 
   // ---------- Bandera ----------
   // Se dibuja en tiras verticales: cada una sube y baja con la ola, que crece desde el mástil hacia la punta

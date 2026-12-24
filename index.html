@@ -43,22 +43,21 @@
 </header>
 
 <section class="hero" id="portada" aria-label="Portada">
-  <div class="escena" aria-hidden="true">
+  <div class="escena">
     <div class="dia"></div>
     <div class="noche"></div>
-    <canvas class="bandera"></canvas>
+    <h1>La Catedral</h1>
+    <div class="frente"><div class="dia"></div><div class="noche"></div></div>
+    <canvas class="bandera" aria-hidden="true"></canvas>
   </div>
   <div class="cesped">
-    <div class="titulo">
-      <h1>La Catedral</h1>
       <p class="lema">El rincón de los hinchas de la Lepra: juegos nuevos todos los días, todas las camisetas y el Bautista Gargantini en 3D.</p>
-    </div>
     <div class="botones">
       <button class="entrar" type="button">Entrar a la cancha</button>
       <button class="luz" type="button"><svg class="luna" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.500 14.600A8.800 8.800 0 0 1 9.400 3.500a8.800 8.800 0 1 0 11.100 11.100z"/></svg><svg class="sol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg><span>Prender las torres</span></button>
     </div>
   </div>
-  <noscript><style>.escena .dia{background-image:var(--dia)}.cesped .botones{display:none}</style></noscript>
+  <noscript><style>.escena h1{opacity:1!important}.escena .dia{background-image:var(--dia)}.cesped .botones{display:none}</style></noscript>
   <script src="js/portada.js"></script>
 </section>
 
