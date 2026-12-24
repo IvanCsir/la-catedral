@@ -108,8 +108,8 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .sigue{display:flex;gap:.7rem;margin-top:2.4rem}
 .sigue .boton{white-space:nowrap}
 
-.fuentes{background:var(--azul);color:var(--pintura);padding:clamp(2.2rem,4vw,3.4rem) 0}
-.fuentes p{max-width:70ch}
+.cierre{background:var(--azul);color:var(--pintura);padding:clamp(2.2rem,4vw,3.4rem) 0}
+.cierre p{max-width:70ch}
 .salidas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
 .boton.oscuro{border-color:var(--pintura)}
 .boton.oscuro:hover{background:var(--pintura);color:var(--noche-club)}

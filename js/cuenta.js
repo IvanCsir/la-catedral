@@ -131,6 +131,7 @@ css.textContent = `
 .cta-box{background:#fff;color:var(--noche-club);border-radius:6px;padding:1.4rem;width:min(420px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:.7rem}
 .cta-box h3{font-weight:850;font-stretch:110%;font-size:1.7rem;line-height:1.1;letter-spacing:-.01em}
 .cta-box p,.cta-box small{font-size:1rem;color:#36416e;text-wrap:pretty}
+.cta-box a{color:inherit}
 .cta-box input{width:100%;height:54px;padding:0 1rem;border:2px solid var(--noche-club);border-radius:4px;font-weight:600;font-size:1.1rem}
 .cta-err{color:#b3261e;font-weight:600;min-height:1.5em;text-align:center}
 .cta-btn{display:flex;align-items:center;justify-content:center;gap:.6rem;width:100%;min-height:50px;padding:.3rem 1rem;border:2px solid var(--noche-club);border-radius:4px;background:var(--noche-club);color:#fff;font-weight:700;cursor:pointer}
@@ -174,6 +175,7 @@ function abrirEnNavegador(){
   box.querySelector('[data-x]').onclick = ()=>cerrar(null);
 }
 
+const ACEPTAS = 'Al entrar aceptás los <a href="terminos.html" target="_blank">términos</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.';
 // ventana con el botón de Google; conApodo: además ofrece seguir solo con apodo (devuelve 'apodo' si eligió eso)
 function pedirEntrar(conApodo){
   if(inApp){ abrirEnNavegador(); return Promise.resolve(null); }
@@ -181,7 +183,7 @@ function pedirEntrar(conApodo){
     abrirCon('<h3>Entrá al ranking</h3>'+
       '<p>Con tu cuenta de Google aparecés con un ✓ en el ranking, y tu racha y tus números te siguen en todos tus dispositivos.</p>'+
       '<div class="cta-gbtn" id="ctaG"><small>Cargando Google…</small></div><div class="cta-err"></div>'+
-      '<small>Solo usamos tu cuenta para reconocerte. En el ranking se muestra el apodo que elijas, nunca tu nombre ni tu mail.</small>'+
+      '<small>Solo usamos tu cuenta para reconocerte. En el ranking se muestra el apodo que elijas, nunca tu nombre ni tu mail. '+ACEPTAS+'</small>'+
       (conApodo ? '<div class="cta-o">o</div><button class="cta-btn ghost" data-ap>Seguir solo con apodo</button>' : '')+
       '<button class="cta-btn ghost" data-x>'+(conApodo ? 'Cancelar' : 'Ahora no')+'</button>', res);
     const g = box.querySelector('#ctaG');
@@ -228,7 +230,7 @@ function pedirApodo(titulo){
 }
 function pedirApodoLocal(){
   return formApodo('Jugá con apodo',
-    'Es el nombre que se ve en el ranking. Elegilo bien: una vez guardado no se puede cambiar. Sin cuenta, tu lugar queda guardado solo en este navegador.',
+    'Es el nombre que se ve en el ranking. Elegilo bien: una vez guardado no se puede cambiar. Sin cuenta, tu lugar queda guardado solo en este navegador. '+ACEPTAS,
     ls.get('apodo') || '', async a=>{ ls.set('apodo', a); emit(); return a; });
 }
 

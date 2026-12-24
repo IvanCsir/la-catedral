@@ -25,9 +25,9 @@ function mostrar(k) {
   tela.classList.remove('lista'); $('foto').src = k.foto; $('foto').alt = `${k.nombre}, ${k.t}`;
   $('vidriera').style.setProperty('--tela', k.color);
   $('anio').textContent = k.t; $('nombre').textContent = k.nombre; $('nota').textContent = k.nota;
-  // en las históricas la foto es del equipo o de un jugador con ella puesta, y va de qué libro salió
+  // en las históricas la foto es del equipo o de un jugador con ella puesta, con su epígrafe
   $('verdad').hidden = !k.img; $('verdad').alt = k.img ? k.pie || `Foto de la camiseta original (${k.nombre}, ${k.t})` : ''; if (k.img) $('verdad').src = k.img; else $('verdad').removeAttribute('src');
-  $('deDonde').textContent = k.pie ? `${k.pie} Foto de ${k.fuente}.` : k.img ? 'La de verdad' : `Redibujada mirando las fotos de ${k.fuente}.`;
+  $('deDonde').textContent = k.pie || (k.img ? 'La de verdad' : 'De esta no hay una foto clara: el dibujo es aproximado.');
   giro.value = 0; giro.disabled = cerca.disabled = true; cerca.setAttribute('aria-pressed', false);
   // la ficha es un paso del historial, así «atrás» la cierra
   if (ficha.open || location.hash === '#c' + k.id) history.replaceState(history.state, '', '#c' + k.id); else history.pushState({ ficha: true }, '', '#c' + k.id);

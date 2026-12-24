@@ -11,7 +11,7 @@ const nombre = t => t.replace(/^Precalentamiento( \d)?$/, 'Camiseta de precalent
 // (historia/, con su epígrafe en pie). No entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
 export const historicas = async () => (await (await fetch('camisetas/historicas.json')).json()).camisetas.map(k => ({
   ...k, id: String(k.id), ficha: DISENOS[k.id], grupo: grupo(k.tipo), foto: `camisetas/3d/${k.id}.webp`,
-  nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base, fuente: `«El campeón del pueblo», de Cristian Minich, tomo ${k.tomo}`,
+  nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base,
 }));
 
 export async function catalogo() {

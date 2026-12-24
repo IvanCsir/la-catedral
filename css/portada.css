@@ -142,7 +142,6 @@
 .epocas b+span{display:block;margin-top:.25rem;font-weight:600;text-wrap:balance}
 .epocas a:hover b+span{text-decoration:underline;text-underline-offset:.2em}
 .epocas a:focus-visible{outline-color:var(--azul-claro)}
-.ah-fuente{margin-top:1.8rem;font-size:.98rem;color:#3a4468}
 
 @media (max-aspect-ratio:4/5){
   /* de pie, el alto sale del ancho, para que el «CSIR 1913» entre entero */
