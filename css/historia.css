@@ -90,6 +90,7 @@ input[type=range]{accent-color:var(--oro)}
 .ventana input:focus-visible::-moz-range-thumb{outline:3px solid #fff;outline-offset:3px}
 
 /* ---------- La regla de los años ---------- */
+.cafecito{--piso:56px}
 .regla{position:sticky;z-index:3;bottom:0;height:var(--regla);background:var(--noche-club);display:flex;align-items:stretch;padding:0 var(--borde) env(safe-area-inset-bottom,0px);gap:1rem}
 .regla>div{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .regla a{--k:0;position:relative;display:flex;align-items:center;color:var(--gris);text-decoration:none;font-weight:800;font-stretch:112%;font-size:1.15rem;font-variant-numeric:tabular-nums}

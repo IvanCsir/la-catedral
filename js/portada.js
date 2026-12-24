@@ -89,7 +89,7 @@
   // (estadio.html?entrar, en un marco) y cuando está listo la foto se funde con él: la cámara arranca en el mismo lugar.
   // El 3D se carga recién ahí, porque armarlo tarda unos segundos y mientras tanto la página no responde.
   const escena = hero.querySelector('.escena'), entrar = hero.querySelector('.entrar'), angosta = matchMedia('(max-aspect-ratio:4/5)');
-  const resto = () => document.querySelectorAll('header.barra,main,footer');   // al correr esto todavía no están en la página
+  const resto = () => document.querySelectorAll('header.barra,main,footer,.cafecito');   // al correr esto todavía no están en la página
   let dentro = null;   // { marco, aviso, salir } mientras se está en el estadio
   const tirar = x => { hero.style.setProperty('--tira', x); hero.style.setProperty('--va', Math.abs(x)); };
   const crear = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.innerHTML = txt; document.body.appendChild(e); return e; };

@@ -24,6 +24,8 @@
 /* la bandera: el paño quieto mide 3,25% × 3,85% de la foto; el lienzo es más grande para que entre la ola */
 .bandera{position:absolute;z-index:4;left:51.83%;top:51.23%;width:3.53%;height:6.21%}
 .cesped{position:absolute;inset:auto 0 0;height:calc(var(--h)*.262);padding:0 var(--borde) max(1.6rem,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem;background:linear-gradient(transparent,rgba(4,30,18,.7) 60%);opacity:calc(1 - var(--va));transition:opacity .3s}
+/* el lugar del cafecito */
+@media (min-width:721px) and (max-width:1100px),(max-width:720px) and (min-aspect-ratio:4/5),(max-height:560px) and (min-aspect-ratio:4/5){.cesped{padding-right:calc(var(--borde) + 3.6rem)}}
 .lema{max-width:40em;min-width:0;line-height:1.4;text-wrap:pretty}
 .botones{display:flex;gap:.6rem;flex:none}
 .cesped button{min-height:54px;border-radius:4px;border:0;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:background .15s,color .15s}
@@ -83,6 +85,7 @@
 .paso:hover{background:var(--azul-claro)}
 .paso:disabled{opacity:.25;cursor:default}
 .antes{left:var(--borde)}.despues{right:var(--borde)}
+@media (min-width:1680px) and (min-height:561px){.antes{left:12.7rem}.despues{right:12.7rem}}   /* al lado del cartel del cafecito */
 .linea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.8rem}
 .linea input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
 .linea input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--noche-club),var(--noche-club)) no-repeat 0/calc(var(--p,0)*100%) 100%,rgba(13,20,64,.22)}
@@ -123,6 +126,24 @@
 .vista b{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2}
 .vista .boton{flex:none}
 
+/* ---------- La historia: papel de diario, y una foto por época que abre el recorrido en ese año ---------- */
+.antes-hubo{background:#dcdee2;padding:clamp(3.4rem,5vw,5rem) 0}
+.ah-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.9rem 3rem}
+.ah-txt h2,.ah-txt p{grid-column:1}
+.ah-txt p{max-width:40em}
+.ah-botones{grid-area:1/2/3/3;display:flex;flex-wrap:wrap;gap:.6rem}
+/* la de 1925 es más ancha: es el año en que se estrenó el estadio */
+.epocas{display:grid;grid-template-columns:1fr 1fr 2.1fr 1fr 1fr 1fr;gap:clamp(.5rem,1vw,1rem);max-width:calc(1360px + 2*var(--borde));margin:clamp(1.8rem,3vw,2.8rem) auto 0;padding:0 var(--borde)}
+.epocas a{display:block;color:inherit;text-decoration:none;line-height:1.25;border-radius:3px}
+.ep-foto{display:block;height:clamp(13rem,21vw,19rem);overflow:hidden;border-radius:3px;background:#b4b8c0}
+.epocas img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--curva)}
+.epocas a:hover img{transform:scale(1.05)}
+.epocas b{display:block;margin-top:.7rem;font-weight:900;font-stretch:125%;font-size:clamp(1.7rem,2.6vw,2.4rem);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.epocas b+span{display:block;margin-top:.25rem;font-weight:600;text-wrap:balance}
+.epocas a:hover b+span{text-decoration:underline;text-underline-offset:.2em}
+.epocas a:focus-visible{outline-color:var(--azul-claro)}
+.ah-fuente{margin-top:1.8rem;font-size:.98rem;color:#3a4468}
+
 @media (max-aspect-ratio:4/5){
   /* de pie, el alto sale del ancho, para que el «CSIR 1913» entre entero */
   .hero{--H:clamp(460px,148vw,100svh);--prop:3/4;--h:max(var(--H),133.34vw);--dia:url(../portada-3d-cel.webp);--osc:url(../portada-3d-cel-noche.webp);--tapa:url(../portada-frente-cel.webp);--letra:14vw;--pie:30.4%}
@@ -137,6 +158,15 @@
   .luz{width:54px;padding:0;justify-content:center;position:relative}
 }
 @media (max-width:900px){
+  .ah-txt{grid-template-columns:minmax(0,1fr)}
+  .ah-botones{grid-area:auto;margin-top:.5rem}
+  /* las épocas se corren con el dedo */
+  .epocas{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--borde);scrollbar-width:none;overscroll-behavior-x:contain}
+  .epocas::-webkit-scrollbar{display:none}
+  .epocas li{flex:0 0 10.5rem;scroll-snap-align:start}
+  .epocas li:nth-child(3){flex-basis:min(19rem,74vw)}
+  .ep-foto{height:13rem}
+  .epocas a:focus-visible{outline-offset:-3px}
   .estadio .ancho{grid-template-columns:minmax(0,1fr)}
   .est-txt{display:contents}
   .est-txt h2{order:-3}.est-txt>p{order:-2;margin-top:-1rem}.vista{order:-1}
@@ -157,4 +187,5 @@
   .ropero{height:calc(var(--lado)*1.1 + 20px)}
   .ropa-botones,.ropa-botones .boton{width:100%}
   .vista figcaption{flex-direction:column;align-items:stretch}
+  .ah-botones .boton{width:100%}
 }

@@ -107,7 +107,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--oro);cursor
 
 /* Entrada desde la portada (estadio.html?entrar): sólo el estadio, a pantalla completa */
 .inmersivo,.inmersivo body{height:100%;overflow:hidden;background:var(--noche-club)}
-.inmersivo :is(.saltar,.barra,.titulo,.side,.timebar,.about,.pie){display:none}
+.inmersivo :is(.saltar,.barra,.titulo,.side,.timebar,.about,.pie,.cafecito){display:none}
 .inmersivo .recorrida{padding:0}
 .inmersivo .viewer{position:fixed;inset:0;height:auto;min-height:0;margin:0;border-radius:0}
 .inmersivo .camctl{bottom:max(.8rem,env(safe-area-inset-bottom))}

@@ -296,6 +296,7 @@ body.daydone :is(.game,#copa,.mbar){display:none!important}
 /* ---------- Celular: la barra fija abajo lleva el paso que sigue ---------- */
 @media (max-width:820px){
   body.j-copa{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .cafecito{--piso:76px}
   .j-copa .zona{padding-top:.8rem}
   .j-copa .modes{margin:.5rem 0 .6rem}
   .pitchwrap{max-width:none}

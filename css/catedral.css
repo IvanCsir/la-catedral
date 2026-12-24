@@ -36,8 +36,6 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .barra nav a{display:flex;align-items:center;min-height:48px;padding:0 .6rem;font-weight:600;position:relative}
 .barra nav a::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:9px;height:3px;background:var(--pintura);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--curva)}
 .barra nav a:is(:hover,[aria-current])::after{transform:none}
-.apoyo{flex:none;display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:4px;background:var(--pintura);color:var(--noche-club)!important;font-weight:700;white-space:nowrap}
-.apoyo:hover{background:var(--oro)}
 /* entrar o tu apodo (js/cuenta.js) */
 .entra{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;max-width:13rem;padding:0 1rem;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .entra:hover{background:var(--oro)}
@@ -61,37 +59,55 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .firma a{width:44px;height:44px;display:grid;place-items:center;color:inherit}
 .firma a:hover{color:#fff}
 
+/* el cafecito, en azul y blanco. En la compu va pegado al costado izquierdo, a media altura: el cartel entero si entra en el
+   margen; si no, o con .asoma (páginas con cosas hasta el borde), se ve la taza y se abre al pasar el mouse. En pantallas chicas es la taza sola, abajo a la derecha (--piso: el alto
+   de lo que ya está fijo abajo en esa página). Queda debajo de los carteles y de todo lo que ocupa la pantalla entera */
+.cafecito{position:fixed;z-index:35;left:0;top:50%;translate:0 -50%;display:flex;align-items:center;gap:.8rem;padding:.7rem 1.4rem .75rem 9px;border-radius:0 5px 5px 0;background:var(--azul);color:#fff;font-size:.95rem;line-height:1.25;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 6px 22px rgba(6,10,38,.35);clip-path:inset(0 calc(100% - 44px) 0 0 round 0 5px 5px 0);touch-action:manipulation;transition:background .15s,clip-path .25s var(--curva)}
+.cafecito svg{flex:none;width:26px;height:26px}
+.cafecito b{display:block;max-width:7.5em;font-weight:800}
+.cafecito:is(:hover,:focus-visible){background:var(--azul-claro);clip-path:inset(-30px)}
+@media (min-width:1680px){.cafecito:not(.asoma){clip-path:inset(-30px)}}
+@media (prefers-reduced-motion:reduce){.cafecito{transition:none}}
+@media (max-width:1100px),(max-height:560px){
+  .pie{padding-bottom:7rem}
+  .cafecito,.cafecito:not(.asoma){left:auto;top:auto;translate:none;clip-path:none;right:max(.8rem,env(safe-area-inset-right,0px));bottom:calc(var(--piso,0px) + .8rem + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:0;justify-content:center;border-radius:50%}
+  .cafecito span{display:none}
+  .cafecito svg{width:27px;height:27px}
+  /* con el reloj de un juego en marcha se guarda: un toque sin querer abre otra pestaña y el tiempo sigue corriendo */
+  body:has(.rj-caja.anda) .cafecito{display:none}
+}
+
 @media (max-width:900px){.pie .ancho{grid-template-columns:1fr;gap:1.2rem}}
-/* un celular acostado: el botón de apoyo queda en el corazón */
-@media (max-width:880px){
-  .apoyo span{display:none}
-  .apoyo{width:46px;padding:0;justify-content:center}
+@media (max-width:940px){
+  .barra{gap:1rem}
+  .barra nav a{padding:0 .4rem}
+  .barra nav a::after{left:.4rem;right:.4rem}
+  .entra{flex:none;width:46px;padding:0;justify-content:center;gap:0;font-size:0}
+  .entra .ico{width:1.4rem;height:1.4rem}
 }
 @media (max-width:720px){
+  html{scroll-padding-top:58px}
   .barra{gap:.3rem;height:58px;padding-inline:.8rem}
   .marca span{display:none}
   .barra nav{margin:0 auto}
   .barra nav a{font-size:1rem;padding:0 .55rem}
   .marca{flex:none}
-  .entra{width:46px;padding:0;justify-content:center;gap:0;font-size:0}
-  .entra .ico{width:1.4rem;height:1.4rem}
   .tipos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--borde)*-1);padding:4px var(--borde);overscroll-behavior-x:contain}
   .tipos::-webkit-scrollbar{display:none}
   .tipos button{flex:none}
 }
-/* con cuatro secciones, el menú se aprieta para entrar en un celular de 360 */
-@media (max-width:430px){
-  .barra{padding-inline:.5rem;gap:.1rem}
-  .barra nav a{font-size:.95rem;padding:0 .29rem}
-  .barra nav a::after{left:.29rem;right:.29rem}
-  .marca img{height:36px}
-}
-@media (max-width:374px){
-  .barra nav a{font-size:.86rem;padding:0 .24rem}
-  .barra nav a::after{left:.24rem;right:.24rem}
-  .marca img{height:36px}
+/* con cinco secciones, en el celular el menú se reparte el ancho; donde además está el botón de la cuenta, la letra va más angosta */
+@media (max-width:540px){
+  .barra{padding-inline:max(.6rem,env(safe-area-inset-left,0px)) .5rem;gap:.4rem}
+  .marca img{height:38px}
+  .barra:has(.entra) nav a{font-stretch:86%}
+  .barra nav{flex:1;margin:0;justify-content:space-between}
+  .barra nav a{--p:.2rem;font-size:clamp(.76rem,3.8vw,1.0625rem);padding:0 var(--p)}
+  .barra nav a::after{left:var(--p);right:var(--p)}
 }
 @media (max-width:349px){
-  .barra nav a{font-size:.78rem;padding:0 .14rem}
-  .barra nav a::after{left:.14rem;right:.14rem}
+  .barra{padding-inline:.3rem;gap:.3rem}
+  .barra nav a{--p:.12rem}
+  .barra:has(.entra) nav a{font-stretch:78%}
+  .entra{width:44px}
 }

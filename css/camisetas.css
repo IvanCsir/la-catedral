@@ -43,10 +43,10 @@
 @media (max-width:1100px){.perchero{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:760px){
   .perchero{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .controles .tipos{width:calc(100% + var(--borde)*2);flex:none}
   .probador[open]{display:block}
   .tela{flex:none;height:min(52dvh,calc((100vw - 1.6rem)*1.094));margin-inline:auto}
   .etiqueta{padding-top:1.2rem}
   .verdad img{max-height:15rem}
 }
+@media (max-width:720px){.controles .tipos{width:calc(100% + var(--borde)*2);flex:none}}
 @media (max-width:520px){.perchero{grid-template-columns:repeat(2,minmax(0,1fr))}}
