@@ -1,0 +1,196 @@
+/* La portada: la foto de la tribuna, los juegos de hoy, la percha de camisetas y el plano del estadio. Usa catedral.css */
+
+/* ---------- La tribuna ----------
+   La foto (scripts/toma-portada.js) cubre la pantalla: --h es su alto y --prop, ancho sobre alto. Si sobra de alto, se recorta más
+   pasto que cielo, para que se vean las torres */
+.hero{--H:clamp(560px,100svh,1100px);--prop:16/9;--h:max(var(--H),56.25vw);--dia:url(../portada-3d.webp);--osc:url(../portada-3d-noche.webp);--noche:0;--tira:0;--va:0;
+  position:relative;height:var(--H);overflow:hidden;background:#0a1440;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.hero.tirando{cursor:grabbing}
+.escena{position:absolute;left:calc(50% - var(--h)*var(--prop)/2);bottom:calc((var(--H) - var(--h))*.6);height:var(--h);width:calc(var(--h)*var(--prop));transform:translateX(calc(var(--tira)*4%)) scale(calc(1 + var(--va)*.1));transform-origin:50% 72%;transition:transform .35s ease-out}
+.escena>div{position:absolute;inset:0;background-size:100% 100%}
+.ver-dia .dia{background-image:var(--dia)}
+.ver-noche .noche{background-image:var(--osc)}
+.escena .noche{opacity:var(--noche);transition:opacity 1.1s}
+.escena .noche.prende{animation:prende 1.5s linear}
+@keyframes prende{0%,24%{filter:brightness(.3)}27%{filter:brightness(.9)}31%,46%{filter:brightness(.4)}50%{filter:brightness(1.15)}55%{filter:brightness(.6)}66%,100%{filter:brightness(1)}}
+/* la bandera: el paño quieto mide 3,25% × 3,85% de la foto; el lienzo es más grande para que entre la ola */
+.bandera{position:absolute;left:51.83%;top:51.23%;width:3.53%;height:6.21%}
+.cesped{position:absolute;inset:auto 0 0;height:calc(var(--h)*.262);padding:0 var(--borde) max(1.6rem,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:1.5rem 3rem;background:linear-gradient(transparent,rgba(4,30,18,.7) 60%);opacity:calc(1 - var(--va));transition:opacity .3s}
+.titulo{min-width:0}
+.titulo h1{font-size:clamp(3rem,min(8.4vw,12.5svh),8rem);font-weight:900;font-stretch:125%;line-height:.95;letter-spacing:-.025em;white-space:nowrap}
+.lema{max-width:40em;margin-top:.7rem;line-height:1.4;text-wrap:pretty}
+.botones{display:flex;gap:.6rem;flex:none}
+.cesped button{min-height:54px;border-radius:4px;border:0;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:background .15s,color .15s}
+.entrar{padding:0 1.7rem;background:var(--pintura);color:var(--noche-club);font-size:1.2rem}
+.entrar:hover{background:var(--oro)}
+.luz{display:inline-flex;align-items:center;gap:.55rem;padding:0 1.1rem;background:var(--noche-club);color:var(--pintura)}
+.luz:hover{background:var(--azul-claro)}
+.luz .sol,.luz.prendidas .luna{display:none}
+.luz.prendidas .sol{display:block}
+.hero.tirando *{transition:none}
+.hero.dentro .escena{position:fixed;z-index:60;transition:none}
+.hero.dentro .cesped{pointer-events:none}
+.est3d{position:fixed;inset:0;z-index:61;width:100%;height:100%;border:0;opacity:0;transition:opacity .9s}
+.est3d.listo{opacity:1}
+.est-aviso{position:fixed;z-index:62;left:50%;bottom:max(40px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--noche-club);color:#fff;border-radius:4px;padding:.8rem 1.5rem;font-weight:700;white-space:nowrap;transition:opacity .4s}
+.est-salir{position:fixed;z-index:63;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:4px;border:0;background:var(--noche-club);color:#fff;display:grid;place-items:center;cursor:pointer}
+.est-salir:hover{background:var(--azul-claro)}
+
+/* ---------- Los juegos: una tribuna azul donde cada juego terminado queda pintado de blanco ---------- */
+.juegos{background:var(--noche-club);color:var(--pintura);padding:clamp(4rem,9vw,8rem) 0}
+.juegos .ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);grid-template-areas:"t e" "r e";grid-template-rows:auto 1fr;gap:clamp(2.4rem,4vw,3.4rem) clamp(2rem,6vw,6rem)}
+.juegos-txt{grid-area:t}
+.juegos-txt>p{margin-top:1.1rem;color:var(--gris);max-width:32em}
+.juegos-txt .cuenta{color:var(--pintura);font-size:1.15rem;font-variant-numeric:tabular-nums;margin-bottom:1.6rem}
+.cuenta b{font-weight:800}
+.escalones{grid-area:e;align-self:start}
+.escalones li{border-top:7px solid #2a3a8c}                       /* la pisada, que agarra la luz */
+.escalones a{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:0 1.5rem;min-height:104px;padding:.7rem 1.4rem .7rem .9rem;background:#111b58;color:inherit;text-decoration:none;isolation:isolate}
+.escalones a::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--pintura);clip-path:inset(0 100% 0 0);transition:clip-path .38s var(--curva)}
+.escalones a:is(:hover,:focus-visible,.hecho)::before{clip-path:inset(0)}
+.escalones a:is(:hover,:focus-visible,.hecho){color:var(--noche-club)}
+.escalones li:has(.hecho){border-top-color:#fff}
+.escalones a:focus-visible{outline-offset:-6px;outline-color:var(--azul-claro)}
+.que b{display:block;font-weight:800;font-stretch:108%;font-size:clamp(1.2rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.01em}
+.que small{font-weight:500;font-size:.7em}
+.que>span{display:block;color:var(--gris);line-height:1.35;margin-top:.2rem}
+.escalones a:is(:hover,:focus-visible,.hecho) .que>span{color:#3a4672}
+.que>span,.que b,.como{transition:color .2s}
+.como{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.como small{display:block;font-size:.92rem;font-weight:500}
+.mini{position:relative;width:104px;height:76px;display:grid;place-items:center;overflow:hidden}
+.m-quien{grid-template-columns:repeat(6,12px);gap:4px}
+.m-quien i{width:100%;height:34px;background:currentColor;opacity:.28}
+.escalones a:is(:hover,:focus-visible,.hecho) .m-quien i{animation:intento .7s steps(1) both}
+.m-quien i:nth-child(2){animation-delay:.09s!important}.m-quien i:nth-child(3){animation-delay:.18s!important}.m-quien i:nth-child(4){animation-delay:.27s!important}.m-quien i:nth-child(5){animation-delay:.36s!important}.m-quien i:nth-child(6){animation-delay:.45s!important}
+@keyframes intento{0%{opacity:.28}20%,100%{opacity:1}}
+.m-copa img{height:74px;width:auto;transition:transform .4s var(--curva)}
+.escalones a:hover .m-copa img{transform:translateY(-4px) scale(1.1)}
+.m-grilla{grid-template-columns:repeat(3,20px);align-content:center;justify-content:center;gap:4px}
+.m-grilla i{width:20px;height:20px;background:currentColor;opacity:.28;transition:opacity .2s}
+.m-grilla i:nth-child(3n+1),.m-grilla i:nth-child(5){opacity:1}
+.escalones a:is(:hover,.hecho) .m-grilla i{opacity:1}
+.escalones a:hover .m-grilla i:nth-child(2n){transition-delay:.12s}.escalones a:hover .m-grilla i:nth-child(3n){transition-delay:.24s}
+.m-anio{display:flex;justify-content:center;gap:2px;font-weight:850;font-size:1.75rem;line-height:38px}
+.m-anio i{height:38px;width:22px;overflow:hidden;font-style:normal;text-align:center}
+.m-anio b{display:block;width:1ch;margin:auto;word-spacing:100vw;font-weight:inherit;transition:transform .6s var(--curva)}
+.escalones a:is(:hover,:focus-visible,.hecho) .m-anio b{transform:translateY(-75%)}
+.m-anio i:nth-child(2) b{transition-delay:.06s}.m-anio i:nth-child(3) b{transition-delay:.12s}.m-anio i:nth-child(4) b{transition-delay:.18s}
+.m-escudo>*{grid-area:1/1;height:70px;width:60px;object-fit:contain}
+.m-escudo canvas{image-rendering:pixelated}
+.m-escudo img{opacity:0;transition:opacity .25s}
+.escalones a:is(:hover,:focus-visible,.hecho) .m-escudo img{opacity:1}
+.escalones a:is(:hover,:focus-visible,.hecho) .m-escudo canvas{opacity:0}
+.m-camiseta img{height:74px;width:auto;filter:brightness(0) invert(.62) sepia(1) hue-rotate(195deg) saturate(1.6) brightness(.8);transition:filter .3s}
+.escalones a:is(:hover,:focus-visible,.hecho) .m-camiseta img{filter:none}
+.ranking{grid-area:r}
+.ranking h3{font-weight:700;font-size:1.2rem;margin-bottom:.7rem}
+.ranking p{color:var(--gris)}
+#puestos{min-height:14rem}
+.ranking li{display:grid;grid-template-columns:1.8rem minmax(0,1fr) auto;gap:.8rem;padding:.5rem .7rem;font-variant-numeric:tabular-nums;border-top:2px solid #26357f}
+.ranking li:last-child{border-bottom:2px solid #26357f}
+.ranking li span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ranking li span:last-child{font-weight:700}
+.ranking li.yo{background:var(--pintura);color:var(--noche-club);font-weight:700}
+.ranking button{background:none;border:0;padding:.6rem 0;text-decoration:underline;font-weight:600;cursor:pointer}
+
+/* ---------- La percha ----------
+   --lado: alto de la camiseta del medio. Las vecinas se achican y se corren en js/percha.js con --e y --x. */
+.ropa{--tela:#1b2a6e;--lado:clamp(300px,min(42vw,55svh),620px);position:relative;padding:clamp(3.4rem,5vw,5rem) 0 clamp(3.4rem,6vw,5.5rem);overflow:hidden;
+  background:var(--cielo);background:color-mix(in oklab,var(--tela) 15%,#e4ecf7);transition:background-color .6s}
+.ropa-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.4rem 2.5rem}
+.ropero{position:relative;height:calc(var(--lado)*1.1);margin-top:1.4rem}
+.ropa-anio{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-stretch:125%;font-size:min(35vw,calc(var(--lado)*1.02));line-height:1;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums;pointer-events:none;user-select:none;-webkit-user-select:none}
+.percha{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc(50% - var(--lado)*.31);overscroll-behavior-x:contain;cursor:grab}
+.percha::-webkit-scrollbar{display:none}
+.percha:focus-visible{outline-offset:-6px;outline-color:var(--azul-claro)}
+.percha.arrastra{cursor:grabbing;scroll-snap-type:none}
+.percha button{position:relative;flex:none;width:calc(var(--lado)*.62);height:100%;padding:0;border:0;background:none;scroll-snap-align:center;cursor:pointer;transform:translateX(var(--x,0)) scale(var(--e,.46));will-change:transform}
+.percha img{position:absolute;top:calc(var(--lado)*.02);left:calc(var(--lado)*-.17);width:calc(var(--lado)*.96);height:calc(var(--lado)*1.05);object-fit:contain;max-width:none;pointer-events:none}
+.ropa-3d{position:absolute;z-index:30;top:calc(var(--lado)*.02);left:calc(50% - var(--lado)*.48);width:calc(var(--lado)*.96);height:calc(var(--lado)*1.05);cursor:grab;visibility:hidden}
+.ropa-3d:active{cursor:grabbing}
+.en-3d .ropa-3d{visibility:visible}
+.en-3d .percha [aria-current] img{opacity:0}
+.paso{position:absolute;z-index:31;top:calc(50% - 30px);width:60px;height:60px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--noche-club);color:var(--pintura);cursor:pointer;touch-action:manipulation;transition:background .15s,opacity .15s}
+.paso:hover{background:var(--azul-claro)}
+.paso:disabled{opacity:.25;cursor:default}
+.antes{left:var(--borde)}.despues{right:var(--borde)}
+.linea{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;font-weight:700;font-variant-numeric:tabular-nums;margin-top:.8rem}
+.linea input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+.linea input::-webkit-slider-runnable-track{height:6px;background:linear-gradient(var(--noche-club),var(--noche-club)) no-repeat 0/calc(var(--p,0)*100%) 100%,rgba(13,20,64,.22)}
+.linea input::-moz-range-track{height:6px;background:linear-gradient(var(--noche-club),var(--noche-club)) no-repeat 0/calc(var(--p,0)*100%) 100%,rgba(13,20,64,.22)}
+.linea input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:32px;margin-top:-13px;border-radius:3px;background:var(--noche-club)}
+.linea input::-moz-range-thumb{width:16px;height:32px;border:0;border-radius:3px;background:var(--noche-club)}
+.ropa-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.2rem 2rem;margin-top:1rem}
+.ropa-pie>div:first-child{min-height:3.6rem}
+.ropa-nombre{font-weight:800;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.15;letter-spacing:-.01em}
+.ropa-botones{display:flex;flex-wrap:wrap;gap:.6rem}
+#girarla{min-width:12.5rem}
+
+/* ---------- El plano: líneas de cal sobre el pasto ---------- */
+.estadio{background:var(--pasto);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
+.estadio .ancho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,4vw,4rem);align-items:center}
+.est-txt>p{margin-top:1rem;max-width:34em}
+.plano{width:100%;max-width:min(27rem,56svh);margin:1.4rem auto 0;overflow:visible}
+.cal{fill:none;stroke:rgba(255,255,255,.75);stroke-width:2}
+.cal .calle{stroke-dasharray:10 9;opacity:.5}
+.plano .lugar{cursor:pointer;outline:none}
+.plano .lugar>path{fill:var(--noche-club);stroke:#fff;stroke-width:2;transition:fill .15s}
+.plano .lugar>circle{fill:#fff}
+.plano text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle;transition:fill .15s}
+.plano .toque{fill:transparent}
+.plano .lugar:hover>path{fill:var(--azul-claro)}
+.plano .lugar:hover text,.plano .lugar.va text{text-decoration:underline}
+.plano .lugar.va>path{fill:var(--pintura)}
+.plano .lugar.va:not(.punto) text{fill:var(--noche-club);text-decoration:none}
+.plano .lugar.va>circle{fill:var(--oro)}
+.plano .lugar.punto.va text{fill:var(--oro);text-decoration:none}
+.plano .lugar:focus-visible>:is(path,.toque){stroke:var(--oro);stroke-width:4}
+.vista-fotos{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#174f27}
+.vista-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vista-fotos img.entra{animation:entra .55s var(--curva)}
+@keyframes entra{from{clip-path:circle(0 at var(--dx,50%) var(--dy,50%))}to{clip-path:circle(125% at var(--dx,50%) var(--dy,50%))}}
+.vista figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.1rem}
+.vista b{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2}
+.vista .boton{flex:none}
+
+@media (max-aspect-ratio:4/5){
+  /* de pie, el alto sale del ancho, para que el «CSIR 1913» entre entero */
+  .hero{--H:clamp(460px,148vw,100svh);--prop:3/4;--h:max(var(--H),133.34vw);--dia:url(../portada-3d-cel.webp);--osc:url(../portada-3d-cel-noche.webp)}
+  .bandera{left:52.77%;top:66.43%;width:5.34%;height:3.97%}
+  .cesped{height:calc(var(--h)*.2)}
+}
+@media (max-width:1100px){
+  .lema{max-width:30em}
+  .juegos .ancho{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "e" "r";grid-template-rows:none}
+}
+@media (max-width:1000px){
+  .luz span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .luz{width:54px;padding:0;justify-content:center;position:relative}
+}
+@media (max-width:900px){
+  .estadio .ancho{grid-template-columns:minmax(0,1fr)}
+  .est-txt{display:contents}
+  .est-txt h2{order:-3}.est-txt>p{order:-2;margin-top:-1rem}.vista{order:-1}
+  .plano{margin-top:0}
+}
+@media (max-width:720px){
+  .cesped{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.6rem;height:auto;padding-top:4rem;padding-bottom:.9rem}
+  .titulo h1{font-size:min(11.8vw,4.6rem);font-stretch:120%}
+  .lema{display:none}
+  .cesped button{min-height:50px}
+  .botones .entrar{flex:1}
+  .escalones{margin-inline:calc(var(--borde)*-1)}
+  .escalones a{grid-template-columns:72px minmax(0,1fr) auto;gap:0 .9rem;padding:.8rem var(--borde);min-height:96px}
+  .mini{width:72px;height:64px}
+  .m-quien{grid-template-columns:repeat(6,8px)}.m-anio{font-size:1.45rem}.m-anio i{width:17px}
+  .m-copa img,.m-camiseta img{height:60px}
+  .que>span{font-size:.98rem}
+  .ropa{--lado:min(100vw,56svh)}
+  .ropa-anio{font-stretch:100%;font-size:44vw;align-items:start}
+  .ropa-cabeza{display:block}.ropa-cabeza .tipos{margin-top:1rem}
+  .paso{top:auto;bottom:0;width:52px;height:52px}
+  .ropero{height:calc(var(--lado)*1.1 + 20px)}
+  .ropa-botones,.ropa-botones .boton{width:100%}
+  .vista figcaption{flex-direction:column;align-items:stretch}
+}

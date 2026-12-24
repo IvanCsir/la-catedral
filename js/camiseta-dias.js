@@ -1,5 +1,5 @@
 // Qué camiseta sale cada día en «¿De qué año es la camiseta?».
-// Lo comparten el juego (camiseta.html) y el álbum (album.html): tienen que dar siempre la misma.
+// Lo usan el juego (camiseta.html), el catálogo (js/catalogo.js) y la portada (js/hoy.js).
 
 // ---------- azar con semilla (el mismo que el resto de los juegos) ----------
 export function hashStr(s){ let h = 1779033703 ^ s.length; for(let i=0;i<s.length;i++){ h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = h<<13 | h>>>19; } h = Math.imul(h ^ h>>>16, 2246822507); h = Math.imul(h ^ h>>>13, 3266489909); return (h ^ h>>>16)>>>0; }
@@ -19,14 +19,3 @@ export const jugables = (DATA, DISENOS) => DATA.camisetas.filter(k=>k.img && !k.
 // todas mezcladas una vez, así no se repite ninguna hasta dar la vuelta
 export const ordenDias = KITS => shuffle(KITS.map(k=>k.id).sort((a,b)=>a-b), seeded('CAMISETAS-1'));
 export const idDelDia = (ORDEN, k) => ORDEN[((dayNum(k)-1) % ORDEN.length + ORDEN.length) % ORDEN.length];
-
-// ---------- el álbum ----------
-// cuántas ya se destaparon: las de los días que pasaron, y la de hoy si ya la jugaste.
-// Después de la primera vuelta están todas.
-export const destapadas = (ORDEN, hoy, jugadaHoy) => {
-  const n = dayNum(hoy);
-  if(n > ORDEN.length) return ORDEN.length;
-  return Math.max(0, Math.min(ORDEN.length, n - 1 + (jugadaHoy ? 1 : 0)));
-};
-// lo que guarda el juego de cada camiseta jugada: {id: {ok, n, dia}}
-export const ALBUM = 'camisetaalbum';

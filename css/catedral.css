@@ -1,0 +1,67 @@
+/* Lo común de la portada (index.html) y de camisetas.html: colores, letra, encabezado, botones y pie.
+   Los colores son los del estadio: el azul de los escalones, la pintura blanca de las letras, el pasto y el cielo. */
+:root{--noche-club:#0d1440;--azul:#17226b;--azul-claro:#2b3f9e;--pintura:#f2f3f5;--gris:#c3cbe4;--cielo:#d5e2f3;--pasto:#1f6b33;--pasto-claro:#2f8a45;--oro:#efbb3a;
+  --borde:clamp(1.1rem,4vw,3rem);--curva:cubic-bezier(.2,.8,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.0625rem/1.5 Saira,system-ui,sans-serif;background:var(--noche-club);color:var(--noche-club);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+img,svg,canvas{display:block}
+button,input,select{font:inherit;color:inherit}
+h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1.02;letter-spacing:-.015em;text-wrap:balance}
+.ancho{max-width:calc(1360px + 2*var(--borde));margin-inline:auto;padding-inline:var(--borde)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.saltar{position:fixed;z-index:50;left:1rem;top:-5rem;background:var(--pintura);color:var(--noche-club);padding:.7rem 1.1rem;font-weight:700}
+.saltar:focus{top:.6rem}
+
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:50px;padding:.3rem 1.4rem;border:2px solid var(--noche-club);border-radius:4px;background:var(--noche-club);color:var(--pintura);font-weight:700;font-size:1.0625rem;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:background .15s,color .15s,border-color .15s}
+.boton:hover{background:var(--azul-claro);border-color:var(--azul-claro)}
+.boton:disabled{cursor:progress;opacity:.75}
+.boton.hueco{background:none;color:var(--noche-club)}
+.boton.hueco:hover{background:var(--noche-club);border-color:var(--noche-club);color:var(--pintura)}
+.boton.claro{background:var(--pintura);border-color:var(--pintura);color:var(--noche-club)}
+.boton.claro:hover{background:var(--oro);border-color:var(--oro)}
+
+.barra{position:fixed;z-index:40;inset:0 0 auto;height:64px;display:flex;align-items:center;gap:clamp(.8rem,3vw,2.4rem);padding:0 var(--borde);color:#fff;transition:background .25s}
+.barra::before{content:"";position:absolute;z-index:-1;inset:0 0 -50px;background:linear-gradient(rgba(9,16,56,.8),rgba(9,16,56,.45) 55%,transparent);pointer-events:none;transition:opacity .25s}
+.barra.llena{background:var(--noche-club)}
+.barra.llena::before{opacity:0}
+.barra a{color:inherit;text-decoration:none}
+.marca{display:flex;align-items:center;gap:.7rem;font-weight:850;font-stretch:112%;font-size:1.2rem;letter-spacing:-.01em;min-height:48px}
+.marca img{height:42px;width:auto}
+.barra nav{display:flex;gap:clamp(.1rem,1.4vw,1.2rem);margin-left:auto}
+.barra nav a{display:flex;align-items:center;min-height:48px;padding:0 .6rem;font-weight:600;position:relative}
+.barra nav a::after{content:"";position:absolute;left:.6rem;right:.6rem;bottom:9px;height:3px;background:var(--pintura);transform:scaleX(0);transform-origin:left;transition:transform .2s var(--curva)}
+.barra nav a:is(:hover,[aria-current])::after{transform:none}
+.apoyo{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border-radius:4px;background:var(--pintura);color:var(--noche-club)!important;font-weight:700;white-space:nowrap}
+.apoyo:hover{background:var(--oro)}
+
+.tipos{display:flex;flex-wrap:wrap;gap:.4rem}
+.tipos button{min-height:46px;padding:0 1rem;border:0;border-radius:4px;background:rgba(255,255,255,.6);color:var(--noche-club);font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .15s}
+.tipos button span{margin-left:.45rem;font-weight:400}
+.tipos button:hover{background:#fff}
+.tipos [aria-pressed=true],.tipos [aria-pressed=true]:hover{background:var(--noche-club);color:var(--pintura)}
+
+.pie{background:var(--noche-club);color:var(--gris);font-size:.95rem;padding:3rem 0 2.4rem}
+.pie .ancho{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.4rem 3rem}
+.pie-marca{display:flex;align-items:center;gap:.7rem;color:#fff;font-weight:850;font-stretch:112%;font-size:1.2rem}
+.pie-marca img{height:42px;width:auto}
+.pie p:nth-child(2){max-width:64ch}
+.firma{display:flex;align-items:center;white-space:nowrap}
+.firma strong{color:#fff;margin:0 .4rem 0 .35rem;font-weight:600}
+.firma a{width:44px;height:44px;display:grid;place-items:center;color:inherit}
+.firma a:hover{color:#fff}
+
+@media (max-width:900px){.pie .ancho{grid-template-columns:1fr;gap:1.2rem}}
+@media (max-width:720px){
+  .barra{gap:.3rem;height:58px;padding-inline:.8rem}
+  .marca span,.apoyo span{display:none}
+  .barra nav{margin:0 auto}
+  .barra nav a{font-size:1rem;padding:0 .55rem}
+  .apoyo{width:46px;padding:0;justify-content:center}
+  .tipos{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--borde)*-1);padding:4px var(--borde);overscroll-behavior-x:contain}
+  .tipos::-webkit-scrollbar{display:none}
+  .tipos button{flex:none}
+}

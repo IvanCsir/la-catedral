@@ -43,10 +43,6 @@ h1 span{color:#2576b8}
 .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .bar .tag{margin-right:auto;font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:1px;text-transform:uppercase;color:var(--royal)}
 .bar .tag small{font-family:Inter;font-weight:600;font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:6px}
-.alb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:700 13px Inter,system-ui,sans-serif;color:var(--royal);text-decoration:none;transition:border-color .12s,background .12s}
-.alb:hover{border-color:var(--sky);background:var(--sky2)}
-.alb .ico{width:16px;height:16px}
-.alb b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
 .btn{border:0;border-radius:11px;padding:13px 16px;font-family:'Barlow Condensed';font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:20px;background:var(--royal);color:#fff;box-shadow:0 4px 0 var(--night);transition:transform .1s,box-shadow .1s;text-decoration:none;text-align:center;display:inline-block}
 .btn:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--night)}
@@ -206,7 +202,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
   <h1>¿De qué año es <span>la camiseta?</span></h1>
   <p class="lead">Hay una camiseta de la Lepra en 3D: girala y mirala bien. Tenés <b>5 intentos</b> para adivinar de qué temporada es: 40 segundos para el primero y 25 para los demás. Te decimos solo si le pegaste o no. Hay una por día, igual para todos.</p>
 
-  <div class="bar"><span class="tag" id="tag"></span><a class="alb" id="alb" href="album.html"><svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> Álbum <b id="albN"></b></a></div>
+  <div class="bar"><span class="tag" id="tag"></span></div>
   <nav class="acts3" aria-label="Opciones">
     <button class="act" id="btnHelp" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-ayuda"/></svg></span><span class="l">Cómo jugar</span></button>
     <button class="act" id="btnRank" type="button"><span class="i"><svg class="ico" aria-hidden="true"><use href="#i-medalla"/></svg></span><span class="l">Ranking</span></button>
@@ -270,8 +266,7 @@ footer.note{margin-top:30px;color:var(--muted);font-size:12.5px;line-height:1.5}
 <script type="module">
 import { crearVisor } from './js/camiseta3d.js';
 import DISENOS from './camisetas/disenos.js';
-// el azar con semilla, las fechas y el orden de los días: los comparte con el álbum
-import { dayKey, keyUTC, addDays, dayNum, jugables, ordenDias, idDelDia, destapadas, ALBUM } from './js/camiseta-dias.js';
+import { dayKey, keyUTC, addDays, dayNum, jugables, ordenDias, idDelDia } from './js/camiseta-dias.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -355,9 +350,6 @@ const liveStreak = s => s.ult && (s.ult===today || s.ult===addDays(today,-1)) ? 
 function finish(){
   G.done = true; save();
   if(practica) return;
-  // para el álbum: queda marcada como jugada (se guarda la primera vez que salió)
-  const al = store.get(ALBUM, {});
-  if(!al[G.id]){ al[G.id] = {ok:G.ok, n:G.guesses.length, dia:today}; store.set(ALBUM, al); }
   const s = loadStats();
   if(s.hist[today]) return;
   s.jugadas++; s.pts += puntos();
@@ -407,11 +399,7 @@ function render(){
   }).reverse().join('');
   $('giveup').style.display = G.done || !G.guesses.length ? 'none' : '';
   renderEnd();
-  renderAlbum();
 }
-// el contador del álbum: la de hoy se suma recién cuando terminás la del día
-function jugadaHoy(){ const a = store.get('camisetaarm', null); return !!(a && a.day===today && a.done) || !!loadStats().hist[today]; }
-function renderAlbum(){ $('albN').textContent = destapadas(ORDEN, today, jugadaHoy())+'/'+ORDEN.length; }
 $('chips').addEventListener('click', e=>{
   const b = e.target.closest('button[data-t]'); if(!b || b.disabled) return;
   SEL = SEL===b.dataset.t ? null : b.dataset.t; render();
@@ -430,7 +418,7 @@ function renderEnd(){
     '<div class="facts"><div><b>'+(G.ok ? n+'/5' : '✗')+'</b>intentos</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(practica ? '–' : ic('fuego')+' '+liveStreak(s))+'</b>racha</div></div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otra de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
-      (practica ? '<a class="btn ghost" href="juegos.html">Más juegos</a>' : '<a class="btn ghost" href="album.html#c'+G.id+'">'+ic('camiseta')+' Ver el álbum</a>')+
+      (practica ? '<a class="btn ghost" href="juegos.html">Más juegos</a>' : '<a class="btn ghost" href="camisetas.html#c'+G.id+'">'+ic('camiseta')+' Verla con las demás</a>')+
     '</div>'+
     (practica ? '' : '<div class="rkq" id="rkq"></div><p class="next">Próxima camiseta en <b id="cd"></b> · <a href="camiseta.html?practica">jugá una de práctica</a></p>');
   if($('eShare')) $('eShare').onclick = share;

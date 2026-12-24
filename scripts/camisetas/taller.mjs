@@ -1,5 +1,5 @@
 // Taller de fotos: sirve el sitio y guarda en camisetas/3d/ las fotos de las camisetas que arma taller.html
-// (las figuritas del álbum y de la portada, y caja-camiseta.webp, la de 1913 que flota en la caja de Juegos).
+// (las de camisetas.html y la portada, y caja-camiseta.webp, la de 1913 que flota en la caja de Juegos).
 //   node scripts/camisetas/taller.mjs      y abrir http://localhost:8147/scripts/camisetas/taller.html
 //   …/taller.html?solo=232626,167042       rehace sólo ésas
 import http from 'node:http';

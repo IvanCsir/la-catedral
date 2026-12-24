@@ -1,4 +1,4 @@
-// Camisetas en 3D: para ¿De qué año es la camiseta?, el álbum y la portada.
+// Camisetas en 3D: para ¿De qué año es la camiseta?, camisetas.html y la portada.
 //
 // La prenda es un molde de costura de verdad (js/camiseta-moldes.js), cosido y colgado de un maniquí por simulación
 // (scripts/camisetas/coser.mjs) y alumbrado como en un estudio de fotos (js/camiseta-tela.js). Acá se pinta la tela sobre

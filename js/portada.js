@@ -22,8 +22,8 @@
     // cada foto se baja recién cuando hace falta
     if (v < 1) hero.classList.add('ver-dia');
     if (v > 0) hero.classList.add('ver-noche');
-    boton.setAttribute('aria-pressed', v >= .5);
-    boton.title = v >= .5 ? 'Volver al día' : 'Prender las torres';
+    boton.classList.toggle('prendidas', v >= .5);
+    boton.lastElementChild.textContent = v >= .5 ? 'Volver al día' : 'Prender las torres';
     const mostrar = () => {
       if (n !== v) return;
       hero.style.setProperty('--noche', v);
@@ -78,8 +78,8 @@
   // Deslizando la foto hacia un costado o con el botón, la foto pasa a pantalla completa, abajo se arma el estadio 3D
   // (estadio.html?entrar, en un marco) y cuando está listo la foto se funde con él: la cámara arranca en el mismo lugar.
   // El 3D se carga recién ahí, porque armarlo tarda unos segundos y mientras tanto la página no responde.
-  const escena = hero.querySelector('.escena'), entrar = hero.querySelector('.entrar'), angosta = matchMedia('(max-width:720px)');
-  const resto = () => document.querySelectorAll('header.top,main,footer');   // al correr esto todavía no están en la página
+  const escena = hero.querySelector('.escena'), entrar = hero.querySelector('.entrar'), angosta = matchMedia('(max-aspect-ratio:4/5)');
+  const resto = () => document.querySelectorAll('header.barra,main,footer');   // al correr esto todavía no están en la página
   let dentro = null;   // { marco, aviso, salir } mientras se está en el estadio
   const tirar = x => { hero.style.setProperty('--tira', x); hero.style.setProperty('--va', Math.abs(x)); };
   const crear = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; if (txt) e.innerHTML = txt; document.body.appendChild(e); return e; };
@@ -107,7 +107,7 @@
     const vw = innerWidth, vh = innerHeight, alto = Math.max(vh, vw / prop), arriba = Math.min(0, Math.max(vh - alto, vh * .62 - eje * alto));
     const r = escena.getBoundingClientRect(), hr = hero.getBoundingClientRect(), ancho = alto * prop, izq = (vw - ancho) / 2, s = r.width / ancho;
     document.documentElement.style.overflow = 'hidden'; hero.classList.add('dentro');
-    Object.assign(escena.style, { left: izq + 'px', top: arriba + 'px', width: ancho + 'px', transform: 'none', transformOrigin: '0 0' });
+    Object.assign(escena.style, { left: izq + 'px', top: arriba + 'px', width: ancho + 'px', height: alto + 'px', bottom: 'auto', transform: 'none', transformOrigin: '0 0' });
     await escena.animate([
       { transform: `translate(${r.left - izq}px,${r.top - arriba}px) scale(${s})`, clipPath: `inset(${Math.max(0, hr.top - r.top) / s}px 0 ${Math.max(0, r.bottom - hr.bottom) / s}px 0)` },
       { transform: 'none', clipPath: 'inset(0 0 0 0)' },
@@ -146,7 +146,7 @@
 
   // el gesto: solo hacia los costados, así deslizar hacia abajo sigue bajando la página
   let g0 = null;
-  hero.addEventListener('pointerdown', e => { if (!dentro && e.isPrimary && e.button === 0 && !e.target.closest('button')) g0 = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  hero.addEventListener('pointerdown', e => { if (!dentro && e.isPrimary && e.button === 0 && !e.target.closest('button,a')) g0 = { id: e.pointerId, x: e.clientX, y: e.clientY }; });
   addEventListener('pointermove', e => {
     if (!g0 || e.pointerId !== g0.id) return;
     const dx = e.clientX - g0.x, dy = e.clientY - g0.y;
