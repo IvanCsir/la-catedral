@@ -3,7 +3,7 @@
 /* ---------- La tribuna ----------
    La foto (scripts/toma-portada.js) cubre la pantalla: --h es su alto y --prop, ancho sobre alto. Si sobra de alto, se recorta más
    pasto que cielo, para que se vean las torres */
-.hero{--H:clamp(560px,100svh,1100px);--prop:16/9;--h:max(var(--H),56.25vw);--letra:min(12.6vw,calc(var(--h)*.228));--pie:50.5%;--sube:.26;--dia:url(../portada-3d.webp);--osc:url(../portada-3d-noche.webp);--tapa:url(../portada-frente.webp);--noche:0;--tira:0;--va:0;--mira:0;--baja:0;
+.hero{--H:clamp(560px,100svh,1100px);--prop:16/9;--h:max(var(--H),56.25vw);--letra:min(12.6vw,calc(var(--h)*.146));--pie:53%;--sube:.26;--dia:url(../portada-3d.webp);--osc:url(../portada-3d-noche.webp);--tapa:url(../portada-frente.webp);--noche:0;--tira:0;--va:0;--mira:0;--baja:0;
   position:relative;height:var(--H);overflow:hidden;background:#0a1440;color:#fff;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .hero.tirando{cursor:grabbing}
 .escena{position:absolute;left:calc(50% - var(--h)*var(--prop)/2);bottom:calc((var(--H) - var(--h))*.6);height:var(--h);width:calc(var(--h)*var(--prop));transform:translateX(calc(var(--tira)*4%)) scale(calc(1 + var(--va)*.1));transform-origin:50% 72%;transition:transform .35s ease-out}
@@ -14,7 +14,8 @@
 .escena .noche.prende{animation:prende 1.5s linear}
 @keyframes prende{0%,24%{filter:brightness(.3)}27%{filter:brightness(.9)}31%,46%{filter:brightness(.4)}50%{filter:brightness(1.15)}55%{filter:brightness(.6)}66%,100%{filter:brightness(1)}}
 /* el título está entre el cielo y las torres: .frente repite la foto recortada con la máscara de lo que va adelante del cielo
-   (scripts/mascara-portada.js). El ::after oscurece apenas el cielo, detrás de las letras, para que no se pierdan en las nubes */
+   (scripts/mascara-portada.js). El ::after oscurece apenas el cielo, detrás de las letras, para que no se pierdan en las nubes.
+   En PC --letra sale del alto de la foto: el título entra justo entre las dos torres de los costados y no le gana a la tribuna */
 .escena::after{content:"";position:absolute;z-index:1;inset:0 0 25%;background:linear-gradient(transparent 12%,rgba(16,42,120,.42) 46%,rgba(16,42,120,.42) 66%,rgba(16,42,120,.2));opacity:calc((1 - var(--va))*(1 - var(--noche)));transition:opacity .3s;pointer-events:none}
 .escena h1{position:absolute;z-index:2;left:.08em;right:-.08em;bottom:var(--pie);text-align:center;font-size:var(--letra);font-weight:900;font-stretch:125%;line-height:.74;letter-spacing:-.025em;white-space:nowrap;opacity:0;translate:calc(var(--mira)*1.1% - var(--tira)*3%) calc(var(--baja)*75%);transition:translate .35s ease-out,opacity .3s}
 .armada .escena h1{opacity:calc(1 - var(--va));animation:asoma 1.3s var(--curva) both}
