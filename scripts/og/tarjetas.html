@@ -58,6 +58,20 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 #estadio .corte{left:597px;top:0;width:6px;height:100%;background:var(--pintura)}
 #estadio b{top:34px;font-weight:900;font-stretch:125%;font-size:56px;line-height:1;padding:8px 16px 6px;background:var(--pintura);color:var(--noche)}
 #estadio h2{left:0;right:0;text-align:center;bottom:36px;font-size:100px}
+#historia h2{left:52px;bottom:42px;font-size:104px}
+
+#temporadas .tira{left:0;top:0;width:1200px;height:384px;display:grid;grid-template-columns:150px 150px 1fr 150px 150px;gap:8px}
+#temporadas span{position:relative;overflow:hidden}
+#temporadas .f{position:absolute;inset:0}
+#temporadas b{position:absolute;left:0;bottom:0;padding:3px 10px 1px;background:var(--noche);font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#temporadas .va b{padding:6px 18px 3px;background:var(--oro);color:var(--noche);font-size:64px;font-weight:900;font-stretch:125%;line-height:1}
+#temporadas h2{left:52px;bottom:40px;font-size:98px}
+
+#camisetas .f{filter:url(#duo) brightness(.72)}
+#camisetas .percha{left:0;right:0;top:14px;height:410px}
+#camisetas .percha img{position:absolute;bottom:0;translate:-50% 0;filter:drop-shadow(0 10px 22px rgba(5,8,30,.6))}
+#camisetas h2{left:52px;bottom:40px;font-size:92px}
+
 .e{position:relative;width:400px;height:440px;overflow:hidden;background:var(--noche);margin-bottom:20px}
 .e>*{position:absolute}
 .e svg{left:0;top:0}
@@ -105,6 +119,21 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 
 <div class="t" id="estadio"><i class="f duo antes" data-f="historia/aerea-1925.webp" data-r="369,90,369"></i><i class="f hoy" data-f="scripts/og/estadio-hoy.webp" data-r="0,180,738"></i>
   <div class="corte"></div><div class="sube" style="--a:36%"></div><b style="right:624px">Hoy</b><b style="left:624px">1925</b><h2>El Gargantini en 3D</h2></div>
+
+<div class="t" id="historia"><i class="f duo todo" data-f="historia/velodromo-1926.webp" data-r="0,70,874"></i><div class="sube" style="--a:56%"></div>
+  <h2>Antes hubo<br>un velódromo</h2></div>
+
+<div class="t" id="temporadas"><div class="tira">
+  <span><i class="f duo" data-f="historia/temporadas/1914.webp" data-r="186,40,112"></i><b>1914</b></span>
+  <span><i class="f duo" data-f="historia/temporadas/1922.webp" data-r="322,20,116"></i><b>1922</b></span>
+  <span class=va><i class="f duo" data-f="historia/temporadas/1945.webp" data-r="100,0,404"></i><b>1945</b></span>
+  <span><i class="f duo" data-f="historia/temporadas/1954.webp" data-r="270,6,114"></i><b>1954</b></span>
+  <span><i class="f duo" data-f="historia/delantera-1960.webp" data-r="38,6,172"></i><b>1960</b></span></div>
+  <h2>La Lepra,<br>año por año</h2></div>
+
+<div class="t" id="camisetas"><i class="f todo" data-f="historia/clasico-1939.webp" data-r="0,40,912"></i><div class="sube" style="--a:62%"></div>
+  <div class="percha"><img src="/camisetas/3d/232626.webp" alt="" style="left:148px;height:292px"><img src="/camisetas/3d/232644.webp" alt="" style="left:1056px;height:292px"><img src="/camisetas/3d/19501.webp" alt="" style="left:352px;height:330px"><img src="/camisetas/3d/232630.webp" alt="" style="left:848px;height:330px"><img src="/camisetas/3d/537046.webp" alt="" style="left:600px;height:392px"></div>
+  <h2>Las camisetas<br>de la Lepra</h2></div>
 
 <!-- La foto de cada entrada (entradas/*.jpg), vertical y sin título: lo que va encima lo dibuja css/entradas.css. En el celular se ve sólo la franja del medio -->
 <div class="e" id="quien-foto"><i class="f duo todo" data-f="historia/delantera-1960.webp" data-r="237,4,290"></i></div>

@@ -1,5 +1,5 @@
 // Las imágenes que salen al compartir un link (1200×630): portada-og.jpg, la portada de noche, sin botones y con el título más grande,
-// y og/*.jpg, las de los juegos y el estadio, dibujadas en scripts/og/tarjetas.html sobre fotos de archivo.
+// y og/*.jpg, las de las demás páginas, dibujadas en scripts/og/tarjetas.html sobre fotos de archivo.
 // De la misma página salen las fotos de las entradas, entradas/*.jpg (quien-foto, quien-tapado, copa-foto…).
 // Uso: con el sitio servido en localhost:8123 y Playwright instalado, node scripts/toma-og.js [portada juegos copa…] (sin nombres, todas)
 // Al rehacerla hay que subir el número de ?v= en las páginas que la usan: WhatsApp y las redes guardan la anterior.
