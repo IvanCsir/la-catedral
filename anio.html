@@ -138,7 +138,8 @@ const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'
 const PUESTO_V = {DFC:'Defensor', DC:'Delantero'}; // de los de antes muchas veces se sabe sólo la línea
 const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
-const VIEJOS = Jugadores.conViejos(today, practica);
+const previa = store.get('anioarm', null), deAntes = !!previa && previa.day===today && !previa.v; // ver Jugadores.conViejos
+const VIEJOS = Jugadores.conViejos(today, practica, deAntes);
 const P = Jugadores.armar(D, VIEJOS);
 const planteles = y => D.temporadas[y] && y>=2009 ? D.temporadas[y] : (D.anios[y] || []);
 // el año misterioso sale de un tramo y se elige entre los de ese tramo: con más de cien botones no alcanzaría el tiempo.
@@ -201,7 +202,7 @@ function start(){
   } else {
     R = generar('ANIO-'+today);
     const a = store.get('anioarm', null);
-    G = a && a.day===today && a.year===R.year ? a : {day:today, year:R.year, guesses:[], done:false, ok:false};
+    G = a && a.day===today && a.year===R.year ? a : {day:today, v:VIEJOS?1:0, year:R.year, guesses:[], done:false, ok:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
@@ -457,7 +458,7 @@ async function syncCuenta(){
     // si el de hoy ya lo jugaste en otro dispositivo, se muestra terminado
     const hoy = r.anio.find(x=>x.dia===today);
     if(hoy && !practica && !G.done){
-      G = {day:today, year:R.year, guesses:[hoy.anio], done:true, ok:hoy.ok};
+      G = {day:today, v:VIEJOS?1:0, year:R.year, guesses:[hoy.anio], done:true, ok:hoy.ok};
       save(); render(0);
     }
   }catch(e){}

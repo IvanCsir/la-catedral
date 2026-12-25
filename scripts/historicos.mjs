@@ -8,7 +8,7 @@
 // generar-copa-datos.mjs también llama a esto, así que regenerar Transfermarkt no los borra.
 // Van en claves aparte de las temporadas de Transfermarkt:
 //   historicos  los planteles de la Copa, con la fuerza de cada uno
-//   antes       los planteles de la Copa como iban hasta el 25/12/2026 (0 = igual que en historicos)
+//   antes       los planteles de la Copa como iban hasta el 24/12/2026 (0 = igual que en historicos)
 //   anios       año por año, para la grilla, "¿Quién es?" y "¿De qué año es?" (js/jugadores.js):
 //               [id, puesto o "", partidos, goles en esos partidos, goles en la liga], sin los del final que no se saben
 //   pasos       id -> [partidos, goles] de todo su paso por el club, para los que sólo se sabe eso
@@ -49,7 +49,7 @@ const LIGA = {
   '1986': [1986], '1988': [1988], '1989': [1989], // de 1983 a 1985, 1987 y 1990 a 1992 no hay nada
   '1993': [1993], '1994-98': [1994, 1995, 1996, 1997, 1998],
 };
-// como iban hasta el 25/12/2026, cuando la Copa empezaba en 1968: los usan las Copas de antes (ver ponerPlanteles en copa.html)
+// como iban hasta el 24/12/2026, cuando la Copa empezaba en 1968: los usan las Copas de antes (ver ponerPlanteles en copa.html)
 const LIGA_ANTES = {
   '1970-72': [1970, 1971, 1972], '1976': [1976], '1986-89': [1986, 1988, 1989], '1993-94': [1993, 1994],
 };

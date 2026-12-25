@@ -150,7 +150,8 @@ const store = {
 // ---------- jugadores: la carrera de cada uno en la Lepra ----------
 const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'Lateral derecho',VOL:'Volante central',MC:'Mediocampista',MEI:'Enganche',EI:'Extremo izquierdo',ED:'Extremo derecho',DC:'Centrodelantero'};
 const practica = new URLSearchParams(location.search).has('practica');
-const VIEJOS = Jugadores.conViejos(dayKey(), practica);
+const previa = store.get('grillaarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
+const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
 const ALL = Object.values(Jugadores.armar(D, VIEJOS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
 const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 
@@ -246,7 +247,7 @@ function start(){
   } else {
     GR = generar('GRILLA-'+today);
     const a = store.get('grillaarm', null);
-    G = a && a.day===today && a.sig===firma(GR) ? a : {day:today, sig:firma(GR), cells:{}, wrong:[], tries:0, done:false};
+    G = a && a.day===today && a.sig===firma(GR) ? a : {day:today, v:VIEJOS?1:0, sig:firma(GR), cells:{}, wrong:[], tries:0, done:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
@@ -564,7 +565,7 @@ async function syncCuenta(){
     if(hoy && !practica && !G.done){
       const cells = {}; let k = 0;
       hoy.celdas.forEach((c, i)=>{ if(c > 0) cells[i] = String(hoy.ids[k++]); });
-      G = {day:today, sig:firma(GR), cells, wrong:Array.from({length:hoy.errores}, ()=>[-1, 0]), tries:hoy.casilleros+hoy.errores, done:true};
+      G = {day:today, v:VIEJOS?1:0, sig:firma(GR), cells, wrong:Array.from({length:hoy.errores}, ()=>[-1, 0]), tries:hoy.casilleros+hoy.errores, done:true};
       save(); render(-1);
     }
   }catch(e){}

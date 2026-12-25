@@ -7,9 +7,10 @@
 //   d      sus años, cuando hay otro con el mismo nombre
 (function(){
   // Los juegos del día suman a los de antes de 2008 desde esta fecha, para no cambiar un juego que ya se jugó.
-  // La práctica y la Copa libre, siempre.
-  const DESDE = '2026-12-26';
-  const conViejos = (dia, practica) => practica || dia >= DESDE;
+  // La práctica y la Copa libre, siempre. Entraron con el día empezado: quien ya había arrancado el juego de ese día
+  // (deAntes, la partida guardada no tiene la marca v) lo sigue con la lista de antes.
+  const DESDE = '2026-12-25';
+  const conViejos = (dia, practica, deAntes) => practica || dia > DESDE || (dia === DESDE && deAntes === false);
 
   // {id: jugador}; sin viejos da lo mismo que daba antes de sumarlos
   function armar(D, viejos){

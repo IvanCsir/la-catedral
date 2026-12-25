@@ -277,9 +277,11 @@ let S;
 let FORM = '4-3-3';
 let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta jugar la Copa
 // orden de los planteles de la partida: sale de la semilla, así un amigo con el mismo link recibe los mismos
-// Hasta el 25/12/2026 la Copa empezaba en 1968 y juntaba algunos años (D.antes). Siguen así la Copa del Día anterior a
+// Hasta el 24/12/2026 la Copa empezaba en 1968 y juntaba algunos años (D.antes). Siguen así la Copa del Día anterior a
 // Jugadores.DESDE y los desafíos con código de seis letras (los de antes), para que den los mismos planteles
-const todosLosAnios = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
+// (y la del 25 si ya estaba empezada, ver Jugadores.conViejos)
+const copaDeAntes = () => { const a = store.get('diaarm', null); return !!a && a.day===MODE.day && !a.v && a.qi>0; };
+const todosLosAnios = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day, false, copaDeAntes()) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
 function ponerPlanteles(){
   HIST = todosLosAnios() ? D.historicos : Object.fromEntries(Object.keys(D.antes).map(y=>[y, D.antes[y] || D.historicos[y]]));
   TEMP = Object.assign({}, D.temporadas, HIST); CAREER = null;
@@ -906,7 +908,7 @@ const dayResult = k => loadStats().dia.hist[k] || null;
 // Copa del Día en curso: se guarda para que un recargo no la pierda ni permita rearmarla
 function saveDay(){
   if(MODE.kind!=='dia' || S.spinning) return;
-  store.set('diaarm', {day:MODE.day, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
+  store.set('diaarm', {day:MODE.day, v:HIST===D.historicos?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
 }
 function restoreDay(){
   const a = store.get('diaarm', null);

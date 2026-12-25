@@ -147,7 +147,8 @@ const store = {
 // ---------- jugadores: la carrera de cada uno en la Lepra ----------
 const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'Lateral derecho',VOL:'Volante central',MC:'Mediocampista',MEI:'Enganche',EI:'Extremo izquierdo',ED:'Extremo derecho',DC:'Centrodelantero'};
 const practica = new URLSearchParams(location.search).has('practica');
-const VIEJOS = Jugadores.conViejos(dayKey(), practica);
+const previa = store.get('quienarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
+const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
 const ALL = Object.values(Jugadores.armar(D, VIEJOS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
 const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 
@@ -166,14 +167,14 @@ function mysteryOf0(k){
 // salieron todos los de su época, y los que ya habían salido antes del cambio quedan para el final
 const DIEZ = [0,0,0,0,0,1,1,1,2,2];
 function mysteryOf(k){
-  if(!Jugadores.conViejos(k)) return mysteryOf0(k);
+  if(!VIEJOS || k < Jugadores.DESDE) return mysteryOf0(k);
   const i = Math.round((keyUTC(k) - keyUTC(Jugadores.DESDE))/864e5), bloque = Math.floor(i/10);
   const orden = shuffle(DIEZ, seeded('QUIENEPOCA-'+bloque)), e = orden[i%10];
   const j = bloque*DIEZ.filter(x=>x===e).length + orden.slice(0, i%10).filter(x=>x===e).length;
   const n = POOL[e].length, ciclo = Math.floor(j/n);
   let l = shuffle(POOL[e], seeded('QUIEN-'+e+'-'+ciclo));
   if(e===0 && ciclo===0){
-    const ya = new Set(); for(let d=DAY0; d<Jugadores.DESDE; d=addDays(d, 1)) ya.add(mysteryOf0(d));
+    const ya = new Set(); for(let d=DAY0; d<=Jugadores.DESDE; d=addDays(d, 1)) ya.add(mysteryOf0(d));
     l = l.filter(id=>!ya.has(id)).concat(l.filter(id=>ya.has(id)));
   }
   return l[j%n];
@@ -270,7 +271,7 @@ function start(){
     G = {day:null, mid: alAzar(POOL[alAzar(DIEZ)]), guesses:[], done:false, won:false};
   } else {
     const a = store.get('quienarm', null);
-    G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, mid:mysteryOf(today), guesses:[], done:false, won:false};
+    G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, v:VIEJOS?1:0, mid:mysteryOf(today), guesses:[], done:false, won:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
@@ -553,7 +554,7 @@ async function syncCuenta(){
     // si el de hoy ya lo jugaste en otro dispositivo, se muestra terminado
     const hoy = r.quien.find(x=>x.dia===today);
     if(hoy && !practica && !G.done){
-      G = {day:today, mid:mysteryOf(today), guesses:hoy.ids.map(String), done:true, won:hoy.ok};
+      G = {day:today, v:VIEJOS?1:0, mid:mysteryOf(today), guesses:hoy.ids.map(String), done:true, won:hoy.ok};
       save(); render(false);
     }
   }catch(e){}
