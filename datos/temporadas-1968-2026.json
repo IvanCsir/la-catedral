@@ -1,4 +1,4 @@
-{"fuente":"RSSSF, Argentina 1968 a 2026 (Pablo Ciullini, Osvaldo José Gorgazzi, Juan Pablo Andrés, Javier Roimiser y otros autores; rsssf.org), con su reconocimiento. Las páginas de Mendoza las armó Pablo Ciullini con el diario Los Andes. La Libertadores 2026 y las tablas de los Nacionales de 1973 y 1980, de Wikipedia; los goleadores de 2026, de Promiedos, Wikipedia y las crónicas de los diarios. Los partidos del Argentino A 2004/05 y los goleadores del Argentino A que RSSSF no trae, del diario La Nueva de Bahía Blanca; los de 1999, de Los Andes, y los de la final de 2007, de Canal 26. Los planteles, de La Copa (Transfermarkt, los libros de la AFA, RSSSF, Wikipedia y los diarios). Los textos son propios.","temporadas":{
+{"fuente":"RSSSF, Argentina 1968 a 2026 (Pablo Ciullini, Osvaldo José Gorgazzi, Juan Pablo Andrés, Javier Roimiser y otros autores; rsssf.org), con su reconocimiento. Las páginas de Mendoza las armó Pablo Ciullini con el diario Los Andes. La Libertadores 2026 y las tablas de los Nacionales de 1973 y 1980, de Wikipedia; los goleadores de 2026, de Promiedos, Wikipedia y las crónicas de los diarios. Los partidos del Argentino A 2004/05 y los goleadores del Argentino A que RSSSF no trae, del diario La Nueva de Bahía Blanca; los de 1999, de Los Andes; los de la final de 2007, de Canal 26, y los que faltaban del Argentino A 1995 a 2007, del Clasificatorio de 1986 y de los Nacionales, del blog historiayfutbol, de José Carluccio. Las formaciones contra equipos de Mar del Plata, del blog Historia del Fútbol Marplatense. Los planteles, de La Copa (Transfermarkt, los libros de la AFA, RSSSF, Wikipedia y los diarios). Los textos son propios.","temporadas":{
 "1968":{"titulo":"El primer Nacional","res":"Le ganó la final del Regional a San Martín de San Juan y entró por primera vez al Nacional. Ganó un solo partido y empató siete, uno en la cancha de San Lorenzo y otro con Boca en Mendoza.","puesto":"Terminó 13º en el Nacional","ganados":[],"foto":{"foto":"historia/club/equipo-1968.webp","w":1172,"h":890,"pie":"El equipo de 1968."},"equipos":[{"nota":"El equipo que le ganó la primera final del Regional a Atlético Argentino.","once":[["Filizzola",0.1,0.5],["Merlos",0.31,0.89],["Yácomo",0.31,0.63],["Acosta",0.31,0.37],["Vergara",0.31,0.11],["Villarroel",0.55,0.82],["Cortez",0.55,0.5],["Buitrago",0.55,0.18],["Albornoz",0.8,0.82],["R. López",0.8,0.5],["Cabral",0.8,0.18]]}],"plantel":[["Juan Filizzola",0],["Juan Benavente",0],["Enzo Acosta",1],["Julio Buitrago",1],["Antonio Vergara",1],["Luis Cortez",1],["Norberto Yácomo",1],["Agustín Merlos",1],["Carlos Villarroel",2],["Juan Pastorini",2],["Miguel Ángel Guzmán",2],["Mario Herrera",2],["Raúl Gudiño",2],["Dante Garro",2],["Osvaldo Lamelza",3],["José Cabral",3],["Domingo Albornoz",3],["Roberto López",3],["Juan Fernández",3],["Alberto Garro",3],["José Carlos Pazos",3],["Oscar Del Duca",3],["Roberto Bustamante",3],["Ricardo Funes",3],["Ricardo Vergara",5]],"goles":[["Osvaldo José Lamelza",3],["Mario Carmelo Herrera",2],["José Antonio Cabral",2]],"golesDe":"el Nacional","notas":["Técnico en el Nacional: Pedro Pablo Sará."],"r":[20,14,20,60,64],"torneos":[
 {"n":"Liga Mendocina 1968","tablas":[["",[["Godoy Cruz",45],["Atlético Argentino",43],["Atlético San Martín",43],["Gimnasia y Esgrima",38],["Independiente Rivadavia",36],["Deportivo Maipú",35],["Atlético Palmira",35],["Huracán Las Heras",34],["Luján Sport Club",28],["Deportivo Guaymallén",22],["Boca de Bermejo",20],["Andes Talleres",17]]]],"p":[
 ["Fecha 1","Atlético Argentino",1,1,"V",null,null,0,"16/3/1968"],
@@ -287,7 +287,7 @@
 ["Amistoso","Racing",3,3,"L",null,null,1,"22/9/1972"]
 ]}
 ]},
-"1973":{"titulo":"El segundo Nacional","res":"Les ganó a Boca y a Independiente de Avellaneda, y se le escaparon varios partidos con rivales de menos nombre. En la liga terminó tercero.","puesto":"Terminó 10º en su grupo del Nacional","ganados":[],"notas":["Deportivo Maipú le ganó primero los puntos del partido de la fecha 15. Se terminó jugando el 12 de julio.","Técnico en el Nacional: Bernardino Prado."],"foto":{"foto":"historia/club/equipo-1973.webp","w":448,"h":300,"pie":"Arriba: Aguirre, Guayama, Cabaleiro, Olivera, Mémoli y Vergara. Abajo: Méndez, Felman, Legrotaglie, E. Ibáñez y J. C. Ibáñez.","cr":"Blog Fútbol en América"},"equipos":[],"plantel":[["Héctor Cabaleiro",0],["Carlos Camargo",0],["Antonio Vergara",1],["Hugo Mémoli",1],["Cayetano Guayama",1],["Ángel Aguirre",1],["Juan Carlos Soto",1],["Armando Olivera",1],["Juan Carlos Millán",1],["Roberto Chavero",1],["Juan Carlos Ibáñez",2],["Carlos Benítez",2],["Víctor Legrotaglie",2],["Dante Garro",2],["Darío Felman",3],["Eusebio Ibáñez",3],["Humberto Díaz",3],["Eduardo Miguel Méndez",3],["Héctor Millicay",3],["Armando Real",3],["Víctor Cepeda",3],["Edgardo Fumagalli",5],["Juan Carlos Leyria",5]],"goles":[["Carlos Secundino Benítez",6],["Darío Luis Felman",5],["Eduardo Miguel Méndez",3]],"golesDe":"el Nacional","r":[18,15,12,72,67],"torneos":[
+"1973":{"titulo":"El segundo Nacional","res":"Les ganó a Boca y a Independiente de Avellaneda, y se le escaparon varios partidos con rivales de menos nombre. En la liga terminó tercero.","puesto":"Terminó 10º en su grupo del Nacional","ganados":[],"notas":["Deportivo Maipú le ganó primero los puntos del partido de la fecha 15. Se terminó jugando el 12 de julio.","Técnico en el Nacional: Bernardino Prado."],"foto":{"foto":"historia/club/equipo-1973.webp","w":448,"h":300,"pie":"Arriba: Aguirre, Guayama, Cabaleiro, Olivera, Mémoli y Vergara. Abajo: Méndez, Felman, Legrotaglie, E. Ibáñez y J. C. Ibáñez.","cr":"Blog Fútbol en América"},"equipos":[{"nota":"El equipo que le ganó 2 a 1 a Kimberley en el Nacional.","dt":"Bernardino Prado","once":[["Camargo",0.1,0.5],["Vergara",0.31,0.66],["Olivera",0.31,0.34],["Mémoli",0.55,0.82],["J. C. Ibáñez",0.55,0.5],["Guayama",0.55,0.18],["Felman",0.8,0.92],["Legrotaglie",0.8,0.71],["Cepeda",0.8,0.5],["Garro",0.8,0.29],["E. Ibáñez",0.8,0.08]]}],"plantel":[["Héctor Cabaleiro",0],["Carlos Camargo",0],["Antonio Vergara",1],["Hugo Mémoli",1],["Cayetano Guayama",1],["Ángel Aguirre",1],["Juan Carlos Soto",1],["Armando Olivera",1],["Juan Carlos Millán",1],["Roberto Chavero",1],["Juan Carlos Ibáñez",2],["Carlos Benítez",2],["Víctor Legrotaglie",2],["Dante Garro",2],["Darío Felman",3],["Eusebio Ibáñez",3],["Humberto Díaz",3],["Eduardo Miguel Méndez",3],["Héctor Millicay",3],["Armando Real",3],["Víctor Cepeda",3],["Edgardo Fumagalli",5],["Juan Carlos Leyria",5]],"goles":[["Carlos Secundino Benítez",6],["Darío Luis Felman",5],["Eduardo Miguel Méndez",3]],"golesDe":"el Nacional","r":[18,15,12,72,67],"torneos":[
 {"n":"Liga Mendocina 1973","tablas":[["",[["Atlético San Martín",30],["Gimnasia y Esgrima",28],["Independiente Rivadavia",27],["Luján Sport Club",25],["Huracán Las Heras",25],["Atlético Argentino",24],["Deportivo Maipú",22],["Gutiérrez Sport Club",21],["Godoy Cruz",18],["Boca de Bermejo",15],["Atlético Palmira",15],["Andes Talleres",14]]]],"p":[
 ["Fecha 1","Atlético San Martín",2,2,"V",null,null,0,"4/3/1973"],
 ["Fecha 2","Atlético Argentino",1,1,"L",null,null,0,"18/3/1973"],
@@ -717,14 +717,14 @@
 ["","Platense",0,3,"V","",null,0,"21/9/1980"],
 ["","Instituto",1,1,"L","Godoy",null,0,"24/9/1980"],
 ["","Cipolletti",1,3,"V","Ruiz",null,0,"28/9/1980"],
-["","San Martín de Mendoza",1,1,"V",null,null,0,"5/10/1980"],
+["","San Martín de Mendoza",1,1,"V","Figueroa",null,0,"5/10/1980"],
 ["","Colón",2,3,"L","Sullivan y Pedernera",null,0,"19/10/1980"],
 ["","River Plate",0,5,"L","",null,0,"26/10/1980"],
 ["","San Lorenzo",0,0,"V","",null,0,"29/10/1980"],
 ["","Platense",0,2,"L","",null,0,"2/11/1980"],
 ["","Instituto",1,4,"V","Damiani",null,0,"5/11/1980"],
 ["","Cipolletti",1,1,"L","Godoy",null,0,"9/11/1980"],
-["","San Martín de Mendoza",1,1,"L",null,null,0,"16/11/1980"],
+["","San Martín de Mendoza",1,1,"L","Cortez",null,0,"16/11/1980"],
 ["","Colón",0,4,"V","",null,0,"21/11/1980"]
 ]},
 {"n":"Final de la Liga","p":[
@@ -781,7 +781,7 @@
 ["Copa Ejército de Los Andes","Boca Juniors",1,2,"L",null,null,1,"24/2/1981"]
 ]}
 ]},
-"1982":{"titulo":"La mejor campaña en un Nacional","res":"Ganó el Regional 1981/82 y se metió en el Nacional. Le ganó dos veces a River y la frenó Ferro, que salió campeón.","puesto":"Cuartos de final del Nacional","ganados":["regional"],"notas":["El Apertura de la liga fue para menores de 22 años.","Técnico en el Nacional: Hardan Curi."],"foto":{"foto":"historia/club/river-1982.webp","w":648,"h":417,"pie":"Un partido con River, en el Nacional de 1982."},"equipos":[],"plantel":[["Ernesto Garín",0],["Manuel Abt",0],["Hugo Mémoli",1],["Humberto Baigorria",1],["Edgar Fernández",1],["Agustín Lucero",1],["José Carrizo",1],["Norberto Molina",1],["Roberto Chavero",1],["Rafael Giardini",1],["Hugo Olmos",2],["Carlos Quiroga",2],["Julio Pedernera",2],["Dante Pralong",2],["Esteban Soto",2],["Héctor Suárez",2],["Víctor Sosa",3],["Antonio Mazza",3],["Carlos Ereros",3],["Miguel Ángel Rodríguez",3],["Néstor Gómez",3],["Jorge Funes",3],["Ciriaco Antonio Zapata",5]],"goles":[["Carlos Adolfo Ereros",9],["Antonio Mazza",5],["Hugo Alberto Olmos",3]],"golesDe":"el Nacional","r":[22,10,16,82,80],"torneos":[
+"1982":{"titulo":"La mejor campaña en un Nacional","res":"Ganó el Regional 1981/82 y se metió en el Nacional. Le ganó dos veces a River y la frenó Ferro, que salió campeón.","puesto":"Cuartos de final del Nacional","ganados":["regional"],"notas":["El Apertura de la liga fue para menores de 22 años.","Técnico en el Nacional: Hardan Curi."],"foto":{"foto":"historia/club/river-1982.webp","w":648,"h":417,"pie":"Un partido con River, en el Nacional de 1982."},"equipos":[{"nota":"El equipo que los hinchas recuerdan del Nacional.","dt":"Hardan Curi","once":[["Garín",0.1,0.5],["Chavero",0.31,0.89],["Mémoli",0.31,0.63],["Carrizo",0.31,0.37],["Molina",0.31,0.11],["Olmos",0.55,0.82],["Pedernera",0.55,0.5],["Quiroga",0.55,0.18],["Ereros",0.8,0.82],["Maza",0.8,0.5],["Rodríguez",0.8,0.18]]}],"plantel":[["Ernesto Garín",0],["Manuel Abt",0],["Hugo Mémoli",1],["Humberto Baigorria",1],["Edgar Fernández",1],["Agustín Lucero",1],["José Carrizo",1],["Norberto Molina",1],["Roberto Chavero",1],["Rafael Giardini",1],["Hugo Olmos",2],["Carlos Quiroga",2],["Julio Pedernera",2],["Dante Pralong",2],["Esteban Soto",2],["Héctor Suárez",2],["Víctor Sosa",3],["Antonio Mazza",3],["Carlos Ereros",3],["Miguel Ángel Rodríguez",3],["Néstor Gómez",3],["Jorge Funes",3],["Ciriaco Antonio Zapata",5]],"goles":[["Carlos Adolfo Ereros",9],["Antonio Mazza",5],["Hugo Alberto Olmos",3]],"golesDe":"el Nacional","r":[22,10,16,82,80],"torneos":[
 {"n":"Torneo Regional 1981/82","p":[
 ["Cuartos de final, ida","Unión de Villa Krause",2,2,"L",null,null,0,"31/10/1981"],
 ["Cuartos de final, vuelta","Unión de Villa Krause",2,1,"V",null,null,0,"8/11/1981"],
@@ -795,7 +795,7 @@
 ["","Quilmes",3,4,"V","Olmos, Baigorria y Gómez",null,0,"21/2/1982"],
 ["","Instituto",2,0,"L","Olmos y Mazza","En el Malvinas Argentinas.",0,"28/2/1982"],
 ["","Gimnasia de Jujuy",1,1,"L","Gómez","En el Malvinas Argentinas.",0,"3/3/1982"],
-["","Gimnasia de Mendoza",2,2,"L",null,"En el Malvinas Argentinas.",0,"7/3/1982"],
+["","Gimnasia de Mendoza",2,2,"L","Ereros y Rodríguez (de penal)","En el Malvinas Argentinas.",0,"7/3/1982"],
 ["","Nueva Chicago",3,2,"V","Quiroga, Suárez y Ereros",null,0,"14/3/1982"],
 ["","Sarmiento de Junín",3,2,"L","Ereros (2) y Suárez","En el Malvinas Argentinas.",0,"21/3/1982"],
 ["","River Plate",2,1,"V","Ereros y Rodríguez",null,0,"28/3/1982"],
@@ -934,7 +934,7 @@
 ["Amistoso","Boca Juniors",1,1,"L",null,null,1,"9/10/1985"]
 ]}
 ]},
-"1986":{"titulo":"A un partido de la B Nacional","res":"Terminó primero en el Clasificatorio, pero perdió la final con Deportivo Maipú, que se llevó el lugar en la primera B Nacional. En el Oficial quedó segundo, atrás de Gimnasia.","puesto":"Finalista del Clasificatorio","ganados":[],"notas":["El Regional 1985/86 se jugó de octubre a diciembre de 1985."],"equipos":[{"nota":"El equipo de la final del Clasificatorio con Deportivo Maipú.","dt":"S. Vázquez","once":[["Garín",0.1,0.5],["León",0.31,0.89],["H. Fernández",0.31,0.63],["J. C. Cabrera",0.31,0.37],["Báez",0.31,0.11],["C. Soto",0.55,0.82],["J. Cabrera",0.55,0.5],["H. Moreno",0.55,0.18],["Vaporaki",0.8,0.82],["Rosende",0.8,0.5],["Storani",0.8,0.18]]}],"plantel":[["Ernesto Garín",0],["R. León",1],["H. Fernández",1],["P. Ucha",1],["W. Báez",1],["J. A. Miño",2],["J. C. Cabrera",1],["J. Cabrera",2],["Esteban Soto",2],["H. Moreno",2],["O. Vaporaki",3],["M. Rosende",3],["E. Storani",3]],"goles":[],"r":[21,8,10,58,31],"torneos":[
+"1986":{"titulo":"A un partido de la B Nacional","res":"Terminó primero en el Clasificatorio, pero perdió la final con Deportivo Maipú, que se llevó el lugar en la primera B Nacional. En el Oficial quedó segundo, atrás de Gimnasia.","puesto":"Finalista del Clasificatorio","ganados":[],"notas":["El Regional 1985/86 se jugó de octubre a diciembre de 1985."],"equipos":[{"nota":"El equipo de la final del Clasificatorio con Deportivo Maipú.","dt":"S. Vázquez","once":[["Garín",0.1,0.5],["León",0.31,0.89],["H. Fernández",0.31,0.63],["J. C. Cabrera",0.31,0.37],["Báez",0.31,0.11],["C. Soto",0.55,0.82],["J. Cabrera",0.55,0.5],["H. Moreno",0.55,0.18],["Vaporaki",0.8,0.82],["Rosende",0.8,0.5],["Storani",0.8,0.18]]}],"plantel":[["Ernesto Garín",0],["R. León",1],["H. Fernández",1],["P. Ucha",1],["W. Báez",1],["J. A. Miño",2],["J. C. Cabrera",1],["J. Cabrera",2],["Esteban Soto",2],["H. Moreno",2],["O. Vaporaki",3],["M. Rosende",3],["E. Storani",3],["Cossio",5]],"goles":[],"r":[21,8,10,58,31],"torneos":[
 {"n":"Torneo Regional 1985/86","tablas":[["",[["Deportivo Maipú de Mendoza",18],["Independiente Rivadavia",14],["Centro Deportivo Rivadavia de Mendoza",13],["Independiente Las Rosas de Tunuyán",6],["Huracán de San Rafael",6],["Pacífico de General Alvear",3]]]],"p":[
 ["Fecha 1","Deportivo Maipú",2,3,"V",null,null,0,"27/10/1985"],
 ["Fecha 2","Centro Deportivo Rivadavia",2,0,"L",null,null,0,"2/11/1985"],
@@ -948,20 +948,20 @@
 ["Fecha 10","Huracán de San Rafael",4,0,"L",null,null,0,"29/12/1985"]
 ]},
 {"n":"Torneo Clasificatorio 1986","tablas":[["",[["Independiente Rivadavia",15],["Deportivo Maipú",15],["Gimnasia y Esgrima",14],["Huracán Las Heras",14],["Atlético Argentino",13],["Atlético San Martín",13],["Centro Deportivo Rivadavia",11],["Luján Sport Club",11],["Deportivo Guaymallén",8],["Atlético Palmira",7],["Andes Talleres",6],["Godoy Cruz",5]]]],"p":[
-["Fecha 1","Atlético Palmira",1,2,"V",null,null,0,"30/3/1986"],
-["Fecha 2","Andes Talleres",3,0,"L",null,"En la cancha de Gimnasia y Esgrima.",0,"6/4/1986"],
+["Fecha 1","Atlético Palmira",1,2,"V","Vaporaki",null,0,"30/3/1986"],
+["Fecha 2","Andes Talleres",3,0,"L","Cossio, Rosende y Soto","En la cancha de Gimnasia y Esgrima.",0,"6/4/1986"],
 ["Fecha 3","Atlético Argentino",0,0,"V","","En el Malvinas Argentinas.",0,"13/4/1986"],
-["Fecha 4","Gimnasia y Esgrima",1,0,"L",null,"En la cancha de Andes Talleres.",0,"19/4/1986"],
-["Fecha 5","Centro Deportivo Rivadavia",1,0,"V",null,null,0,"27/4/1986"],
+["Fecha 4","Gimnasia y Esgrima",1,0,"L","Rosende","En la cancha de Andes Talleres.",0,"19/4/1986"],
+["Fecha 5","Centro Deportivo Rivadavia",1,0,"V","León",null,0,"27/4/1986"],
 ["Fecha 6","Atlético San Martín",1,3,"L",null,"En la cancha de Andes Talleres.",0,"1/5/1986"],
-["Fecha 7","Luján Sport Club",1,0,"V",null,null,0,"4/5/1986"],
+["Fecha 7","Luján Sport Club",1,0,"V","Cossio",null,0,"4/5/1986"],
 ["Fecha 8","Deportivo Guaymallén",0,1,"V","",null,0,"11/5/1986"],
-["Fecha 9","Deportivo Maipú",4,0,"L",null,"En la cancha de Godoy Cruz.",0,"17/5/1986"],
-["Fecha 10","Godoy Cruz",1,0,"V",null,null,0,"25/5/1986"],
-["Fecha 11","Huracán Las Heras",3,0,"L",null,"En el Malvinas Argentinas.",0,"1/6/1986"]
+["Fecha 9","Deportivo Maipú",4,0,"L","Rosende (2), Cossio y Vaporaki","En la cancha de Godoy Cruz.",0,"17/5/1986"],
+["Fecha 10","Godoy Cruz",1,0,"V","Moreno",null,0,"25/5/1986"],
+["Fecha 11","Huracán Las Heras",3,0,"L","Vaporaki (2) y Rosende","En el Malvinas Argentinas.",0,"1/6/1986"]
 ]},
 {"n":"Final del Clasificatorio","p":[
-["Reducido, semifinal","Huracán Las Heras",4,1,"L",null,"En el Malvinas Argentinas.",0,"8/6/1986"],
+["Reducido, semifinal","Huracán Las Heras",4,1,"L","Vaporaki, Soto (2) y Miño","En el Malvinas Argentinas.",0,"8/6/1986"],
 ["Reducido, final","Deportivo Maipú",1,3,"V","Soto","En el Malvinas Argentinas.",0,"10/6/1986"],
 ["Final","Deportivo Maipú",0,2,"V","","En el Malvinas Argentinas.",0,"14/6/1986"]
 ]},
@@ -1490,141 +1490,141 @@
 ["Fecha 3","Gimnasia y Esgrima",2,1,"L",null,"En la cancha de Andes Talleres.",0,"23/8/1995"]
 ]}
 ]},
-"1996":{"titulo":"El primer Argentino A","res":"Fue segundo en la Zona Centro y segundo en la Zona Campeonato. En la fase final terminó cuarto.","puesto":"Llegó a la fase final","ganados":[],"equipos":[],"plantel":[["Ricardo Dillon",2],["Ariel Leyes",2],["Martín Navarrete",2],["Cornejo",5],["Del Bosco",5],["Núñez",5]],"goles":[],"notas":[],"r":[17,9,12,62,49],"torneos":[
+"1996":{"titulo":"El primer Argentino A","res":"Fue segundo en la Zona Centro y segundo en la Zona Campeonato. En la fase final terminó cuarto.","puesto":"Llegó a la fase final","ganados":[],"equipos":[{"nota":"El equipo que le ganó 5 a 2 a Alvarado, en la Zona Campeonato.","dt":"Raúl Rogel","once":[["Payero",0.1,0.5],["Cornejo",0.31,0.89],["E. Lucero",0.31,0.63],["Rogel",0.31,0.37],["Arias",0.31,0.11],["Magallanes",0.55,0.89],["Gizzi",0.55,0.63],["P. Lucero",0.55,0.37],["Leyes",0.55,0.11],["Núñez",0.8,0.66],["Pallero",0.8,0.34]]}],"plantel":[["Ricardo Dillon",2],["Ariel Leyes",2],["Martín Navarrete",2],["Diego Vázquez",0],["Antonio Payero",0],["Sergio Cornejo",1],["Gastón Rogel",1],["Evaristo Lucero",1],["Arias",1],["S. Ríos",1],["Marcelo Magallanes",2],["Santos Bontorno",2],["Guillermo Gizzi",2],["Pablo Lucero",2],["Cristian Vargas",2],["Federico Troadello",2],["Alberto Naves",3],["Jorge Pallero",3],["Claudio Del Bosco",3],["Alberto Núñez",3],["Darío Botacaulli",5],["Montivero",5]],"goles":[["Núñez",15],["Del Bosco",13],["Vargas",9],["Naves",7],["Leyes",6],["Pallero",4],["Cornejo",3],["Rogel",2]],"notas":[],"r":[17,9,12,62,49],"torneos":[
 {"n":"Argentino A 1995/96, Zona Centro","tablas":[["",[["San Martín de Mendoza",27],["Independiente Rivadavia",25],["Huracán de San Rafael",24],["Alvarado",23],["Aldosivi",22],["Cultural Argentino",16],["Estación Quequén",15],["Grupo Universitario de Tandil",3]]]],"p":[
-["Fecha 1","San Martín de Mendoza",4,0,"L",null,null,0,"24/9/1995"],
-["Fecha 2","Huracán de San Rafael",3,2,"V",null,null,0,"30/9/1995"],
-["Fecha 3","Alvarado",3,1,"L",null,null,0,"8/10/1995"],
-["Fecha 4","Estación Quequén",1,0,"V",null,null,0,"15/10/1995"],
-["Fecha 5","Aldosivi",1,2,"V",null,null,0,"22/10/1995"],
-["Fecha 6","Grupo Universitario de Tandil",6,0,"L",null,null,0,"29/10/1995"],
+["Fecha 1","San Martín de Mendoza",4,0,"L","Naves (2), Leyes (de penal) y Gizzi",null,0,"24/9/1995"],
+["Fecha 2","Huracán de San Rafael",3,2,"V","Naves y Rogel (2)",null,0,"30/9/1995"],
+["Fecha 3","Alvarado",3,1,"L","Naves (2) y Pallero",null,0,"8/10/1995"],
+["Fecha 4","Estación Quequén",1,0,"V","Naves",null,0,"15/10/1995"],
+["Fecha 5","Aldosivi",1,2,"V","Del Bosco",null,0,"22/10/1995"],
+["Fecha 6","Grupo Universitario de Tandil",6,0,"L","Naves, Del Bosco (2), Núñez, Leyes y López (en contra)",null,0,"29/10/1995"],
 ["Fecha 7","Cultural Argentino",0,0,"V",null,null,0,"5/11/1995"],
-["Fecha 8","San Martín de Mendoza",1,2,"V",null,null,0,"12/11/1995"],
-["Fecha 9","Huracán de San Rafael",1,2,"L",null,null,0,"19/11/1995"],
-["Fecha 10","Alvarado",1,1,"V",null,null,0,"26/11/1995"],
-["Fecha 11","Estación Quequén",3,1,"L",null,null,0,"1/12/1995"],
-["Fecha 12","Aldosivi",1,1,"L",null,null,0,"6/12/1995"],
-["Fecha 13","Grupo Universitario de Tandil",2,2,"V",null,null,0,"11/12/1995"],
-["Fecha 14","Cultural Argentino",2,0,"L",null,null,0,"17/12/1995"]
+["Fecha 8","San Martín de Mendoza",1,2,"V","Pallero",null,0,"12/11/1995"],
+["Fecha 9","Huracán de San Rafael",1,2,"L","Del Bosco",null,0,"19/11/1995"],
+["Fecha 10","Alvarado",1,1,"V","Núñez",null,0,"26/11/1995"],
+["Fecha 11","Estación Quequén",3,1,"L","Cornejo y Vargas (2)",null,0,"1/12/1995"],
+["Fecha 12","Aldosivi",1,1,"L","Vargas",null,0,"6/12/1995"],
+["Fecha 13","Grupo Universitario de Tandil",2,2,"V","Vargas (2)",null,0,"11/12/1995"],
+["Fecha 14","Cultural Argentino",2,0,"L","Núñez y Pallero",null,0,"17/12/1995"]
 ]},
 {"n":"Argentino A 1995/96, Zona Campeonato","tablas":[["",[["Cipolletti",23],["Independiente Rivadavia",21],["Germinal",20],["Huracán de San Rafael",20],["Villa Mitre",20],["Olimpo",19],["Alvarado",17],["San Martín de Mendoza",15]]]],"p":[
-["Fecha 1","Alvarado",5,2,"L",null,null,0,"14/1/1996"],
-["Fecha 2","Germinal",1,3,"V",null,null,0,"21/1/1996"],
+["Fecha 1","Alvarado",5,2,"L","Núñez, Pallero, Leyes (2, uno de penal) y Cornejo",null,0,"14/1/1996"],
+["Fecha 2","Germinal",1,3,"V","Núñez",null,0,"21/1/1996"],
 ["Fecha 3","Huracán de San Rafael",0,0,"V",null,null,0,"28/1/1996"],
 ["Fecha 4","Olimpo",1,1,"L","Cornejo",null,0,"4/2/1996"],
-["Fecha 5","Cipolletti",2,2,"V",null,null,0,"11/2/1996"],
-["Fecha 6","San Martín de Mendoza",1,5,"L",null,null,0,"18/2/1996"],
+["Fecha 5","Cipolletti",2,2,"V","Del Bosco y Núñez",null,0,"11/2/1996"],
+["Fecha 6","San Martín de Mendoza",1,5,"L","Leyes",null,0,"18/2/1996"],
 ["Fecha 7","Villa Mitre",1,2,"V","Núñez",null,0,"25/2/1996"],
-["Fecha 8","Alvarado",1,0,"V",null,null,0,"3/3/1996"],
-["Fecha 9","Germinal",2,0,"L",null,null,0,"10/3/1996"],
+["Fecha 8","Alvarado",1,0,"V","Leyes (de penal)",null,0,"3/3/1996"],
+["Fecha 9","Germinal",2,0,"L","Del Bosco y Vargas",null,0,"10/3/1996"],
 ["Fecha 10","Huracán de San Rafael",0,2,"L",null,null,0,"17/3/1996"],
 ["Fecha 11","Olimpo",0,3,"V",null,null,0,"24/3/1996"],
-["Fecha 12","Cipolletti",3,1,"L",null,null,0,"31/3/1996"],
-["Fecha 13","San Martín de Mendoza",1,0,"V",null,null,0,"7/4/1996"],
+["Fecha 12","Cipolletti",3,1,"L","Vargas (2) y Núñez",null,0,"31/3/1996"],
+["Fecha 13","San Martín de Mendoza",1,0,"V","Del Bosco",null,0,"7/4/1996"],
 ["Fecha 14","Villa Mitre",3,0,"L","Núñez, Del Bosco y Dindart (en contra)",null,0,"14/4/1996"]
 ]},
 {"n":"Argentino A 1995/96, fase final","tablas":[["",[["Cipolletti",22],["Germinal",19],["Villa Mitre",16],["Independiente Rivadavia",14],["Huracán de San Rafael",11],["Mataderos de Necochea",3]]]],"p":[
-["Fecha 1","Germinal",1,0,"L",null,null,0,"21/4/1996"],
+["Fecha 1","Germinal",1,0,"L","Del Bosco",null,0,"21/4/1996"],
 ["Fecha 2","Villa Mitre",0,1,"V",null,null,0,"28/4/1996"],
-["Fecha 3","Mataderos de Necochea",2,1,"L",null,null,0,"5/5/1996"],
-["Fecha 4","Huracán de San Rafael",2,1,"V",null,null,0,"12/5/1996"],
+["Fecha 3","Mataderos de Necochea",2,1,"L","Del Bosco y Núñez",null,0,"5/5/1996"],
+["Fecha 4","Huracán de San Rafael",2,1,"V","Vargas y Núñez",null,0,"12/5/1996"],
 ["Fecha 5","Cipolletti",0,0,"L",null,null,0,"19/5/1996"],
 ["Fecha 6","Germinal",0,2,"V",null,null,0,"26/5/1996"],
 ["Fecha 7","Villa Mitre",2,1,"L","Del Bosco y Núñez",null,0,"2/6/1996"],
-["Fecha 8","Mataderos de Necochea",3,3,"V",null,null,0,"9/6/1996"],
-["Fecha 9","Huracán de San Rafael",1,2,"L",null,null,0,"16/6/1996"],
-["Fecha 10","Cipolletti",1,3,"V",null,null,0,"23/6/1996"]
+["Fecha 8","Mataderos de Necochea",3,3,"V","Núñez y Del Bosco (2)",null,0,"9/6/1996"],
+["Fecha 9","Huracán de San Rafael",1,2,"L","Núñez",null,0,"16/6/1996"],
+["Fecha 10","Cipolletti",1,3,"V","Núñez",null,0,"23/6/1996"]
 ]}
 ]},
-"1997":{"titulo":"A un paso","res":"Pasó las dos primeras fases y terminó segundo en su grupo de la fase final.","puesto":"Llegó a la fase final","ganados":[],"equipos":[],"plantel":[["Ricardo Dillon",2],["Martín Navarrete",2]],"goles":[],"notas":[],"r":[15,5,10,46,29],"torneos":[
+"1997":{"titulo":"A un paso","res":"Pasó las dos primeras fases y terminó segundo en su grupo de la fase final.","puesto":"Llegó a la fase final","ganados":[],"equipos":[],"plantel":[["Ricardo Dillon",2],["Martín Navarrete",2],["Evaristo Lucero",1],["Eduardo Castro",1],["Santos Bontorno",2],["Gizzi",2],["Felipe Canedo",2],["Ariel Leyes",2],["Sergio Di Marco",3],["Alberto Naves",3],["Gustavo Di Marco",5],["Claudio Ponce",5],["Daniel Ponce",5],["Juan C. Minotto",5],["Daniel Bini",5],["Darío Botacaulli",5],["Héctor Escobar",5],["Carlos Riquelme Agüero",5],["Antonio Torre",5],["Bertani",5],["Caicedo",5]],"goles":[["S. Di Marco",9],["Minotto",6],["Di Marco",3],["G. Di Marco",3],["Bertani",2],["Bontorno",2],["Canedo",2],["Castro",2],["Gizzi",2],["Leyes",2],["Naves",2]],"notas":[],"r":[15,5,10,46,29],"torneos":[
 {"n":"Argentino A 1996/97, Zona Cuyo","tablas":[["",[["Huracán de San Rafael",16],["Juventud Alianza",13],["San Martín de Mendoza",12],["Independiente Rivadavia",11],["Sportivo Desamparados",2]]]],"p":[
-["Fecha 2","Sportivo Desamparados",4,1,"V",null,null,0,"20/10/1996"],
-["Fecha 3","Huracán de San Rafael",3,0,"L",null,null,0,"27/10/1996"],
-["Fecha 4","San Martín de Mendoza",1,2,"V",null,null,0,"3/11/1996"],
+["Fecha 2","Sportivo Desamparados",4,1,"V","Minotto, G. Di Marco (2) y Escobar",null,0,"20/10/1996"],
+["Fecha 3","Huracán de San Rafael",3,0,"L","Lucero, C. Ponce y Castro",null,0,"27/10/1996"],
+["Fecha 4","San Martín de Mendoza",1,2,"V","G. Di Marco",null,0,"3/11/1996"],
 ["Fecha 5","Juventud Alianza",0,0,"L",null,null,0,"10/11/1996"],
-["Fecha 7","Sportivo Desamparados",1,0,"L",null,null,0,"24/11/1996"],
-["Fecha 8","Huracán de San Rafael",1,2,"V",null,null,0,"1/12/1996"],
+["Fecha 7","Sportivo Desamparados",1,0,"L","Riquelme Agüero",null,0,"24/11/1996"],
+["Fecha 8","Huracán de San Rafael",1,2,"V","Botacaulli",null,0,"1/12/1996"],
 ["Fecha 9","San Martín de Mendoza",0,0,"L",null,null,0,"8/12/1996"],
 ["Fecha 10","Juventud Alianza",0,1,"V",null,null,0,"15/12/1996"]
 ]},
 {"n":"Argentino A 1996/97, segunda fase","tablas":[["",[["Huracán de San Rafael",27],["San Martín de Mendoza",26],["Independiente Rivadavia",23],["Concepción FC",17],["Estudiantes de Río Cuarto",17],["General Paz Juniors",16],["Juventud Alianza",15],["Central Norte de Salta",13]]]],"p":[
 ["Fecha 1","San Martín de Mendoza",0,2,"V",null,null,0,"26/1/1997"],
-["Fecha 2","Concepción FC",2,0,"L",null,null,0,"2/2/1997"],
+["Fecha 2","Concepción FC",2,0,"L","Leyes y Centeno (en contra)",null,0,"2/2/1997"],
 ["Fecha 3","Central Norte de Salta",0,0,"V",null,null,0,"9/2/1997"],
-["Fecha 4","Huracán de San Rafael",2,1,"L",null,null,0,"16/2/1997"],
-["Fecha 5","Estudiantes de Río Cuarto",2,0,"L",null,null,0,"23/2/1997"],
+["Fecha 4","Huracán de San Rafael",2,1,"L","Castro y Minotto",null,0,"16/2/1997"],
+["Fecha 5","Estudiantes de Río Cuarto",2,0,"L","Caicedo y Di Marco",null,0,"23/2/1997"],
 ["Fecha 6","Juventud Alianza",0,2,"V",null,null,0,"2/3/1997"],
-["Fecha 7","General Paz Juniors",4,1,"L",null,null,0,"9/3/1997"],
-["Fecha 8","San Martín de Mendoza",1,1,"L",null,null,0,"16/3/1997"],
+["Fecha 7","General Paz Juniors",4,1,"L","Di Marco (2), Bontorno y Ponce",null,0,"9/3/1997"],
+["Fecha 8","San Martín de Mendoza",1,1,"L","Naves",null,0,"16/3/1997"],
 ["Fecha 9","Concepción FC",0,4,"V",null,null,0,"23/3/1997"],
-["Fecha 10","Central Norte de Salta",4,1,"L",null,null,0,"30/3/1997"],
-["Fecha 11","Huracán de San Rafael",1,2,"V",null,null,0,"6/4/1997"],
-["Fecha 12","Estudiantes de Río Cuarto",2,1,"V",null,null,0,"13/4/1997"],
-["Fecha 13","Juventud Alianza",2,0,"L",null,null,0,"20/4/1997"],
+["Fecha 10","Central Norte de Salta",4,1,"L","Naves, S. Di Marco, Canedo y Bertani",null,0,"30/3/1997"],
+["Fecha 11","Huracán de San Rafael",1,2,"V","Gizzi",null,0,"6/4/1997"],
+["Fecha 12","Estudiantes de Río Cuarto",2,1,"V","S. Di Marco (2)",null,0,"13/4/1997"],
+["Fecha 13","Juventud Alianza",2,0,"L","Minotto y Bertani",null,0,"20/4/1997"],
 ["Fecha 14","General Paz Juniors",0,1,"V",null,null,0,"27/4/1997"]
 ]},
 {"n":"Argentino A 1996/97, fase final","tablas":[["",[["San Martín de Mendoza",17],["Independiente Rivadavia",16],["Unión de Villa Krause",9],["Huracán de San Rafael",7],["San Martín de Monte Comán",7]]]],"p":[
 ["Fecha 2","San Martín de Mendoza",0,4,"V",null,null,0,"11/5/1997"],
-["Fecha 3","Unión de Villa Krause",4,0,"L",null,null,0,"18/5/1997"],
-["Fecha 4","Huracán de San Rafael",1,0,"L",null,null,0,"25/5/1997"],
-["Fecha 5","San Martín de Monte Comán",6,1,"L",null,null,0,"1/6/1997"],
-["Fecha 7","San Martín de Mendoza",2,0,"L",null,null,0,"15/6/1997"],
+["Fecha 3","Unión de Villa Krause",4,0,"L","Minotto, Bontorno y S. Di Marco (2)",null,0,"18/5/1997"],
+["Fecha 4","Huracán de San Rafael",1,0,"L","Gizzi",null,0,"25/5/1997"],
+["Fecha 5","San Martín de Monte Comán",6,1,"L","S. Di Marco (2), Canedo, Minotto, D. Ponce y Bini",null,0,"1/6/1997"],
+["Fecha 7","San Martín de Mendoza",2,0,"L","S. Di Marco y Leyes",null,0,"15/6/1997"],
 ["Fecha 8","Unión de Villa Krause",0,0,"V",null,null,0,"22/6/1997"],
-["Fecha 9","Huracán de San Rafael",1,2,"V",null,null,0,"29/6/1997"],
-["Fecha 10","San Martín de Monte Comán",2,0,"V",null,null,0,"6/7/1997"]
+["Fecha 9","Huracán de San Rafael",1,2,"V","Minotto",null,0,"29/6/1997"],
+["Fecha 10","San Martín de Monte Comán",2,0,"V","S. Di Marco y Torre",null,0,"6/7/1997"]
 ]}
 ]},
-"1998":{"titulo":"Afuera en la primera fase","res":"Terminó cuarto en su grupo del Argentino A, y pasaban tres.","puesto":"Terminó 4º en su grupo","ganados":[],"equipos":[],"plantel":[["Martín Navarrete",2]],"goles":[],"notas":[],"r":[7,4,5,21,14],"torneos":[
+"1998":{"titulo":"Afuera en la primera fase","res":"Terminó cuarto en su grupo del Argentino A, y pasaban tres.","puesto":"Terminó 4º en su grupo","ganados":[],"equipos":[],"plantel":[["Martín Navarrete",2],["Pablo Pérez",1],["Felipe Canedo",2],["Fernando Wohlfart",3],["Gabriel Medina",5],["Diego Goyoaga",5],["Claudio Osterrieth",5],["Juan C. Minotto",5],["Berthalet",5],["Delfino",5]],"goles":[["Osterrieth",5],["Goyoaga",4],["Canedo",3],["Medina",3],["Pérez",2]],"notas":[],"r":[7,4,5,21,14],"torneos":[
 {"n":"Argentino A 1997/98, primera fase","tablas":[["",[["Juventud Antoniana",32],["Huracán de San Rafael",28],["Juventud Alianza",26],["Independiente Rivadavia",25],["San Martín de Monte Comán",22],["Estudiantes de Río Cuarto",18],["General Paz Juniors",14],["Concepción FC",14]]]],"p":[
-["Fecha 1","General Paz Juniors",1,2,"V",null,null,0,"23/11/1997"],
-["Fecha 2","Estudiantes de Río Cuarto",5,1,"L",null,null,0,"30/11/1997"],
+["Fecha 1","General Paz Juniors",1,2,"V","Osterrieth",null,0,"23/11/1997"],
+["Fecha 2","Estudiantes de Río Cuarto",5,1,"L","Medina (2, uno de penal), Goyoaga (2) y Delfino",null,0,"30/11/1997"],
 ["Fecha 3","Juventud Alianza",0,0,"V",null,null,0,"7/12/1997"],
-["Fecha 4","San Martín de Monte Comán",2,0,"L",null,null,0,"14/12/1997"],
+["Fecha 4","San Martín de Monte Comán",2,0,"L","Pérez y Osterrieth",null,0,"14/12/1997"],
 ["Fecha 5","Cultural Argentino",0,0,"V",null,null,0,"21/12/1997"],
-["Fecha 6","Concepción FC",2,1,"L",null,null,0,"1/2/1998"],
-["Fecha 7","Huracán de San Rafael",2,2,"V",null,null,0,"8/2/1998"],
+["Fecha 6","Concepción FC",2,1,"L","Goyoaga y Minotto",null,0,"1/2/1998"],
+["Fecha 7","Huracán de San Rafael",2,2,"V","Medina y Osterrieth",null,0,"8/2/1998"],
 ["Fecha 8","Juventud Antoniana",0,2,"L",null,null,0,"15/2/1998"],
-["Fecha 9","General Paz Juniors",2,0,"L",null,null,0,"22/2/1998"],
+["Fecha 9","General Paz Juniors",2,0,"L","Osterrieth (2)",null,0,"22/2/1998"],
 ["Fecha 10","Estudiantes de Río Cuarto",0,1,"V",null,null,0,"1/3/1998"],
-["Fecha 11","Juventud Alianza",1,1,"L",null,null,0,"8/3/1998"],
+["Fecha 11","Juventud Alianza",1,1,"L","Canedo (de penal)",null,0,"8/3/1998"],
 ["Fecha 12","San Martín de Monte Comán",0,1,"V",null,null,0,"15/3/1998"],
-["Fecha 13","Cultural Argentino",1,0,"L",null,null,0,"22/3/1998"],
+["Fecha 13","Cultural Argentino",1,0,"L","Goyoaga",null,0,"22/3/1998"],
 ["Fecha 14","Concepción FC",0,2,"V",null,null,0,"29/3/1998"],
-["Fecha 15","Huracán de San Rafael",3,0,"L",null,null,0,"5/4/1998"],
-["Fecha 16","Juventud Antoniana",2,1,"V",null,null,0,"12/4/1998"]
+["Fecha 15","Huracán de San Rafael",3,0,"L","Berthalet, Canedo y Wohlfart",null,0,"5/4/1998"],
+["Fecha 16","Juventud Antoniana",2,1,"V","Pérez y Canedo",null,0,"12/4/1998"]
 ]}
 ]},
-"1999":{"titulo":"El primer ascenso a la B Nacional","res":"Ganó su grupo en las dos fases. En la anteúltima fecha le ganó 2 a 0 a Villa Mitre con dos goles de Claudio Del Bosco, y subió.","puesto":"Ganó el grupo y ascendió","ganados":["ascenso"],"notas":["El partido con Juventud Alianza del 6 de diciembre de 1998 se suspendió a los 35 minutos, 1 a 1, y se completó después: va el resultado final."],"foto":{"foto":"historia/club/ascenso-1999.webp","w":618,"h":323,"pie":"El plantel de 1998-99."},"equipos":[],"plantel":[["Alejandro Re",0],["Javier Kola",0],["Walter Bernabé",0],["Adrián Funes",1],["Adrián Taboada",1],["Ariel Macia",1],["Cristian Gautier",1],["Eduardo Castro",1],["Gustavo Vergara",1],["Jorge Lépez",1],["Pablo Pérez",1],["Ariel Leyes",2],["Ariel Saldaño",2],["Carlos Rosas",2],["Cristian Vargas",2],["Darío Gavazza",2],["Eduardo Moyano",2],["Felipe Canedo",2],["Gastón Martínez",2],["Marcelo Bertolini",2],["Martín Navarrete",2],["Pablo Salvatierra",2],["Víctor Lafuré",2],["Claudio Del Bosco",3],["Claudio García",3],["Fernando Wohlfart",3],["Néstor Leal",3],["Sergio Di Marco",3]],"goles":[],"r":[15,5,4,49,26],"torneos":[
+"1999":{"titulo":"El primer ascenso a la B Nacional","res":"Ganó su grupo en las dos fases. En la anteúltima fecha le ganó 2 a 0 a Villa Mitre con dos goles de Claudio Del Bosco, y subió.","puesto":"Ganó el grupo y ascendió","ganados":["ascenso"],"notas":["El partido con Juventud Alianza del 6 de diciembre de 1998 se suspendió a los 35 minutos, 1 a 1, y se completó después: va el resultado final."],"foto":{"foto":"historia/club/ascenso-1999.webp","w":618,"h":323,"pie":"El plantel de 1998-99."},"equipos":[],"plantel":[["Alejandro Re",0],["Javier Kola",0],["Walter Bernabé",0],["Adrián Funes",1],["Adrián Taboada",1],["Ariel Macia",1],["Cristian Gautier",1],["Eduardo Castro",1],["Gustavo Vergara",1],["Jorge Lépez",1],["Pablo Pérez",1],["Ariel Leyes",2],["Ariel Saldaño",2],["Carlos Rosas",2],["Cristian Vargas",2],["Darío Gavazza",2],["Eduardo Moyano",2],["Felipe Canedo",2],["Gastón Martínez",2],["Marcelo Bertolini",2],["Martín Navarrete",2],["Pablo Salvatierra",2],["Víctor Lafuré",2],["Claudio Del Bosco",3],["Claudio García",3],["Fernando Wohlfart",3],["Néstor Leal",3],["Sergio Di Marco",3]],"goles":[["Del Bosco",14],["Di Marco",8],["Canedo",7],["Martínez",5],["Salvatierra",4],["Rosas",3]],"r":[15,5,4,49,26],"torneos":[
 {"n":"Argentino A 1998/99, primera fase","tablas":[["",[["Independiente Rivadavia",28],["Villa Mitre",22],["Huracán de San Rafael",20],["Juventud Alianza",19],["Cultural Argentino",16],["General Belgrano de La Pampa",13],["San Martín de Monte Comán",12]]]],"p":[
 ["Fecha 1","Villa Mitre",3,1,"V","Di Marco, Salvatierra y Lafuré",null,0,"22/11/1998"],
 ["Fecha 2","San Martín de Monte Comán",0,0,"L",null,null,0,"29/11/1998"],
-["Fecha 3","Juventud Alianza",2,3,"V",null,null,0,"6/12/1998"],
-["Fecha 4","General Belgrano de La Pampa",3,1,"L",null,null,0,"13/12/1998"],
-["Fecha 5","Huracán de San Rafael",2,1,"V",null,null,0,"20/12/1998"],
-["Fecha 6","Central Córdoba de Santiago",5,1,"L",null,null,0,"31/1/1999"],
-["Fecha 7","Cultural Argentino",2,0,"L",null,null,0,"7/2/1999"],
+["Fecha 3","Juventud Alianza",2,3,"V","Martínez y Canedo (de penal)","Se suspendió a los 35 minutos, 1 a 1, porque un proyectil lastimó a Salvatierra. Se completó el 10 de febrero de 1999.",0,"6/12/1998"],
+["Fecha 4","General Belgrano de La Pampa",3,1,"L","Olguín (en contra), Funes y Del Bosco",null,0,"13/12/1998"],
+["Fecha 5","Huracán de San Rafael",2,1,"V","Di Marco y Canedo",null,0,"20/12/1998"],
+["Fecha 6","Central Córdoba de Santiago",5,1,"L","Del Bosco (3), Martínez y Di Marco",null,0,"31/1/1999"],
+["Fecha 7","Cultural Argentino",2,0,"L","Del Bosco y Castro",null,0,"7/2/1999"],
 ["Fecha 8","Villa Mitre",2,1,"L","Del Bosco y Di Marco",null,0,"14/2/1999"],
-["Fecha 9","San Martín de Monte Comán",2,1,"V",null,null,0,"21/2/1999"],
-["Fecha 10","Juventud Alianza",1,1,"L",null,null,0,"28/2/1999"],
+["Fecha 9","San Martín de Monte Comán",2,1,"V","Del Bosco y Di Marco",null,0,"21/2/1999"],
+["Fecha 10","Juventud Alianza",1,1,"L","Canedo (de penal)",null,0,"28/2/1999"],
 ["Fecha 11","General Belgrano de La Pampa",2,1,"V","Salvatierra (2)",null,0,"7/3/1999"],
 ["Fecha 12","Huracán de San Rafael",2,2,"L","Canedo (de penal) y Vargas",null,0,"14/3/1999"],
 ["Fecha 13","Central Córdoba de Santiago",0,2,"V",null,null,0,"21/3/1999"],
-["Fecha 14","Cultural Argentino",2,2,"V",null,null,0,"28/3/1999"]
+["Fecha 14","Cultural Argentino",2,2,"V","Salvatierra y Canedo (de penal)",null,0,"28/3/1999"]
 ]},
 {"n":"Argentino A 1998/99, fase final","tablas":[["",[["Independiente Rivadavia",22],["Villa Mitre",17],["Patronato",16],["Huracán de San Rafael",12],["Huracán de Tres Arroyos",12],["CAI de Comodoro Rivadavia",5]]]],"p":[
-["Fecha 1","Huracán de Tres Arroyos",1,2,"V",null,null,0,"2/5/1999"],
-["Fecha 2","Patronato",3,1,"L",null,null,0,"9/5/1999"],
-["Fecha 3","Huracán de San Rafael",1,1,"V",null,null,0,"16/5/1999"],
+["Fecha 1","Huracán de Tres Arroyos",1,2,"V","Rosas",null,0,"2/5/1999"],
+["Fecha 2","Patronato",3,1,"L","Martínez y Del Bosco (2)",null,0,"9/5/1999"],
+["Fecha 3","Huracán de San Rafael",1,1,"V","Rosas",null,0,"16/5/1999"],
 ["Fecha 4","Villa Mitre",1,0,"V","Di Marco",null,0,"23/5/1999"],
-["Fecha 5","CAI de Comodoro Rivadavia",5,0,"L",null,null,0,"30/5/1999"],
-["Fecha 6","Huracán de Tres Arroyos",2,1,"L",null,null,0,"6/6/1999"],
+["Fecha 5","CAI de Comodoro Rivadavia",5,0,"L","Di Marco (2), Martínez, Del Bosco y García (de penal)",null,0,"30/5/1999"],
+["Fecha 6","Huracán de Tres Arroyos",2,1,"L","Macia y Pérez",null,0,"6/6/1999"],
 ["Fecha 7","Patronato",0,1,"V",null,null,0,"13/6/1999"],
-["Fecha 8","Huracán de San Rafael",3,2,"L","Canedo (2, uno de penal) y Martínez",null,0,"20/6/1999"],
+["Fecha 8","Huracán de San Rafael",3,2,"L","Canedo (2, de penal) y Martínez",null,0,"20/6/1999"],
 ["Fecha 9","Villa Mitre",2,0,"L","Del Bosco (2)",null,0,"27/6/1999"],
-["Fecha 10","CAI de Comodoro Rivadavia",3,1,"V","Del Bosco (2) y Rosas",null,0,"4/7/1999"]
+["Fecha 10","CAI de Comodoro Rivadavia",3,1,"V","Del Bosco (2) y Rosas","La CAI cedió la localía y se jugó en el Gargantini.",0,"4/7/1999"]
 ]}
 ]},
-"2000":{"titulo":"Del fondo al Reducido","res":"En su primera temporada en la B Nacional terminó sexto en la Zona Interior. En el Reducido lo sacó Los Andes, que después subió.","puesto":"Terminó 6º en su zona","ganados":[],"notas":["Los partidos de la zona suman 53 goles a favor; la tabla de RSSSF dice 52."],"foto":{"foto":"historia/club/equipo-1999.webp","w":1000,"h":653,"pie":"El equipo de 1999-00."},"equipos":[],"plantel":[["Cristian Favre",2],["Julio Marinilli",1],["César Monasterio",0],["Darío Ortiz",1],["Hugo Corbalán",1],["Jorge Lépez",1],["Adrián Álvarez",2],["Ariel Leyes",2],["Juan Cruz Real",2],["Martín Navarrete",2],["Claudio García",3],["Carlos Paratore",3],["Lucas Valdemarín",3],["Cosme Zaccanti",1],["Claudio Del Bosco",3],["Fernando Wohlfart",3],["F. Canedo",5],["C. Lemes",5],["G. Martínez",5],["L. Valdermarín",5]],"goles":[["Canedo",8],["Del Bosco",8],["Valdemarín",7],["Paratore",6],["Lemes",5],["Martínez",4],["H. García",3],["Álvarez",2],["Favre",2],["Wohlfart",2]],"r":[13,7,12,53,55],"torneos":[
+"2000":{"titulo":"Del fondo al Reducido","res":"En su primera temporada en la B Nacional terminó sexto en la Zona Interior. En el Reducido lo sacó Los Andes, que después subió.","puesto":"Terminó 6º en su zona","ganados":[],"notas":["Los partidos de la zona suman 53 goles a favor; la tabla de RSSSF dice 52."],"foto":{"foto":"historia/club/equipo-1999.webp","w":1000,"h":653,"pie":"El equipo de 1999-00."},"equipos":[{"nota":"El equipo del debut en el B Nacional: le ganó 3 a 2 a Aldosivi en Mar del Plata.","dt":"Pablo Comelles","once":[["Bernabé",0.1,0.5],["Macia",0.31,0.89],["Ortiz",0.31,0.63],["Gautier",0.31,0.37],["Corbalán",0.31,0.11],["Saldaño",0.55,0.89],["G. Martínez",0.55,0.63],["Álvarez",0.55,0.37],["Del Bosco",0.55,0.11],["Paratore",0.8,0.66],["Lemes",0.8,0.34]]}],"plantel":[["Cristian Favre",2],["Julio Marinilli",1],["César Monasterio",0],["Darío Ortiz",1],["Hugo Corbalán",1],["Jorge Lépez",1],["Adrián Álvarez",2],["Ariel Leyes",2],["Juan Cruz Real",2],["Martín Navarrete",2],["Claudio García",3],["Carlos Paratore",3],["Lucas Valdemarín",3],["Cosme Zaccanti",1],["Claudio Del Bosco",3],["Fernando Wohlfart",3],["Walter Bernabé",0],["Alejandro Re",0],["Ariel Macia",1],["Cristian Gautier",1],["Eduardo Castro",1],["Ariel Saldaño",2],["Gastón Martínez",2],["Felipe Canedo",2],["Roger Morales",2],["Ariel González",2],["Claudio Lemes",3],["Marcelo Funes",3]],"goles":[["Canedo",8],["Del Bosco",8],["Valdemarín",8],["Paratore",6],["Lemes",5],["Martínez",4],["H. García",3],["Álvarez",2],["Favre",2],["Wohlfart",2]],"r":[13,7,12,53,55],"torneos":[
 {"n":"B Nacional 1999/2000, Zona Interior","tablas":[["",[["Atlético de Rafaela",51],["San Martín de Mendoza",50],["San Martín de San Juan",49],["Gimnasia y Esgrima de Concepción del Uruguay",47],["Juventud Antoniana",46],["Independiente Rivadavia",45],["Godoy Cruz",43],["Villa Mitre",41],["Olimpo",41],["Gimnasia y Tiro",40],["Almirante Brown de Arrecifes",40],["Racing de Córdoba",38],["Aldosivi",31],["Atlético Tucumán",29],["San Martín de Tucumán",28],["Cipolletti",23]]]],"p":[
 ["Fecha 1","Aldosivi",3,2,"V","Álvarez, Del Bosco y Wolfart",null,0,"19/8/1999"],
 ["Fecha 2","Olimpo",0,4,"V","",null,0,"29/8/1999"],
@@ -1742,69 +1742,69 @@
 ["Fecha 14","Villa Mitre",2,2,"L","Paratore y Araujo",null,0,"20/4/2002"]
 ]}
 ]},
-"2003":{"titulo":"Cerca en el Apertura","res":"Goleó dos veces a Cipolletti y perdió la final de su zona con Douglas Haig. En el Clausura lo sacó Aldosivi.","puesto":"Llegó a la final de zona","ganados":[],"equipos":[],"plantel":[["Wander de Almeida",2],["Andrés Jemio",0],["Martín Navarrete",2],["Adrián Czornomaz",3],["Carlos Paratore",3],["Leonardo Abálsamo",3],["Guerra",5],["Leyes",5]],"goles":[],"notas":[],"r":[9,7,10,49,46],"torneos":[
+"2003":{"titulo":"Cerca en el Apertura","res":"En el Apertura le ganó 4 a 0 a Cipolletti, aguantó la revancha y perdió la final de su zona con Douglas Haig. En el Clausura lo sacó Aldosivi.","puesto":"Llegó a la final de zona","ganados":[],"notas":["RSSSF da vuelta el resultado de la revancha con Cipolletti. Fue derrota, 4 a 1."],"equipos":[{"nota":"El equipo de la revancha con Aldosivi, en Mar del Plata.","dt":"Alberto Garro","once":[["Jemio",0.1,0.5],["Marcolini",0.31,0.82],["Saavedra",0.31,0.5],["Molina",0.31,0.18],["Guerra",0.55,0.89],["Yanzón",0.55,0.63],["Almeida",0.55,0.37],["Navarrete",0.55,0.11],["Leyes",0.8,0.82],["Paratore",0.8,0.5],["Abálsamo",0.8,0.18]]}],"plantel":[["Wander de Almeida",2],["Andrés Jemio",0],["Martín Navarrete",2],["Adrián Czornomaz",3],["Carlos Paratore",3],["Leonardo Abálsamo",3],["Pablo Saavedra",1],["Gustavo Molina",1],["Jorge Marcolini",1],["Juan Yanzón",2],["Miguel Guerra",2],["Diego Bissio",2],["Ariel Leyes",2],["Matías Salinas",5],["Juan Mazzarisi",5],["Pablo Acosta",5],["Leonardo Núñez",5],["José L. Páez",5],["Santiago Ulrich",5],["Néstor Paz",5],["Pablo Cuello",5],["Ezequiel López",5]],"goles":[["Abálsamo",11],["Paratore",11],["Guerra",8],["Leyes",4],["Mazzarisi",3],["Saavedra",3],["Salinas",2]],"r":[8,7,11,46,49],"torneos":[
 {"n":"Argentino A 2002/03, Apertura","tablas":[["",[["Juventud Unida Universitario",24],["Independiente Rivadavia",14],["Luján de Cuyo",14],["Independiente de Villa Obrera",9],["Juventud Alianza",7]]]],"p":[
-["Fecha 2","Independiente de Villa Obrera",2,0,"L",null,null,0,"15/9/2002"],
-["Fecha 3","Cipolletti",2,3,"V",null,null,0,"22/9/2002"],
-["Fecha 4","Juventud Unida Universitario",1,2,"V",null,null,0,"29/9/2002"],
+["Fecha 2","Independiente de Villa Obrera",2,0,"L","Núñez y Ulrich",null,0,"15/9/2002"],
+["Fecha 3","Cipolletti",2,3,"V","Acosta y Mazzarisi",null,0,"22/9/2002"],
+["Fecha 4","Juventud Unida Universitario",1,2,"V","Abálsamo",null,0,"29/9/2002"],
 ["Fecha 1","Luján de Cuyo",0,0,"V",null,null,0,"2/10/2002"],
-["Fecha 5","Juventud Alianza",5,1,"L",null,null,0,"6/10/2002"],
-["Fecha 6","Luján de Cuyo",2,1,"L",null,null,0,"13/10/2002"],
-["Fecha 7","Independiente de Villa Obrera",2,2,"V",null,null,0,"20/10/2002"],
-["Fecha 8","Cipolletti",1,0,"L",null,null,0,"27/10/2002"],
+["Fecha 5","Juventud Alianza",5,1,"L","Abálsamo (2), Guerra, Salinas y Mazzarisi",null,0,"6/10/2002"],
+["Fecha 6","Luján de Cuyo",2,1,"L","Salinas y Saavedra",null,0,"13/10/2002"],
+["Fecha 7","Independiente de Villa Obrera",2,2,"V","Abálsamo y Guerra (de penal)",null,0,"20/10/2002"],
+["Fecha 8","Cipolletti",1,0,"L","Guerra",null,0,"27/10/2002"],
 ["Fecha 9","Juventud Unida Universitario",0,1,"L",null,null,0,"3/11/2002"],
-["Fecha 10","Juventud Alianza",1,3,"V",null,null,0,"10/11/2002"]
+["Fecha 10","Juventud Alianza",1,3,"V","Mazzarisi",null,0,"10/11/2002"]
 ]},
 {"n":"Final del Apertura","p":[
-["Semifinal de zona, ida","Cipolletti",4,0,"L",null,null,0,"24/11/2002"],
-["Semifinal de zona, vuelta","Cipolletti",4,1,"V",null,null,0,"1/12/2002"],
-["Final de zona, ida","Douglas Haig",2,3,"L",null,null,0,"8/12/2002"],
-["Final de zona, vuelta","Douglas Haig",1,2,"V",null,null,0,"16/12/2002"]
+["Semifinal de zona, ida","Cipolletti",4,0,"L","Abálsamo (3) y Guerra",null,0,"24/11/2002"],
+["Semifinal de zona, vuelta","Cipolletti",1,4,"V","Leyes",null,0,"1/12/2002"],
+["Final de zona, ida","Douglas Haig",2,3,"L","Saavedra y Leyes",null,0,"8/12/2002"],
+["Final de zona, vuelta","Douglas Haig",1,2,"V","Páez",null,0,"16/12/2002"]
 ]},
 {"n":"Argentino A 2002/03, Clausura","tablas":[["",[["Luján de Cuyo",20],["Juventud Alianza",14],["Independiente Rivadavia",11],["Independiente de Villa Obrera",11],["Juventud Unida Universitario",4]]]],"p":[
 ["Fecha 1","Luján de Cuyo",0,0,"L",null,null,0,"2/2/2003"],
-["Fecha 2","Independiente de Villa Obrera",2,2,"V",null,null,0,"9/2/2003"],
-["Fecha 3","Cipolletti",5,4,"L",null,null,0,"16/2/2003"],
-["Fecha 4","Juventud Unida Universitario",1,1,"L",null,null,0,"23/2/2003"],
+["Fecha 2","Independiente de Villa Obrera",2,2,"V","Paratore (2)",null,0,"9/2/2003"],
+["Fecha 3","Cipolletti",5,4,"L","Guerra (de penal), Abálsamo, Paratore (2) y Saavedra",null,0,"16/2/2003"],
+["Fecha 4","Juventud Unida Universitario",1,1,"L","Paratore",null,0,"23/2/2003"],
 ["Fecha 5","Juventud Alianza",0,4,"V",null,null,0,"2/3/2003"],
 ["Fecha 6","Luján de Cuyo",0,3,"V",null,null,0,"9/3/2003"],
 ["Fecha 7","Independiente de Villa Obrera",2,0,"L","Abálsamo y Paratore",null,0,"16/3/2003"],
 ["Fecha 8","Cipolletti",2,5,"V","Paratore (2)",null,0,"23/3/2003"],
-["Fecha 9","Juventud Unida Universitario",3,3,"V",null,null,0,"30/3/2003"],
+["Fecha 9","Juventud Unida Universitario",3,3,"V","Paratore, Leyes y Guerra",null,0,"30/3/2003"],
 ["Fecha 10","Juventud Alianza",4,1,"L","Paratore (2), Leyes y Guerra",null,0,"6/4/2003"]
 ]},
 {"n":"Final del Clausura","p":[
-["Semifinal de zona, ida","Aldosivi",2,2,"L",null,null,0,"13/4/2003"],
+["Semifinal de zona, ida","Aldosivi",2,2,"L","Abálsamo y Guerra",null,0,"13/4/2003"],
 ["Semifinal de zona, vuelta","Aldosivi",1,2,"V","Abálsamo",null,0,"20/4/2003"]
 ]}
 ]},
-"2004":{"titulo":"Lejos de la definición","res":"Terminó tercero en su zona en el Apertura y cuarto en el Clausura, y no se clasificó en ninguno.","puesto":"No se clasificó","ganados":[],"equipos":[],"plantel":[["Fernando Labaké",1],["Gustavo Ortiz",5],["Julio Marinilli",1],["Mario Jorge Álvarez",3],["Nicolás Aguirre",5],["Andrés Jemio",0],["Claudio Rivadero",2],["Gonzalo Pavone",3],["Juan Carlos Ferreyra",3],["Galeassi",5],["S. Pérez",5]],"goles":[],"notas":[],"r":[8,4,8,32,28],"torneos":[
+"2004":{"titulo":"Lejos de la definición","res":"Terminó tercero en su zona en el Apertura y cuarto en el Clausura, y no se clasificó en ninguno.","puesto":"No se clasificó","ganados":[],"equipos":[{"nota":"El equipo del 1 a 1 con Aldosivi en Mar del Plata, en el Apertura.","dt":"Leopoldo Luque y Darío Felman","once":[["Jemio",0.1,0.5],["Yanzón",0.3,0.89],["Canedo",0.3,0.63],["Marinilli",0.3,0.37],["Gautier",0.3,0.11],["G. Ortiz",0.48,0.82],["Zúñiga",0.48,0.5],["S. Pérez",0.48,0.18],["Leyes",0.66,0.5],["Álvarez",0.84,0.66],["Prado",0.84,0.34]]}],"plantel":[["Fernando Labaké",1],["Gustavo Ortiz",2],["Julio Marinilli",1],["Mario Jorge Álvarez",3],["Nicolás Aguirre",3],["Andrés Jemio",0],["Claudio Rivadero",2],["Gonzalo Pavone",3],["Juan Carlos Ferreyra",3],["Juan Yanzón",1],["Mauricio Magistretti",1],["Felipe Canedo",1],["Cristian Gautier",1],["José Giglio",1],["Gerardo Paulino",1],["Martín Navarrete",2],["Rubén Almeida",2],["Sebastián Zúñiga",2],["Sebastián Pérez",2],["Marcelo Frairía",2],["Pablo Panella",2],["Ariel Leyes",2],["Miguel Prado",3],["Mariano Galeassi",5],["Alejandro Ortiz",5],["Nicolás De Merolis",5]],"goles":[["Aguirre",7],["Álvarez",5],["Pavone",3],["Prado",3],["Ferreyra",2],["Leyes",2],["Marinilli",2],["Ortiz",2]],"notas":[],"r":[8,4,8,32,28],"torneos":[
 {"n":"Argentino A 2003/04, Apertura","tablas":[["",[["Luján de Cuyo",21],["Cipolletti",18],["Independiente Rivadavia",15],["Juventud Unida Universitario",10],["Gimnasia y Esgrima de Mendoza",9]]]],"p":[
 ["Fecha 1","Luján de Cuyo",1,1,"L","Álvarez",null,0,"24/8/2003"],
 ["Fecha 2","Aldosivi",0,1,"L",null,null,0,"31/8/2003"],
-["Fecha 3","Juventud Unida Universitario",2,2,"V",null,null,0,"7/9/2003"],
-["Fecha 4","Gimnasia y Esgrima de Mendoza",3,0,"L",null,null,0,"14/9/2003"],
-["Fecha 5","Cipolletti",1,3,"V",null,null,0,"21/9/2003"],
-["Fecha 6","Luján de Cuyo",1,2,"V",null,null,0,"28/9/2003"],
-["Fecha 7","Aldosivi",1,1,"V",null,null,0,"5/10/2003"],
-["Fecha 8","Juventud Unida Universitario",2,1,"L",null,null,0,"12/10/2003"],
-["Fecha 9","Gimnasia y Esgrima de Mendoza",4,3,"V",null,null,0,"19/10/2003"],
-["Fecha 10","Cipolletti",3,0,"L",null,null,0,"26/10/2003"]
+["Fecha 3","Juventud Unida Universitario",2,2,"V","Álvarez y Ferreyra",null,0,"7/9/2003"],
+["Fecha 4","Gimnasia y Esgrima de Mendoza",3,0,"L","Pavone (2) y Prado",null,0,"14/9/2003"],
+["Fecha 5","Cipolletti",1,3,"V","Leyes (de penal)",null,0,"21/9/2003"],
+["Fecha 6","Luján de Cuyo",1,2,"V","Yanzón",null,0,"28/9/2003"],
+["Fecha 7","Aldosivi",1,1,"V","Leyes",null,0,"5/10/2003"],
+["Fecha 8","Juventud Unida Universitario",2,1,"L","Orellano (en contra) y Pavone",null,0,"12/10/2003"],
+["Fecha 9","Gimnasia y Esgrima de Mendoza",4,3,"V","Marinilli, Álvarez, Prado (de penal) y Aguirre",null,0,"19/10/2003"],
+["Fecha 10","Cipolletti",3,0,"L","Marinilli, Prado y De Merolis",null,0,"26/10/2003"]
 ]},
 {"n":"Argentino A 2003/04, Clausura","tablas":[["",[["Luján de Cuyo",18],["Cipolletti",17],["Juventud Unida Universitario",16],["Independiente Rivadavia",13],["Gimnasia y Esgrima de Mendoza",6]]]],"p":[
 ["Fecha 1","Luján de Cuyo",1,1,"V","Álvarez",null,0,"1/2/2004"],
 ["Fecha 2","Aldosivi",0,1,"V",null,null,0,"8/2/2004"],
-["Fecha 3","Juventud Unida Universitario",1,2,"L",null,null,0,"15/2/2004"],
+["Fecha 3","Juventud Unida Universitario",1,2,"L","Aguirre",null,0,"15/2/2004"],
 ["Fecha 4","Gimnasia y Esgrima de Mendoza",3,0,"V","Aguirre (3)",null,0,"22/2/2004"],
 ["Fecha 5","Cipolletti",3,1,"L","Aguirre, Álvarez y Ortiz",null,0,"29/2/2004"],
-["Fecha 6","Luján de Cuyo",1,0,"L",null,null,0,"7/3/2004"],
+["Fecha 6","Luján de Cuyo",1,0,"L","Panella",null,0,"7/3/2004"],
 ["Fecha 7","Aldosivi",1,3,"L","Aguirre",null,0,"14/3/2004"],
 ["Fecha 8","Juventud Unida Universitario",1,2,"V","Ferreyra",null,0,"21/3/2004"],
 ["Fecha 9","Gimnasia y Esgrima de Mendoza",1,0,"L","Ortiz",null,0,"28/3/2004"],
 ["Fecha 10","Cipolletti",2,4,"V","Galeassi y S. Pérez",null,0,"4/4/2004"]
 ]}
 ]},
-"2005":{"titulo":"A pelear para no bajar","res":"En octubre de 2004 entraron hinchas a la cancha en el partido con General Paz Juniors y le descontaron nueve puntos. Terminó último en su zona. Jugó dos series para no descender y ganó las dos sin que le hicieran un gol.","puesto":"Mantuvo la categoría","ganados":[],"equipos":[],"plantel":[["Julio Marinilli",1],["Gastón Losa",0],["Lucas Rodríguez Pagano",1],["Ariel Leyes",2],["Lucas Gómez",3],["Adrián Gabbarini",0],["Leonardo Mansilla",1],["Andrés Bogado",2],["Aguirre",5],["Catalán",5],["Ceballos",5],["Del Bosco",5],["Galeassi",5],["Guzmán",5],["Lucero",5],["Malentachi",5],["Mazzina",5],["Nievas",5],["S. Pérez",5]],"goles":[["Gómez",5],["Aguirre",4],["Bogado",4],["Galeassi",3],["Del Bosco",2],["Guzmán",2],["Nievas",2]],"notas":[],"r":[10,5,9,30,25],"torneos":[
+"2005":{"titulo":"A pelear para no bajar","res":"En octubre de 2004 entraron hinchas a la cancha en el partido con General Paz Juniors y le descontaron nueve puntos. Terminó último en su zona. Jugó dos series para no descender y ganó las dos sin que le hicieran un gol.","puesto":"Mantuvo la categoría","ganados":[],"equipos":[],"plantel":[["Julio Marinilli",1],["Gastón Losa",0],["Lucas Rodríguez Pagano",1],["Ariel Leyes",2],["Lucas Gómez",3],["Adrián Gabbarini",0],["Leonardo Mansilla",1],["Andrés Bogado",2],["Luciano Ceballos",1],["Nicolás Aguirre",2],["Claudio Del Bosco",3],["Cristian Lucero",3],["Luis Catalán",5],["Mariano Galeassi",5],["Fernando Guzmán",5],["Pablo Malentachi",5],["Luciano Mazzina",5],["Jesús Nievas",5],["Sebastián Pérez",5]],"goles":[["Gómez",5],["Aguirre",4],["Bogado",4],["Galeassi",3],["Del Bosco",2],["Guzmán",2],["Nievas",2]],"notas":[],"r":[10,5,9,30,25],"torneos":[
 {"n":"Argentino A 2004/05, Apertura","tablas":[["",[["Luján de Cuyo",21],["Sportivo Desamparados",15],["General Paz Juniors",12],["Juventud Unida Universitario",9],["Independiente Rivadavia",4]]]],"p":[
 ["Fecha 1","Luján de Cuyo",3,0,"L","Del Bosco (2) y Bogado",null,0,"12/9/2004"],
 ["Fecha 2","General Paz Juniors",1,0,"V","L. Gómez",null,0,"19/9/2004"],
@@ -1836,13 +1836,13 @@
 ["Promoción, vuelta","Juventud de Pergamino",3,0,"L","Aguirre (de penal), Guzmán y L. Gómez",null,0,"26/6/2005"]
 ]}
 ]},
-"2006":{"titulo":"Dos veces en los cruces","res":"En el Apertura y en el Clausura lo sacó Guillermo Brown, que un año después iba a estar en la final del ascenso.","puesto":"Llegó a cuartos del Clausura","ganados":[],"equipos":[],"plantel":[["Gustavo Raggio",1],["Julio Marinilli",1],["Marcelo Misetich",0],["Adrián Ávalos",2],["Ariel Leyes",2],["Martín Gómez",3],["Cristian Lucero",3],["Lucas Gómez",3],["Mario Alejandro Costas",3],["Raúl Antuña",3],["Alejandro De la Riba",0],["Felipe Canedo",1],["Luciano Ceballos",1],["Ludueña",1],["Cristian Gautier",1],["Zúñiga",2],["Andrés Bogado",2],["Raúl Maldonado",2],["Manchado",0],["Leonardo Mansilla",1],["Paiva",2],["Gastón Martínez",2],["Nicolás Aguirre",2],["Cristian Torres",3],["Martín Gianfelice",3]],"goles":[],"notas":[],"r":[9,12,7,38,40],"torneos":[
+"2006":{"titulo":"Dos veces en los cruces","res":"En el Apertura y en el Clausura lo sacó Guillermo Brown, que un año después iba a estar en la final del ascenso.","puesto":"Llegó a cuartos del Clausura","ganados":[],"equipos":[],"plantel":[["Gustavo Raggio",1],["Julio Marinilli",1],["Marcelo Misetich",0],["Adrián Ávalos",2],["Ariel Leyes",2],["Martín Gómez",3],["Cristian Lucero",3],["Lucas Gómez",3],["Mario Alejandro Costas",3],["Raúl Antuña",3],["Alejandro De la Riba",0],["Felipe Canedo",1],["Luciano Ceballos",1],["Ludueña",1],["Cristian Gautier",1],["Zúñiga",2],["Andrés Bogado",2],["Raúl Maldonado",2],["Manchado",0],["Leonardo Mansilla",1],["Paiva",2],["Gastón Martínez",2],["Nicolás Aguirre",2],["Cristian Torres",3],["Martín Gianfelice",3]],"goles":[["Aguirre",6],["Gianfelice",6],["Torres",6],["Ávalos",4],["Maldonado",3],["Antuña",2],["Ceballos",2],["M. Gómez",2]],"notas":[],"r":[9,12,7,38,40],"torneos":[
 {"n":"Argentino A 2005/06, Apertura","tablas":[["",[["Douglas Haig",21],["Villa Mitre",20],["La Plata FC",20],["Guillermo Brown",18],["Independiente Rivadavia",17],["Sportivo Desamparados",16],["Cipolletti",14],["Juventud de Pergamino",14],["Luján de Cuyo",14],["Racing de Olavarría",11],["Juventud Unida Universitario",8],["Huracán de Comodoro Rivadavia",7]]]],"p":[
 ["Fecha 1","Juventud Unida Universitario",1,0,"L","L. Gómez",null,0,"21/8/2005"],
-["Fecha 2","Luján de Cuyo",1,1,"V",null,null,0,"28/8/2005"],
+["Fecha 2","Luján de Cuyo",1,1,"V","Maldonado",null,0,"28/8/2005"],
 ["Fecha 3","La Plata FC",2,2,"L","Aguirre y Ceballos",null,0,"4/9/2005"],
 ["Fecha 4","Huracán de Comodoro Rivadavia",0,0,"V",null,null,0,"10/9/2005"],
-["Fecha 5","Guillermo Brown",1,0,"L",null,null,0,"18/9/2005"],
+["Fecha 5","Guillermo Brown",1,0,"L","Martínez",null,0,"18/9/2005"],
 ["Fecha 6","Douglas Haig",1,0,"V","Zúñiga",null,0,"25/9/2005"],
 ["Fecha 7","Cipolletti",2,1,"L","Bogado y Ceballos",null,0,"2/10/2005"],
 ["Fecha 8","Sportivo Desamparados",2,3,"L","Maldonado (2)",null,0,"9/10/2005"],
@@ -1852,7 +1852,7 @@
 ]},
 {"n":"Final del Apertura","p":[
 ["Octavos, ida","Guillermo Brown",0,0,"L",null,null,0,"13/11/2005"],
-["Octavos, vuelta","Guillermo Brown",2,5,"V",null,null,0,"20/11/2005"]
+["Octavos, vuelta","Guillermo Brown",2,5,"V","Antuña y Cabrera",null,0,"20/11/2005"]
 ]},
 {"n":"Argentino A 2005/06, Clausura","tablas":[["",[["Guillermo Brown",23],["Juventud Unida Universitario",20],["Sportivo Desamparados",18],["Douglas Haig",18],["La Plata FC",17],["Villa Mitre",16],["Independiente Rivadavia",14],["Juventud de Pergamino",12],["Racing de Olavarría",12],["Luján de Cuyo",11],["Huracán de Comodoro Rivadavia",10],["Cipolletti",8]]]],"p":[
 ["Fecha 1","Juventud Unida Universitario",1,1,"V","M. Gómez",null,0,"15/1/2006"],
@@ -1877,55 +1877,55 @@
 ["Amistoso","River Plate",1,3,"L","Abaurre",null,1,"30/7/2006"]
 ]}
 ]},
-"2007":{"titulo":"El ascenso por penales","res":"Brown ganó 1 a 0 en Puerto Madryn y también se puso en ventaja en el parque. Cipriani y Aranda lo dieron vuelta en los últimos minutos, y la Lepra subió por penales.","puesto":"Campeón del Argentino A","ganados":["ascenso"],"notas":["RSSSF pone la segunda final el 8 de julio. Va el 5, la fecha de la crónica de Canal 26."],"foto":{"foto":"historia/club/ascenso-2007.webp","w":600,"h":392,"pie":"El festejo del ascenso, con la copa."},"equipos":[{"nota":"El equipo que le ganó la final a Guillermo Brown y subió a la B Nacional.","once":[["Vivaldo",0.1,0.5],["R. Abaurre",0.31,0.89],["Ramos",0.31,0.63],["Pomba",0.31,0.37],["G. Martínez",0.31,0.11],["Negri",0.55,0.89],["Priotti",0.55,0.63],["Solís",0.55,0.37],["Cordone",0.55,0.11],["Torres",0.8,0.66],["Aranda",0.8,0.34]]}],"plantel":[["Jorge Vivaldo",0],["Federico Pomba",1],["Gastón Martínez",1],["Leonardo Ramos",1],["Rodrigo Abaurre",1],["Carlos Cordone",2],["Fernando Giarrizzo",2],["Gabriel Solís",2],["Jonathan Jones",2],["Jorge Priotti",2],["Leandro Puig",2],["Mateo Martinelli",2],["Oscar Negri",2],["Martín Gómez",3],["Adrián Aranda",3],["Cristian Lucero",3],["Emmanuel Torres",3],["Juan Alejandro Abaurre",3],["Leandro Benegas",3],["Lucas Gómez",3],["Luciano Cipriani",3],["Martín Gianfelice",3],["Julio Marinilli",1],["Leandro Garciarena",2],["Leopoldo de la Vega",1],["Mariano Lobarbo",5],["Nicolás Aguirre",2]],"goles":[],"r":[18,11,7,47,35],"torneos":[
+"2007":{"titulo":"El ascenso por penales","res":"Brown ganó 1 a 0 en Puerto Madryn y también se puso en ventaja en el parque. Cipriani y Aranda lo dieron vuelta en los últimos minutos, y la Lepra subió por penales.","puesto":"Campeón del Argentino A","ganados":["ascenso"],"notas":["RSSSF pone la segunda final el 8 de julio. Va el 5, la fecha de la crónica de Canal 26."],"foto":{"foto":"historia/club/ascenso-2007.webp","w":600,"h":392,"pie":"El festejo del ascenso, con la copa."},"equipos":[{"nota":"El equipo que le ganó la final a Guillermo Brown y subió a la B Nacional.","dt":"Arnaldo Sialle","once":[["Vivaldo",0.1,0.5],["R. Abaurre",0.31,0.89],["Ramos",0.31,0.63],["Pomba",0.31,0.37],["G. Martínez",0.31,0.11],["Negri",0.55,0.89],["Priotti",0.55,0.63],["Solís",0.55,0.37],["Cordone",0.55,0.11],["Torres",0.8,0.66],["Aranda",0.8,0.34]]}],"plantel":[["Jorge Vivaldo",0],["Federico Pomba",1],["Gastón Martínez",1],["Leonardo Ramos",1],["Rodrigo Abaurre",1],["Carlos Cordone",2],["Fernando Giarrizzo",2],["Gabriel Solís",2],["Jonathan Jones",2],["Jorge Priotti",2],["Leandro Puig",2],["Mateo Martinelli",2],["Oscar Negri",2],["Martín Gómez",3],["Adrián Aranda",3],["Cristian Lucero",3],["Emmanuel Torres",3],["Juan Alejandro Abaurre",3],["Leandro Benegas",3],["Lucas Gómez",3],["Luciano Cipriani",3],["Martín Gianfelice",3],["Julio Marinilli",1],["Leandro Garciarena",2],["Leopoldo de la Vega",1],["Mariano Lobarbo",5],["Nicolás Aguirre",2]],"goles":[["Aranda",13],["Cordone",10],["Cipriani",5],["Negri",5],["Garciarena",4],["Martínez",3],["Torres",2]],"r":[18,11,7,47,35],"torneos":[
 {"n":"Argentino A 2006/07, Apertura","tablas":[["",[["Independiente Rivadavia",28],["Sportivo Desamparados",24],["Alumni",22],["San Martín de Mendoza",22],["Luján de Cuyo",15],["Juventud Unida Universitario",15],["Gimnasia y Esgrima de Mendoza",13],["Racing de Córdoba",10]]]],"p":[
 ["Fecha 1","Sportivo Desamparados",0,2,"V",null,null,0,"13/8/2006"],
-["Fecha 2","San Martín de Mendoza",1,1,"L",null,null,0,"19/8/2006"],
-["Fecha 3","Luján de Cuyo",1,0,"L",null,null,0,"27/8/2006"],
-["Fecha 4","Juventud Unida Universitario",1,1,"V",null,null,0,"3/9/2006"],
-["Fecha 5","Racing de Córdoba",1,0,"L",null,null,0,"10/9/2006"],
-["Fecha 6","Gimnasia y Esgrima de Mendoza",1,1,"V",null,null,0,"17/9/2006"],
-["Fecha 7","Alumni",1,0,"L",null,null,0,"23/9/2006"],
-["Fecha 8","Sportivo Desamparados",1,1,"L",null,null,0,"1/10/2006"],
-["Fecha 9","San Martín de Mendoza",2,0,"V",null,null,0,"8/10/2006"],
-["Fecha 10","Luján de Cuyo",1,0,"V",null,null,0,"14/10/2006"],
-["Fecha 11","Juventud Unida Universitario",2,1,"L",null,null,0,"21/10/2006"],
-["Fecha 12","Racing de Córdoba",3,2,"V",null,null,0,"29/10/2006"],
-["Fecha 13","Gimnasia y Esgrima de Mendoza",1,0,"L",null,null,0,"4/11/2006"],
+["Fecha 2","San Martín de Mendoza",1,1,"L","Garciarena",null,0,"19/8/2006"],
+["Fecha 3","Luján de Cuyo",1,0,"L","Garciarena",null,0,"27/8/2006"],
+["Fecha 4","Juventud Unida Universitario",1,1,"V","Aranda",null,0,"3/9/2006"],
+["Fecha 5","Racing de Córdoba",1,0,"L","Garciarena",null,0,"10/9/2006"],
+["Fecha 6","Gimnasia y Esgrima de Mendoza",1,1,"V","Garciarena",null,0,"17/9/2006"],
+["Fecha 7","Alumni",1,0,"L","Martínez",null,0,"23/9/2006"],
+["Fecha 8","Sportivo Desamparados",1,1,"L","Cordone (de penal)",null,0,"1/10/2006"],
+["Fecha 9","San Martín de Mendoza",2,0,"V","Aranda y Cordone (de penal)",null,0,"8/10/2006"],
+["Fecha 10","Luján de Cuyo",1,0,"V","Aranda",null,0,"14/10/2006"],
+["Fecha 11","Juventud Unida Universitario",2,1,"L","Aranda (2)",null,0,"21/10/2006"],
+["Fecha 12","Racing de Córdoba",3,2,"V","Cipriani, Martínez (de penal) y R. Gómez",null,0,"29/10/2006"],
+["Fecha 13","Gimnasia y Esgrima de Mendoza",1,0,"L","Aranda",null,0,"4/11/2006"],
 ["Fecha 14","Alumni",0,2,"V",null,null,0,"9/11/2006"]
 ]},
 {"n":"Final del Apertura","p":[
 ["Cuartos, ida","Juventud Antoniana",0,3,"V",null,null,0,"19/11/2006"],
-["Cuartos, vuelta","Juventud Antoniana",4,1,"L",null,"Perdió 2 a 4 por penales.",0,"25/11/2006"]
+["Cuartos, vuelta","Juventud Antoniana",4,1,"L","Aranda, Cordone (2, uno de penal) y Cipriani","Perdió 2 a 4 por penales.",0,"25/11/2006"]
 ]},
 {"n":"Argentino A 2006/07, Clausura","tablas":[["",[["Racing de Córdoba",27],["Independiente Rivadavia",26],["Juventud Unida Universitario",21],["Luján de Cuyo",21],["Alumni",18],["Gimnasia y Esgrima de Mendoza",16],["San Martín de Mendoza",13],["Sportivo Desamparados",12]]]],"p":[
-["Fecha 1","Sportivo Desamparados",1,0,"L",null,null,0,"27/1/2007"],
-["Fecha 2","San Martín de Mendoza",3,1,"V",null,null,0,"4/2/2007"],
-["Fecha 3","Luján de Cuyo",3,2,"V",null,null,0,"10/2/2007"],
-["Fecha 4","Juventud Unida Universitario",3,3,"L",null,null,0,"17/2/2007"],
-["Fecha 5","Racing de Córdoba",1,3,"V",null,null,0,"25/2/2007"],
-["Fecha 6","Gimnasia y Esgrima de Mendoza",3,1,"L",null,null,0,"6/3/2007"],
-["Fecha 7","Alumni",1,0,"V",null,null,0,"11/3/2007"],
-["Fecha 8","Sportivo Desamparados",1,2,"V",null,null,0,"17/3/2007"],
+["Fecha 1","Sportivo Desamparados",1,0,"L","Negri",null,0,"27/1/2007"],
+["Fecha 2","San Martín de Mendoza",3,1,"V","Torres (2) y Cipriani",null,0,"4/2/2007"],
+["Fecha 3","Luján de Cuyo",3,2,"V","Cordone y Negri (2)",null,0,"10/2/2007"],
+["Fecha 4","Juventud Unida Universitario",3,3,"L","Cordone, Martínez y Cipriani",null,0,"17/2/2007"],
+["Fecha 5","Racing de Córdoba",1,3,"V","Negri",null,0,"25/2/2007"],
+["Fecha 6","Gimnasia y Esgrima de Mendoza",3,1,"L","Aranda, Cordone y Negri",null,0,"6/3/2007"],
+["Fecha 7","Alumni",1,0,"V","Giarrizzo",null,0,"11/3/2007"],
+["Fecha 8","Sportivo Desamparados",1,2,"V","Cordone",null,0,"17/3/2007"],
 ["Fecha 9","San Martín de Mendoza",0,0,"L",null,null,0,"23/3/2007"],
-["Fecha 10","Luján de Cuyo",2,0,"L",null,null,0,"30/3/2007"],
-["Fecha 11","Juventud Unida Universitario",1,1,"V",null,null,0,"8/4/2007"],
-["Fecha 12","Racing de Córdoba",1,1,"L",null,null,0,"14/4/2007"],
-["Fecha 13","Gimnasia y Esgrima de Mendoza",2,1,"V",null,null,0,"21/4/2007"],
+["Fecha 10","Luján de Cuyo",2,0,"L","Solís y Aranda",null,0,"30/3/2007"],
+["Fecha 11","Juventud Unida Universitario",1,1,"V","Cordone",null,0,"8/4/2007"],
+["Fecha 12","Racing de Córdoba",1,1,"L","Aranda",null,0,"14/4/2007"],
+["Fecha 13","Gimnasia y Esgrima de Mendoza",2,1,"V","Aranda (2)",null,0,"21/4/2007"],
 ["Fecha 14","Alumni",0,0,"L",null,null,0,"28/4/2007"]
 ]},
 {"n":"Final del Clausura","p":[
-["Cuartos, ida","Unión de Sunchales",1,1,"V",null,null,0,"6/5/2007"],
-["Cuartos, vuelta","Unión de Sunchales",1,0,"L",null,null,0,"12/5/2007"],
+["Cuartos, ida","Unión de Sunchales",1,1,"V","De la Vega",null,0,"6/5/2007"],
+["Cuartos, vuelta","Unión de Sunchales",1,0,"L","Jones",null,0,"12/5/2007"],
 ["Semifinal, ida","Rivadavia de Lincoln",0,1,"V",null,null,0,"21/5/2007"],
-["Semifinal, vuelta","Rivadavia de Lincoln",1,1,"L",null,null,0,"26/5/2007"]
+["Semifinal, vuelta","Rivadavia de Lincoln",1,1,"L","Cordone (de penal)",null,0,"26/5/2007"]
 ]},
 {"n":"Final por el ascenso","p":[
 ["Ida","Guillermo Brown",0,1,"V",null,null,0,"1/7/2007"],
 ["Vuelta","Guillermo Brown",2,1,"L","Cipriani y Aranda","Ganó por penales.",0,"5/7/2007"]
 ]}
 ]},
-"2008":{"titulo":"De vuelta en la B Nacional","res":"En la primera temporada después del ascenso terminó duodécimo entre veinte.","puesto":"Terminó 12º","ganados":[],"equipos":[],"plantel":[["Alejandro De la Riba",0],["Jorge Vivaldo",0],["Nahuel Guzmán",0],["Aldo Paredes",1],["Danilo Martín",1],["Diego Caballero",1],["Leopoldo de la Vega",1],["Miguel Abrigo",1],["Patricio Pomba",1],["Roberto Palacio",1],["Rodrigo Abaurre",1],["Wálter Ledesma",1],["Abel Torres",2],["Emmanuel Cesma",2],["Ernesto Medina",2],["Federico Lescano",2],["Fernando Giarrizzo",2],["Gabriel Solís",2],["Gonzalo Arco",2],["Guillermo Alastra",2],["Hernán Vizcarra",2],["Jonathan Jones",2],["Jorge Priotti",2],["Juan Pablo Fernández",2],["Leandro Puig",2],["Marcos Fernández",2],["Martín Gómez",2],["Mateo Martinelli",2],["Nahuel Fioretto",2],["Oscar Negri",2],["Patricio Landa",2],["Abel Peralta",3],["Alejandro Gonzalez",3],["Emmanuel Torres",3],["Germán Real",3],["Javier Velázquez",3],["Leandro Benegas",3],["Lisandro Sacripanti",3],["Marcos Ovejero",3],["Sebastian Ferrero",3]],"goles":[],"notas":[],"r":[13,8,17,50,51],"torneos":[
+"2008":{"titulo":"De vuelta en la B Nacional","res":"En la primera temporada después del ascenso terminó duodécimo entre veinte.","puesto":"Terminó 12º","ganados":[],"equipos":[],"plantel":[["Alejandro De la Riba",0],["Jorge Vivaldo",0],["Nahuel Guzmán",0],["Aldo Paredes",1],["Danilo Martín",1],["Diego Caballero",1],["Leopoldo de la Vega",1],["Miguel Abrigo",1],["Patricio Pomba",1],["Roberto Palacio",1],["Rodrigo Abaurre",1],["Wálter Ledesma",1],["Abel Torres",2],["Emmanuel Cesma",2],["Ernesto Medina",2],["Federico Lescano",2],["Fernando Giarrizzo",2],["Gabriel Solís",2],["Gonzalo Arco",2],["Guillermo Alastra",2],["Hernán Vizcarra",2],["Jonathan Jones",2],["Jorge Priotti",2],["Juan Pablo Fernández",2],["Leandro Puig",2],["Marcos Fernández",2],["Martín Gómez",2],["Mateo Martinelli",2],["Nahuel Fioretto",2],["Oscar Negri",2],["Patricio Landa",2],["Abel Peralta",3],["Alejandro Gonzalez",3],["Emmanuel Torres",3],["Germán Real",3],["Javier Velázquez",3],["Leandro Benegas",3],["Lisandro Sacripanti",3],["Marcos Ovejero",3],["Sebastian Ferrero",3]],"goles":[["Ferrero",6],["Gómez",6],["Ledesma",6],["Negri",5],["de la Vega",4],["Fernández",3],["Giarrizo",3],["Real",3],["Landa Garza",2],["Ovejero",2]],"notas":[],"r":[13,8,17,50,51],"torneos":[
 {"n":"B Nacional 2007/08","tablas":[["",[["San Martín de Tucumán",66],["Godoy Cruz",65],["Unión de Santa Fe",56],["Belgrano",56],["Chacarita Juniors",56],["Quilmes",55],["Tiro Federal",54],["Atlético de Rafaela",53],["CAI de Comodoro Rivadavia",51],["Ferro",51],["Aldosivi",48],["Independiente Rivadavia",47],["Talleres de Córdoba",46],["Almagro",43],["Instituto",43],["Defensa y Justicia",43],["Platense",42],["Almirante Brown",41],["Ben Hur",38],["Nueva Chicago",34]]]],"p":[
 ["Fecha 1","Tiro Federal",1,0,"L","Ferrero",null,0,"11/8/2007"],
 ["Fecha 2","Platense",1,1,"V","Fernández",null,0,"18/8/2007"],
@@ -1944,7 +1944,7 @@
 ["Fecha 16","Atlético de Rafaela",0,0,"L","",null,0,"23/11/2007"],
 ["Fecha 17","Unión de Santa Fe",1,3,"V","Vera og (en contra)",null,0,"27/11/2007"],
 ["Fecha 18","CAI de Comodoro Rivadavia",3,4,"L","Fernández, Ferrero y Landa Garza",null,0,"2/12/2007"],
-["Fecha 10","Nueva Chicago",1,0,"L",null,null,0,"6/12/2007"],
+["Fecha 10","Nueva Chicago",1,0,"L","Gómez","Se suspendió en el entretiempo, el 14 de octubre, y se completó ese día.",0,"6/12/2007"],
 ["Fecha 20","Tiro Federal",1,2,"V","Negri",null,0,"9/2/2008"],
 ["Fecha 21","Platense",4,0,"L","Paredes, Ovejero (2) y Gómez",null,0,"16/2/2008"],
 ["Fecha 22","Almagro",2,3,"V","Negri y Gómez",null,0,"23/2/2008"],
@@ -2009,7 +2009,7 @@
 ["Fecha 38","Atlético de Rafaela",0,2,"V","",null,0,"20/6/2009"]
 ]}
 ]},
-"2010":{"titulo":"Con goles y con sustos","res":"Terminó decimoquinto. Dos de sus partidos se suspendieron y se resolvieron en los escritorios, uno a favor y otro en contra.","puesto":"Terminó 15º","ganados":[],"foto":{"foto":"historia/club/union-2010.webp","w":1280,"h":960,"pie":"Con Unión de Santa Fe, el 19 de febrero de 2010, abajo de la lluvia. Esa noche un rayo cortó la luz de la cancha.","cr":"TitiNicola, CC BY-SA 4.0"},"equipos":[],"plantel":[["Mauricio Ferradas",3],["Gabriel Loeschbor",1],["Ariel Seltzer",1],["Gabriel Pérez Tarifa",3],["Diego Caballero",2],["Juan Carrera",0],["Guillermo Franco",1],["Judelín Aveska",1],["Leopoldo de la Vega",1],["Gabriel Bustos",2],["Claudio Fileppi",3],["Rodrigo Díaz",2],["Sebastián Romero",3],["Abel Peralta",3],["César Garipe",2],["Oscar Negri",3],["Gabriel Solís",2],["Fernando Alloco",1],["Wálter Ledesma",1],["Julio Moreyra",1],["Diego García",2],["Lucas Gamba",3],["Néstor Guirado",0],["Fernando Merlo",2],["Javier Velázquez",3],["Gabriel Roth",3],["Ezequiel Pérez",3],["Germán Gordillo",3],["Alfio Lorenzo",3]],"goles":[],"notas":[],"r":[12,11,15,47,58],"torneos":[
+"2010":{"titulo":"Con goles y con sustos","res":"Terminó decimoquinto. Dos de sus partidos se suspendieron y se resolvieron en los escritorios, uno a favor y otro en contra.","puesto":"Terminó 15º","ganados":[],"foto":{"foto":"historia/club/union-2010.webp","w":1280,"h":960,"pie":"Con Unión de Santa Fe, el 19 de febrero de 2010, abajo de la lluvia. Esa noche un rayo cortó la luz de la cancha.","cr":"TitiNicola, CC BY-SA 4.0"},"equipos":[],"plantel":[["Mauricio Ferradas",3],["Gabriel Loeschbor",1],["Ariel Seltzer",1],["Gabriel Pérez Tarifa",3],["Diego Caballero",2],["Juan Carrera",0],["Guillermo Franco",1],["Judelín Aveska",1],["Leopoldo de la Vega",1],["Gabriel Bustos",2],["Claudio Fileppi",3],["Rodrigo Díaz",2],["Sebastián Romero",3],["Abel Peralta",3],["César Garipe",2],["Oscar Negri",3],["Gabriel Solís",2],["Fernando Alloco",1],["Wálter Ledesma",1],["Julio Moreyra",1],["Diego García",2],["Lucas Gamba",3],["Néstor Guirado",0],["Fernando Merlo",2],["Javier Velázquez",3],["Gabriel Roth",3],["Ezequiel Pérez",3],["Germán Gordillo",3],["Alfio Lorenzo",3]],"goles":[["Ferradas",10],["Pérez Tarifa",9],["Caballero",6],["Loeschbor",4],["Romero",4],["Velázquez",4],["García",2],["Negri",2],["Solís",2]],"notas":[],"r":[12,11,15,47,58],"torneos":[
 {"n":"B Nacional 2009/10","tablas":[["",[["Olimpo",71],["Quilmes",64],["Atlético de Rafaela",63],["All Boys",63],["Instituto",60],["Belgrano",57],["San Martín de San Juan",56],["Gimnasia y Esgrima de Jujuy",54],["Unión de Santa Fe",53],["Defensa y Justicia",52],["San Martín de Tucumán",50],["Ferro",49],["Boca Unidos",48],["Platense",47],["Independiente Rivadavia",47],["Deportivo Merlo",46],["Tiro Federal",44],["CAI de Comodoro Rivadavia",43],["Aldosivi",42],["Sportivo Italiano",22]]]],"p":[
 ["Fecha 1","Sportivo Italiano",1,3,"V","Negri",null,0,"22/8/2009"],
 ["Fecha 2","Instituto",0,0,"L","",null,0,"30/8/2009"],
@@ -2046,7 +2046,7 @@
 ["Fecha 33","Aldosivi",2,0,"L","Pérez Tarifa y Caballero",null,0,"18/4/2010"],
 ["Fecha 34","Quilmes",1,1,"V","Velázquez",null,0,"25/4/2010"],
 ["Fecha 35","Atlético de Rafaela",4,3,"L","Romero (2), Pérez Tarifa y Ferradas",null,0,"30/4/2010"],
-["Fecha 36","San Martín de San Juan",3,0,"V",null,"Se suspendió a los 73 minutos, 3 a 1, y se lo dieron por ganado.",0,"4/5/2010"],
+["Fecha 36","San Martín de San Juan",3,0,"V","Ferradas, Pérez Tarifa y Romero","Se suspendió a los 73 minutos, 3 a 1, y se lo dieron por ganado.",0,"4/5/2010"],
 ["Fecha 37","Olimpo",1,0,"L","Pérez Tarifa",null,0,"8/5/2010"],
 ["Fecha 38","All Boys",0,2,"V","",null,0,"15/5/2010"]
 ]},
@@ -2054,7 +2054,7 @@
 ["Amistoso","Independiente de Avellaneda",0,2,"L","",null,1,"30/7/2010"]
 ]}
 ]},
-"2011":{"titulo":"La Promoción","res":"Terminó decimoctavo y tuvo que jugar la Promoción con Defensores de Belgrano. Empató los dos partidos y se quedó por estar en la categoría de arriba.","puesto":"Mantuvo la categoría","ganados":[],"foto":{"foto":"historia/club/norte-2011.webp","w":642,"h":482,"pie":"La inauguración de la Popular Norte."},"equipos":[],"plantel":[["Mauricio Ferradas",3],["Claudio Fileppi",3],["Josué Ayala",0],["Maximiliano Oliva",1],["Marcelo Méndez",1],["Judelín Aveska",1],["Diego Menghi",1],["Sebastián Romero",3],["Augusto Mainguyague",1],["Julio Mozzo",1],["Luis Salmerón",3],["Abel Peralta",3],["Gonzalo Bazán",3],["Diego Caballero",2],["Pablo de Miranda",1],["Gabriel Solís",2],["Javier Velázquez",3],["Damián Martínez",1],["Fernando Alloco",1],["Sebastián Sciorilli",2],["Áxel Juárez",2],["Diego García",2],["Pablo Moroso",1],["Juan Alvacete",1],["Ezequiel Pérez",3],["Hernán Castría",1],["Facundo Pumpido",3],["Ernesto Medina",1],["Fabián Roskos",1],["Raúl Zárate",1],["Germán Gordillo",3],["Daniel Cabaña",3]],"goles":[],"notas":[],"r":[9,15,16,46,51],"torneos":[
+"2011":{"titulo":"La Promoción","res":"Terminó decimoctavo y tuvo que jugar la Promoción con Defensores de Belgrano. Empató los dos partidos y se quedó por estar en la categoría de arriba.","puesto":"Mantuvo la categoría","ganados":[],"foto":{"foto":"historia/club/norte-2011.webp","w":642,"h":482,"pie":"La inauguración de la Popular Norte."},"equipos":[],"plantel":[["Mauricio Ferradas",3],["Claudio Fileppi",3],["Josué Ayala",0],["Maximiliano Oliva",1],["Marcelo Méndez",1],["Judelín Aveska",1],["Diego Menghi",1],["Sebastián Romero",3],["Augusto Mainguyague",1],["Julio Mozzo",1],["Luis Salmerón",3],["Abel Peralta",3],["Gonzalo Bazán",3],["Diego Caballero",2],["Pablo de Miranda",1],["Gabriel Solís",2],["Javier Velázquez",3],["Damián Martínez",1],["Fernando Alloco",1],["Sebastián Sciorilli",2],["Áxel Juárez",2],["Diego García",2],["Pablo Moroso",1],["Juan Alvacete",1],["Ezequiel Pérez",3],["Hernán Castría",1],["Facundo Pumpido",3],["Ernesto Medina",1],["Fabián Roskos",1],["Raúl Zárate",1],["Germán Gordillo",3],["Daniel Cabaña",3]],"goles":[["Velázquez",10],["Ferradas",9],["Salmerón",6],["D. Caballero",4],["Menghi",4],["Mozzo",4]],"notas":[],"r":[9,15,16,46,51],"torneos":[
 {"n":"B Nacional 2010/11","tablas":[["",[["Atlético de Rafaela",77],["Unión de Santa Fe",69],["San Martín de San Juan",64],["Belgrano",59],["Gimnasia y Esgrima de Jujuy",54],["Almirante Brown",52],["Aldosivi",52],["Boca Unidos",52],["Atlético Tucumán",51],["Instituto",51],["Deportivo Merlo",51],["Rosario Central",50],["Patronato",50],["Ferro",47],["San Martín de Tucumán",45],["Chacarita Juniors",44],["Defensa y Justicia",43],["Independiente Rivadavia",40],["Tiro Federal",37],["CAI de Comodoro Rivadavia",34]]]],"p":[
 ["Fecha 1","Atlético Tucumán",1,2,"V","Salmerón",null,0,"7/8/2010"],
 ["Fecha 2","Tiro Federal",2,0,"L","Velázquez (2)",null,0,"15/8/2010"],
@@ -2069,7 +2069,7 @@
 ["Fecha 11","Rosario Central",1,1,"V","Caballero",null,0,"18/10/2010"],
 ["Fecha 12","Atlético de Rafaela",3,1,"L","Salmerón, Velázquez y Ferradas",null,0,"24/10/2010"],
 ["Fecha 14","Ferro",1,1,"L","Velázquez",null,0,"13/11/2010"],
-["Fecha 15","Deportivo Merlo",2,3,"V",null,null,0,"20/11/2010"],
+["Fecha 15","Deportivo Merlo",2,3,"V","Salmerón (2, uno de penal)",null,0,"20/11/2010"],
 ["Fecha 13","CAI de Comodoro Rivadavia",3,3,"V","Menghi (2) y Peralta",null,0,"24/11/2010"],
 ["Fecha 16","Chacarita Juniors",0,2,"L","",null,0,"29/11/2010"],
 ["Fecha 17","Patronato",2,2,"V","Ferradas y Pumpido",null,0,"5/12/2010"],
@@ -2390,7 +2390,7 @@
 ["Amistoso","River Plate",1,1,"L",null,"Perdió 3 a 5 por penales.",1,"24/2/2017"]
 ]}
 ]},
-"2018":{"titulo":"Decimocuarto","res":"En la temporada 2017/18 ganó siete partidos, empató diez y perdió siete.","puesto":"Terminó 14º","ganados":[],"equipos":[],"plantel":[["Mauro Maidana",1],["Gastón González",2],["Eial Strahman",3],["Alejandro Rébola",1],["Milton Céliz",2],["Juan Manuel Cobo",2],["Kevin Gissi",3],["Sergio Rodríguez",1],["Matías Abelairas",2],["José Méndez",3],["Cristian Aracena",0],["Luciano Sánchez",1],["Franco Negri",1],["Julián Navas",1],["Juan Manuel Barrera",1],["Franco Piergiácomi",3],["Lautaro Disanto",2],["Mauro Cerutti",2],["Federico Guerra",2],["Ignacio Irañeta",2],["Santiago Úbeda",2],["Cristian Lucero",3],["Luis Daher",2],["Cristian Trombetta",1],["Agustín Alberione",1],["Facundo Bruera",3],["Santiago Camacho",2],["Nicolás Quiroga",2]],"goles":[],"notas":[],"r":[7,10,7,20,19],"torneos":[
+"2018":{"titulo":"Decimocuarto","res":"En la temporada 2017/18 ganó siete partidos, empató diez y perdió siete.","puesto":"Terminó 14º","ganados":[],"equipos":[],"plantel":[["Mauro Maidana",1],["Gastón González",2],["Eial Strahman",3],["Alejandro Rébola",1],["Milton Céliz",2],["Juan Manuel Cobo",2],["Kevin Gissi",3],["Sergio Rodríguez",1],["Matías Abelairas",2],["José Méndez",3],["Cristian Aracena",0],["Luciano Sánchez",1],["Franco Negri",1],["Julián Navas",1],["Juan Manuel Barrera",1],["Franco Piergiácomi",3],["Lautaro Disanto",2],["Mauro Cerutti",2],["Federico Guerra",2],["Ignacio Irañeta",2],["Santiago Úbeda",2],["Cristian Lucero",3],["Luis Daher",2],["Cristian Trombetta",1],["Agustín Alberione",1],["Facundo Bruera",3],["Santiago Camacho",2],["Nicolás Quiroga",2]],"goles":[["Gissi",4],["Méndez",4],["González",2],["Lucero",2],["Rébola",2]],"notas":[],"r":[7,10,7,20,19],"torneos":[
 {"n":"B Nacional 2017/18","tablas":[["",[["San Martín de Tucumán",47],["Sarmiento",45],["Aldosivi",44],["Almagro",41],["Brown de Adrogué",39],["Agropecuario",39],["Instituto",38],["Atlético de Rafaela",37],["Villa Dálmine",37],["Gimnasia y Esgrima de Jujuy",34],["Deportivo Morón",33],["Quilmes",32],["Mitre de Santiago",32],["Independiente Rivadavia",31],["Juventud Unida de Gualeguaychú",30],["Guillermo Brown",28],["Los Andes",27],["Ferro",26],["Deportivo Riestra",25],["Estudiantes de San Luis",25],["Boca Unidos",25],["All Boys",25],["Nueva Chicago",25],["Flandria",24],["Santamarina",24]]]],"p":[
 ["Fecha 1","Nueva Chicago",1,1,"V","Méndez",null,0,"17/9/2017"],
 ["Fecha 2","San Martín de Tucumán",0,0,"L","",null,0,"22/9/2017"],
@@ -2406,7 +2406,7 @@
 ["Fecha 13","All Boys",1,1,"L","Gissi",null,0,"2/2/2018"],
 ["Fecha 14","Mitre de Santiago",1,3,"V","Céliz",null,0,"9/2/2018"],
 ["Fecha 15","Deportivo Morón",0,1,"L","",null,0,"16/2/2018"],
-["Fecha 16","Atlético de Rafaela",1,1,"V",null,null,0,"24/2/2018"],
+["Fecha 16","Atlético de Rafaela",1,1,"V","Lucero",null,0,"24/2/2018"],
 ["Fecha 17","Boca Unidos",1,1,"L","González",null,0,"6/3/2018"],
 ["Fecha 18","Quilmes",1,0,"V","Irañeta",null,0,"11/3/2018"],
 ["Fecha 19","Sarmiento",0,1,"L","",null,0,"18/3/2018"],
@@ -2687,7 +2687,7 @@
 ["Amistoso","River Plate",4,0,"L",null,null,1,"22/3/2024"]
 ]}
 ]},
-"2025":{"titulo":"Campeones de la Copa Argentina","res":"Ganó la Copa Argentina sin perder un partido, con tres series por penales. En el Apertura llegó a octavos.","puesto":"Campeón de la Copa Argentina","ganados":["copa"],"notas":["La final con Argentinos Juniors fue en Córdoba."],"foto":{"foto":"historia/club/copa-2025.webp","w":1440,"h":960,"pie":"La Copa Argentina, en Córdoba."},"equipos":[{"nota":"El equipo de la final de la Copa Argentina con Argentinos Juniors.","dt":"Alfredo Berti","once":[["Centurión",0.1,0.5],["Studer",0.3,0.82],["Costa",0.3,0.5],["Osella",0.3,0.18],["Gómez",0.48,0.89],["Bottari",0.48,0.63],["Amarfil",0.48,0.37],["Cardillo",0.48,0.11],["M. Fernández",0.66,0.5],["Arce",0.84,0.66],["Villa",0.84,0.34]]}],"plantel":[["Sebastián Villa",3],["Sheyko Studer",1],["Ezequiel Centurión",0],["Maximiliano Amarfil",2],["Álex Arce",3],["Tomás Bottari",2],["Luciano Gómez",1],["Luis Sequeira",2],["Iván Villalba",1],["Matías Fernández",2],["Mauricio Cardillo",2],["Nicolás Retamar",3],["Leonard Costa",1],["Fabrizio Sartori",3],["José Florentín",2],["Mauro Peinipil",1],["Gonzalo Ríos",2],["Alejo Osella",1],["Pedro Souto",1],["Juan Barbieri",3],["Matías Valenti",1],["Thomas Ortega",1],["Leonel Bucca",2],["Juan Elordi",1],["Victorio Ramis",3],["Tomás Muro",2],["Maximiliano Juambeltz",3],["Matías Bergara",3],["Ezequiel Bonifacio",1],["Gonzalo Marinelli",0],["Luciano Abecasis",1],["Santiago Flores",1],["Laureano Rodríguez",2],["Santiago Muñoz",3],["Diego Tonetto",3],["Nicolás Bolcato",0],["Emmanuel Gómez Riga",0],["Agustín Lastra",0],["Tiago Andino",1],["Fabricio Amato",2]],"goles":[],"r":[13,16,10,44,41],"torneos":[
+"2025":{"titulo":"Campeones de la Copa Argentina","res":"Ganó la Copa Argentina sin perder un partido, con tres series por penales. En el Apertura llegó a octavos.","puesto":"Campeón de la Copa Argentina","ganados":["copa"],"notas":["La final con Argentinos Juniors fue en Córdoba."],"foto":{"foto":"historia/club/copa-2025.webp","w":1440,"h":960,"pie":"La Copa Argentina, en Córdoba."},"equipos":[{"nota":"El equipo de la final de la Copa Argentina con Argentinos Juniors.","dt":"Alfredo Berti","once":[["Centurión",0.1,0.5],["Studer",0.3,0.82],["Costa",0.3,0.5],["Osella",0.3,0.18],["Gómez",0.48,0.89],["Bottari",0.48,0.63],["Amarfil",0.48,0.37],["Cardillo",0.48,0.11],["M. Fernández",0.66,0.5],["Arce",0.84,0.66],["Villa",0.84,0.34]]}],"plantel":[["Sebastián Villa",3],["Sheyko Studer",1],["Ezequiel Centurión",0],["Maximiliano Amarfil",2],["Álex Arce",3],["Tomás Bottari",2],["Luciano Gómez",1],["Luis Sequeira",2],["Iván Villalba",1],["Matías Fernández",2],["Mauricio Cardillo",2],["Nicolás Retamar",3],["Leonard Costa",1],["Fabrizio Sartori",3],["José Florentín",2],["Mauro Peinipil",1],["Gonzalo Ríos",2],["Alejo Osella",1],["Pedro Souto",1],["Juan Barbieri",3],["Matías Valenti",1],["Thomas Ortega",1],["Leonel Bucca",2],["Juan Elordi",1],["Victorio Ramis",3],["Tomás Muro",2],["Maximiliano Juambeltz",3],["Matías Bergara",3],["Ezequiel Bonifacio",1],["Gonzalo Marinelli",0],["Luciano Abecasis",1],["Santiago Flores",1],["Laureano Rodríguez",2],["Santiago Muñoz",3],["Diego Tonetto",3],["Nicolás Bolcato",0],["Emmanuel Gómez Riga",0],["Agustín Lastra",0],["Tiago Andino",1],["Fabricio Amato",2]],"goles":[["Sartori",6],["Villa",6],["Arce",4],["Cardillo",4],["Fernández",4],["K. Retamar",4],["Barbieri",2],["Gómez",2],["Studer",2],["Villalba",2]],"r":[13,16,10,44,41],"torneos":[
 {"n":"Torneo Apertura 2025","tablas":[["Zona A",[["Argentinos Juniors",33],["Boca Juniors",33],["Racing",28],["Huracán",27],["Tigre",27],["Independiente Rivadavia",27],["Barracas Central",26],["Estudiantes de La Plata",21],["Newell's",19],["Defensa y Justicia",19],["Central Córdoba de Santiago",18],["Belgrano",17],["Aldosivi",15],["Banfield",14],["Unión de Santa Fe",14]]]],"p":[
 ["Fecha 1","Newell's",1,0,"V","Peinipil",null,0,"23/1/2025"],
 ["Fecha 2","Barracas Central",0,0,"L","",null,0,"28/1/2025"],
@@ -2700,7 +2700,7 @@
 ["Fecha 9","Unión de Santa Fe",2,0,"L","Sequeira y Cardillo",null,0,"10/3/2025"],
 ["Fecha 10","Huracán",0,2,"V","",null,0,"15/3/2025"],
 ["Fecha 11","Racing",2,1,"L","Barbieri (2)",null,0,"27/3/2025"],
-["Fecha 12","Godoy Cruz",1,1,"V",null,null,0,"5/4/2025"],
+["Fecha 12","Godoy Cruz",1,1,"V","Villalba",null,0,"5/4/2025"],
 ["Fecha 13","Banfield",1,1,"V","Sartori",null,0,"11/4/2025"],
 ["Fecha 14","Aldosivi",1,0,"L","Villa",null,0,"22/4/2025"],
 ["Fecha 15","Central Córdoba de Santiago",2,1,"V","Sartori y Cardillo",null,0,"28/4/2025"],
