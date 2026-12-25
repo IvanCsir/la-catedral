@@ -153,7 +153,7 @@ for (const a in T) for (const t of T[a]) for (const p of t.p) if (p[2] !== null)
 const num = p => +(p?.[0].match(/^Fecha (\d+)$/)?.[1] ?? NaN);
 for (const t of Object.values(T).flat()) t.p.forEach((p, i, v) => { if (num(p) === num(v[i - 1]) && num(v[i + 1]) === num(p) + 2) p[0] = `Fecha ${num(p) + 1}`; });
 for (const a of [2025, 2026]) for (const t of T[a]) if (/^Torneo (Apertura|Clausura)/.test(t.n) && t.p[16]) t.p[16][0] = 'Octavos de final';
-for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
+for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = [...Object.values(T).flat().flatMap(t => t.p), ...Object.values(mza.amistosos).flat()].filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
 for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
 
 let mal = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , n, fuera] of v) if (f === null) r[/^Ganó/.test(n) ? 0 : 2]++; else if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
