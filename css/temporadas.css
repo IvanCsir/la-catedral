@@ -55,6 +55,11 @@
 #resumen{margin-top:.6rem;font-size:1.15rem;max-width:36em}
 .numeros{margin-top:1rem;max-width:36em}
 .foto img{width:100%;height:auto;max-height:30rem;object-fit:contain;object-position:left top;border-radius:3px}
+/* sin foto de ese año: la camiseta, centrada */
+.foto.prenda{text-align:center}
+.foto.prenda img{width:min(100%,21rem);margin:0 auto}
+.foto.prenda a{color:inherit;font-weight:600;text-underline-offset:.2em}
+.foto.prenda figcaption{max-width:none}
 figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 
 .medio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1.6rem clamp(1.6rem,4vw,4rem);align-items:end;margin-top:clamp(2rem,4vw,3.4rem)}
@@ -79,7 +84,7 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .planilla section+section,#partidos section+section{margin-top:2.4rem}
 .planilla h3{margin-bottom:.7rem}
 .fechas li{display:grid;grid-template-columns:8.6rem 4.6rem minmax(0,1.1fr) minmax(0,1.3fr);gap:.1rem 1rem;align-items:center;padding:.42rem 0;border-top:1px solid rgba(23,34,107,.18);min-height:44px}
-.fechas .e{color:#3c4872;font-size:.98rem}
+.fechas .e{color:#3c4872;font-size:.98rem;font-variant-numeric:tabular-nums;line-height:1.25}
 .fechas .m{display:grid;place-items:center;min-height:32px;border-radius:3px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;box-shadow:inset 0 0 0 2px var(--azul)}
 .fechas .g .m{background:var(--azul);color:#fff}
 .fechas .p .m{background:#b5c1da;box-shadow:none}
@@ -110,6 +115,8 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 
 .cierre{background:var(--azul);color:var(--pintura);padding:clamp(2.2rem,4vw,3.4rem) 0}
 .cierre p{max-width:70ch}
+.cierre p+p{margin-top:.8em}
+.cierre p a{color:inherit;text-underline-offset:.2em}
 .salidas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
 .boton.oscuro{border-color:var(--pintura)}
 .boton.oscuro:hover{background:var(--pintura);color:var(--noche-club)}
