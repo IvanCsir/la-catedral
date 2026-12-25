@@ -47,14 +47,25 @@
 
 /* ---------- Los juegos: las entradas están en entradas.css ---------- */
 .juegos{background:var(--noche-club);color:var(--pintura);padding:clamp(4rem,7vw,6.5rem) 0}
-.juegos-txt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.9rem 3rem;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
-.juegos-txt h2,.juegos-txt p{grid-column:1}
-.juegos-txt p{color:var(--gris);max-width:40em}
-.juegos-txt .cuenta{color:var(--pintura);font-size:1.15rem;font-variant-numeric:tabular-nums}
-.juegos-txt .boton{grid-area:3/2;background:none;border-color:currentColor;color:var(--pintura)}
-.juegos-txt .boton:hover{background:var(--pintura);color:var(--noche-club)}
+.juegos>.ancho{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);column-gap:clamp(2.4rem,5vw,5rem);align-content:start}
+.juegos-txt{grid-column:1/-1;margin-bottom:clamp(1.8rem,3vw,2.8rem)}
+.juegos-txt p{color:var(--gris);max-width:40em;margin-top:.9rem}
+/* una sola entrada, la del juego que te toca (la elige js/hoy.js) */
+.una{display:block;min-height:17rem}
+.una li:not(.toca){display:none}
+.una a{min-height:17rem;grid-template-columns:minmax(0,1fr) 10rem}
+.una .papel{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}
+.una .que{padding:1.4rem 1.8rem}
+.una .que b{font-size:clamp(1.7rem,2.7vw,2.5rem);line-height:1.04}
+.una .que>span{font-size:1.12rem;margin-top:.7rem}
+.una .como{font-size:1.7rem}.una :is(.va,.hecho) .como{font-size:1.3rem}
+.juegos-pie{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2rem;margin-top:1.8rem}
+.juegos .cuenta{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.juegos-pie .boton{background:none;border-color:currentColor;color:var(--pintura)}
+.juegos-pie .boton:hover{background:var(--pintura);color:var(--noche-club)}
 .cuenta b{font-weight:800}
-.ranking{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem 3rem;margin-top:clamp(2.6rem,5vw,4.4rem)}
+.ranking{grid-area:2/2/span 2/3}
+.ranking h3{margin-bottom:1rem}
 .ranking h3{font-weight:850;font-stretch:110%;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
 .ranking p{color:var(--gris)}
 #puestos{min-height:14rem}
@@ -180,9 +191,6 @@
   .lema{display:none}
   .cesped button{min-height:50px}
   .botones .entrar{flex:1}
-  .juegos-txt{grid-template-columns:minmax(0,1fr)}
-  .juegos-txt .boton{grid-area:auto;margin-top:.4rem}
-  .ranking{grid-template-columns:minmax(0,1fr)}
   .ropa{--lado:min(100vw,56svh)}
   .ropa-anio{font-stretch:100%;font-size:44vw;align-items:start}
   .ropa-cabeza{display:block}.ropa-cabeza .tipos{margin-top:1rem}
@@ -191,4 +199,25 @@
   .ropa-botones,.ropa-botones .boton{width:100%}
   .vista figcaption{flex-direction:column;align-items:stretch}
   .ah-botones .boton{width:100%}
+}
+@media (max-width:1100px){
+  .juegos>.ancho{grid-template-columns:minmax(0,1fr)}
+  .ranking{grid-area:auto;margin-top:clamp(2.6rem,6vw,3.6rem)}
+}
+@media (max-width:720px){
+  /* el talón pasa abajo y el troquel queda acostado */
+  .una,.una a{min-height:0}
+  .una a{grid-template:minmax(11.5rem,auto) 3.9rem/minmax(0,1fr)}
+  .una .papel{--y:100%;grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+  .una .talon{--y:0;border-left:0;border-top:3px dotted var(--noche-club);transform-origin:0 0}
+  .una :is(.papel,.talon){-webkit-mask:radial-gradient(circle var(--m) at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--m) at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--m) at 0 var(--y),#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--m) at 100% var(--y),#0000 97%,#000) 100% 0/51% 100% no-repeat}
+  .entradas.una a:is(:hover,:focus-visible) .talon{rotate:0deg;translate:0 4px}
+  .entradas.una a.hecho .talon{rotate:1.2deg;translate:0 6px;border-top-color:transparent}
+  .una .que{padding:1rem}
+  .una .que b{font-size:clamp(1.3rem,6.2vw,1.6rem)}
+  .una .que>span{font-size:1rem}
+  .una .como,.una :is(.va,.hecho) .como{font-size:1.25rem}
+  .una .como small{display:inline;margin:0 0 0 .6rem}
+  .juegos-pie{margin-top:1.3rem}
+  .juegos-pie .boton{width:100%}
 }

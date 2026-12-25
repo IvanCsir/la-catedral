@@ -1,7 +1,18 @@
-// La portada debajo de la foto: los primeros del ranking de la semana y el encabezado. Las entradas están en js/entradas.js
-import './entradas.js';
+// La portada debajo de la foto: el juego que te toca, los primeros del ranking de la semana y el encabezado. El estado de cada juego lo pone js/entradas.js
+import { hoy } from './entradas.js';
 
 const $ = id => document.getElementById(id);
+
+// ---------- El juego que te toca: el que dejaste empezado o el primero sin jugar. Cada día arranca por uno distinto ----------
+function elegir() {
+  const todas = [...$('una').children], fin = todas.pop(), i = Date.parse(hoy) / 864e5 % 6;
+  const faltan = [...todas.slice(i), ...todas.slice(0, i)].filter(li => !li.querySelector('.hecho'));
+  const toca = faltan.find(li => li.querySelector('.va')) || faltan[0] || fin;
+  for (const li of [...todas, fin]) li.classList.toggle('toca', li === toca);
+  $('empeza').textContent = !faltan.length ? '' : toca.querySelector('.va') ? 'Este lo dejaste empezado.' : faltan.length < 6 ? 'Ahora te toca este.' : 'Empezá por este.';
+}
+elegir();
+addEventListener('pageshow', e => { if (e.persisted) elegir(); });
 
 // ---------- Ranking ----------
 // la cuenta y la conexión se bajan recién al acercarse a la sección
