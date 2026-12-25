@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<!-- Las imágenes que salen al compartir cada página (og/*.jpg): una foto de archivo y la mecánica del juego dibujada encima.
+     Las saca scripts/toma-og.js. En .f, data-r es el recorte de la foto en sus píxeles: x, y, ancho (el alto sale del tamaño de la caja).
+     og/estadio-hoy.webp es el modelo de hoy visto con la cámara de la foto aérea de 1925 (FOTOS_3D, en js/velodromo.js). -->
+<meta charset="utf-8">
+<title>Imágenes para compartir</title>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=block" rel="stylesheet">
+<style>
+:root{--noche:#0d1440;--pintura:#f2f3f5;--oro:#efbb3a}
+*{box-sizing:border-box;margin:0}
+body{background:#555;font-family:Saira,sans-serif;color:var(--pintura)}
+.t{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--noche);margin-bottom:20px}
+.t>*{position:absolute}
+.f{display:block;background-repeat:no-repeat}
+.duo{filter:url(#duo)}
+.todo{inset:0}
+.sube{inset:auto 0 0;height:var(--a,60%);background:linear-gradient(transparent,rgba(13,20,64,.88) 62%,var(--noche))}
+h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white-space:nowrap}
+.sello{left:52px;top:46px;width:118px}
+.duda{font-style:normal;display:grid;place-items:center;font-weight:900;font-stretch:125%;line-height:1;color:var(--noche);background:var(--oro)}
+
+#juegos h2{left:52px;bottom:46px;font-size:122px}
+
+#copa .once{left:0;top:0;width:876px;height:396px;display:grid;grid-template-columns:repeat(30,1fr);gap:6px}
+#copa .once span{position:relative;grid-column:span 5;overflow:hidden}
+#copa .once span:nth-child(n+7){grid-column:span 6}
+#copa .once .f{position:absolute;inset:0}
+#copa .once b{position:absolute;left:0;bottom:0;padding:2px 8px 1px;background:var(--noche);font-size:23px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+#copa img{right:20px;top:46px;height:538px}
+#copa h2{left:52px;bottom:42px;font-size:92px}
+
+#grilla .nueve{right:0;top:0;width:630px;height:630px}
+#grilla .rayas{right:0;top:0;width:630px;height:630px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:8px;background:none}
+#grilla .rayas i{box-shadow:0 0 0 8px var(--noche)}
+#grilla .duda{font-size:140px}
+#grilla h2{left:52px;bottom:46px;font-size:116px}
+
+#quien svg{left:0;top:0}
+#quien .duda{background:none;left:532px;top:50px;width:200px;height:190px;font-size:158px}
+#quien h2{left:52px;bottom:40px;font-size:176px}
+
+#anio .cifras{left:0;right:0;top:252px;height:172px}
+#anio .cifras i{position:absolute;top:0;width:132px;height:172px;margin-left:-66px;display:grid;place-items:center;font:900 146px/1 Saira;font-stretch:110%;background:linear-gradient(var(--pintura) 49.2%,#8f98b8 49.2% 50.8%,#dfe3ec 50.8%);color:var(--noche)}
+#anio .cifras i.q{background:linear-gradient(var(--oro) 49.2%,#a87d18 49.2% 50.8%,#e3ad2b 50.8%)}
+#anio h2{left:52px;bottom:42px;font-size:134px}
+
+#camiseta .f{filter:url(#duo)}
+#camiseta .lado{inset:0;background:linear-gradient(90deg,transparent 42%,rgba(13,20,64,.82) 70%)}
+#camiseta img{right:-6px;top:4px;height:622px;filter:drop-shadow(0 14px 34px rgba(5,8,30,.6))}
+#camiseta h2{left:52px;bottom:42px;font-size:104px}
+
+#escudo canvas{right:44px;top:60px;width:408px}
+#escudo h2{left:52px;bottom:42px;font-size:96px}
+
+#estadio .hoy{left:0;top:0;width:600px;height:630px}
+#estadio .antes{left:600px;top:0;width:600px;height:630px}
+#estadio .corte{left:597px;top:0;width:6px;height:100%;background:var(--pintura)}
+#estadio b{top:34px;font-weight:900;font-stretch:125%;font-size:56px;line-height:1;padding:8px 16px 6px;background:var(--pintura);color:var(--noche)}
+#estadio h2{left:0;right:0;text-align:center;bottom:36px;font-size:100px}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .30 .95"/><feFuncG type="table" tableValues=".05 .40 .96"/><feFuncB type="table" tableValues=".21 .68 .97"/></feComponentTransfer></filter></svg>
+
+<div class="t" id="juegos"><i class="f duo todo" data-f="historia/hinchas-1967.webp" data-r="0,8,919"></i><div class="sube"></div>
+  <h2>Los juegos<br>de la Catedral</h2></div>
+
+<div class="t" id="copa"><div class="once">
+  <span><i class="f duo" data-f="historia/temporadas/1914.webp" data-r="298,54,88"></i><b>1914</b></span>
+  <span><i class="f duo" data-f="historia/equipo-1920.webp" data-r="205,72,108"></i><b>1920</b></span>
+  <span><i class="f duo" data-f="historia/temporadas/1928.webp" data-r="264,20,102"></i><b>1928</b></span>
+  <span><i class="f duo" data-f="historia/temporadas/1936.webp" data-r="478,32,104"></i><b>1936</b></span>
+  <span><i class="f duo" data-f="historia/equipo-1944.webp" data-r="272,22,92"></i><b>1944</b></span>
+  <span><i class="f duo" data-f="historia/equipo-1950.webp" data-r="290,20,112"></i><b>1950</b></span>
+  <span><i class="f duo" data-f="historia/delantera-1960.webp" data-r="500,6,222"></i><b>1960</b></span>
+  <span><i class="f duo" data-f="historia/club/campeon-1970.webp" data-r="240,190,92"></i><b>1970</b></span>
+  <span><i class="f duo" data-f="historia/club/equipo-1992.webp" data-r="795,165,220"></i><b>1992</b></span>
+  <span><i class="f duo" data-f="historia/club/equipo-1999.webp" data-r="330,96,196"></i><b>1999</b></span>
+  <span><i class="f duo" data-f="historia/club/libertadores-2026.webp" data-r="592,338,172"></i><b>2026</b></span></div>
+  <img src="/copa-argentina.png" alt=""><h2>Armá tu once<br>histórico</h2></div>
+
+<div class="t" id="grilla"><i class="f duo nueve" data-f="historia/club/nacionales.webp" data-r="590,14,545"></i>
+  <div class="rayas"><i></i><i></i><i class="duda">?</i><i class="duda">?</i><i></i><i></i><i></i><i class="duda">?</i><i></i></div>
+  <img class="sello" src="/escudo.png" alt="">
+  <h2>La grilla<br>leprosa</h2></div>
+
+<div class="t" id="quien"><i class="f duo todo" data-f="historia/delantera-1960.webp" data-r="0,6,725"></i>
+  <svg width="1200" height="630" viewBox="0 6 725 380.6"><path fill="#efbb3a" d="M244 392C243 330 248 262 257 214C264 182 288 167 312 158C330 152 344 150 351 143C345 134 341 122 339 110C333 108 330 100 331 91C325 82 324 64 331 50C340 34 360 27 382 27C404 27 422 36 429 52C435 66 434 82 430 92C431 101 428 109 424 111C422 123 418 134 413 143C421 150 438 152 456 159C480 168 497 184 502 214C509 262 512 330 511 392Z"/></svg>
+  <span class="duda">?</span><div class="sube"></div><h2>¿Quién es?</h2></div>
+
+<div class="t" id="anio"><i class="f duo todo" data-f="historia/temporadas/1928.webp" data-r="68,6,418"></i><div class="sube" style="--a:58%"></div>
+  <div class="cifras"><i style="left:152px">1</i><i style="left:460px">9</i><i class="q" style="left:716px">?</i><i class="q" style="left:1010px">?</i></div>
+  <h2>¿De qué año es?</h2></div>
+
+<div class="t" id="camiseta"><i class="f todo" data-f="historia/equipo-1950.webp" data-r="0,18,600"></i><div class="lado"></div><div class="sube" style="--a:75%"></div>
+  <img src="/camisetas/3d/19501.webp" alt=""><h2>¿De qué año<br>es la<br>camiseta?</h2></div>
+
+<div class="t" id="escudo"><i class="f duo todo" data-f="historia/fiorentina-1966.webp" data-r="0,14,530"></i><div class="sube" style="--a:75%"></div>
+  <canvas data-escudo="escudos/1030.png" width="11" height="11"></canvas><h2>¿De quién<br>es el escudo?</h2></div>
+
+<div class="t" id="estadio"><i class="f duo antes" data-f="historia/aerea-1925.webp" data-r="369,90,369"></i><i class="f hoy" data-f="scripts/og/estadio-hoy.webp" data-r="0,180,738"></i>
+  <div class="corte"></div><div class="sube" style="--a:36%"></div><b style="right:624px">Hoy</b><b style="left:624px">1925</b><h2>El Gargantini en 3D</h2></div>
+
+<script>
+const cargar = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = '/' + src; });
+window.lista = (async () => {
+  for (const e of document.querySelectorAll('.f')) {
+    const i = await cargar(e.dataset.f), [x, y, w] = e.dataset.r.split(',').map(Number), k = e.offsetWidth / w;
+    e.style.background = `url(/${e.dataset.f}) ${-x * k}px ${-y * k}px/${i.width * k}px ${i.height * k}px no-repeat`;
+  }
+  for (const c of document.querySelectorAll('[data-escudo]')) {   // cuadraditos parejos: cada uno es el promedio de su pedazo
+    const i = await cargar(c.dataset.escudo), g = c.getContext('2d'); c.style.imageRendering = 'pixelated';
+    g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height);
+    const d = g.getImageData(0, 0, c.width, c.height); for (let n = 3; n < d.data.length; n += 4) d.data[n] = d.data[n] > 90 ? 255 : 0; g.putImageData(d, 0, 0);
+  }
+  await document.fonts.load('900 100px Saira'); await document.fonts.ready;
+})();
+</script>
+</html>
