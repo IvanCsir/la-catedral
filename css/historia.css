@@ -91,12 +91,12 @@ input[type=range]{accent-color:var(--oro)}
 .ventana input:focus-visible::-webkit-slider-thumb{outline:3px solid #fff;outline-offset:3px}
 .ventana input:focus-visible::-moz-range-thumb{outline:3px solid #fff;outline-offset:3px}
 
-/* ---------- El estadio de hoy, de 1993 en adelante ---------- */
+/* ---------- De 1968 en adelante: la toma del estadio (o un cielo) y la gente arriba, en #gente ---------- */
 .hoy{--x:50%;--y:28%;--n:0%;--mx:0%;--my:0%;position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#4a5273}
 .en-modo .hoy{display:none}
-.hoy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hoy :is(img,i,canvas){position:absolute;top:0;left:0;width:100%;height:100%;max-width:none}
+.lista .hoy canvas{transition:none}
 .hoy>div{position:absolute;inset:-2%;transform:translate(var(--mx),var(--my))}
-#hoyCielos{transform:none}
 #hoyAnio{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-weight:900;font-stretch:125%;font-size:min(22.5vw,46svh);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:color-mix(in srgb,#3550b4 var(--n),#fff)}
 .camino{margin-top:1.1rem;max-width:34rem}
 .camino li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.5rem 0;border-top:1px solid rgba(255,255,255,.24)}

@@ -1,5 +1,5 @@
 // La gente de las escenas de historia.html desde 1968: jugadores articulados (corren, patean, vuelan, festejan), hinchadas que saltan,
-// banderas y papelitos. Lo usan js/escenas.js y, sobre el velódromo, js/escenas-viejas.js. Cada muñeco mira hacia +z.
+// banderas y papelitos. Lo usan js/escenas.js, js/jugadas.js y, sobre el velódromo, js/escenas-viejas.js. Cada muñeco mira hacia +z.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -36,13 +36,20 @@ const DIBUJO = {
   roja: g => { g.fillStyle = '#c2202c'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 8); },
   river: g => { g.fillStyle = '#f5f5f2'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#c81f2d'; for (const [x, s] of [[128, 1], [0, -1], [256, -1]]) { g.beginPath(); g.moveTo(x + s * 58, 0); g.lineTo(x + s * 26, 0); g.lineTo(x - s * 58, 128); g.lineTo(x - s * 26, 128); g.fill(); } },
   argentinos: g => { g.fillStyle = '#cf2230'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 7); },
+  marino: g => { g.fillStyle = '#1d2a5c'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.beginPath(); g.arc(152, 36, 7, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; g.fillRect(108, 56, 40, 9); },
+  marino90: g => { g.fillStyle = '#1d2a5c'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 9); g.beginPath(); g.arc(152, 38, 8, 0, 7); g.fill(); },
+  blanca: g => { g.fillStyle = '#f4f5f7'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#1d2a5c'; g.fillRect(0, 0, 256, 6); g.beginPath(); g.arc(152, 36, 7, 0, 7); g.fill(); g.fillRect(108, 56, 40, 9); },
+  boca: g => { g.fillStyle = '#1c3a86'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#e9bd2f'; g.fillRect(0, 44, 256, 36); },
+  huracan: g => { g.fillStyle = '#f5f5f2'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#c81f2d'; g.fillRect(0, 0, 256, 10); g.beginPath(); g.arc(152, 40, 9, 0, 7); g.fill(); },
+  brown: g => { g.fillStyle = '#f5f5f2'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#2b55b8'; for (const [x, s] of [[128, 1], [0, -1], [256, -1]]) { g.beginPath(); g.moveTo(x + s * 58, 0); g.lineTo(x + s * 26, 0); g.lineTo(x - s * 58, 128); g.lineTo(x - s * 26, 128); g.fill(); } },
+  almirante: g => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#17181c' : '#e0b92c'; g.fillRect(i * 16, 0, 16, 128); } },
   flu: g => { for (let i = 0; i < 32; i++) { g.fillStyle = ['#7b1836', '#fff', '#0c6b47', '#fff'][i % 4]; g.fillRect(i * 8 + (i % 2 ? 3 : -3), 0, i % 2 ? 3 : 11, 128); } },
   gimnasia: g => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#15171c' : '#f3f3ef'; g.fillRect(i * 16, 0, 16, 128); } },
 };
 const camisetas = new Map();
 function camiseta(tipo, numero) {
   const k = tipo + '/' + (numero || ''); if (camisetas.has(k)) return camisetas.get(k);
-  const t = tela(256, 128, g => { if (DIBUJO[tipo]) DIBUJO[tipo](g); else { g.fillStyle = tipo; g.fillRect(0, 0, 256, 128); } if (numero) { g.fillStyle = tipo === 'river' || tipo === 'flu' ? '#15171c' : '#fff'; g.font = '900 76px Saira, sans-serif'; g.textAlign = 'center'; for (const x of [0, 256]) g.fillText(numero, x, 90); } });
+  const t = tela(256, 128, g => { if (DIBUJO[tipo]) DIBUJO[tipo](g); else { g.fillStyle = tipo; g.fillRect(0, 0, 256, 128); } if (numero) { g.fillStyle = ['river', 'flu', 'blanca'].includes(tipo) ? '#15171c' : '#fff'; g.font = '900 76px Saira, sans-serif'; g.textAlign = 'center'; for (const x of [0, 256]) g.fillText(numero, x, 90); } });
   t.wrapS = THREE.RepeatWrapping; t.offset.x = .5; camisetas.set(k, t); return t;
 }
 const PIELES = ['#d9a982', '#c78f68', '#e2b793', '#a9714d'];

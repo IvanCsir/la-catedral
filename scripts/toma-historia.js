@@ -7,23 +7,10 @@ import { camera, renderer, scene, viewer } from '../js/nucleo.js';
 import { sky, skyU, stars } from '../js/cielo.js';
 import { setTime } from '../js/hora.js';
 import { nubes } from '../js/nubes.js';
+import { CAMARAS, conFoto } from '../js/escenas.js';
 
-// p: la cámara; m: adónde mira; h: la hora, en minutos. Hasta 2007 no se ve la Popular Norte, que es de 2011
-export const TOMAS = {
-  1993: { p: [-20, 2.2, -34], m: [14, 6, 50], fov: 55, h: 1080 },
-  1999: { p: [30, 9, -30], m: [-40, 5, 30], fov: 55, h: 990 },
-  2000: { p: [-24, 12, -48], m: [22, 4, 30], fov: 55, h: 840 },
-  2007: { p: [10, 1.7, -14], m: [-40, 8, 34], fov: 58, h: 1215 },
-  2011: { p: [12, 9, -66], m: [-4, 3, 30], fov: 58, h: 900 },
-  2013: { p: [30, 5, 38], m: [-40, 11, -14], fov: 58, h: 1275 },
-  2015: { p: [-22, 2.4, 6], m: [44, 8, -2], fov: 58, h: 930 },
-  2023: { p: [26, 13, 46], m: [-18, 5, -30], fov: 58, h: 1320 },
-  2025: { p: [-84, 44, -100], m: [2, 14, 2], fov: 50, h: 690 },
-  copa: { p: [-34, 9, 34], m: [40, 9, -14], fov: 58, h: 1320 },
-  2026: { p: [-66, 40, 98], m: [6, 13, -4], fov: 50, h: 1320 },
-  clasico: { p: [-10, 3, -4], m: [2, 9, -60], fov: 50, h: 1320 },
-  hoy: { p: [72, 36, -108], m: [-4, 13, 4], fov: 50, h: 1200 },
-};
+// las cámaras son las mismas de js/escenas.js: si se cambia una, hay que volver a sacar su toma
+export const TOMAS = Object.fromEntries(Object.entries(CAMARAS).filter(([k]) => conFoto(k)));
 export function tomas(k, w = 1920, H = 1200) {
   nubes(); const o = TOMAS[k], cam = new THREE.PerspectiveCamera(o.fov, w / H, .05, 7000), pr = renderer.getPixelRatio(), fondo = scene.background, alfa = renderer.getClearAlpha(), color = renderer.getClearColor(new THREE.Color());
   cam.position.set(...o.p); cam.lookAt(...o.m); cam.updateMatrixWorld();
