@@ -249,11 +249,11 @@ if (ESCRIBIR || iSalida >= 0) {
       if (prev && prev.de) jugadores[j.id].de = prev.de;
     }
   }
-  // planteles anteriores a Transfermarkt, sólo para la Copa (ver scripts/historicos.mjs)
+  // planteles anteriores a Transfermarkt (ver scripts/historicos.mjs)
   const hist = armarHistoricos(jugadores);
   Object.assign(jugadores, hist.jugadores);
   ponerFotos(jugadores);
-  const salida = { jugadores, temporadas, historicos: hist.historicos, clubes: anterior.clubes };
+  const salida = { jugadores, temporadas, historicos: hist.historicos, anios: hist.anios, pasos: hist.pasos, clubes: anterior.clubes };
   fs.writeFileSync(SALIDA, bom + 'window.COPA_DATOS=' + JSON.stringify(salida) + ';\n');
   console.log('\n' + path.relative(RAIZ, SALIDA) + ' actualizado');
 }

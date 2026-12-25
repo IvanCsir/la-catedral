@@ -78,7 +78,7 @@
   <div class="rows" id="rows" data-juego></div>
   </div>
   <p class="note">
-    Van los jugadores de 2008 a 2026. Los partidos y goles son los de esas temporadas con la Lepra, y en algunos años el registro está incompleto. El puesto es en el que más minutos jugó.
+    Van los jugadores de 1913 a 2026: de cada diez días, cinco son de 2009 en adelante, tres de 1968 a 2008 y dos de 1913 a 1967. Los partidos y goles son los registrados, y hasta 2008 están incompletos. El puesto es en el que más jugó.
   </p>
 </div>
 </main>
@@ -100,8 +100,8 @@
     <li><svg class="ico" aria-hidden="true"><use href="#i-calendario"/></svg> <b>En qué años jugó</b> en la Lepra (la ves desde el principio).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-camiseta"/></svg> <b>El puesto</b> en el que más jugó.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Partidos y goles</b> con la Lepra.</li>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-valija"/></svg> <b>De qué club llegó</b>.</li>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg> <b>Con cuántos años llegó</b>.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-valija"/></svg> <b>De qué club llegó</b>. En los de antes de 2009, dos compañeros.</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-torta"/></svg> <b>Con cuántos años llegó</b>. En los de antes de 2009, el largo del apellido.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-letras"/></svg> <b>Sus iniciales</b>, la última ayuda.</li>
   </ul>
   <p>Cada intento dura <b>30 segundos</b>: si se acaban, lo perdés y se destapa la pista siguiente. El reloj arranca al tocar Empezar. No se frena si salís o recargás la página.</p>
@@ -118,6 +118,7 @@
 <script src="js/ranking.js"></script>
 <script src="js/reloj.js"></script>
 <script src="copa-datos.js"></script>
+<script src="js/jugadores.js"></script>
 <script>
 (function(){
 const D = window.COPA_DATOS;
@@ -145,33 +146,37 @@ const store = {
 
 // ---------- jugadores: la carrera de cada uno en la Lepra ----------
 const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'Lateral derecho',VOL:'Volante central',MC:'Mediocampista',MEI:'Enganche',EI:'Extremo izquierdo',ED:'Extremo derecho',DC:'Centrodelantero'};
-const P = {};
-for(const [y, lista] of Object.entries(D.temporadas)){
-  for(const [id,pos,,,pj,g,a,min,edad] of lista){
-    const j = D.jugadores[id]; if(!j) continue;
-    const p = P[id] || (P[id] = {id, n:j.n, img:j.img, years:[], pj:0, g:0, a:0, min:0, pm:{}, er:null});
-    p.years.push(+y); p.pj += pj; p.g += g; p.a += a; p.min += min;
-    p.pm[pos] = (p.pm[pos]||0) + min + 1;
-    if(edad && !p.er) p.er = [+y, edad];
-  }
-}
-const ALL = Object.values(P).map(p=>{
-  p.years.sort((a,b)=>a-b);
-  p.desde = p.years[0]; p.hasta = p.years[p.years.length-1]; p.temps = p.years.length;
-  p.pos = Object.entries(p.pm).sort((a,b)=>b[1]-a[1])[0][0];
-  p.edad = p.er ? p.er[1] - (p.er[0] - p.desde) : null;
-  p.k = norm(p.n);
-  p.rango = p.desde===p.hasta ? String(p.desde) : p.desde+'–'+p.hasta;
-  return p;
-}).sort((a,b)=>a.k.localeCompare(b.k));
+const practica = new URLSearchParams(location.search).has('practica');
+const VIEJOS = Jugadores.conViejos(dayKey(), practica);
+const ALL = Object.values(Jugadores.armar(D, VIEJOS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
 const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 
-// misteriosos posibles: los que tienen retrato de Transfermarkt. Las fotos guardadas (jugadores/) no cuentan:
-// sumarlas cambiaría el orden y con eso el misterioso de cada día
-const POOL = ALL.filter(p=>p.img && !p.img.startsWith('jugadores/')).map(p=>p.id).sort((a,b)=>a-b);
+// misteriosos posibles, por época. De los de antes de 2009, los que tienen nombre, apellido y puesto.
+const porId = (a, b) => a - b;
+const POOL = VIEJOS
+  ? ['hoy','media','vieja'].map(e=>ALL.filter(p=>p.epoca===e && p.pos && p.completo).map(p=>p.id).sort(porId))
+  : [[], [], []];
+// hasta que entraron los de antes de 2008 iban sólo los que tienen retrato de Transfermarkt
+const POOL0 = [...new Set(Object.values(D.temporadas).flat().map(r=>r[0]))].filter(id=>BY[id] && BY[id].img && !BY[id].img.startsWith('jugadores/')).sort(porId);
+function mysteryOf0(k){
+  const i = dayNum(k) - 1, n = POOL0.length, ciclo = Math.floor(i / n);
+  return shuffle(POOL0, seeded('QUIEN-'+ciclo))[((i % n) + n) % n];
+}
+// de cada diez días, cinco son de 2009 en adelante, tres de 1968 a 2008 y dos de 1913 a 1967. Nadie se repite hasta que
+// salieron todos los de su época, y los que ya habían salido antes del cambio quedan para el final
+const DIEZ = [0,0,0,0,0,1,1,1,2,2];
 function mysteryOf(k){
-  const i = dayNum(k) - 1, n = POOL.length, ciclo = Math.floor(i / n);
-  return shuffle(POOL, seeded('QUIEN-'+ciclo))[((i % n) + n) % n];
+  if(!Jugadores.conViejos(k)) return mysteryOf0(k);
+  const i = Math.round((keyUTC(k) - keyUTC(Jugadores.DESDE))/864e5), bloque = Math.floor(i/10);
+  const orden = shuffle(DIEZ, seeded('QUIENEPOCA-'+bloque)), e = orden[i%10];
+  const j = bloque*DIEZ.filter(x=>x===e).length + orden.slice(0, i%10).filter(x=>x===e).length;
+  const n = POOL[e].length, ciclo = Math.floor(j/n);
+  let l = shuffle(POOL[e], seeded('QUIEN-'+e+'-'+ciclo));
+  if(e===0 && ciclo===0){
+    const ya = new Set(); for(let d=DAY0; d<Jugadores.DESDE; d=addDays(d, 1)) ya.add(mysteryOf0(d));
+    l = l.filter(id=>!ya.has(id)).concat(l.filter(id=>ya.has(id)));
+  }
+  return l[j%n];
 }
 
 // ---------- pistas: arranca con una y cada error destapa la siguiente ----------
@@ -191,7 +196,42 @@ const llegoDesde = m => {
   if(de) return de;
   return 'Sin dato del club';
 };
+// dónde jugó, por año (para los que no tienen partidos ni goles registrados)
+function torneo(m){
+  const y = m.desde, h = m.hasta;
+  if(h < 1995) return 'Jugó en la Liga Mendocina';
+  if(y===h && (y===1999 || y===2007)) return 'Jugó el Argentino A';
+  if(y>=2000 && h<=2002) return 'Jugó la B Nacional';
+  if(y>=2003 && h<=2006) return 'Jugó el Argentino A';
+  return 'Sin registro de partidos ni goles';
+}
+function numeros(m){
+  if(!m.viejo || m.paso) return plural(m.pj,'partido','partidos')+' y '+plural(m.g,'gol','goles');
+  const liga = m.gl ? plural(m.gl,'gol','goles')+' en la liga' : '';
+  if(m.pjSabe && m.pj) return plural(m.pj,'partido','partidos')+' y '+plural(m.g,'gol','goles')+(m.hasta<1995 ? ' en los Nacionales' : ' registrados')+(liga ? ', y '+liga : '');
+  return liga || torneo(m);
+}
+// los dos con los que más temporadas compartió
+function companeros(m){
+  const l = ALL.filter(p=>p.id!==m.id && p.completo && p.n!==m.n).map(p=>[p, p.years.filter(y=>m.years.includes(y)).length]).filter(x=>x[1])
+    .sort((a,b)=>b[1]-a[1] || b[0].temps-a[0].temps || b[0].goles-a[0].goles || a[0].id-b[0].id).slice(0,2).map(x=>x[0].n);
+  return l.length ? 'Estuvo con '+l.join(' y ') : 'Sin dato';
+}
+function pistasViejas(m){
+  const ini = m.n.split(/\s+/).filter(Boolean), letras = (norm(ini[ini.length-1]).match(/[a-z]/g)||[]).length;
+  return [
+    {ic:'calendario', lb:'Jugó en la Lepra', vl:m.desde===m.hasta ? 'En '+m.desde : 'De '+m.desde+' a '+m.hasta},
+    {ic:'camiseta', lb:'Puesto', vl:PUESTO_V[m.pos] || PUESTO[m.pos]},
+    {ic:'pelota', lb:'Con la Lepra', vl:numeros(m)},
+    {ic:'manos', lb:'Compañeros', vl:companeros(m)},
+    {ic:'lapiz', lb:'Apellido', vl:'Tiene '+plural(letras,'letra','letras')},
+    {ic:'letras', lb:'Iniciales', vl:ini.map(w=>w.replace(/[^\p{L}]/gu,'')[0].toUpperCase()+'.').join(' ')+' en '+plural(ini.length,'palabra','palabras')}
+  ];
+}
+// de los de antes, el puesto muchas veces es sólo la línea
+const PUESTO_V = {DFC:'Defensor', DC:'Delantero'};
 function pistas(m){
+  if(m.epoca!=='hoy') return pistasViejas(m);
   const ini = m.n.split(/\s+/).filter(Boolean);
   return [
     {ic:'calendario', lb:'Jugó en la Lepra', vl:(m.desde===m.hasta ? 'En '+m.desde : 'De '+m.desde+' a '+m.hasta)+', '+plural(m.temps,'temporada','temporadas')},
@@ -207,7 +247,6 @@ const fila = id => (id===G.mid ? '🟩' : '⬛').repeat(6);
 
 // ---------- modo ----------
 const today = dayKey();
-const practica = new URLSearchParams(location.search).has('practica');
 let G; // {day, mid, guesses:[ids], done, won, fin}
 const SEG = 30, TARDE = '0'; // TARDE: el id de un intento perdido por tiempo
 const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(true),
@@ -225,9 +264,10 @@ function loadStats(){
 }
 const liveStreak = s => s.ult && (s.ult===today || s.ult===addDays(today,-1)) ? s.racha : 0;
 
+const alAzar = l => l[Math.floor(Math.random()*l.length)];
 function start(){
   if(practica){
-    G = {day:null, mid: POOL[Math.floor(Math.random()*POOL.length)], guesses:[], done:false, won:false};
+    G = {day:null, mid: alAzar(POOL[alAzar(DIEZ)]), guesses:[], done:false, won:false};
   } else {
     const a = store.get('quienarm', null);
     G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, mid:mysteryOf(today), guesses:[], done:false, won:false};
@@ -268,6 +308,7 @@ function guess(id){
 }
 
 // ---------- pintado ----------
+const puesto = p => (p.epoca!=='hoy' && PUESTO_V[p.pos]) || PUESTO[p.pos] || '';
 function avatar(p, cls){
   return '<span class="'+cls+'">'+esc(initials(p.n))+(p.img ? fotoJug(p.img, '') : '')+'</span>';
 }
@@ -279,7 +320,7 @@ function render(animLast){
     ? '<span class="q">?</span>'+fotoJug(m.img, 'filter:blur('+blur+'px)'+(G.done?'':' grayscale(1)'))
     : '<span class="q">'+(G.done ? esc(initials(m.n)) : '?')+'</span>';
   $('mt').textContent = G.done ? m.n : '¿Quién es?';
-  $('mp').innerHTML = G.done ? esc(PUESTO[m.pos])+', '+m.rango : (G.guesses.length ? 'Te quedan <b>'+(MAX-G.guesses.length)+'</b> '+(MAX-G.guesses.length===1?'intento':'intentos')+'. Se destapó una pista nueva.' : 'Arrancás con una pista. Cada error destapa otra y aclara la foto.');
+  $('mp').innerHTML = G.done ? esc(puesto(m))+', '+m.rango : (G.guesses.length ? 'Te quedan <b>'+(MAX-G.guesses.length)+'</b> '+(MAX-G.guesses.length===1?'intento':'intentos')+'. Se destapó una pista nueva.' : 'Arrancás con una pista. Cada error destapa otra y aclara la foto.');
   // pistas a la vista: una al empezar y una más por cada error
   const ver = G.done ? MAX : Math.min(G.guesses.length + 1, MAX), nueva = animLast && !G.done ? ver - 1 : -1;
   $('hints').innerHTML = pistas(m).map((h, i)=> i < ver
@@ -291,7 +332,7 @@ function render(animLast){
   const rows = G.guesses.map((id, gi)=>{
     const p = BY[id], anim = animLast && gi===G.guesses.length-1;
     if(!p) return '<div class="gr'+(anim?' new':'')+'"><div class="gn"><span class="av">'+ic('reloj')+'</span><span>Se acabó el tiempo</span><span class="res">'+ic('error')+'</span></div></div>';
-    return '<div class="gr'+(id===G.mid?' win':'')+(anim?' new':'')+'"><div class="gn">'+avatar(p,'av')+'<span>'+esc(p.n)+' <small>'+esc(PUESTO[p.pos])+(G.done ? ', '+p.rango : '')+'</small></span><span class="res">'+(id===G.mid ? ic('ok') : ic('error'))+'</span></div></div>';
+    return '<div class="gr'+(id===G.mid?' win':'')+(anim?' new':'')+'"><div class="gn">'+avatar(p,'av')+'<span>'+esc(p.n)+' <small>'+esc([puesto(p), G.done ? p.rango : ''].filter(Boolean).join(', '))+'</small></span><span class="res">'+(id===G.mid ? ic('ok') : ic('error'))+'</span></div></div>';
   }).reverse();
   if(!G.done) for(let i=G.guesses.length;i<MAX;i++) rows.push('<div class="empty"></div>');
   $('rows').innerHTML = rows.join('');
@@ -309,7 +350,7 @@ function renderEnd(anim){
   const head = G.won ? ['¡Lo sacaste!', 'Era <b>'+esc(m.n)+'</b>, en '+G.guesses.length+(G.guesses.length===1?' intento':' intentos')+'.'] : ['¡Uh, no salió!', 'Era <b>'+esc(m.n)+'</b>.'];
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   e.innerHTML = '<h3>'+head[0]+'</h3><p>'+head[1]+racha+'</p>'+
-    '<div class="facts"><div><b>'+m.temps+'</b>'+(m.temps===1?'temporada':'temporadas')+'</div><div><b>'+m.pj+'</b>partidos</div><div><b>'+m.g+'</b>'+(m.g===1?'gol':'goles')+'</div><div><b>'+m.a+'</b>'+(m.a===1?'asistencia':'asistencias')+'</div></div>'+
+    '<div class="facts"><div><b>'+m.temps+'</b>'+(m.temps===1?'temporada':'temporadas')+(m.hueco ? (m.temps===1 ? ' registrada' : ' registradas') : '')+'</div><div><b>'+(m.pjSabe ? m.pj : '–')+'</b>partidos</div><div><b>'+(m.pjSabe || m.goles ? m.goles : '–')+'</b>'+(m.goles===1?'gol':'goles')+'</div>'+(m.epoca==='hoy' ? '<div><b>'+m.a+'</b>'+(m.a===1?'asistencia':'asistencias')+'</div>' : '')+'</div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otro de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+
       '<a class="btn ghost" href="juegos.html">Más juegos</a>'+
@@ -367,10 +408,10 @@ function showSug(){
   if(q.length<2){ hideSug(); return; }
   const words = q.split(/\s+/);
   SUG = ALL.filter(p=>!G.guesses.includes(p.id) && words.every(w=>p.k.split(/[\s-]+/).some(x=>x.startsWith(w)) || (w.length>=3 && p.k.includes(w))))
-    .sort((a,b)=>(b.k.startsWith(q)-a.k.startsWith(q)) || b.pj-a.pj).slice(0,8);
+    .sort((a,b)=>(b.k.startsWith(q)-a.k.startsWith(q)) || b.pj-a.pj || b.temps-a.temps).slice(0,8);
   act = 0;
   const box = $('sug');
-  box.innerHTML = SUG.length ? SUG.map((p,i)=>'<button type="button" role="option" data-id="'+p.id+'" class="'+(i===0?'act':'')+'">'+avatar(p,'av')+'<span><strong>'+esc(p.n)+'</strong><small>'+esc(PUESTO[p.pos])+'</small></span></button>').join('') : '<div class="none">No hay ningún jugador con ese nombre.</div>';
+  box.innerHTML = SUG.length ? SUG.map((p,i)=>'<button type="button" role="option" data-id="'+p.id+'" class="'+(i===0?'act':'')+'">'+avatar(p,'av')+'<span><strong>'+esc(p.n)+'</strong><small>'+esc([puesto(p), p.d].filter(Boolean).join(', '))+'</small></span></button>').join('') : '<div class="none">No hay ningún jugador con ese nombre.</div>';
   box.classList.add('on');
 }
 $('q').addEventListener('input', showSug);

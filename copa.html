@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral">
 <meta property="og:title" content="Copa de la Lepra · Armá tu once histórico y jugá la Copa Argentina">
-<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 1968, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
+<meta property="og:description" content="Sorteá planteles de Independiente Rivadavia desde 1913, elegí tus 11 y jugá la Copa. ¿Salís campeón?">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/copa.html">
 <meta property="og:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
 <meta property="og:image:alt" content="Copa de la Lepra: armá tu once histórico de Independiente Rivadavia">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Copa de la Lepra · Armá tu once histórico">
-<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 1968, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
+<meta name="twitter:description" content="Sorteá planteles de la Lepra desde 1913, elegí tus 11 y jugá la Copa Argentina. ¿Salís campeón?">
 <meta name="twitter:image" content="https://ivancsir.github.io/la-catedral/copa-og.jpg">
-<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia desde 1968 y armá tu once ideal para jugar la Copa Argentina.">
+<meta name="description" content="Tirá el dado, sorteá un plantel de Independiente Rivadavia desde 1913 y armá tu once ideal para jugar la Copa Argentina.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
@@ -174,7 +174,7 @@
 <div class="sheet help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982), los de la Liga Mendocina de los que quedó alguna formación (1970–72, 1976, 1978, 1981, 1986–89 y 1993–94) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de 1913 a 1967 (agrupados de a pocos años), los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982), los de la Liga Mendocina de los que quedó alguna formación (1970–72, 1976, 1978, 1981, 1986–89 y 1993–94) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -193,10 +193,11 @@
 <script src="js/cuenta.js"></script>
 <script src="js/ranking.js"></script>
 <script src="copa-datos.js"></script>
+<script src="js/jugadores.js"></script>
 <script>
 (function(){
 const D = window.COPA_DATOS;
-// planteles: los de Transfermarkt más los históricos (anteriores, armados a mano; sólo los usa la Copa)
+// planteles: los de Transfermarkt más los históricos (anteriores, armados a mano; ver scripts/historicos.mjs)
 const HIST = D.historicos || {};
 const TEMP = Object.assign({}, D.temporadas, HIST);
 // un plantel puede abarcar varios años ("2003-06"): para mostrar, con raya; corto, "'03-06" o "'99"
@@ -241,7 +242,7 @@ function seeded(s){ let a = hashStr(s); return ()=>{ a = a + 0x6D2B79F5 | 0; let
 function shuffle(arr, r){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 let RNG = Math.random; // azar de la Copa en juego
 const rnd = n => Math.floor(RNG()*n);
-const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i=0;i<6;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
+const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i=0;i<7;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
 
 // ---------- fechas (hora de Argentina) ----------
 const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(d || new Date());
@@ -276,7 +277,11 @@ let S;
 let FORM = '4-3-3';
 let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta jugar la Copa
 // orden de los planteles de la partida: sale de la semilla, así un amigo con el mismo link recibe los mismos
-const queueFor = seed => shuffle(Object.keys(TEMP).filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
+// los de antes de 1968 entraron después: no están en la Copa del Día anterior a Jugadores.DESDE ni en los desafíos con
+// código de seis letras (los de antes), para que sigan dando los mismos planteles
+const conAntiguos = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
+const PLANTELES = () => Object.keys(TEMP).filter(y=>parseInt(y)>=1968 || conAntiguos());
+const queueFor = seed => shuffle(PLANTELES().filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
 function fresh(){
   if(MODE.kind==='libre') MODE.seed = newCode();
   if(MODE.kind==='dia') HARD = true; // la Copa del Día va siempre en Difícil
@@ -322,7 +327,7 @@ const deadRoll = ()=>!!S.roll && !S.spinning && playersOfRoll().every(p=>S.picke
 function startRoll(isReroll){
   if(S.spinning) return;
   const free = deadRoll();
-  const years = Object.keys(TEMP);
+  const years = PLANTELES();
   // con varios cambios gratis la cola se puede terminar: vuelve a empezar
   const target = S.queue[S.qi % S.queue.length];
   if(!target) return;
@@ -384,7 +389,7 @@ function openFicha(id, opts){
     '<div class="fx-tot"><div><b>'+tot('pj')+'</b>partidos</div><div><b>'+tot('g')+'</b>goles</div><div><b>'+tot('a')+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
     '<table class="fx-t"><thead><tr><th>Año</th><th>N.º</th><th>Pos</th><th>Edad</th><th>PJ</th><th>G</th><th>A</th><th>Min</th><th>Fza</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (hid ? '<p class="fx-note">Modo difícil: los números se ven cuando juegues la Copa.</p>' : '')+
-    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (los que figuran de 1968 a 1982 son los del Nacional): la fuerza de esos años es una estimación.</p>' : '')+
+    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (los que figuran de 1968 a 1982 son los del Nacional, y los goles de 1913 a 1967, los de la liga): la fuerza de esos años es una estimación.</p>' : '')+
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;
