@@ -26,8 +26,18 @@ function compatible(corto, largo) {
   return a.every((x, i) => b[i] === x);
 }
 const linea = x => x < 0.2 ? 'POR' : x < 0.38 ? 'DFC' : x < 0.62 ? 'MC' : 'DC';
+// El puesto para la Copa, donde hacen falta laterales y extremos: el de hoy con el mismo número que tenía en el 2-3-5
+// (el half derecho era el 4, que hoy es lateral). El equipo ataca hacia la derecha, así que la izquierda está arriba:
+// los que siguieron en 1968 lo confirman (Vergara lateral izquierdo, Yácomo derecho, Fernández y Albornoz extremos).
+const corte = (y, puestos, cortes) => puestos[cortes.filter(c => y >= c).length];
+const enCopa = (x, y) => ({
+  POR: () => 'POR',
+  DFC: () => corte(y, ['LI', 'DFC'], [0.5]),                                    // 3 y 2
+  MC: () => corte(y, ['DFC', 'VOL', 'LD'], [0.38, 0.62]),                       // 6, 5 y 4
+  DC: () => corte(y, ['EI', 'MEI', 'DC', 'MC', 'ED'], [0.21, 0.42, 0.58, 0.78]), // 11, 10, 9, 8 y 7
+})[linea(x)]();
 
-// [{ n, desde, hasta, pos, completo, anios: { año: { goles, titular } } }], por orden de aparición
+// [{ n, desde, hasta, pos, completo, anios: { año: { goles, titular, copa } } }], donde copa es el puesto para la Copa, por orden de aparición
 export function armarAntiguos() {
   const T = leer('temporadas-1913-1967.json'), RS = leer('planteles-1913-1998.json');
   let gente = [];
@@ -52,6 +62,14 @@ export function armarAntiguos() {
       gente = gente.filter(x => x !== c); sigue = true; break;
     }
   }
+  // 1916 no tiene lista de jugadores, pero sí la formación: se agregan los que estuvieron un año antes o después
+  for (const a of Object.keys(T).map(Number)) if (!T[a].plantel.length) for (const e of T[a].equipos) for (const [n] of e.once) {
+    const [, pila, ap] = n.match(/^((?:\p{L}\.\s*)*)(.+)$/u);
+    const son = gente.filter(p => plano(p.ap) === plano(ap) && p.anios.some(x => Math.abs(x - a) <= 1) && compatible(pila.trim(), p.pila));
+    if (son.length > 1) throw new Error(`${a}: ${n} puede ser más de uno`);
+    if (son.length) son[0].anios.push(a);
+    else gente.push({ ap, pila: pila.trim(), anios: [a], lineas: [], nombres: new Set() });
+  }
   // goles, y años en que sólo figura como goleador
   for (const p of gente) {
     p.goles = {};
@@ -66,31 +84,34 @@ export function armarAntiguos() {
   // formaciones: a quién corresponde cada nombre ("A. López", "Belmonte")
   const sinDueno = [];
   const votos = new Map(gente.map(p => [p, []]));
-  function votar(a, nombre, pos) {
+  function votar(a, nombre, pos, copa) {
     const w = nombre.replace(/\./g, '. ').trim().split(/\s+/);
     for (let k = 0; k < w.length; k++) { // el apellido puede tener más de una palabra: "Dalla Benetta"
       const ap = plano(w.slice(k).join(' ')), pila = w.slice(0, k).join(' ');
       const son = gente.filter(p => p.anios.includes(a) && plano(p.ap) === ap && (!pila || !p.pila || compatible(pila, p.pila) || plano(p.pila).split(' ')[0] === plano(pila).split(' ')[0]));
-      if (son.length === 1) { votos.get(son[0]).push([a, pos]); return; }
+      if (son.length === 1) { votos.get(son[0]).push([a, pos, copa]); return; }
       if (son.length) break;
     }
     sinDueno.push(`${a} ${nombre}`);
   }
   for (const a of Object.keys(T).map(Number)) {
-    for (const e of T[a].equipos) for (const [n, x] of e.once) votar(a, n, linea(x));
+    for (const e of T[a].equipos) for (const [n, x, y] of e.once) votar(a, n, linea(x), enCopa(x, y));
     for (const j of RS[a]?.jugadores || []) if (j.pos && j.fuentes.includes('rsssf')) votar(a, j.n, j.pos);
   }
   const gentes = gente.map(p => {
-    const cuenta = {}; for (const [, pos] of votos.get(p)) cuenta[pos] = (cuenta[pos] || 0) + 1;
-    let pos = Object.keys(cuenta).sort((x, y) => cuenta[y] - cuenta[x])[0] || null;
+    const masVeces = l => { const c = {}; for (const x of l) if (x) c[x] = (c[x] || 0) + 1; return Object.keys(c).sort((x, y) => c[y] - c[x])[0] || null; };
+    let pos = masVeces(votos.get(p).map(v => v[1]));
     if (p.lineas.includes(0)) pos = 'POR';
     else if (!pos && Math.max(0, ...Object.values(p.goles)) >= 3) pos = 'DC';
-    else if (!pos && p.lineas.every(l => l === 2)) pos = 'MC';
+    else if (!pos && p.lineas.length && p.lineas.every(l => l === 2)) pos = 'MC';
+    // en la Copa, el de la formación de ese año; si no estuvo, el que más ocupó en las otras
+    const copa = a => pos === 'POR' ? 'POR' : masVeces(votos.get(p).filter(v => v[0] === a).map(v => v[2])) || masVeces(votos.get(p).map(v => v[2])) || pos;
     const anios = {};
-    for (const a of p.anios) anios[a] = { goles: p.goles[a] || 0, titular: votos.get(p).some(v => v[0] === a) };
+    for (const a of p.anios) anios[a] = { goles: p.goles[a] || 0, titular: votos.get(p).some(v => v[0] === a), copa: copa(a) };
     return { n: p.pila ? `${p.pila} ${p.ap}` : p.ap, completo: completo(p.pila), desde: p.anios[0], hasta: p.anios.at(-1), pos, anios };
   });
-  return { gente: gentes, sinDueno };
+  const campeones = Object.keys(T).map(Number).filter(a => T[a].ganados.includes('liga'));
+  return { gente: gentes, sinDueno, campeones };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

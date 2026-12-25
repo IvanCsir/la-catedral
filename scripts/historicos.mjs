@@ -1,5 +1,5 @@
-// Planteles anteriores a Transfermarkt para los juegos: los de 1913 a 1967, agrupados (datos/temporadas-1913-1967.json,
-// ver scripts/antiguos.mjs), los seis Nacionales que jugó el club y, agrupados, los años de la Liga Mendocina
+// Planteles anteriores a Transfermarkt para los juegos: los de 1913 a 1967 (datos/temporadas-1913-1967.json,
+// ver scripts/antiguos.mjs), los seis Nacionales que jugó el club, los años de la Liga Mendocina
 // de los que hay alguna formación (datos/planteles-1913-1998.json), y 1999 a 2008 (datos/planteles-1999-2008.json).
 //
 //   node scripts/historicos.mjs              -> muestra la fuerza de cada jugador
@@ -8,6 +8,7 @@
 // generar-copa-datos.mjs también llama a esto, así que regenerar Transfermarkt no los borra.
 // Van en claves aparte de las temporadas de Transfermarkt:
 //   historicos  los planteles de la Copa, con la fuerza de cada uno
+//   antes       los planteles de la Copa como iban hasta el 25/12/2026 (0 = igual que en historicos)
 //   anios       año por año, para la grilla, "¿Quién es?" y "¿De qué año es?" (js/jugadores.js):
 //               [id, puesto o "", partidos, goles en esos partidos, goles en la liga], sin los del final que no se saben
 //   pasos       id -> [partidos, goles] de todo su paso por el club, para los que sólo se sabe eso
@@ -27,8 +28,10 @@
 //            Liga Mendocina (1970 a 1994): titular en la formación de RSSSF +3, entró desde el banco +1, sólo en una
 //                  foto 0, sólo los años en Wikipedia -3; +1 si está en más de un año del grupo, +1 con 5 goles o más
 //                  en la liga y +1 si fue habitual (la mitad de los partidos) en un Nacional a 2 años o menos
-//            1913 a 1967: titular en alguna formación del grupo +3, si no 0 con dos años o más y -3 con uno;
-//                  +1 si está en más de la mitad de los años y +1 con 5 goles o más en un año
+//            1913 a 1967: nivel 72 si salió campeón de la liga y si no 71. Son más de la mitad de los planteles: con dos menos,
+//                  como la Liga Mendocina de después, el once quedaba más de un punto abajo y la Copa se hacía más difícil;
+//                  titular en una formación de ese año +3, si no 0 si estuvo dos años o más en el club y -3 si estuvo uno;
+//                  +1 desde tres años en el club y +1 con 5 goles o más ese año
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,25 +42,30 @@ const FUENTE = path.join(RAIZ, 'datos', 'planteles-1999-2008.json');
 const FUENTE_NACIONALES = path.join(RAIZ, 'datos', 'planteles-1913-1998.json');
 const FOTOS = path.join(RAIZ, 'datos', 'fotos-jugadores.json'); // de dónde sale cada jugadores/<nombre>.jpg
 const NACIONALES = ['1968', '1973', '1977', '1979', '1980', '1982'];
-// años con formaciones sueltas de la Liga Mendocina: nombre del plantel -> años que junta
+// años con formaciones sueltas de la Liga Mendocina: nombre del plantel -> años que junta.
+// Va un plantel por año. De 1969, 1974, 1975 y 1995 a 1998 hay menos de cinco nombres: van con el año de al lado.
 const LIGA = {
-  '1970-72': [1970, 1971, 1972], '1976': [1976], '1978': [1978], '1981': [1981],
-  '1986-89': [1986, 1988, 1989], // de 1987 no hay nada
-  '1993-94': [1993, 1994],
+  '1969-70': [1969, 1970], '1971': [1971], '1972': [1972], '1974-76': [1974, 1975, 1976], '1978': [1978], '1981': [1981],
+  '1986': [1986], '1988': [1988], '1989': [1989], // de 1983 a 1985, 1987 y 1990 a 1992 no hay nada
+  '1993': [1993], '1994-98': [1994, 1995, 1996, 1997, 1998],
 };
-// 1913 a 1967, de a dos a cinco años, para que cada plantel tenga unos 40 jugadores y entre todos pesen en el sorteo como otra época más
-const ANTIGUOS = ['1913-17', '1918-22', '1923-27', '1928-32', '1933-35', '1936-37', '1938-42', '1944-48', '1949-51', '1952-53', '1954-58', '1959-62', '1963-67'];
+// como iban hasta el 25/12/2026, cuando la Copa empezaba en 1968: los usan las Copas de antes (ver ponerPlanteles en copa.html)
+const LIGA_ANTES = {
+  '1970-72': [1970, 1971, 1972], '1976': [1976], '1986-89': [1986, 1988, 1989], '1993-94': [1993, 1994],
+};
+const ANTES = { ...LIGA_ANTES, '2003-06': [2003, 2004, 2005, 2006] };
 const DATOS = path.join(RAIZ, 'copa-datos.js');
 
 // planteles de la Copa: nombre que se muestra -> años de datos/planteles-1999-2008.json que junta.
-// 2003 a 2006 tienen pocos jugadores cada uno, así que van juntos (la etapa en el Argentino A).
+// De 2003 hay seis jugadores, así que va con 2004.
 // El nombre va al ranking del servidor: tiene que ser "aaaa" o "aaaa-aa" (ver supabase/planteles-historicos.sql).
 const PLANTELES = {
   ...Object.fromEntries(NACIONALES.map(a => [a, [+a]])),
   ...LIGA,
   '1999': [1999], '2000': [2000], '2001': [2001], '2002': [2002],
-  '2003-06': [2003, 2004, 2005, 2006],
+  '2003-04': [2003, 2004], '2005': [2005], '2006': [2006],
   '2007': [2007], '2008': [2008],
+  ...ANTES,
 };
 const NIVEL = {
   // Nacionales, en Primera: los 11 mejores quedan entre los de la B Nacional (72-75) y los de Primera de hoy (78-83),
@@ -69,11 +77,11 @@ const NIVEL = {
   '1980': 69, // último de su zona sin ganar, 18 %
   '1982': 74, // cuartos de final, 58 %
   // Liga Mendocina, sin descontar la categoría: con 69 o 70 los 11 mejores quedan como los de 1999 a 2013
-  '1970-72': 69, '1976': 69, '1978': 70, '1981': 69, '1986-89': 69, '1993-94': 70, // 70 a los que salieron campeones
-  ...Object.fromEntries(ANTIGUOS.map(g => [g, 69])), // como la Liga Mendocina de después
+  '1969-70': 69, '1971': 69, '1972': 69, '1974-76': 69, '1978': 70, '1981': 69, '1986': 69, '1988': 69, '1989': 69, '1993': 70, '1994-98': 70,
+  '1970-72': 69, '1976': 69, '1986-89': 69, '1993-94': 70, // 70 a los que salieron campeones
   '1999': 70, // Argentino A, campeón
   '2000': 72, '2001': 72, '2002': 72, // B Nacional
-  '2003-06': 71, // Argentino A; casi todos "sin datos", con 69 los 11 mejores daban 69,8 y quedaba muy por debajo del resto
+  '2003-04': 71, '2005': 71, '2006': 71, '2003-06': 71, // Argentino A; casi todos "sin datos", con 69 los 11 mejores daban 69,8 y quedaba muy por debajo del resto
   '2007': 70, // Argentino A, campeón
   '2008': 70, // B Nacional; con 72 los 11 mejores daban casi 76, por los partidos de ESPN
 };
@@ -132,7 +140,8 @@ function ajusteLiga(veces, anios, nacionales) {
 
 function ajuste(j, anio, maxPj, veces, nacionales) {
   if (IDOLOS[j.n]) return { v: IDOLOS[j.n], por: 'ídolo' };
-  if (LIGA[anio]) return ajusteLiga(veces, LIGA[anio], nacionales);
+  const liga = LIGA[anio] || LIGA_ANTES[anio];
+  if (liga) return ajusteLiga(veces, liga, nacionales);
   const nacional = NACIONALES.includes(anio);
   if ((nacional || anio === '2008') && j.pj != null) {
     const parte = j.pj / maxPj;
@@ -153,22 +162,22 @@ function ajuste(j, anio, maxPj, veces, nacionales) {
   return { v, por: por.join(', ') };
 }
 
-function ajusteAntiguo(p, anios) {
+function ajusteAntiguo(p, anio) {
   if (IDOLOS[p.corto]) return { v: IDOLOS[p.corto], por: 'ídolo' };
-  const suyos = anios.filter(a => p.anios[a]), por = [];
-  let v = suyos.some(a => p.anios[a].titular) ? 3 : suyos.length > 1 ? 0 : SIN_DATOS;
+  const n = Object.keys(p.anios).length, por = [];
+  let v = p.anios[anio].titular ? 3 : n > 1 ? 0 : SIN_DATOS;
   por.push(v === 3 ? 'titular' : v ? 'sin datos' : 'en el plantel');
-  if (suyos.length > anios.length / 2) { v++; por.push(`${suyos.length} años`); }
-  if (suyos.some(a => p.anios[a].goles >= 5)) { v++; por.push('goleador'); }
+  if (n >= 3) { v++; por.push(`${n} años en el club`); }
+  if (p.anios[anio].goles >= 5) { v++; por.push('goleador'); }
   return { v, por: por.join(', ') };
 }
 
-// Devuelve { historicos: {año: filas}, anios, pasos, jugadores: {id: {n, img}} } con las filas de historicos en el formato de copa-datos.js:
+// Devuelve { historicos: {año: filas}, antes, anios, pasos, jugadores: {id: {n, img}} } con las filas de historicos en el formato de copa-datos.js:
 // [id, puesto, número, fuerza, partidos, goles, asistencias, minutos, edad]
 export function armarHistoricos(jugadoresExistentes = {}) {
   const temporadas = { ...JSON.parse(fs.readFileSync(FUENTE, 'utf8')).temporadas };
   const nacionales = JSON.parse(fs.readFileSync(FUENTE_NACIONALES, 'utf8')).temporadas;
-  for (const a of [...NACIONALES, ...Object.values(LIGA).flat()]) temporadas[a] = nacionales[a].jugadores.map(j => ({ ...j, n: j.pos ? nombreCorto(j.n) : j.n }));
+  for (const a of [...NACIONALES, ...new Set(Object.values(LIGA).flat())]) temporadas[a] = nacionales[a].jugadores.map(j => ({ ...j, n: j.pos ? nombreCorto(j.n) : j.n }));
   const historicos = {}, jugadores = {}, detalle = {}, codigos = new Map();
   for (const [anio, anios] of Object.entries(PLANTELES)) {
     // un jugador que está en varios años del período cuenta una vez
@@ -177,7 +186,7 @@ export function armarHistoricos(jugadoresExistentes = {}) {
       (veces[j.n] ??= []).push(j);
       // en la Liga Mendocina gana el puesto de la formación, que es más preciso que el de una foto
       const ya = porNombre.get(j.n);
-      if (!ya || (LIGA[anio] && LINEAS.includes(ya.pos) && !LINEAS.includes(j.pos))) porNombre.set(j.n, j);
+      if (!ya || ((LIGA[anio] || LIGA_ANTES[anio]) && LINEAS.includes(ya.pos) && !LINEAS.includes(j.pos))) porNombre.set(j.n, j);
     }
     const conPuesto = [...porNombre.values()];
     const maxPj = Math.max(1, ...conPuesto.map(j => j.pj || 0));
@@ -217,7 +226,7 @@ export function armarHistoricos(jugadoresExistentes = {}) {
   for (const id of Object.keys(pasos)) pasos[id] = Object.values(pasos[id]).reduce((x, y) => [x[0] + y[0], x[1] + y[1]]);
 
   // ---------- 1913 a 1967 ----------
-  const { gente } = armarAntiguos();
+  const { gente, campeones } = armarAntiguos();
   for (const p of gente) {
     p.corto = p.completo ? nombreCorto(p.n) : p.n;
     // el que siguió jugando después de 1967 es el mismo de los planteles de arriba
@@ -230,15 +239,19 @@ export function armarHistoricos(jugadoresExistentes = {}) {
     }
     for (const [a, x] of Object.entries(p.anios)) (anios[a] ??= []).push(recortar([p.id, p.pos || '', null, null, x.goles || null]));
   }
-  for (const g of ANTIGUOS) {
-    const d = +g.slice(0, 4), h = +(g.slice(0, 2) + g.slice(5)), suyos = Object.keys(anios).map(Number).filter(a => a >= d && a <= h);
-    historicos[g] = gente.filter(p => p.pos && suyos.some(a => p.anios[a])).map(p => {
-      const aj = ajusteAntiguo(p, suyos), rt = Math.round(clamp(NIVEL[g] + aj.v, 55, 90));
-      (detalle[g] ??= []).push({ n: p.n, pos: p.pos, rt, por: aj.por });
-      return [p.id, p.pos, 0, rt, 0, suyos.reduce((s, a) => s + (p.anios[a]?.goles || 0), 0), 0, 0, 0];
+  for (const a of Object.keys(anios).filter(a => +a < 1968)) {
+    NIVEL[a] = campeones.includes(+a) ? 72 : 71;
+    historicos[a] = gente.filter(p => p.pos && p.anios[a]).map(p => {
+      const aj = ajusteAntiguo(p, a), rt = Math.round(clamp(NIVEL[a] + aj.v, 55, 90));
+      (detalle[a] ??= []).push({ n: p.n, pos: p.anios[a].copa, rt, por: aj.por });
+      return [p.id, p.anios[a].copa, 0, rt, 0, p.anios[a].goles, 0, 0, 0];
     }).sort((x, y) => y[3] - x[3]);
   }
-  return { historicos, anios, pasos, jugadores, detalle, siguen: gente.filter(p => p.sigue).map(p => `${p.n} (${p.desde}-${p.hasta}) = ${p.corto}, desde ${primero.get(p.corto)[1]}`) };
+  // los planteles de las Copas de antes; 0 = el mismo que en historicos
+  const antes = {};
+  for (const a of [...NACIONALES, '1976', '1978', '1981', '1999', '2000', '2001', '2002', '2007', '2008', ...Object.keys(ANTES)]) antes[a] = ANTES[a] ? historicos[a] : 0;
+  for (const a of Object.keys(ANTES)) { delete historicos[a]; delete detalle[a]; }
+  return { historicos, antes, anios, pasos, jugadores, detalle, siguen: gente.filter(p => p.sigue).map(p => `${p.n} (${p.desde}-${p.hasta}) = ${p.corto}, desde ${primero.get(p.corto)[1]}`) };
 }
 
 // Foto guardada (jugadores/<nombre>.jpg) para los que no tienen retrato de Transfermarkt.
@@ -260,7 +273,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const datos = JSON.parse(src.slice(bom.length).replace(/^window\.COPA_DATOS=/, '').replace(/;\s*$/, ''));
   // los jugadores que sólo estaban por los históricos se rearman de cero
   for (const id of Object.keys(datos.jugadores)) if (esHistorico(id)) delete datos.jugadores[id];
-  const { historicos, anios, pasos, jugadores, detalle, siguen } = armarHistoricos(datos.jugadores);
+  const { historicos, antes, anios, pasos, jugadores, detalle, siguen } = armarHistoricos(datos.jugadores);
   for (const [a, l] of Object.entries(detalle)) {
     const rts = l.map(x => x.rt).sort((x, y) => y - x), top = rts.slice(0, 11);
     console.log(`\n=== ${a} (${l.length} jugadores) · nivel ${NIVEL[a]} · 11 mejores ${(top.reduce((s, x) => s + x, 0) / top.length).toFixed(1)}`);
@@ -270,7 +283,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   if (process.argv.includes('--escribir')) {
     Object.assign(datos.jugadores, jugadores);
     ponerFotos(datos.jugadores);
-    Object.assign(datos, { historicos, anios, pasos });
+    Object.assign(datos, { historicos, antes, anios, pasos });
     fs.writeFileSync(DATOS, bom + 'window.COPA_DATOS=' + JSON.stringify(datos) + ';\n');
     console.log('\ncopa-datos.js actualizado');
   }

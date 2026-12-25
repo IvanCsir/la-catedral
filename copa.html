@@ -174,7 +174,7 @@
 <div class="sheet help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar: los de 1913 a 1967 (agrupados de a pocos años), los de los seis Nacionales que jugó (1968, 1973, 1977, 1979, 1980 y 1982), los de la Liga Mendocina de los que quedó alguna formación (1970–72, 1976, 1978, 1981, 1986–89 y 1993–94) o los de 1999 a 2026 (de 2003 a 2006, la etapa en el Argentino A, hay un solo plantel).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar, de cualquier año entre 1913 y 2026. Faltan sólo los años en que no jugó (1943) o de los que no quedó ninguna formación (1983 a 1985, 1987 y 1990 a 1992); los que tienen muy pocos nombres van con el de al lado (1969–70, 1974–76, 1994–98 y 2003–04).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -197,9 +197,9 @@
 <script>
 (function(){
 const D = window.COPA_DATOS;
-// planteles: los de Transfermarkt más los históricos (anteriores, armados a mano; ver scripts/historicos.mjs)
-const HIST = D.historicos || {};
-const TEMP = Object.assign({}, D.temporadas, HIST);
+// planteles: los de Transfermarkt más los históricos (anteriores, uno por año; ver scripts/historicos.mjs).
+// Los pone ponerPlanteles según el modo
+let HIST = {}, TEMP = {}, CAREER = null;
 // un plantel puede abarcar varios años ("2003-06"): para mostrar, con raya; corto, "'03-06" o "'99"
 const fy = y => String(y).replace('-', '–');
 const fyCorto = y => { const s = String(y); return "'"+(s.includes('-') ? s.slice(2,4)+'–'+s.slice(-2) : s.slice(-2)); };
@@ -277,15 +277,19 @@ let S;
 let FORM = '4-3-3';
 let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta jugar la Copa
 // orden de los planteles de la partida: sale de la semilla, así un amigo con el mismo link recibe los mismos
-// los de antes de 1968 entraron después: no están en la Copa del Día anterior a Jugadores.DESDE ni en los desafíos con
-// código de seis letras (los de antes), para que sigan dando los mismos planteles
-const conAntiguos = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
-const PLANTELES = () => Object.keys(TEMP).filter(y=>parseInt(y)>=1968 || conAntiguos());
-const queueFor = seed => shuffle(PLANTELES().filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
+// Hasta el 25/12/2026 la Copa empezaba en 1968 y juntaba algunos años (D.antes). Siguen así la Copa del Día anterior a
+// Jugadores.DESDE y los desafíos con código de seis letras (los de antes), para que den los mismos planteles
+const todosLosAnios = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
+function ponerPlanteles(){
+  HIST = todosLosAnios() ? D.historicos : Object.fromEntries(Object.keys(D.antes).map(y=>[y, D.antes[y] || D.historicos[y]]));
+  TEMP = Object.assign({}, D.temporadas, HIST); CAREER = null;
+}
+const queueFor = seed => shuffle(Object.keys(TEMP).filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
 function fresh(){
   if(MODE.kind==='libre') MODE.seed = newCode();
   if(MODE.kind==='dia') HARD = true; // la Copa del Día va siempre en Difícil
   if(MODE.kind==='reto') HARD = !!MODE.hard;
+  ponerPlanteles();
   S = {used:new Set(), rerolls:3, roll:null, sel:null, team:{}, picked:new Set(), spinning:false, tourney:null, revealed:false, queue:queueFor(MODE.seed), qi:0, copas:0};
   SLOTS = buildSlots(FORM);
 }
@@ -327,7 +331,7 @@ const deadRoll = ()=>!!S.roll && !S.spinning && playersOfRoll().every(p=>S.picke
 function startRoll(isReroll){
   if(S.spinning) return;
   const free = deadRoll();
-  const years = PLANTELES();
+  const years = Object.keys(TEMP);
   // con varios cambios gratis la cola se puede terminar: vuelve a empezar
   const target = S.queue[S.qi % S.queue.length];
   if(!target) return;
@@ -355,7 +359,6 @@ function playersOfRoll(){
 
 // ---------- ficha del jugador ----------
 const POSN = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'Lateral derecho',VOL:'Volante central',MC:'Mediocampista',MEI:'Enganche',EI:'Extremo izquierdo',ED:'Extremo derecho',DC:'Centrodelantero'};
-let CAREER = null;
 function career(id){
   if(!CAREER){
     CAREER = {};
