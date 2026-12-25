@@ -11,7 +11,7 @@
 //   antes       los planteles de la Copa como iban hasta el 24/12/2026 (0 = igual que en historicos)
 //   anios       año por año, para la grilla, "¿Quién es?" y "¿De qué año es?" (js/jugadores.js):
 //               [id, puesto o "", partidos, goles en esos partidos, goles en la liga], sin los del final que no se saben
-//   sumados     los planteles de 1969 a 2005 completados con las hojas de cada año, desde el 27/12/2026, y
+//   sumados     los planteles de 1969 a 2005 completados con las hojas de cada año, desde el 25/12/2026, y
 //   nombres     los nombres completos que aparecieron ahí (scripts/planteles-hojas.mjs)
 //   pasos       id -> [partidos, goles] de todo su paso por el club, para los que sólo se sabe eso
 //

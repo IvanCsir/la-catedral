@@ -284,10 +284,11 @@ let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta ju
 // Jugadores.DESDE y los desafíos con código de seis letras (los de antes), para que den los mismos planteles
 // (y la del 25 si ya estaba empezada, ver Jugadores.conViejos)
 const copaDeAntes = () => { const a = store.get('diaarm', null); return !!a && a.day===MODE.day && !a.v && a.qi>0; };
-// Desde el 27/12/2026 los planteles de 1969 a 2005 van completados con las hojas de cada año (D.sumados). La Copa del Día de antes
-// y los desafíos con código de siete letras siguen con los que había. Si se publica después del 26, hay que correr la fecha
-const DESDE_SUMADOS = '2026-12-27';
-const conSumados = () => MODE.kind==='dia' ? MODE.day >= DESDE_SUMADOS : MODE.kind==='reto' ? MODE.seed.length>7 : true;
+// Desde el 25/12/2026 los planteles de 1969 a 2005 van completados con las hojas de cada año (D.sumados). La Copa del Día de antes
+// y los desafíos con código de siete letras siguen con los que había, y también la del 25 si ya estaba empezada (diaarm.v menor que 2)
+const DESDE_SUMADOS = '2026-12-25';
+const yaEmpezada = () => { const a = store.get('diaarm', null); return !!a && a.day===MODE.day && !(a.v>=2) && a.qi>0; };
+const conSumados = () => MODE.kind==='dia' ? MODE.day >= DESDE_SUMADOS && !yaEmpezada() : MODE.kind==='reto' ? MODE.seed.length>7 : true;
 const todosLosAnios = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day, false, copaDeAntes()) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
 function ponerPlanteles(){
   HIST = todosLosAnios() ? D.historicos : Object.fromEntries(Object.keys(D.antes).map(y=>[y, D.antes[y] || D.historicos[y]]));
@@ -916,7 +917,7 @@ const dayResult = k => loadStats().dia.hist[k] || null;
 // Copa del Día en curso: se guarda para que un recargo no la pierda ni permita rearmarla
 function saveDay(){
   if(MODE.kind!=='dia' || S.spinning) return;
-  store.set('diaarm', {day:MODE.day, v:todosLosAnios()?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
+  store.set('diaarm', {day:MODE.day, v:conSumados()?2:todosLosAnios()?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
 }
 function restoreDay(){
   const a = store.get('diaarm', null);
