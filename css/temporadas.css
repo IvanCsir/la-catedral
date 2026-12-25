@@ -100,6 +100,12 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .costado thead th{border:0;font-size:.95rem;color:#3c4872}
 .costado thead th:last-child{text-align:right}
 .costado .azul :is(td,th){background:var(--azul);color:#fff;font-weight:700}
+.costado [hidden]+section{margin-top:0}
+.costado .de{margin:-.5rem 0 .5rem;color:#3c4872}
+.costado .de:empty{display:none}
+.costado details+details{margin-top:.4rem}
+.costado summary{padding:.6rem 0;font-weight:700;line-height:1.25;cursor:pointer}
+.costado details[open]{padding-bottom:1.2rem}
 .contra{color:#3c4872;margin-top:.6rem;font-size:.98rem}
 
 .plantel{margin-top:clamp(2.2rem,4.5vw,3.6rem)}
