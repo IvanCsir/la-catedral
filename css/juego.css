@@ -53,8 +53,6 @@ main a{color:inherit}
 .rj-puerta .talon{border-width:0 0 0 4px;background:var(--oro);color:var(--noche-club)}
 .rj-puerta .talon:is(:hover,:focus-visible){rotate:3deg;translate:8px 0}
 .rj-puerta .talon .como{font-size:1.7rem}
-.rj-puerta .mini{zoom:1.25}
-.rj-puerta .m-escudo img{opacity:1;image-rendering:pixelated}
 .rj-barra{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:.7rem;min-height:50px;padding:0 1rem 4px;border-radius:5px;background:var(--azul-claro);color:#fff}
 .rj-barra i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--oro);transform-origin:left}
 .rj-t{font-weight:850;font-size:1.7rem;font-stretch:110%;font-variant-numeric:tabular-nums}
@@ -328,7 +326,6 @@ main a{color:inherit}
   .rj-puerta .talon{--y:0;min-height:5rem;border-width:4px 0 0}
   .rj-puerta .talon:is(:hover,:focus-visible){rotate:none;translate:0 4px}
   .rj-puerta .que{padding:1.1rem 1rem}
-  .rj-puerta .mini{zoom:1.1}
   .rj-puerta .que>span{font-size:1.02rem;line-height:1.4}
   .mesa,.stage{gap:.7rem}
   .myst .ph{width:6.4rem}

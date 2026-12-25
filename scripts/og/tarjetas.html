@@ -58,6 +58,12 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 #estadio .corte{left:597px;top:0;width:6px;height:100%;background:var(--pintura)}
 #estadio b{top:34px;font-weight:900;font-stretch:125%;font-size:56px;line-height:1;padding:8px 16px 6px;background:var(--pintura);color:var(--noche)}
 #estadio h2{left:0;right:0;text-align:center;bottom:36px;font-size:100px}
+.e{position:relative;width:400px;height:440px;overflow:hidden;background:var(--noche);margin-bottom:20px}
+.e>*{position:absolute}
+.e svg{left:0;top:0}
+#quien-tapado .duda{background:none;left:100px;top:38px;width:200px;height:180px;font-size:158px}
+#copa-foto{display:grid;grid-template:repeat(3,1fr)/1fr 1fr;gap:6px}
+#copa-foto span{position:relative;overflow:hidden}#copa-foto .f{position:absolute;inset:0}
 </style>
 <svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .30 .95"/><feFuncG type="table" tableValues=".05 .40 .96"/><feFuncB type="table" tableValues=".21 .68 .97"/></feComponentTransfer></filter></svg>
 
@@ -99,6 +105,15 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 
 <div class="t" id="estadio"><i class="f duo antes" data-f="historia/aerea-1925.webp" data-r="369,90,369"></i><i class="f hoy" data-f="scripts/og/estadio-hoy.webp" data-r="0,180,738"></i>
   <div class="corte"></div><div class="sube" style="--a:36%"></div><b style="right:624px">Hoy</b><b style="left:624px">1925</b><h2>El Gargantini en 3D</h2></div>
+
+<!-- La foto de cada entrada (entradas/*.jpg), vertical y sin título: lo que va encima lo dibuja css/entradas.css. En el celular se ve sólo la franja del medio -->
+<div class="e" id="quien-foto"><i class="f duo todo" data-f="historia/delantera-1960.webp" data-r="237,4,290"></i></div>
+<div class="e" id="quien-tapado"><i class="f duo todo" data-f="historia/delantera-1960.webp" data-r="237,4,290"></i><svg width="400" height="440" viewBox="237 4 290 319"><path fill="#efbb3a" d="M326 58C334 32 358 21 384 21C410 21 430 34 435 58C439 78 435 96 431 108C429 130 422 150 408 164C396 175 370 175 358 164C344 150 336 130 333 108C326 96 322 76 326 58Z"/></svg><span class="duda">?</span></div>
+<div class="e" id="copa-foto"><span><i class="f duo" data-f="historia/temporadas/1914.webp" data-r="298,54,88"></i></span><span><i class="f duo" data-f="historia/delantera-1960.webp" data-r="500,6,222"></i></span><span><i class="f duo" data-f="historia/equipo-1944.webp" data-r="272,22,92"></i></span><span><i class="f duo" data-f="historia/club/equipo-1999.webp" data-r="330,96,196"></i></span><span><i class="f duo" data-f="historia/club/equipo-1992.webp" data-r="795,165,220"></i></span><span><i class="f duo" data-f="historia/club/libertadores-2026.webp" data-r="592,338,172"></i></span></div>
+<div class="e" id="grilla-foto"><i class="f duo todo" data-f="historia/club/nacionales.webp" data-r="590,14,545"></i></div>
+<div class="e" id="anio-foto"><i class="f duo todo" data-f="historia/temporadas/1928.webp" data-r="222,8,186"></i></div>
+<div class="e" id="escudo-foto"><i class="f duo todo" data-f="historia/fiorentina-1966.webp" data-r="298,16,192"></i></div>
+<div class="e" id="camiseta-foto"><i class="f duo todo" data-f="historia/equipo-1950.webp" data-r="100,22,250"></i></div>
 
 <script>
 const cargar = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = '/' + src; });
