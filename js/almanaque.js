@@ -1,5 +1,5 @@
 // «Un día como hoy» en la portada: un almanaque de los que se les arranca la hoja. Las fechas están en datos/efemerides.json;
-// si para hoy no hay ninguna, abre en la más cercana. y es la temporada de temporadas.html y ropa, el id de una camiseta.
+// si para hoy no hay ninguna, abre en la más cercana. y es la temporada de temporadas.html; cap, el de historia.html (#e<cap>), y ropa, el id de una camiseta.
 import { dayKey, keyUTC } from './camiseta-dias.js';
 
 const $ = id => document.getElementById(id), caja = $('almanaque'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
@@ -21,7 +21,7 @@ function mostrar(e) {
   $('almTitulo').textContent = e.t; $('almTexto').textContent = e.x;
   const enHoy = i === inicio; $('almCuando').textContent = enHoy ? cuando(e) : ''; $('almHoy').hidden = enHoy;
   const f = $('almFoto'); f.classList.toggle('prenda', !!e.ropa); f.width = e.w ?? 585; f.height = e.h ?? 640; f.src = e.foto ?? `camisetas/3d/${e.ropa}.webp`; $('almPie').textContent = e.pie;
-  const v = $('almVer'); v.href = e.y ? `temporadas.html#${e.y}` : `camisetas.html#c${e.ropa}`; v.textContent = e.y ? `Ver la temporada ${e.y}` : 'Ver la camiseta';
+  const v = $('almVer'); v.href = e.y ? `temporadas.html#${e.y}` : e.cap ? `historia.html#e${e.cap}` : `camisetas.html#c${e.ropa}`; v.textContent = e.y ? `Ver la temporada ${e.y}` : e.cap ? `Ver la historia de ${parseInt(e.cap) === e.a ? e.a : 'esos años'}` : 'Ver la camiseta';
   const otros = dias[i].filter(o => o !== e); $('almOtros').hidden = !otros.length; $('almOtros').replaceChildren(...otros.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${o.a}: ${o.t}`; b.onclick = () => { mostrar(o); $('almTitulo').focus({ preventScroll: true }); }; return b; }));
 }
 // para adelante, la hoja se arranca y cae; para atrás, vuelve a su lugar

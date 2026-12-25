@@ -2,6 +2,8 @@
 // tiene acá su cámara y lo que se ve. Tres fotos calzan justo sobre la reconstrucción. Sin WebGL quedan los textos y las fotos.
 import { crearStadium, FOTOS_3D, LARGO } from './velodromo.js';
 import { crearMoto } from './velodromo-moto.js';
+import { CAMARAS, PROPORCION, cielo, conFoto, crearEscenas, tieneGente } from './escenas.js';
+import { crearViejas } from './escenas-viejas.js';
 
 const $ = id => document.getElementById(id), raiz = document.documentElement, calma = matchMedia('(prefers-reduced-motion:reduce)');
 
@@ -39,6 +41,16 @@ const TOMAS = {
   gol: { anio: 1967, p: [9.5, 2.3, -24], m: [-1.5, 4.2, -52], fov: 50, e: { penal: 1 } },
   ropa4: { anio: 1967, p: [4, 5, -10], m: [-8, 15, -60], fov: 54, e: { penal: 0 } },
   libre: { anio: 1967, p: [98, 58, 112], m: [-6, 0, 2], fov: 46, e: { borde: .5 } },
+  // de acá en adelante, `hoy` es el nombre de una escena de js/escenas.js: algunas van sobre una toma del estadio (scripts/toma-historia.js) y las otras arman su lugar. y es la altura del año en el cielo; o, cuánto se ve
+  debut: { anio: 1968, hoy: 'caravana', y: 24 },
+  rojo: { anio: 1973, p: [-13, 2.3, -25], m: [-4.5, 3.6, -52], fov: 50, e: { partido: 0, borde: .8 } },
+  dificil: { anio: 1977, p: [4.5, 2, 15.5], m: [-7, 1.9, 5], fov: 50, e: {} },
+  maradona: { anio: 1979, p: [-14, 2.4, -26], m: [-5, 3.4, -52], fov: 50, e: {} },
+  garin: { anio: 1979, hoy: 'paternal', y: 22 },
+  river: { anio: 1982, hoy: 'monumental', y: 21 }, ropa5: { anio: 1982, hoy: 'monumental', o: .3 },
+  interior: { anio: 1993, hoy: '1993' }, delbosco: { anio: 1999, hoy: '1999' }, reducido: { anio: 2000, hoy: '2000' }, vivaldo: { anio: 2007, hoy: '2007', y: 24 }, ropa6: { anio: 2007, hoy: '2007', o: .3 },
+  norte: { anio: 2011, hoy: '2011' }, cien: { anio: 2013, hoy: '2013', y: 24 }, gringo: { anio: 2015, hoy: '2015' }, alargue: { anio: 2023, hoy: 'final', y: 20, noche: 1 }, siglo: { anio: 2025, hoy: '2025', y: 22 },
+  copa: { anio: 2025, hoy: 'copa', y: 20, noche: 1 }, maracana: { anio: 2026, hoy: 'maracana', y: 16, noche: 1 }, cinco: { anio: 2026, hoy: 'clasico' }, ropa7: { anio: 2026, hoy: 'clasico', o: .5 }, hoy: { anio: 2026, hoy: 'hoy', o: 0 },
 };
 const tomas = [...document.querySelectorAll('.toma')].map(el => ({ el, tarjeta: el.querySelector('.tarjeta,.soga') || el, ...TOMAS[el.dataset.toma], nombre: el.dataset.toma, lado: el.dataset.lado }));
 { let e = { cielo: 0 }; for (const t of tomas) t.e = e = { ...e, ...t.e }; const todas = new Set(tomas.flatMap(t => Object.keys(t.e))); for (const t of tomas) for (const k of todas) t.e[k] ??= 0; }
@@ -59,8 +71,9 @@ lupa.onkeydown = e => { if (e.key === 'ArrowLeft') mostrar(cual - 1); else if (e
 lupa.onclose = () => { if (!modo) raiz.style.overflow = ''; };
 
 /* ---------- La regla de los años ---------- */
+const tira = document.querySelector('.regla>div'); let enRegla = -1;
 const marcas = [...document.querySelectorAll('.regla a')], epocas = marcas.map(a => tomas.findIndex(t => t.el.id === a.hash.slice(1)));
-function regla(p) { let q = 0; epocas.forEach((i, n) => { if (p >= i - .5) q = n; }); marcas.forEach((a, n) => { const de = epocas[n], hasta = epocas[n + 1] ?? tomas.length - 1; a.style.setProperty('--k', Math.max(0, Math.min(1, (p - de + .5) / (hasta - de)))); if (n === q && p > epocas[0] - .5) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+function regla(p) { let q = 0; epocas.forEach((i, n) => { if (p >= i - .5) q = n; }); if (q !== enRegla) { enRegla = q; if (tira.scrollWidth > tira.clientWidth) tira.scrollTo({ left: marcas[q].offsetLeft - (tira.clientWidth - marcas[q].offsetWidth) / 2, behavior: calma.matches ? 'instant' : 'smooth' }); } marcas.forEach((a, n) => { const de = epocas[n], hasta = epocas[n + 1] ?? tomas.length - 1; a.style.setProperty('--k', Math.max(0, Math.min(1, (p - de + .5) / (hasta - de)))); if (n === q && p > epocas[0] - .5) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
 
 /* ---------- Por dónde va el recorrido ---------- */
 let W = 1, H = 1, centros = [];
@@ -80,7 +93,7 @@ if (st) for (const a of document.querySelectorAll('.viaje a[href^="#e"]')) a.add
 let calidad = 1, ultimoP = -1, modo = '';
 const hayCalce = f => { const F = FOTOS_3D[f], arriba = 64; if (chico.matches) { const w = Math.min(W, (H - 58 - 56) * F.w / F.h); return { x: (W - w) / 2, y: 58, w, h: w * F.h / F.w }; } const tarj = Math.min(27 * 16, W * .4) + 3 * Math.max(17, Math.min(48, W * .04)), orilla = Math.max(17, Math.min(48, W * .04)), w = Math.min(W - tarj - orilla, (H - arriba - 56 - 40) * F.w / F.h); return { w, h: w * F.h / F.w, y: arriba + (H - arriba - 56 - w * F.h / F.w) / 2, x: tarj + (W - tarj - orilla - w) / 2 }; };
 function pose(t) {
-  if (t.pose) return t.pose; const T = st.THREE, m = new T.Matrix4(), V = T.Vector3;
+  if (t.pose) return t.pose; if (t.hoy) { const i = tomas.indexOf(t); return t.pose = { ...pose(tomas.findLast((x, j) => x.p && j < i)), op: 0 }; } const T = st.THREE, m = new T.Matrix4(), V = T.Vector3;
   if (t.foto) { const F = FOTOS_3D[t.foto], [x, y, z, ya, inc, gi, foco] = F.q, r = hayCalce(t.foto); t.marco = r; return t.pose = { pos: new V(x, y, z), q: new T.Quaternion().setFromEuler(new T.Euler(inc, -ya, gi, 'YXZ')), f: foco * r.w / F.w, px: r.x + r.w / 2, py: r.y + r.h / 2, op: 0 }; }
   const pos = new V(...t.p), q = new T.Quaternion().setFromRotationMatrix(m.lookAt(pos, new V(...t.m), new V(0, 1, 0))), ropa = t.nombre.startsWith('ropa'), centro = t.nombre === 'inicio' || t.nombre === 'libre' || ropa;
   return t.pose = { pos, q, f: Math.min(H, W * 1.15) / 2 / Math.tan(t.fov * Math.PI / 360), px: chico.matches || centro ? W / 2 : W * (t.lado === 'der' ? .33 : .67), py: chico.matches && !centro ? H * .34 : ropa ? H * .62 : H * .5, op: t.nombre === 'libre' ? 0 : 1 };
@@ -89,6 +102,28 @@ const res = { pos: null, q: null }, est = {};
 function entrePoses(i, k) {
   const a = pose(tomas[i]), b = pose(tomas[Math.min(i + 1, tomas.length - 1)]); res.pos ??= new st.THREE.Vector3(); res.q ??= new st.THREE.Quaternion();
   res.pos.lerpVectors(a.pos, b.pos, k); res.pos.y += Math.sin(k * Math.PI) * Math.min(26, a.pos.distanceTo(b.pos) * .13); res.q.slerpQuaternions(a.q, b.q, k); res.f = Math.exp(mix(Math.log(a.f), Math.log(b.f), k)); res.px = mix(a.px, b.px, k); res.py = mix(a.py, b.py, k); res.op = mix(a.op, b.op, k); return res;
+}
+
+/* ---------- De 1968 en adelante: el cielo, el año, el estadio y la gente, uno arriba del otro ---------- */
+const hoy = $('hoy'), hoyAnio = $('hoyAnio'), capas = new Map(), viejas = st && crearViejas(st); let gente = null, sinGente = false, medidaGente = '';
+for (const { hoy: n } of tomas) if (n && !capas.has(n)) capas.set(n, ['hoyCielos', 'hoyEstadios'].map((id, i) => { const im = document.createElement(conFoto(n) ? 'img' : 'i'); if (conFoto(n)) im.alt = ''; else if (!i) im.style.background = `linear-gradient(${cielo(n)[0]},${cielo(n)[1]} 62%)`; $(id).append(im); return im; }));
+const equis = t => chico.matches || t.nombre.startsWith('ropa') || t.nombre === 'libre' || t.nombre === 'inicio' ? 50 : t.lado === 'der' ? 33 : 67;
+// qué parte de la toma entra en la pantalla: tapa todo, y lo que importa (foco) queda en el lado sin texto. La foto y la gente usan la misma cuenta
+function corte(t) { const w = W * 1.04, h = H * 1.04, alto = Math.max(h, w / PROPORCION), ancho = alto * PROPORCION, x = w * equis(t) / 100 - ancho * (CAMARAS[t.hoy].foco ?? .5), libre = !conFoto(t.hoy); return [libre ? x : Math.min(0, Math.max(w - ancho, x)), (h - alto) / 2, ancho, alto]; }
+function verHoy(i, k, an, dt) {
+  const a = tomas[i], b = tomas[i + 1], op = mix(+!!a.hoy, +!!b.hoy, k);
+  for (let n = Math.max(0, i - 1); n < Math.min(tomas.length, i + 4); n++) { const h = tomas[n].hoy, c = h && conFoto(h) && capas.get(h); if (c && !c[0].src) { c[0].src = `vistas/historia-${h}-cielo.webp`; c[1].src = `vistas/historia-${h}.webp`; } }   // se bajan un rato antes de que hagan falta
+  hoy.style.opacity = op; hoy.style.visibility = op ? 'visible' : 'hidden';
+  // las escenas se arman de a una y antes de llegar, para que no se trabe al bajar
+  const lista = n => { if (sinGente || !tieneGente(n)) return; try { if (!gente) { gente = crearEscenas($('gente'), { liviano: matchMedia('(pointer:coarse)').matches || innerWidth < 900 }); medidaGente = ''; } gente.armar(n); } catch (e) { console.warn('Sin escenas:', e.message); sinGente = true; } };
+  for (const t of [a, b, tomas[i + 2]]) if (t?.hoy) lista(t.hoy);
+  if (!op) return;
+  for (const [h, [c, e]] of capas) { const sale = a.hoy === h, entra = b.hoy === h, junto = sale && entra; c.style.opacity = junto || sale ? 1 : entra ? (a.hoy ? k : 1) : 0; e.style.opacity = junto ? 1 : entra ? (a.hoy ? suave(.1, .7, k) : 1) : sale ? 1 - suave(.4, 1, k) : 0; if ((sale || entra) && conFoto(h)) { const [x, y, w, t] = corte(entra && k >= .5 || !sale ? b : a); for (const s of [c.style, e.style]) Object.assign(s, { left: x + 'px', top: y + 'px', width: w + 'px', height: t + 'px' }); } }
+  hoyAnio.textContent = an; hoyAnio.style.opacity = mix(a.o ?? 1, b.o ?? 1, k); const s = hoy.style; s.setProperty('--x', mix(equis(a), equis(b), k) + '%'); s.setProperty('--y', mix(a.y ?? 28, b.y ?? 28, k) + '%'); s.setProperty('--n', mix(a.noche || 0, b.noche || 0, k) * 100 + '%');
+  if (!calma.matches) { s.setProperty('--mx', -mx * 1.6 + '%'); s.setProperty('--my', -my + '%'); }
+  // la gente: una escena por vez, que se va antes de que entre la otra. Entre dos tomas de la misma escena sigue sin cortes
+  const t = k < .5 ? a : b, junto = a.hoy === b.hoy, ver = junto ? 1 : k < .5 ? (b.hoy ? 1 - suave(.12, .48, k) : 1) : (a.hoy ? suave(.52, .88, k) : 1), l = $('gente'); l.style.opacity = t.hoy && gente && tieneGente(t.hoy) ? ver : 0;
+  if (gente && t.hoy && tieneGente(t.hoy) && ver > .01) { const r = Math.min(devicePixelRatio || 1, 1.75) * calidad, m = [W, H, r].join(); if (m !== medidaGente) { medidaGente = m; gente.medir(Math.round(W * 1.04), Math.round(H * 1.04), r); } gente.cuadro(t.hoy, calma.matches ? -1 : dt, corte(t)); }
 }
 
 /* ---------- La foto encima de la reconstrucción ---------- */
@@ -110,6 +145,7 @@ const festejar = () => { grita = 1; st.papel.tirar(); };
 if (st) {
   const luz = $('luces'); prender = si => { st.luces.meta = si ? 1 : 0; luz.setAttribute('aria-pressed', si); luz.textContent = si ? 'Apagar las luces' : 'Prender las luces'; };
   luz.onclick = () => { mirar(luz, 2.6); prender(!st.luces.meta); }; for (const id of ['papelitos', 'festejo']) $(id).onclick = e => { mirar(e.currentTarget, 5); festejar(); };
+  for (const b of document.querySelectorAll('[data-otra]')) b.onclick = () => { mirar(b, +b.dataset.otra); gente?.reiniciar(TOMAS[b.closest('.toma').dataset.toma].hoy); };
   $('patear').onclick = () => { mirar($('patear'), 5.5); if (!st.pateando) st.patear(festejar); };
   const tinta = $('tinta'); tinta.oninput = () => { tintaTocada = true; tinte = tinta.value / 100; };
   // el cabrito va adonde se toca la cancha (los textos dejan pasar el toque)
@@ -165,27 +201,29 @@ async function ponerHimno(si) {
 if (st) for (const b of document.querySelectorAll('[data-himno]')) b.onclick = () => ponerHimno(!conHimno);
 
 /* ---------- Cuadro a cuadro ---------- */
-let ahora = 0, p = 0, visible = true, lento = 0, cuadros = 0, ratonX = 0, ratonY = 0, mx = 0, my = 0;
+let ahora = 0, p = 0, visible = true, soloHoy = false, lento = 0, cuadros = 0, ratonX = 0, ratonY = 0, mx = 0, my = 0;
 if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { ratonX = e.clientX / innerWidth - .5; ratonY = e.clientY / innerHeight - .5; }, { passive: true });
 function cuadro(t) {
   requestAnimationFrame(cuadro); const dt = Math.min(.1, (t - ahora) / 1000 || 0); ahora = t; if (!visible && !modo || document.hidden || lupa.open) return;
   // si la máquina no llega, baja la definición
   if (dt >= .1) lento = cuadros = 0; else if (dt > 0) { lento += dt; if (++cuadros === 50) { if (lento / 50 > .03 && calidad > .5) { calidad = Math.max(.5, calidad * .78); const q = p; medir(); p = q; } lento = cuadros = 0; } }
   grita *= Math.exp(-dt * .28); if (grita < .02) grita = 0;
+  soloHoy = false;
   if (modo === 'moto') { st.estado(eModo); st.anio('', 0); st.encuadrar(moto.cuadro(dt, W, H)); }
   else if (modo === 'libre') { st.estado(eModo); if (orbita) { orbita.update(dt); const c = st.camara, f = Math.min(H, W * 1.15) / 2 / Math.tan(23 * Math.PI / 180); c.fov = 2 * Math.atan(H / 2 / f) * 180 / Math.PI; c.aspect = W / H; c.setViewOffset(W, H, bajo.matches ? -W * .15 : 0, chico.matches && !bajo.matches ? H * .1 : 0, W, H); c.updateMatrixWorld(); for (const h of chinches) if (!h.b.hidden) { const q = st.proyectar(...h.p); h.b.style.transform = q ? `translate(${q[0]}px,${q[1]}px)` : 'translate(-999px)'; } } }
   else {
     const q = donde(); p = calma.matches || Math.abs(q - p) > 6 ? q : p + (q - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(q - p) < .0004) p = q;
-    const i = Math.min(tomas.length - 2, Math.floor(p)), f = p - i, k = calma.matches ? (f < .5 ? 0 : 1) : suave(.2, .8, f), a = tomas[i], b = tomas[i + 1];
+    const i = Math.min(tomas.length - 2, Math.floor(p)), f = p - i, k = calma.matches ? (f < .5 ? 0 : 1) : suave(.2, .8, f), a = tomas[i], b = tomas[i + 1], an = Math.round(mix(a.anio, b.anio, k)); soloHoy = !!(a.hoy && b.hoy);
     for (const n in a.e) est[n] = mix(a.e[n], b.e[n], k);
     // la foto coloreada de 1950: la barra pinta la foto y el estadio a la vez
     if (b.nombre === 'color' || a.nombre === 'color') { const aca = a.nombre === 'color' ? 1 - k : k; if (aca > .98) { if (!tintaTocada && tinte < 1) { tinte = calma.matches ? 1 : Math.min(1, tinte + dt * .4); } if (!tintaTocada) $('tinta').value = tinte * 100; } else if (b.nombre === 'color' && aca < .5) { tinte = 0; tintaTocada = false; } else if (a.nombre === 'color') tinte = Math.max(tinte, 1 - aca); est.color = b.nombre === 'color' ? tinte * aca : Math.max(tinte, k); document.querySelector('.pintar').style.setProperty('--c', est.color); }
     st.estado(est); if (a.nombre !== 'luces' && b.nombre !== 'luces') { st.luces.meta = 1; luzVista = false; } else if (b.nombre === 'luces' && k < .5 || !luzVista) { luzVista = b.nombre !== 'luces' || k >= .5; prender(false); }
     if (est.cabra > .5) st.pastoSucio = true; else if (st.pastoSucio && est.cabra < .02) { st.pastoNuevo(); st.pastoSucio = false; }
     const c = entrePoses(i, k), quieta = a.foto && k < .02 || b.foto && k > .98; mx += ((quieta ? 0 : ratonX) - mx) * Math.min(1, dt * 3); my += ((quieta ? 0 : ratonY) - my) * Math.min(1, dt * 3); if (!calma.matches) { c.q.multiply(new st.THREE.Quaternion().setFromEuler(new st.THREE.Euler(-my * .035, -mx * .06, 0, 'YXZ'))); }
-    st.encuadrar(c); const an = Math.round(mix(a.anio, b.anio, k)); st.anio(String(an), c.op * .96, c.f, c.px); calzar(i, k, dt); regla(p);
+    st.encuadrar(c); st.anio(String(an), c.op * .96, c.f, c.px); calzar(i, k, dt); { const v = (k < .5 ? a : b).nombre; viejas.cuadro(viejas.tiene(v) ? v : '', calma.matches ? -1 : dt); } verHoy(i, k, an, dt); regla(p);
     for (const [n, x] of tomas.entries()) x.el.classList.toggle('activa', Math.abs(n - p) < .6);
   }
+  if (soloHoy) return;   // el velódromo quedó tapado: no hace falta dibujarlo
   st.fiesta(calma.matches ? 0 : Math.min(1, grita * 1.4 + (est.chicos > .5 || est.baile > .5 ? .12 : 0)));
   st.cuadro(calma.matches && modo !== 'moto' && !grita && !st.pateando && !(est.cabra > .5) ? 0 : dt);
 }

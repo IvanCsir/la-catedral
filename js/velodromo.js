@@ -89,7 +89,7 @@ export function crearStadium(lienzo, { liviano = false } = {}) {
   /* ---------- El parque ---------- */
   const tierra = tela(1024, 1024, (g, w, h) => { g.fillStyle = '#857f64'; g.fillRect(0, 0, w, h); mancha(g, w, h, 900, ['#6c7049', '#7b7a55', '#9c9374', '#5f6a40', '#a89f80'], 8, 70); mancha(g, w, h, 5000, ['#5a6339', '#b0a688', '#6c664a'], 1, 5); });
   tierra.wrapS = tierra.wrapT = THREE.RepeatWrapping; tierra.repeat.set(34, 34);
-  poner(new THREE.PlaneGeometry(5200, 5200).rotateX(-Math.PI / 2), mate(0xffffff, { map: tierra }), escena, false);
+  poner(new THREE.PlaneGeometry(5200, 5200, 40, 40).rotateX(-Math.PI / 2), mate(0xffffff, { map: tierra }), escena, false);
   const camino2 = (x, z, w, l, ry, c = 0xc4beab) => { const m = poner(new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2).rotateY(ry), mate(c), escena, false); m.position.set(x, .05, z); return m; };
   camino2(74, 0, 13, 1500, 0); camino2(-88, 0, 7, 700, 0); camino2(-6, -124, 7, 160, Math.PI / 2 - .06); camino2(470, -40, 9, 760, Math.PI / 2 + .1);
   {

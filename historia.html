@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d1440">
-<title>La historia del Bautista Gargantini · La Catedral</title>
+<title>La historia de la Lepra, de 1907 a hoy · La Catedral</title>
 <link rel="icon" type="image/png" href="escudo.png">
 <link rel="apple-touch-icon" href="escudo.png">
 <link rel="canonical" href="https://ivancsir.github.io/la-catedral/historia.html">
-<meta name="description" content="Recorré en 3D cómo nació y creció el estadio de Independiente Rivadavia, de 1907 a 1967: el velódromo, la inauguración con Peñarol, las visitas ilustres y las camisetas de cada época.">
+<meta name="description" content="La historia de Independiente Rivadavia y su estadio, de 1907 a hoy, en 3D: el velódromo, la inauguración con Peñarol, los Nacionales, los ascensos, la Copa Argentina y las camisetas de cada época.">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="La Catedral">
 <meta property="og:title" content="Antes de la Catedral hubo un velódromo">
-<meta property="og:description" content="La historia del Bautista Gargantini y de las camisetas de la Lepra, de 1907 a 1967.">
+<meta property="og:description" content="La historia del Bautista Gargantini y de la Lepra, de 1907 a hoy.">
 <meta property="og:url" content="https://ivancsir.github.io/la-catedral/historia.html">
 <meta property="og:image" content="https://ivancsir.github.io/la-catedral/portada-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,6 +40,7 @@
 <div class="viaje" id="viaje">
 <div class="escenario" id="escenario" tabindex="-1">
   <canvas id="lienzo" role="img" aria-label="Reconstrucción en 3D del viejo estadio con velódromo, que cambia con cada época del relato"></canvas>
+  <div class="hoy" id="hoy" aria-hidden="true"><div id="hoyCielos"></div><b id="hoyAnio"></b><div id="hoyEstadios"></div><div><canvas id="gente"></canvas></div></div>
   <div class="ventana" id="ventana"><img id="ventanaFoto" alt=""><input type="range" id="ventanaBarra" min="0" max="100" value="100" disabled aria-label="Comparar la foto con la reconstrucción"></div>
   <div id="chinches" hidden></div>
   <div class="moto" id="panelMoto" hidden>
@@ -59,7 +60,7 @@
 
 <section class="toma inicio" data-toma="inicio" data-lado="izq" aria-labelledby="titulo"><div class="tarjeta">
   <h1 id="titulo">Antes de la Catedral hubo un velódromo</h1>
-  <p>Bajá y mirá cómo el parque se convierte en estadio, de 1907 a 1967.</p>
+  <p>Bajá y mirá cómo el parque se convierte en estadio, de 1907 a hoy.</p>
   <div class="acciones"><a class="boton claro" href="#e1907">Empezar en 1907</a><button class="boton oscuro solo-3d" type="button" data-entrar="moto">Correr en la pista</button></div>
   <p class="por-anio">Si buscás un campeonato o un jugador, están en <a href="temporadas.html">la Lepra, año por año</a>.</p>
 </div></section>
@@ -258,15 +259,205 @@
 </div></section>
 
 <section class="toma" data-toma="libre" data-lado="izq"><div class="tarjeta">
-  <h2>Ahora recorrelo vos</h2>
+  <h2>Antes de seguir, recorrelo vos</h2>
   <p>Dalo vuelta, acercate, elegí el año y tocá las fotos en el lugar donde pasó cada cosa.</p>
   <div class="acciones"><button class="boton claro solo-3d" type="button" data-entrar="libre">Mirar el Stadium de cerca</button><button class="boton oscuro solo-3d" type="button" data-entrar="moto">Correr en la pista</button></div>
   <p class="chica">Es una reconstrucción aproximada, con medidas sacadas de las fotos de 1925, 1933 y 1939 y datos de los libros. La gente, los árboles y los colores son a ojo.</p>
 </div></section>
 
+<section class="toma" data-toma="debut" data-lado="der" id="e1968"><div class="tarjeta">
+  <figure><a href="historia/club/equipo-1968.webp" data-foto><img src="historia/club/equipo-1968.webp" width="1172" height="890" alt="El equipo formado: seis jugadores parados y cinco agachados, de azul con cuello y puños blancos" loading="lazy" decoding="async"></a><figcaption>El equipo de 1968.</figcaption></figure>
+  <p class="cuando">1968 <span>Campeonato Nacional</span></p>
+  <h2>Tres goles en San Juan</h2>
+  <p>Para entrar al Nacional había que ganar un Regional. El 11 de agosto unos 4.000 hinchas cruzaron a San Juan en tren, ómnibus, camiones y autos. Arbolito López hizo tres goles y la Lepra le ganó 4 a 1 a San Martín.</p>
+  <p>A la revancha fueron 16.000 personas. Terminó 0 a 1 y hubo alargue, pero la diferencia de gol alcanzó. El debut en el Nacional fue el 6 de septiembre, de visitante contra Estudiantes. De quince partidos ganó uno y empató siete.</p>
+</div></section>
+
+<section class="toma" data-toma="rojo" data-lado="izq" id="e1973"><div class="tarjeta">
+  <figure><a href="historia/club/campeon-1970.webp" data-foto><img src="historia/club/campeon-1970.webp" width="948" height="536" alt="El plantel de 1970 en la cancha, delante de una tribuna techada vacía" loading="lazy" decoding="async"></a><figcaption>El campeón de la liga de 1970.</figcaption></figure>
+  <p class="cuando">1973 <span>Campeonato Nacional</span></p>
+  <h2>La tarde que jugó de rojo</h2>
+  <p>La Lepra ganó la liga en 1970 y en 1972, pero para volver al Nacional hicieron falta además seis finales con Atlético Argentino. La última, el 18 de octubre de 1972, fue 2 a 0.</p>
+  <p>El equipo se reforzó con jugadores de Gimnasia, como Víctor Legrotaglie. Silvio Marzolini llegó a firmar, pero nunca jugó. El 28 de octubre de 1973, con camiseta roja, le ganó 1 a 0 a Boca en el parque con un gol del Documento Ibáñez. A la semana cayó Independiente de Avellaneda, 2 a 1.</p>
+</div></section>
+
+<section class="toma" data-toma="dificil" data-lado="der" id="e1977"><div class="tarjeta">
+  <figure><a href="historia/club/nacionales.webp" data-foto><img src="historia/club/nacionales.webp" width="1200" height="756" alt="Once jugadores formados, de azul con tres tiras blancas, con tres chicos entre ellos" loading="lazy" decoding="async"></a><figcaption>Un equipo de la época de los Nacionales. No sabemos de qué año es.</figcaption></figure>
+  <p class="cuando">1977 <span>Campeonato Nacional</span></p>
+  <h2>Un equipo difícil de ganar</h2>
+  <p>En 1976, el año que pasó por el parque el Trinche Carlovich, la Lepra salió campeona de la liga con una sola derrota en 22 partidos.</p>
+  <p>El premio fue el Nacional de 1977. Empezó con cinco fechas sin perder y quedó tercera en su zona. Dos de los goles los hizo Héctor Cúper, que después dirigió al Valencia y al Inter.</p>
+</div></section>
+
+<section class="toma" data-toma="maradona" data-lado="izq" id="e1979"><div class="tarjeta">
+  <p class="cuando">1979 <span>Campeonato Nacional</span></p>
+  <h2>El día que perdió Maradona</h2>
+  <p>La Lepra se clasificó con un 2 a 1 a Gimnasia, en agosto de 1978, que además le dio la liga. El 14 de octubre de 1979 Argentinos Juniors llegó al Gargantini con un Maradona de 18 años, recién campeón del mundo juvenil. A los 19 minutos ya había hecho un gol.</p>
+  <p>Funes empató a los 44 y Figueroa lo dio vuelta: 2 a 1.</p>
+</div></section>
+
+<section class="toma" data-toma="garin" data-lado="izq"><div class="tarjeta">
+  <h2>El penal del Gato Garín</h2>
+  <p>En la revancha, en La Paternal, Argentinos ganó 5 a 1. Pero Diego pateó un penal y Garín, que había entrado por Reggi, lesionado, se lo atajó. Taca Chavero todavía lo cuenta.</p>
+  <button type="button" class="boton claro solo-3d" data-otra="6">Que lo ataje otra vez</button>
+</div></section>
+
+<section class="toma" data-toma="river" data-lado="der" id="e1982"><div class="tarjeta">
+  <figure><a href="historia/club/river-1982.webp" data-foto><img src="historia/club/river-1982.webp" width="648" height="417" alt="Un jugador de la Lepra corre hacia la pelota con uno de River al lado" loading="lazy" decoding="async"></a><figcaption>Un partido con River, en el Nacional de 1982.</figcaption></figure>
+  <p class="cuando">1982 <span>Campeonato Nacional</span></p>
+  <h2>River, dos veces</h2>
+  <p>El 28 de marzo, en el Monumental, Ereros y Rodríguez hicieron los goles del 2 a 1. Ningún equipo de los que entraban por el Regional había ganado ahí.</p>
+  <p>En la última fecha había que ganarle de nuevo. Fue 4 a 2, el día que el estadio Mundialista pasó a llamarse Malvinas Argentinas. La Lepra llegó a cuartos de final, algo que ningún mendocino había hecho. La sacó Ferro, el campeón, por un gol.</p>
+  <a class="boton claro" href="#nacionales">Ver los noventa partidos</a>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa5" data-lado="izq"><div class="soga">
+  <h3>Las de los Nacionales</h3>
+  <ul><li><a href="camisetas.html#c236442"><img src="camisetas/3d/236442.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1975</b><span>Hecha por el club</span></a></li><li><a href="camisetas.html#c455659"><img src="camisetas/3d/455659.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1975</b><span>La otra titular</span></a></li><li><a href="camisetas.html#c455660"><img src="camisetas/3d/455660.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1980</b><span>De adidas</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="interior" data-lado="izq" id="e1993"><div class="tarjeta">
+  <figure><a href="historia/club/equipo-1992.webp" data-foto><img src="historia/club/equipo-1992.webp" width="1440" height="1020" alt="Cuatro jugadores y el arquero posan en la cancha con la tribuna llena; uno tiene un bebé en brazos" loading="lazy" decoding="async"></a><figcaption>Jugadores de la temporada 1992-93, antes de un partido.</figcaption></figure>
+  <p class="cuando">1993 <span>Torneo del Interior</span></p>
+  <h2>Volver a salir de Mendoza</h2>
+  <p>Diez años después del último Nacional, un partido abrió otra puerta. El 12 de julio de 1992 la Lepra le ganaba 3 a 0 a Huracán Las Heras cuando se suspendió, a los 55 minutos. No siguió, y el Azul entró al Torneo del Interior.</p>
+  <p>Salió campeón de la liga en 1992-93 y otra vez en 1993-94. En 1995 empezó a jugar el Argentino A, que era nuevo.</p>
+  <p class="chica solo-3d">De acá en adelante, los partidos en el parque se ven en el estadio como está hoy.</p>
+</div></section>
+
+<section class="toma" data-toma="delbosco" data-lado="der" id="e1999"><div class="tarjeta">
+  <figure><a href="historia/club/ascenso-1999.webp" data-foto><img src="historia/club/ascenso-1999.webp" width="618" height="323" alt="El plantel formado, con la camiseta de rombos blancos en los hombros y la tribuna llena atrás" loading="lazy" decoding="async"></a><figcaption>El plantel de 1998-99.</figcaption></figure>
+  <p class="cuando">1999 <span>Argentino A</span></p>
+  <h2>El ascenso de Del Bosco</h2>
+  <p>El 27 de junio, con 15.000 personas en el parque, había que ganarle a Villa Mitre para subir por primera vez a la B Nacional. Claudio Del Bosco hizo los dos goles.</p>
+  <p>El partido no terminó: a tres minutos del final la gente se metió a la cancha. En una invasión anterior Del Bosco se había quedado sin ropa, y siguió con una camiseta de mangas cortas y un pantalón prestado. El Turco García se fue caminando hasta la Virgen de El Challao, a cumplir una promesa.</p>
+</div></section>
+
+<section class="toma" data-toma="reducido" data-lado="izq" id="e2000"><div class="tarjeta">
+  <figure><a href="historia/club/equipo-1999.webp" data-foto><img src="historia/club/equipo-1999.webp" width="1000" height="653" alt="Once jugadores formados en la cancha, con la camiseta azul de Kappa" loading="lazy" decoding="async"></a><figcaption>El equipo de 1999-00.</figcaption></figure>
+  <p class="cuando">2000 <span>B Nacional</span></p>
+  <h2>Diez de trece</h2>
+  <p>La primera temporada en la B Nacional empezó mal. Con Luis Blanco de técnico y siete refuerzos, en 2000 ganó diez de trece partidos, siete de ellos seguidos, y se metió en el Reducido. Lo sacó Los Andes, que terminó subiendo.</p>
+  <p>La alegría duró tres temporadas. En 2002 descendió y pasó cinco años en el Argentino A.</p>
+</div></section>
+
+<section class="toma" data-toma="vivaldo" data-lado="der" id="e2007"><div class="tarjeta">
+  <figure><a href="historia/club/ascenso-2007.webp" data-foto><img src="historia/club/ascenso-2007.webp" width="600" height="392" alt="Los jugadores festejan en la cancha y uno levanta la copa, con la tribuna llena" loading="lazy" decoding="async"></a><figcaption>El festejo del ascenso, con la copa.</figcaption></figure>
+  <p class="cuando">2007 <span>Argentino A</span></p>
+  <h2>Dos goles en seis minutos</h2>
+  <p>El 5 de julio Brown de Puerto Madryn ganaba 1 a 0 en el parque, igual que en la ida. A siete minutos del final empató Cipriani. A uno del final Aranda hizo el segundo y la serie se fue a los penales.</p>
+  <p>El Flaco Vivaldo atajó dos. El último lo pateó el arquero de Brown, y lo tiró afuera.</p>
+  <p>La Lepra llegó a esa final por el tribunal: a Desamparados le quitaron nueve puntos por un supuesto arreglo de partido y entró el mejor de la tabla general.</p>
+  <button type="button" class="boton claro solo-3d" data-otra="17">Volver a los penales</button>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa6" data-lado="izq"><div class="soga">
+  <h3>Las de los dos ascensos</h3>
+  <ul><li><a href="camisetas.html#c537480"><img src="camisetas/3d/537480.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1992</b><span>La de la liga</span></a></li><li><a href="camisetas.html#c310306"><img src="camisetas/3d/310306.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1998-99</b><span>La del ascenso</span></a></li><li><a href="camisetas.html#c536573"><img src="camisetas/3d/536573.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>1999-00</b><span>Ya en la B Nacional</span></a></li><li><a href="camisetas.html#c53165"><img src="camisetas/3d/53165.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>2006-07</b><span>El segundo ascenso</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="norte" data-lado="izq" id="e2011"><div class="tarjeta">
+  <figure><a href="historia/club/norte-2011.webp" data-foto><img src="historia/club/norte-2011.webp" width="642" height="482" alt="Hinchas sentados en la tribuna nueva aplauden a un hombre de abrigo claro que abre los brazos" loading="lazy" decoding="async"></a><figcaption>La inauguración de la Popular Norte.</figcaption></figure>
+  <p class="cuando">2011 <span>B Nacional</span></p>
+  <h2>La cabecera que faltaba</h2>
+  <p>Ese año se inauguró la Popular Norte, para unas 4.000 personas. Se llama Alfredo Luis Vila, aunque muchos hinchas pedían el nombre de Hugo Cirilo Mémoli. Debajo de la Popular Sur se armó La Posada Azul, el hotel donde concentra el plantel.</p>
+  <p>Desde el ascenso de 2007 pasó diecisiete años en la segunda categoría. En la temporada 2011-12 la compartió con River.</p>
+  <figure><a href="historia/club/river-2011.webp" data-foto><img src="historia/club/river-2011.webp" width="650" height="420" alt="Un jugador de River cae después de un cruce con uno de la Lepra" loading="lazy" decoding="async"></a><figcaption>Un partido con River, por la B Nacional.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="cien" data-lado="der" id="e2013"><div class="tarjeta">
+  <figure><a href="historia/club/centenario-2013.webp" data-foto><img src="historia/club/centenario-2013.webp" width="960" height="824" alt="Una multitud con banderas azules camina de noche por una avenida" loading="lazy" decoding="async"></a><figcaption>La marcha de los cien años.</figcaption></figure>
+  <p class="cuando">2013 <span>B Nacional</span></p>
+  <h2>Cien años en la calle</h2>
+  <p>En enero de 2013 los hinchas marcharon hasta el Gargantini por los cien años del club. También volvió la primera camiseta, la tricolor: se hicieron 994.</p>
+</div></section>
+
+<section class="toma" data-toma="gringo" data-lado="izq" id="e2015"><div class="tarjeta">
+  <figure><a href="historia/club/memoli.webp" data-foto><img src="historia/club/memoli.webp" width="1440" height="810" alt="A la izquierda, jugadores abrazados en la cancha; a la derecha, uno con el 4 en la espalda, trepado al alambrado frente a la tribuna" loading="lazy" decoding="async"></a><figcaption>Hugo Cirilo Mémoli, en dos fotos.</figcaption></figure>
+  <p class="cuando">2015 <span>B Nacional</span></p>
+  <h2>Una platea para el Gringo</h2>
+  <p>Mémoli salió de las inferiores, fue capitán y jugó cinco de los seis Nacionales: 59 partidos. Murió en 2006. El 8 de marzo de 2015 la Platea Este, la de Boulogne Sur Mer, pasó a llevar su nombre.</p>
+  <p>Ese año la Lepra ganó los dos clásicos con Gimnasia, 3 a 1 de visitante y 4 a 2 en el parque.</p>
+</div></section>
+
+<section class="toma" data-toma="alargue" data-lado="der" id="e2023"><div class="tarjeta">
+  <figure><a href="historia/club/ascenso-2023.webp" data-foto><img src="historia/club/ascenso-2023.webp" width="1440" height="810" alt="El plantel festeja en el césped con medallas y papelitos" loading="lazy" decoding="async"></a><figcaption>El plantel campeón, después de la final.</figcaption></figure>
+  <p class="cuando">2023 <span>Primera Nacional</span></p>
+  <h2>A Primera, en el alargue</h2>
+  <p>En la última fecha la Lepra necesitaba una mano. Le ganó a Maipú, Chacarita empató con Rafaela y quedó primera en la zona.</p>
+  <p>El 29 de octubre, en el Kempes de Córdoba, la final con Almirante Brown llegó sin goles al alargue. Sánchez y Ramis la definieron en los últimos minutos: 2 a 0, campeón de la Primera Nacional y a Primera.</p>
+  <p>En 2024 jugó por primera vez un campeonato de Primera completo.</p>
+  <figure><a href="historia/club/festejo-2024.webp" data-foto><img src="historia/club/festejo-2024.webp" width="1440" height="809" alt="Dos jugadores se abrazan; el de espaldas es Villa, con el 22" loading="lazy" decoding="async"></a><figcaption>Un gol en 2024, el primer año en Primera.</figcaption></figure>
+</div></section>
+
+<section class="toma" data-toma="siglo" data-lado="izq" id="e2025"><div class="tarjeta">
+  <figure><a href="historia/club/centenario-2025.webp" data-foto><img src="historia/club/centenario-2025.webp" width="1440" height="962" alt="Cientos de personas en el playón del estadio, con decenas de camisetas colgadas al fondo" loading="lazy" decoding="async"></a><figcaption>Las camisetas de los hinchas, colgadas en la pared.</figcaption></figure>
+  <p class="cuando">2025 <span>Primera División</span></p>
+  <h2>Un siglo en el parque</h2>
+  <p>En abril el Gargantini cumplió cien años de aquel partido con Peñarol y abrió las puertas para festejarlo.</p>
+  <button type="button" class="boton claro solo-3d" data-otra="9">Soltar los globos</button>
+</div></section>
+
+<section class="toma" data-toma="copa" data-lado="der" id="e2025-copa"><div class="tarjeta">
+  <figure><a href="historia/club/copa-2025.webp" data-foto><img src="historia/club/copa-2025.webp" width="1440" height="960" alt="Un jugador abraza la Copa Argentina, rodeado de compañeros con medallas" loading="lazy" decoding="async"></a><figcaption>La Copa Argentina, en Córdoba.</figcaption></figure>
+  <h2>La primera copa de Mendoza</h2>
+  <p>En noviembre de 2025 la Lepra ganó la Copa Argentina: ningún club mendocino había ganado una copa nacional.</p>
+  <ol class="camino">
+    <li><span>Estudiantes de Buenos Aires</span><b>1 a 0</b></li>
+    <li><span>Platense</span><b>2 a 2 <small>3 a 1 en los penales</small></b></li>
+    <li><span>Central Córdoba de Rosario</span><b>2 a 1</b></li>
+    <li><span>Tigre</span><b>3 a 1</b></li>
+    <li><span>River Plate</span><b>0 a 0 <small>4 a 3 en los penales</small></b></li>
+    <li><span>Argentinos Juniors, la final</span><b>2 a 2 <small>5 a 3 en los penales</small></b></li>
+  </ol>
+  <p>En la final, en Córdoba, Argentinos empató en el descuento. Sebastián Villa pateó el último penal.</p>
+  <button type="button" class="boton claro solo-3d" data-otra="12">Ver el penal de Villa</button>
+</div></section>
+
+<section class="toma" data-toma="maracana" data-lado="izq" id="e2026"><div class="tarjeta">
+  <figure><a href="historia/club/maracana-2026.webp" data-foto><img src="historia/club/maracana-2026.webp" width="1440" height="960" alt="Los jugadores, apilados, festejan un gol en el Maracaná" loading="lazy" decoding="async"></a><figcaption>El festejo en el Maracaná.</figcaption></figure>
+  <p class="cuando">2026 <span>Primera División y Libertadores</span></p>
+  <h2>Ganar en el Maracaná</h2>
+  <p>En su primera Libertadores la Lepra ganó el grupo sin perder. El 15 de abril le ganó 2 a 1 a Fluminense en el Maracaná, con goles de Sartori y Arce.</p>
+  <p>Fluminense la sacó en octavos, por penales. Álex Arce fue el goleador de la Copa, con nueve.</p>
+  <figure><a href="historia/club/libertadores-2026.webp" data-foto><img src="historia/club/libertadores-2026.webp" width="1440" height="960" alt="Once jugadores formados detrás del cartel de la Conmebol Libertadores" loading="lazy" decoding="async"></a><figcaption>El equipo, en la Libertadores.</figcaption></figure>
+  <button type="button" class="boton claro solo-3d" data-otra="9">Gritar el gol de nuevo</button>
+</div></section>
+
+<section class="toma" data-toma="cinco" data-lado="der" id="e2026-clasico"><div class="tarjeta">
+  <figure><a href="historia/club/clasico-2026.webp" data-foto><img src="historia/club/clasico-2026.webp" width="1440" height="960" alt="Hinchas festejan debajo de la pantalla del estadio, que marca 5 a 1" loading="lazy" decoding="async"></a><figcaption>El 5 a 1 a Gimnasia, en el Gargantini.</figcaption></figure>
+  <h2>Cinco a uno en el clásico</h2>
+  <p>Once días después del Maracaná jugó el primer clásico en Primera desde 1982. Gimnasia hizo un gol a los 27 segundos y terminó 5 a 1 para el Azul.</p>
+</div></section>
+
+<section class="toma ropa" data-toma="ropa7" data-lado="izq"><div class="soga">
+  <h3>Las de Primera</h3>
+  <ul><li><a href="camisetas.html#c167042"><img src="camisetas/3d/167042.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>2023</b><span>La del ascenso</span></a></li><li><a href="camisetas.html#c428412"><img src="camisetas/3d/428412.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>2025</b><span>La de la final</span></a></li><li><a href="camisetas.html#c447581"><img src="camisetas/3d/447581.webp" width="585" height="640" alt="" loading="lazy" decoding="async"><b>2026</b><span>La titular</span></a></li></ul>
+</div></section>
+
+<section class="toma" data-toma="hoy" data-lado="izq"><div class="tarjeta">
+  <h2>Así está hoy</h2>
+  <p>Es el mismo lugar del velódromo, un siglo después. Entrá y recorrelo caminando.</p>
+  <div class="acciones"><a class="boton claro" href="estadio.html">Entrar al estadio</a></div>
+  <p class="chica">De 1968 en adelante nos faltan más fotos y los partidos de la liga. Si tenés algo guardado, <a href="agradecimientos.html#aportar">mandalo</a>.</p>
+</div></section>
+
+</content>
+
 </div>
-<nav class="regla" aria-label="Épocas"><div><a href="#e1907">1907</a><a href="#e1922">1922</a><a href="#e1925">1925</a><a href="#e1932">1932</a><a href="#e1949">1949</a><a href="#e1960">1960</a></div><button type="button" class="redondo solo-3d" data-himno aria-pressed="false" aria-label="Escuchar el himno"><span>Himno</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200"/><path class="tacha" d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></nav>
+<nav class="regla" aria-label="Épocas"><div><a href="#e1907">1907</a><a href="#e1922">1922</a><a href="#e1925">1925</a><a href="#e1932">1932</a><a href="#e1949">1949</a><a href="#e1960">1960</a><a href="#e1968">1968</a><a href="#e1982">1982</a><a href="#e1993">1993</a><a href="#e2007">2007</a><a href="#e2023">2023</a><a href="#e2026">2026</a></div><button type="button" class="redondo solo-3d" data-himno aria-pressed="false" aria-label="Escuchar el himno"><span>Himno</span><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="ondas" d="M15 9a4.200 4.200 0 0 1 0 6M17.500 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2.200"/><path class="tacha" d="M15.500 9.500l5 5M20.500 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200"/></svg></button></nav>
 </div>
+
+<section class="planilla" id="nacionales" aria-labelledby="tNac"><div class="ancho">
+  <h2 id="tNac">Los noventa partidos de los Nacionales</h2>
+  <p>Con esos seis planteles se puede jugar en <a href="copa.html">la Copa</a>.</p>
+  <div class="tipos" id="nacAnios" role="group" aria-label="Qué partidos ver"></div>
+  <div class="nac">
+    <div class="nac-res" id="nacRes" aria-live="polite"></div>
+    <ol class="fechas" id="nacLista"></ol>
+  </div>
+  <noscript><p>Para ver los partidos hace falta JavaScript.</p></noscript>
+</div></section>
 
 <section class="relato" aria-label="Lo que falta">
   <div class="ancho">
@@ -293,5 +484,6 @@
 </footer>
 <a class="cafecito asoma" href="https://cafecito.app/ivanfreiberg" target="_blank" rel="noopener" aria-label="Invitanos un cafecito y bancá la web, en cafecito.app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3.500v3M12 3.500v3"/></svg><span><b>Invitanos un cafecito</b> y bancá la web</span></a>
 <script type="module" src="js/historia.js"></script>
+<script type="module" src="js/nacionales.js"></script>
 </body>
 </html>
