@@ -11,6 +11,8 @@
 //   antes       los planteles de la Copa como iban hasta el 24/12/2026 (0 = igual que en historicos)
 //   anios       año por año, para la grilla, "¿Quién es?" y "¿De qué año es?" (js/jugadores.js):
 //               [id, puesto o "", partidos, goles en esos partidos, goles en la liga], sin los del final que no se saben
+//   sumados     los planteles de 1969 a 2005 completados con las hojas de cada año, desde el 27/12/2026, y
+//   nombres     los nombres completos que aparecieron ahí (scripts/planteles-hojas.mjs)
 //   pasos       id -> [partidos, goles] de todo su paso por el club, para los que sólo se sabe eso
 //
 // FUERZA = nivel de la temporada + ajuste del jugador (no hay valor de mercado para estos años)
@@ -36,6 +38,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { armarAntiguos } from './antiguos.mjs';
+import { sumarHojas } from './planteles-hojas.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FUENTE = path.join(RAIZ, 'datos', 'planteles-1999-2008.json');
@@ -254,6 +257,14 @@ export function armarHistoricos(jugadoresExistentes = {}) {
   return { historicos, antes, anios, pasos, jugadores, detalle, siguen: gente.filter(p => p.sigue).map(p => `${p.n} (${p.desde}-${p.hasta}) = ${p.corto}, desde ${primero.get(p.corto)[1]}`) };
 }
 
+// Suma a los datos los planteles completados con las hojas (sumados y nombres) y a los jugadores que sólo están ahí.
+// Antes de esto correr scripts/partidos-rsssf.mjs, si cambiaron los datos de las hojas.
+export function completar(datos, ver) {
+  const { sumados, nombres, jugadores } = sumarHojas(datos, { IDOLOS, NIVEL, codigo: idHistorico }, ver);
+  Object.assign(datos.jugadores, jugadores);
+  Object.assign(datos, { sumados, nombres });
+}
+
 // Foto guardada (jugadores/<nombre>.jpg) para los que no tienen retrato de Transfermarkt.
 // Va por nombre: si más adelante llega un homónimo, la foto queda para el que ya la tenía.
 export function ponerFotos(jugadores) {
@@ -280,10 +291,12 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     for (const x of l.sort((p, q) => q.rt - p.rt)) console.log(`${x.pos.padEnd(3)} ${String(x.rt).padStart(3)}  ${x.n.padEnd(26)} ${x.por}`);
   }
   console.log('\nDe antes de 1968 que siguieron:\n  ' + siguen.join('\n  '));
+  Object.assign(datos.jugadores, jugadores);
+  Object.assign(datos, { historicos, antes, anios, pasos });
+  console.log('\nCompletados con las hojas:');
+  completar(datos, true);
   if (process.argv.includes('--escribir')) {
-    Object.assign(datos.jugadores, jugadores);
     ponerFotos(datos.jugadores);
-    Object.assign(datos, { historicos, antes, anios, pasos });
     fs.writeFileSync(DATOS, bom + 'window.COPA_DATOS=' + JSON.stringify(datos) + ';\n');
     console.log('\ncopa-datos.js actualizado');
   }

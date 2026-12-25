@@ -25,7 +25,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { armarHistoricos, ponerFotos } from './historicos.mjs';
+import { armarHistoricos, completar, ponerFotos } from './historicos.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(RAIZ, '.cache', 'transfermarkt');
@@ -252,8 +252,9 @@ if (ESCRIBIR || iSalida >= 0) {
   // planteles anteriores a Transfermarkt (ver scripts/historicos.mjs)
   const hist = armarHistoricos(jugadores);
   Object.assign(jugadores, hist.jugadores);
-  ponerFotos(jugadores);
   const salida = { jugadores, temporadas, historicos: hist.historicos, antes: hist.antes, anios: hist.anios, pasos: hist.pasos, clubes: anterior.clubes };
+  completar(salida);
+  ponerFotos(jugadores);
   fs.writeFileSync(SALIDA, bom + 'window.COPA_DATOS=' + JSON.stringify(salida) + ';\n');
   console.log('\n' + path.relative(RAIZ, SALIDA) + ' actualizado');
 }

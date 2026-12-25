@@ -175,7 +175,7 @@
 <div class="sheet help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar, de cualquier año entre 1913 y 2026. Faltan sólo los años en que no jugó (1943) o de los que no quedó ninguna formación (1983 a 1985, 1987 y 1990 a 1992); los que tienen muy pocos nombres van con el de al lado (1969–70, 1974–76, 1994–98 y 2003–04).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar, de cualquier año entre 1913 y 2026. Falta sólo 1943, que no jugó; los que tienen muy pocos nombres van con el de al lado (1983–85, 1989–90, 1994–95 y 1997–98).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -198,6 +198,8 @@
 <script>
 (function(){
 const D = window.COPA_DATOS;
+// el nombre completo de los que en los planteles viejos figuran sólo con el apellido
+for(const [id, n] of Object.entries(D.nombres)) D.jugadores[id].n = n;
 // planteles: los de Transfermarkt más los históricos (anteriores, uno por año; ver scripts/historicos.mjs).
 // Los pone ponerPlanteles según el modo
 let HIST = {}, TEMP = {}, CAREER = null;
@@ -243,7 +245,7 @@ function seeded(s){ let a = hashStr(s); return ()=>{ a = a + 0x6D2B79F5 | 0; let
 function shuffle(arr, r){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 let RNG = Math.random; // azar de la Copa en juego
 const rnd = n => Math.floor(RNG()*n);
-const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i=0;i<7;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
+const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i=0;i<8;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
 
 // ---------- fechas (hora de Argentina) ----------
 const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(d || new Date());
@@ -282,9 +284,14 @@ let HARD = false; // modo difícil: no se ve la fuerza de los jugadores hasta ju
 // Jugadores.DESDE y los desafíos con código de seis letras (los de antes), para que den los mismos planteles
 // (y la del 25 si ya estaba empezada, ver Jugadores.conViejos)
 const copaDeAntes = () => { const a = store.get('diaarm', null); return !!a && a.day===MODE.day && !a.v && a.qi>0; };
+// Desde el 27/12/2026 los planteles de 1969 a 2005 van completados con las hojas de cada año (D.sumados). La Copa del Día de antes
+// y los desafíos con código de siete letras siguen con los que había. Si se publica después del 26, hay que correr la fecha
+const DESDE_SUMADOS = '2026-12-27';
+const conSumados = () => MODE.kind==='dia' ? MODE.day >= DESDE_SUMADOS : MODE.kind==='reto' ? MODE.seed.length>7 : true;
 const todosLosAnios = () => MODE.kind==='dia' ? Jugadores.conViejos(MODE.day, false, copaDeAntes()) : MODE.kind==='reto' ? MODE.seed.length!==6 : true;
 function ponerPlanteles(){
   HIST = todosLosAnios() ? D.historicos : Object.fromEntries(Object.keys(D.antes).map(y=>[y, D.antes[y] || D.historicos[y]]));
+  if(conSumados()){ HIST = Object.assign({}, HIST, D.sumados.pone); D.sumados.quita.forEach(y=>delete HIST[y]); }
   TEMP = Object.assign({}, D.temporadas, HIST); CAREER = null;
 }
 const queueFor = seed => shuffle(Object.keys(TEMP).filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
@@ -909,7 +916,7 @@ const dayResult = k => loadStats().dia.hist[k] || null;
 // Copa del Día en curso: se guarda para que un recargo no la pierda ni permita rearmarla
 function saveDay(){
   if(MODE.kind!=='dia' || S.spinning) return;
-  store.set('diaarm', {day:MODE.day, v:HIST===D.historicos?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
+  store.set('diaarm', {day:MODE.day, v:todosLosAnios()?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
 }
 function restoreDay(){
   const a = store.get('diaarm', null);
