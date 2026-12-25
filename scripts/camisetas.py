@@ -38,6 +38,12 @@ TEMPORADA = {
     232626: '1913',   # la primera camiseta, a rayas: se usó desde la fundación (la foto es de 1919)
 }
 
+# el archivo pone un solo torneo por temporada, y en estas no es (ver datos/temporadas-1968-2026.json)
+TORNEO = {
+    '1975': 'Liga Mendocina de Fútbol', '1976': 'Liga Mendocina de Fútbol', '1980': 'Liga Mendocina y Campeonato Nacional',
+    '1986': 'Liga Mendocina y Torneo Regional', '1988': 'Liga Mendocina y Torneo del Interior',
+}
+
 
 def tipo(t):
     if t in TIPOS: return TIPOS[t]
@@ -86,6 +92,7 @@ def main(src):
 
     for k in kits:
         if k['id'] in TEMPORADA: k['t'] = TEMPORADA[k['id']]
+        k['torneo'] = TORNEO.get(k['t'], k['torneo'])
     temporadas = list({k['t']: 1 for k in kits})
     # de la más vieja a la más nueva (la página viene al revés)
     orden = lambda t: int(t[:4]) + (0.5 if '-' in t else 0)

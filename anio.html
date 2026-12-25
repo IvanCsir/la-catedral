@@ -76,7 +76,7 @@
   <button class="giveup" id="giveup" type="button">Me rindo</button>
   </div>
   <p class="note">
-    Van las temporadas de 1913 a 2026, y la mitad de los días toca una de 2010 en adelante. Elegís entre los años de esa época. De 2010 en adelante entran solo los jugadores que tuvieron minutos; de algunos años anteriores no hay plantel o está incompleto.
+    Van las temporadas de 1913 a 2026, y la mitad de los días toca una de 2010 en adelante. Elegís entre los años de esa época. De 2010 en adelante entran sólo los que jugaron al menos cinco partidos o hicieron dos goles; de algunos años anteriores a 2008 no hay plantel o está incompleto.
   </p>
 </div>
 </main>
@@ -143,29 +143,31 @@ const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('anioarm', null), deAntes = !!previa && previa.day===today && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(today, practica, deAntes);
-const P = Jugadores.armar(D, VIEJOS);
-const planteles = y => D.temporadas[y] && y>=2009 ? D.temporadas[y] : (D.anios[y] || []);
+const CARRERAS = Jugadores.conCarreras(today, practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS);
+const P = Jugadores.armar(D, VIEJOS, CARRERAS);
+const planteles = y => CARRERAS && y>=1968 ? D.carreras[y] || [] : D.temporadas[y] && y>=2009 ? D.temporadas[y] : (D.anios[y] || []);
 // el año misterioso sale de un tramo y se elige entre los de ese tramo: con más de cien botones no alcanzaría el tiempo.
 // El último es el de siempre; los otros entran desde Jugadores.DESDE
-const TRAMOS = [[1913,1930],[1931,1949],[1950,1967],[1968,1989],[1993,2009],[2010,2099]].map(([d,h])=>{
+const TRAMOS = [[1913,1930],[1931,1949],[1950,1967],[1968,1989],[CARRERAS ? 1990 : 1993,2009],[2010,2099]].map(([d,h])=>{
   const l = []; for(let y=d; y<=Math.min(h, 2100); y++) if(planteles(y).length>=8) l.push(y); return l; });
 const HOY = TRAMOS.length-1, PESO = [2,2,2,7,7,20]; // de cada 40 días, 20 son de 2010 en adelante, 14 de 1968 a 2009 y 6 de 1913 a 1967
 // los que tuvieron minutos en la temporada son los reconocibles
-const conMinutos = y => D.temporadas[y].filter(r=>P[r[0]] && (r[4]>=5 || r[7]>=300)).map(r=>String(r[0]));
+const conMinutos = y => CARRERAS ? planteles(y).filter(r=>r[2]>=5 || r[3]>=2).map(r=>r[0]) : D.temporadas[y].filter(r=>P[r[0]] && (r[4]>=5 || r[7]>=300)).map(r=>String(r[0]));
 
 function generar(semilla){
   const r = seeded(semilla);
   let t = HOY;
   if(VIEJOS){ let x = r()*PESO.reduce((a,b)=>a+b); for(t=0; x>=PESO[t]; t++) x -= PESO[t]; }
   if(t!==HOY) return generarViejo(t, r);
-  const YEARS = TRAMOS[HOY], y = YEARS[Math.floor(r()*YEARS.length)];
+  // 2016 y 2017 se pueden elegir pero no salen: de varios no se sabe si estuvieron en una temporada o en las dos (ver Jugadores.pudo)
+  const YEARS = TRAMOS[HOY], salen = CARRERAS ? YEARS.filter(a=>a!==2016 && a!==2017) : YEARS, y = salen[Math.floor(r()*salen.length)];
   const pool = conMinutos(y);
-  const todos = pool.length >= 4 ? pool : D.temporadas[y].map(x=>String(x[0])).filter(id=>P[id]);
+  const todos = pool.length >= 4 ? pool : planteles(y).map(x=>String(x[0])).filter(id=>P[id]);
   let mejor = null;
   for(let i=0; i<600; i++){
     const mezcla = shuffle(todos, r);
     const cuatro = mezcla.slice(0,4);
-    const otros = P[cuatro[0]].years.filter(a=>cuatro.every(id=>P[id].years.includes(a)));
+    const otros = CARRERAS ? YEARS.filter(a=>cuatro.every(id=>Jugadores.pudo(P[id], a))) : P[cuatro[0]].years.filter(a=>cuatro.every(id=>P[id].years.includes(a)));
     if(otros.length===1) return {year:y, ids:mezcla, years:YEARS};      // un solo año posible
     if(!mejor || otros.length < mejor.n) mejor = {n:otros.length, ids:mezcla};
   }
@@ -179,10 +181,16 @@ function generarViejo(t, r){
     const ids = planteles(y).map(x=>String(x[0])).filter(id=>P[id]);
     // primero los que tienen nombre además del apellido
     const conNombre = ids.filter(id=>/\s/.test(P[id].n.trim())), todos = conNombre.length >= 8 ? conNombre : ids;
+    // y de esos, los más recordables: dos temporadas o más, o tres goles
+    const claros = CARRERAS ? conNombre.filter(id=>P[id].temps>=2 || P[id].goles>=3) : [];
+    for(let i=0; claros.length>=6 && i<600; i++){
+      const cuatro = shuffle(claros, r).slice(0,4);
+      if(years.filter(a=>cuatro.every(id=>Jugadores.pudo(P[id], a))).length===1) return {year:y, ids:cuatro.concat(ids.filter(id=>!cuatro.includes(id))), years};
+    }
     for(let i=0; i<600; i++){
       const mezcla = shuffle(todos, r), cuatro = mezcla.slice(0,4).map(id=>P[id]);
       const d = Math.max(...cuatro.map(p=>p.desde)), h = Math.min(...cuatro.map(p=>p.hasta));
-      if(years.filter(a=>a>=d && a<=h).length===1) return {year:y, ids:mezcla, years};
+      if(years.filter(a=>CARRERAS ? cuatro.every(p=>Jugadores.pudo(p, a)) : a>=d && a<=h).length===1) return {year:y, ids:mezcla, years};
     }
   }
 }
@@ -190,7 +198,7 @@ function generarViejo(t, r){
 // ---------- partida ----------
 const MAX = 1, PUNTOS = [10], VISTOS = 4;
 let R, G; // R: {year, ids, years: los que se pueden elegir}; G: {day, year, guesses:[año], done, ok}
-const nombre = id => D.jugadores[id].n;
+const nombre = id => P[id].n;
 const SEG = 45, TARDE = 2100; // TARDE: el "año" que se guarda y se manda si se acabó el tiempo (el servidor pide uno entre 1913 y 2100)
 const RELOJ = Reloj.crear({practica, partida:()=>G, segundos:()=>SEG, guardar:()=>save(), pintar:()=>render(0),
   unidad:'para elegir el año', titulo:'¿Listo?', texto:'Vas a ver 4 jugadores y tenés <b>'+SEG+' segundos</b> para decir de qué año es el plantel.',
@@ -205,7 +213,7 @@ function start(){
   } else {
     R = generar('ANIO-'+today);
     const a = store.get('anioarm', null);
-    G = a && a.day===today && a.year===R.year ? a : {day:today, v:VIEJOS?1:0, year:R.year, guesses:[], done:false, ok:false};
+    G = a && a.day===today && a.year===R.year ? a : {day:today, v:MARCA, year:R.year, guesses:[], done:false, ok:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
@@ -288,8 +296,8 @@ function renderEnd(){
   const titulo = G.ok ? (n===1 ? '¡Con los ojos cerrados! '+ic('trofeo') : n<=3 ? '¡Muy bien!' : '¡Justo!') : '¡Uh, no salió!';
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
   // sin minutos registrados: por partidos, por goles y por los que estuvieron más años
-  const conMin = G.year>=2009, goles = r => (r[3]||0)+(r[4]||0);
-  const plantel = planteles(G.year).filter(r=>P[r[0]]).sort((a,b)=>conMin ? b[7]-a[7] : (b[2]||0)-(a[2]||0) || goles(b)-goles(a) || P[b[0]].temps-P[a[0]].temps).slice(0,10);
+  const conMin = G.year>=(CARRERAS ? 2008 : 2009), goles = r => (r[3]||0)+(r[4]||0);
+  const plantel = planteles(G.year).filter(r=>P[r[0]]).sort((a,b)=>conMin && !CARRERAS ? b[7]-a[7] : (b[2]||0)-(a[2]||0) || goles(b)-goles(a) || P[b[0]].temps-P[a[0]].temps).slice(0,10);
   e.innerHTML = '<h3>'+titulo+'</h3><p>'+(G.ok ? 'Era el plantel de <b>'+G.year+'</b> y lo sacaste al primer intento.' : 'Era el plantel de <b>'+G.year+'</b> y '+(G.guesses[0]===TARDE ? 'se te acabó el tiempo.' : 'elegiste '+G.guesses[0]+'.'))+racha+'</p>'+
     '<div class="facts"><div><b>'+G.year+'</b>temporada</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(G.ok ? 'Sí' : 'No')+'</b>acertaste</div></div>'+
     '<div class="squad"><h4>'+(conMin ? 'Los que más jugaron en ' : 'Algunos de los que estuvieron en ')+G.year+'</h4><ul>'+plantel.map(r=>'<li>'+esc(nombre(r[0]))+'</li>').join('')+'</ul></div>'+
@@ -461,7 +469,7 @@ async function syncCuenta(){
     // si el de hoy ya lo jugaste en otro dispositivo, se muestra terminado
     const hoy = r.anio.find(x=>x.dia===today);
     if(hoy && !practica && !G.done){
-      G = {day:today, v:VIEJOS?1:0, year:R.year, guesses:[hoy.anio], done:true, ok:hoy.ok};
+      G = {day:today, v:MARCA, year:R.year, guesses:[hoy.anio], done:true, ok:hoy.ok};
       save(); render(0);
     }
   }catch(e){}

@@ -370,12 +370,21 @@ function playersOfRoll(){
 
 // ---------- ficha del jugador ----------
 const POSN = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'Lateral derecho',VOL:'Volante central',MC:'Mediocampista',MEI:'Enganche',EI:'Extremo izquierdo',ED:'Extremo derecho',DC:'Centrodelantero'};
+// Los partidos y los goles de la ficha salen de D.carreras (scripts/carreras.mjs), que están completos: de 2009 y de 2013 a 2017
+// Transfermarkt tiene pocos partidos, y de esos años tampoco sirven sus asistencias ni sus minutos. La fuerza y los sorteos no cambian
+const PARCIAL = [2009,2013,2014,2015,2016,2017];
+function corregida(x, id){
+  const c = /^\d{4}$/.test(x.y) && +x.y>=1996 && D.carreras[x.y].find(r=>r[0]===String(id));
+  if(c){ x.pj = Math.max(x.pj, c[2]||0); x.g = Math.max(x.g, c[3]); }
+  if(PARCIAL.includes(+x.y)){ x.a = x.min = 0; x.h = true; }
+  return x;
+}
 function career(id){
   if(!CAREER){
     CAREER = {};
     for(const y of Object.keys(TEMP)) for(const r of TEMP[y])
       // h: temporada histórica, sin datos completos de partidos (un 0 ahí es "no se sabe")
-      (CAREER[r[0]] = CAREER[r[0]] || []).push({y, pos:r[1], num:r[2], rt:r[3], pj:r[4]||0, g:r[5]||0, a:r[6]||0, min:r[7]||0, edad:r[8]||0, h: y in HIST});
+      (CAREER[r[0]] = CAREER[r[0]] || []).push(corregida({y, pos:r[1], num:r[2], rt:r[3], pj:r[4]||0, g:r[5]||0, a:r[6]||0, min:r[7]||0, edad:r[8]||0, h: y in HIST}, r[0]));
     // y es texto ("2010", "2003-06"): se ordena por el primer año
     Object.values(CAREER).forEach(l=>l.sort((a,b)=>parseInt(a.y)-parseInt(b.y)));
   }
@@ -392,9 +401,9 @@ function openFicha(id, opts){
   const yrs = c.length ? (c[0].y===c[c.length-1].y ? fy(c[0].y) : parseInt(c[0].y)+' – '+String(c[c.length-1].y).replace(/^(\d\d)\d\d-/, '$1')) : '';
   const v = x => hid ? '?' : x;
   // en las temporadas históricas un 0 es un dato que no hay, salvo los partidos y goles de los Nacionales (hasta 1982)
-  const falta = (x, k) => x.h && !x[k] && !(parseInt(x.y)<1983 && x.pj && k==='g');
+  const falta = (x, k) => x.h && !x[k] && !(k==='g' && (parseInt(x.y)<1983 && x.pj || /^\d{4}$/.test(x.y) && +x.y>=1996));
   const vh = (x, k) => falta(x, k) ? '–' : v(x[k]);
-  const hayHist = c.some(x=>x.h), soloHist = c.every(x=>x.h);
+  const hayHist = c.some(x=>x.h && parseInt(x.y)<=2008), soloHist = c.every(x=>x.h);
   const tot = k => soloHist && !sum(k) && c.some(x=>falta(x, k)) ? '–' : v(sum(k));
   const rows = c.map(x=>'<tr'+(x.y==opts.year?' class="on"':'')+'><td>'+fy(x.y)+'</td><td>'+(x.num?'#'+x.num:'–')+'</td><td>'+x.pos+'</td><td>'+(x.edad||'–')+'</td><td>'+vh(x,'pj')+'</td><td>'+vh(x,'g')+'</td><td>'+vh(x,'a')+'</td><td>'+(x.h&&!x.min?'–':hid?'?':fmtN(x.min)+"'")+'</td><td class="rt">'+v(x.rt)+'</td></tr>').join('');
   const ph = '<div class="fx-ph">'+initials(j.n)+fotoJug(j.img)+'</div>';
@@ -403,7 +412,7 @@ function openFicha(id, opts){
     '<div class="fx-tot"><div><b>'+tot('pj')+'</b>partidos</div><div><b>'+tot('g')+'</b>goles</div><div><b>'+tot('a')+'</b>asistencias</div><div><b>'+c.length+'</b>'+(c.length===1?'temporada':'temporadas')+'</div></div>'+
     '<table class="fx-t"><thead><tr><th>Año</th><th>N.º</th><th>Pos</th><th>Edad</th><th>PJ</th><th>G</th><th>A</th><th>Min</th><th>Fza</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     (hid ? '<p class="fx-note">Modo difícil: los números se ven cuando juegues la Copa.</p>' : '')+
-    (hayHist ? '<p class="fx-note">Hasta 2008 no hay registro completo de partidos (los que figuran de 1968 a 1982 son los del Nacional, y los goles de 1913 a 1967, los de la liga): la fuerza de esos años es una estimación.</p>' : '')+
+    (hayHist ? '<p class="fx-note">Hasta 2007 no hay registro completo de partidos (los que figuran de 1968 a 1982 son los del Nacional, y los goles de 1913 a 1967, los de la liga; desde 1996 los goles están todos): la fuerza de esos años es una estimación.</p>' : '')+
     '<div class="row2">'+(opts.pick?'<button class="btn" id="fxPick">Elegirlo</button>':'')+'<button class="btn ghost" id="fxClose"'+(opts.pick?' style="flex:none"':'')+'>Cerrar</button></div>';
   $('ficha').classList.add('on');
   $('fxClose').onclick = closeFicha;

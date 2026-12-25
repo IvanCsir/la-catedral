@@ -141,6 +141,7 @@ const store = {
 let DATA;
 try{ DATA = await (await fetch('escudos/escudos.json')).json(); }
 catch(e){ $('crest').innerHTML = '<div class="err">No se pudieron cargar los escudos. Revisá la conexión y recargá la página.</div>'; return; }
+const HISTORIAL = await fetch('escudos/historial.json').then(r=>r.ok ? r.json() : {}, ()=>({})).catch(()=>({})); // contra la Lepra (scripts/historial-escudos.mjs)
 const LIGAS = DATA.ligas;
 const CLUBES = DATA.clubes.filter(c=>c.id!=='12179').map(c=>({...c, k:norm(c.c+' '+c.n)}));
 const POR_ID = Object.fromEntries(CLUBES.map(c=>[c.id, c]));
@@ -271,6 +272,11 @@ function render(){
   renderEnd();
 }
 
+function historial(id){
+  const h = HISTORIAL[id]; if(!h) return 'No tenemos registrado ningún partido oficial de la Lepra con este club desde 1968.';
+  const [n, g, e, p, gf, gc, a] = h, c = (x, uno, varios) => '<b>'+x+'</b> '+(x===1 ? uno : varios);
+  return 'Contra la Lepra, desde 1968: '+c(n,'partido oficial registrado','partidos oficiales registrados')+'. '+(n===1 ? (g ? 'Lo ganamos' : p ? 'Lo perdimos' : 'Fue empate')+' '+gf+' a '+gc+', en la temporada '+a+'.' : 'Ganamos '+g+', empatamos '+e+' y perdimos '+p+'. El último, en la temporada '+a+'.');
+}
 function renderEnd(){
   const el = $('end');
   if(!G.done){ el.className = 'end'; el.innerHTML = ''; return; }
@@ -278,7 +284,8 @@ function renderEnd(){
   el.className = 'end on';
   const titulo = G.ok ? (n===1 ? '¡De primera! '+ic('trofeo') : n<=3 ? '¡Muy bien!' : '¡Justo!') : '¡Uh, no salió!';
   const racha = !practica && liveStreak(s) ? ' '+ic('fuego')+' Racha: '+liveStreak(s)+(liveStreak(s)===1?' día':' días')+'.' : '';
-  el.innerHTML = '<h3>'+titulo+'</h3><p>Era el escudo de <b>'+esc(c.c)+'</b>, que en 2026 juega la '+esc(LIGAS[c.liga])+'.'+racha+'</p>'+
+  el.innerHTML = '<h3>'+titulo+'</h3><p>Era el escudo de <b>'+esc(c.c)+'</b>, que en 2026 juega '+(/^Torneo/.test(LIGAS[c.liga]) ? 'el ' : 'la ')+esc(LIGAS[c.liga])+'.'+racha+'</p>'+
+    '<p>'+historial(club().id)+'</p>'+
     '<div class="facts"><div><b>'+(G.ok ? n+'/6' : '–')+'</b>intentos</div><div><b>'+puntos()+'</b>puntos</div><div><b>'+(practica ? '–' : ic('fuego')+' '+liveStreak(s))+'</b>racha</div></div>'+
     '<div class="acts">'+
       (practica ? '<button class="btn sky" id="eAgain">'+ic('dado')+' Otro de práctica</button>' : '<button class="btn sky" id="eShare">Compartir resultado</button>')+

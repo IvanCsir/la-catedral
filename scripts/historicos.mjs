@@ -39,6 +39,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { armarAntiguos } from './antiguos.mjs';
 import { sumarHojas } from './planteles-hojas.mjs';
+import { armarCarreras } from './carreras.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FUENTE = path.join(RAIZ, 'datos', 'planteles-1999-2008.json');
@@ -260,9 +261,12 @@ export function armarHistoricos(jugadoresExistentes = {}) {
 // Suma a los datos los planteles completados con las hojas (sumados y nombres) y a los jugadores que sólo están ahí.
 // Antes de esto correr scripts/partidos-rsssf.mjs, si cambiaron los datos de las hojas.
 export function completar(datos, ver) {
-  const { sumados, nombres, jugadores } = sumarHojas(datos, { IDOLOS, NIVEL, codigo: idHistorico }, ver);
+  const { sumados, nombres, jugadores, gente } = sumarHojas(datos, { IDOLOS, NIVEL, codigo: idHistorico }, ver);
   Object.assign(datos.jugadores, jugadores);
   Object.assign(datos, { sumados, nombres });
+  const c = armarCarreras(datos, gente, idHistorico, ver);
+  Object.assign(datos.jugadores, c.jugadores);
+  datos.carreras = c.carreras;
 }
 
 // Foto guardada (jugadores/<nombre>.jpg) para los que no tienen retrato de Transfermarkt.

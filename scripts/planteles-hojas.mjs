@@ -143,5 +143,7 @@ export function sumarHojas({ jugadores, historicos, anios, temporadas = {} }, { 
     }
     console.log('\nNombres completos: ' + Object.entries(nombres).map(([id, n]) => `${jugadores[id].n} = ${n}`).join('; ') + '\n\n' + avisos.join('\n'));
   }
-  return { sumados: { quita: QUITA, pone }, nombres, jugadores: nuevos };
+  // para scripts/carreras.mjs: la gente con su puesto y sus goles de cada año
+  for (const p of gente) p.en = a => ({ pos: puestoEn(p, a) ?? 0, g: Math.max(p.goles[a] || 0, p.total?.[a] || 0) });
+  return { sumados: { quita: QUITA, pone }, nombres, jugadores: nuevos, gente };
 }
