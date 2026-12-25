@@ -4,8 +4,7 @@
 //   - el mismo nombre con más de seis años en el medio son dos personas (igual que en js/temporadas.js)
 //   - un nombre más corto se suma al completo si hay un solo candidato, a dos años o menos y nunca juntos en un plantel
 //
-// PUESTO: el libro no lo da y la línea de la lista (0 a 3) no distingue defensores de delanteros (la 1 mezcla a los dos),
-// así que sale de las formaciones: las del libro (dónde está parado) y las de RSSSF (datos/planteles-1913-1998.json).
+// PUESTO: el libro no lo da y en la lista tiene un solo color para defensores y delanteros, así que sale de las formaciones: las del libro (dónde está parado) y las de RSSSF (datos/planteles-1913-1998.json).
 // Si nunca aparece en una: arquero con línea 0, mediocampista con línea 2, delantero si hizo tres goles o más en un año.
 // Los demás quedan sin puesto: están en la grilla y en "¿De qué año es?", pero no en la Copa ni de misterioso.
 import fs from 'node:fs';
@@ -37,7 +36,8 @@ const enCopa = (x, y) => ({
   DC: () => corte(y, ['EI', 'MEI', 'DC', 'MC', 'ED'], [0.21, 0.42, 0.58, 0.78]), // 11, 10, 9, 8 y 7
 })[linea(x)]();
 
-// [{ n, desde, hasta, pos, completo, anios: { año: { goles, titular, copa } } }], donde copa es el puesto para la Copa, por orden de aparición
+// [{ n, desde, hasta, pos, completo, anios: { año: { goles, titular, copa } } }], donde copa es el puesto para la Copa, por orden de aparición.
+// También nombres (como figura en el libro) y votos ([año, puesto] de cada formación), para scripts/lineas-antiguos.mjs
 export function armarAntiguos() {
   const T = leer('temporadas-1913-1967.json'), RS = leer('planteles-1913-1998.json');
   let gente = [];
@@ -108,7 +108,7 @@ export function armarAntiguos() {
     const copa = a => pos === 'POR' ? 'POR' : masVeces(votos.get(p).filter(v => v[0] === a).map(v => v[2])) || masVeces(votos.get(p).map(v => v[2])) || pos;
     const anios = {};
     for (const a of p.anios) anios[a] = { goles: p.goles[a] || 0, titular: votos.get(p).some(v => v[0] === a), copa: copa(a) };
-    return { n: p.pila ? `${p.pila} ${p.ap}` : p.ap, completo: completo(p.pila), desde: p.anios[0], hasta: p.anios.at(-1), pos, anios };
+    return { n: p.pila ? `${p.pila} ${p.ap}` : p.ap, completo: completo(p.pila), desde: p.anios[0], hasta: p.anios.at(-1), pos, anios, nombres: p.nombres, votos: votos.get(p) };
   });
   const campeones = Object.keys(T).map(Number).filter(a => T[a].ganados.includes('liga'));
   return { gente: gentes, sinDueno, campeones };

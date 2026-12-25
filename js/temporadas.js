@@ -42,7 +42,7 @@ addEventListener('pointermove', e => { if (!tomado) return; const d = e.clientX 
 for (const q of ['pointerup', 'pointercancel']) addEventListener(q, () => { tomado = null; tira.classList.remove('arrastra'); });
 
 // ---------- la hoja ----------
-const PUESTO = ['Arqueros', 'Defensores', 'Mediocampistas', 'Delanteros'], DONDE = { L: 'de local', V: 'de visitante', N: 'en cancha neutral' };
+const PUESTO = ['Arqueros', 'Defensores', 'Mediocampistas', 'Delanteros', 'Defensores o delanteros'], DONDE = { L: 'de local', V: 'de visitante', N: 'en cancha neutral' };
 const pieFoto = e => esc(e.pie) + (e.cr ? ` ${esc(e.cr)}.` : '');
 
 function puesto(t) {
