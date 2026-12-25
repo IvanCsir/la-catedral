@@ -38,7 +38,7 @@
 .m-anio b{display:block;width:1ch;margin:auto;word-spacing:100vw;font-weight:inherit;transition:transform .6s var(--curva)}
 .entradas a:is(:hover,:focus-visible,.hecho) .m-anio i:nth-child(n+3) b{transform:translateY(-50%)}
 .m-anio i:nth-child(4) b{transition-delay:.12s}
-.m-escudo>:not(.foto){left:50%;bottom:7cqh;translate:-50% 0;height:min(56cqh,84cqw);width:auto}
+.m-escudo>:not(.foto){left:50%;bottom:5cqh;translate:-50% 0;height:min(68cqh,112cqw);width:auto}
 .m-escudo .crudo{image-rendering:pixelated}
 .m-escudo .claro{opacity:0;transition:opacity .25s}
 .entradas a:is(:hover,:focus-visible,.hecho) .m-escudo .claro{opacity:1}

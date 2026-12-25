@@ -50,7 +50,7 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 #camiseta img{right:-6px;top:4px;height:622px;filter:drop-shadow(0 14px 34px rgba(5,8,30,.6))}
 #camiseta h2{left:52px;bottom:42px;font-size:104px}
 
-#escudo canvas{right:44px;top:60px;width:408px}
+#escudo img{right:52px;top:32px;height:530px;image-rendering:pixelated}
 #escudo h2{left:52px;bottom:42px;font-size:96px}
 
 #estadio .hoy{left:0;top:0;width:600px;height:630px}
@@ -101,7 +101,7 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
   <img src="/camisetas/3d/19501.webp" alt=""><h2>¿De qué año<br>es la<br>camiseta?</h2></div>
 
 <div class="t" id="escudo"><i class="f duo todo" data-f="historia/fiorentina-1966.webp" data-r="0,14,530"></i><div class="sube" style="--a:75%"></div>
-  <canvas data-escudo="escudos/1030.png" width="11" height="11"></canvas><h2>¿De quién<br>es el escudo?</h2></div>
+  <img src="/entradas/escudo-pixelado.png" alt=""><h2>¿De quién<br>es el escudo?</h2></div>
 
 <div class="t" id="estadio"><i class="f duo antes" data-f="historia/aerea-1925.webp" data-r="369,90,369"></i><i class="f hoy" data-f="scripts/og/estadio-hoy.webp" data-r="0,180,738"></i>
   <div class="corte"></div><div class="sube" style="--a:36%"></div><b style="right:624px">Hoy</b><b style="left:624px">1925</b><h2>El Gargantini en 3D</h2></div>
@@ -121,11 +121,6 @@ window.lista = (async () => {
   for (const e of document.querySelectorAll('.f')) {
     const i = await cargar(e.dataset.f), [x, y, w] = e.dataset.r.split(',').map(Number), k = e.offsetWidth / w;
     e.style.background = `url(/${e.dataset.f}) ${-x * k}px ${-y * k}px/${i.width * k}px ${i.height * k}px no-repeat`;
-  }
-  for (const c of document.querySelectorAll('[data-escudo]')) {   // cuadraditos parejos: cada uno es el promedio de su pedazo
-    const i = await cargar(c.dataset.escudo), g = c.getContext('2d'); c.style.imageRendering = 'pixelated';
-    g.imageSmoothingQuality = 'high'; g.drawImage(i, 0, 0, c.width, c.height);
-    const d = g.getImageData(0, 0, c.width, c.height); for (let n = 3; n < d.data.length; n += 4) d.data[n] = d.data[n] > 90 ? 255 : 0; g.putImageData(d, 0, 0);
   }
   await document.fonts.load('900 100px Saira'); await document.fonts.ready;
 })();
