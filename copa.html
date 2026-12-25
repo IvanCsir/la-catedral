@@ -1142,9 +1142,30 @@ function closeStats(){ $('stats').classList.remove('on'); }
 // ---------- historia para Instagram (1080×1920) ----------
 let story = null; // {T, blob, file, url, text}
 const loadImg = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>ok(i); i.onerror = ()=>ok(null); i.src = src; });
-function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
-function fit(c, txt, max, size, weight, fam){ do{ c.font = (fam===BC ? 'condensed ' : '')+weight+' '+size+'px '+fam; size -= 2; } while(c.measureText(txt).width > max && size > 10); }
-const BC = 'Saira, "Arial Narrow", sans-serif', IN = 'Saira, system-ui, sans-serif'; // BC va angosta: 'condensed 800 40px '+BC
+function fit(c, txt, max, size, weight, fam){ do{ c.font = (fam===BC ? 'condensed ' : fam===EX ? 'expanded ' : '')+weight+' '+size+'px '+fam; size -= 2; } while(c.measureText(txt).width > max && size > 10); }
+const BC = 'Saira, "Arial Narrow", sans-serif', IN = 'Saira, system-ui, sans-serif', EX = 'Saira, "Arial Black", sans-serif'; // BC va angosta y EX, ancha: 'condensed 800 40px '+BC, 'expanded 900 90px '+EX
+// una imagen en el azul de las fotos de archivo (el mismo de scripts/og/tarjetas.html). Píxel por píxel, porque Safari no tiene ctx.filter
+function azulada(img, sx, sy, sw, sh, w, h){
+  const l = document.createElement('canvas'); l.width = Math.round(w); l.height = Math.round(h);
+  const q = l.getContext('2d', {willReadFrequently:true}); q.imageSmoothingQuality = 'high'; q.drawImage(img, sx, sy, sw, sh, 0, 0, l.width, l.height);
+  const d = q.getImageData(0, 0, l.width, l.height), p = d.data, A = [8,13,54], B = [77,102,173], C = [242,245,247];
+  for(let i=0;i<p.length;i+=4){
+    const v = (p[i]*.2126 + p[i+1]*.7152 + p[i+2]*.0722)/127.5, [a,b,k] = v<1 ? [A,B,v] : [B,C,v-1];
+    for(let j=0;j<3;j++) p[i+j] = a[j] + (b[j]-a[j])*k;
+  }
+  q.putImageData(d, 0, 0); return l;
+}
+// fondo de las dos imágenes: azul noche con una foto de archivo arriba, que se va perdiendo hasta y = alto.
+// Campeón: el festejo del título de 1967. Si no, el clásico de 1939
+async function fondoFoto(c, champ, alto, oscuro){
+  c.fillStyle = '#0d1440'; c.fillRect(0, 0, 1080, 1920);
+  const [src, x, y, w] = champ ? ['historia/hinchas-1967.webp', 90, 0, 829] : ['historia/clasico-1939.webp', 0, 0, 912];
+  const f = await loadImg(src);
+  if(f){ const h = Math.min(f.height - y, w*alto/1080), w2 = h*1080/alto; c.drawImage(azulada(f, x + (w-w2)/2, y, w2, h, 1080, alto), 0, 0); }
+  let g = c.createLinearGradient(0, 0, 0, alto);
+  g.addColorStop(0, 'rgba(13,20,64,'+(oscuro+.2)+')'); g.addColorStop(.3, 'rgba(13,20,64,'+oscuro+')'); g.addColorStop(.72, 'rgba(13,20,64,.86)'); g.addColorStop(1, '#0d1440');
+  c.fillStyle = g; c.fillRect(0, 0, 1080, alto + 1);
+}
 const sname = n => n.replace(/^Club (Atlético |de )?/,'');
 const CANON = 'ivancsir.github.io/la-catedral/copa.html';
 function siteLink(){
@@ -1155,131 +1176,110 @@ function siteLink(){
 // navegadores internos de Instagram, Facebook, TikTok, etc.: no comparten archivos y a veces no descargan
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
 async function drawStory(T){
-  try{ await Promise.all(['condensed 800 150px '+BC,'condensed 700 40px '+BC,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
+  try{ await Promise.all(['expanded 900 150px '+EX,'condensed 800 40px '+BC,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
   const [esc, cup] = await Promise.all([loadImg('escudo.png'), loadImg('copa-argentina.png')]);
-  // caras de los jugadores (con CORS para poder exportar el canvas; si alguna falla queda el puntaje solo)
+  // caras de los jugadores (con CORS para poder exportar el canvas; si alguna falla queda la silueta)
   const faces = new Map();
   await Promise.all(SLOTS.map(sl=>{ const t = S.team[sl.k]; return t && t.img ? loadCors(t.img).then(i=>{ if(i) faces.set(sl.k, i); }) : null; }));
-  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const W = 1080, H = 1920, M = 64, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), champ = T.myAlive;
-  const gold = '#efbb3a', sky = '#8fb4e8';
-  // fondo
-  let g = c.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, champ ? '#3d2c00' : '#080d2c'); g.addColorStop(.45, champ ? '#1c1607' : '#0d1440'); g.addColorStop(1, '#17226b');
-  c.fillStyle = g; c.fillRect(0,0,W,H);
-  c.save(); c.globalAlpha = .05; c.fillStyle = '#fff';
-  for(let x=-H; x<W; x+=90){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+40,0); c.lineTo(x+40+H,H); c.lineTo(x+H,H); c.fill(); }
-  c.restore();
+  const gold = '#efbb3a', cielo = '#d5e2f3', noche = '#0d1440', tiza = '#f2f3f5';
+  await fondoFoto(c, champ, 720, .26);
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   // encabezado
-  if(esc){ const h = 130, w = esc.width*h/esc.height; c.drawImage(esc, 76, 100, w, h); }
-  c.fillStyle = '#fff'; c.textBaseline = 'alphabetic';
-  c.font = 'condensed 800 58px '+BC; c.fillText('Copa de la Lepra', 226, 170);
-  c.fillStyle = sky; c.font = '600 28px '+IN; c.fillText('Mi once histórico de Independiente Rivadavia', 228, 214);
-  // trofeo
-  if(cup){ const h = 290, w = cup.width*h/cup.height; c.save(); c.shadowColor = champ ? 'rgba(232,185,49,.7)' : 'rgba(0,0,0,.5)'; c.shadowBlur = champ ? 60 : 24; c.drawImage(cup, W-76-w, 270, w, h); c.restore(); }
+  if(esc){ const h = 128, w = esc.width*h/esc.height; c.drawImage(esc, M, 64, w, h); }
+  c.fillStyle = tiza; c.font = 'expanded 900 42px '+EX; c.fillText('Copa de la Lepra', M + 116, 138);
+  const modo = MODE.kind==='dia' ? 'Copa del Día N.º '+dayNum(MODE.day) : (MODE.kind==='reto' ? 'Desafío' : 'Mi once histórico')+(HARD ? ', en difícil' : '');
+  c.fillStyle = cielo; c.font = '600 30px '+IN; c.fillText(modo, M + 117, 180);
   // título
   const last = T.path[T.path.length-1];
-  const maxT = W - 76 - 76 - 190;
+  let maxT = W - 2*M;
   if(champ){
-    c.fillStyle = gold; fit(c, '¡Campeón!', maxT, 170, 800, BC); c.fillText('¡Campeón!', 72, 420);
-    c.fillStyle = '#fff'; fit(c, 'de la Copa Argentina', maxT, 66, 800, BC); c.fillText('de la Copa Argentina', 76, 490);
+    if(cup){ const h = 440, w = cup.width*h/cup.height; maxT -= w + 10; c.save(); c.shadowColor = 'rgba(8,13,48,.9)'; c.shadowBlur = 40; c.drawImage(cup, W - M + 14 - w, 128, w, h); c.restore(); }
+    c.fillStyle = gold; fit(c, '¡Campeón!', maxT, 150, 900, EX); c.fillText('¡Campeón!', M - 4, 408);
+    c.fillStyle = tiza; fit(c, 'de la Copa Argentina', maxT, 70, 900, EX); c.fillText('de la Copa Argentina', M, 492);
   } else {
-    c.fillStyle = '#fff'; fit(c, 'Eliminado en', maxT, 104, 800, BC); c.fillText('Eliminado en', 74, 380);
+    c.fillStyle = tiza; fit(c, 'Eliminado en', maxT, 104, 900, EX); c.fillText('Eliminado en', M - 3, 392);
     const rn = ROUNDS[last.r].toLowerCase();
-    c.fillStyle = sky; fit(c, rn, maxT, 104, 800, BC); c.fillText(rn, 74, 480);
+    fit(c, rn, maxT, 104, 900, EX); c.fillText(rn, M - 3, 490);
   }
   let sub;
   if(champ) sub = T.goalsAgainst===0 ? 'Invicto y sin goles en contra' : (T.path.some(p=>p.pens) ? 'Seis partidos, con penales y todo' : 'Seis partidos, seis victorias');
   else sub = 'Me eliminó '+sname(last.opp)+' '+last.gf+'-'+last.ga+(last.pens ? ' ('+last.pens[0]+'-'+last.pens[1]+' pen.)' : '');
-  c.fillStyle = '#fff'; fit(c, sub, maxT, 36, 600, IN); c.fillText(sub, 76, 556);
+  c.fillStyle = cielo; fit(c, sub, maxT, 36, 600, IN); c.fillText(sub, M, 548);
+  // los números, en cuatro columnas
   const eff = SLOTS.map(sl=>S.team[sl.k].eff), media = Math.round(eff.reduce((a,b)=>a+b,0)/eff.length);
-  c.fillStyle = champ ? gold : sky; c.font = 'condensed 700 40px '+BC;
-  const line = (MODE.kind==='dia' ? 'Copa del Día N.º '+dayNum(MODE.day)+', ' : MODE.kind==='reto' ? 'Desafío, ' : '')+(HARD ? 'difícil, ' : '')+FORM+', media '+media+', '+T.matches+' PJ, '+T.goalsFor+' GF y '+T.goalsAgainst+' GC';
-  fit(c, line, W - 152, 40, 700, BC); c.fillText(line, 76, 612);
-  // cancha
-  const extra = [];
-  const top = Object.entries(T.goles).sort((a,b)=>b[1]-a[1])[0];
-  if(top) extra.push(['Goleador', top[0], top[1]+(top[1]===1?' gol':' goles')]);
-  if(!champ) extra.push(['Campeón', sname(oppShort(T.champion.name)), '']);
-  const n = T.path.length, rowH = n > 4 ? 58 : 72;
-  const blockH = 52 + n*rowH + (extra.length ? 20 + extra.length*54 : 0);
-  const px = 76, py = 650, pw = W-152, ph = Math.min(670, 1790 - 30 - blockH - py);
-  rr(c,px,py,pw,ph,26); c.save(); c.clip();
-  for(let i=0;i<10;i++){ c.fillStyle = i%2 ? '#287c3d' : '#2f8a46'; c.fillRect(px, py+i*ph/10, pw, ph/10+1); }
-  c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 3;
-  const m = 22; c.strokeRect(px+m, py+m, pw-2*m, ph-2*m);
-  c.beginPath(); c.moveTo(px+m, py+ph/2); c.lineTo(px+pw-m, py+ph/2); c.stroke();
-  c.beginPath(); c.arc(px+pw/2, py+ph/2, 80, 0, Math.PI*2); c.stroke();
-  c.strokeRect(px+pw*.27, py+m, pw*.46, ph*.15); c.strokeRect(px+pw*.27, py+ph-m-ph*.15, pw*.46, ph*.15);
+  [[media,'de media'],[T.matches,T.matches===1 ? 'partido' : 'partidos'],[T.goalsFor,T.goalsFor===1 ? 'gol a favor' : 'goles a favor'],[T.goalsAgainst,'en contra']].forEach(([v,k],i)=>{
+    const x = M + [0, 236, 440, 724][i];
+    c.fillStyle = tiza; c.font = 'expanded 900 56px '+EX; c.fillText(String(v), x, 638); const vw = c.measureText(String(v)).width;
+    c.fillStyle = cielo; c.font = '600 27px '+IN; c.fillText(k, x + vw + 10, 636);
+  });
+  // el once, en fichas: una fila por línea, de los delanteros al arquero
+  const n = T.path.length, rowH = 56, blockH = 62 + n*rowH + 74;
+  const px = M, py = 672, pw = W - 2*M, ph = Math.min(930, 1800 - blockH - py);
+  c.save(); c.beginPath(); c.rect(px, py, pw, ph); c.clip();
+  for(let i=0;i<8;i++){ c.fillStyle = i%2 ? '#1f6b33' : '#247539'; c.fillRect(px, py+i*ph/8, pw, ph/8+1); }
+  c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 3;
+  c.strokeRect(px+12, py+12, pw-24, ph-24);
+  c.beginPath(); c.moveTo(px+12, py+ph/2); c.lineTo(px+pw-12, py+ph/2); c.stroke();
+  c.beginPath(); c.arc(px+pw/2, py+ph/2, 104, 0, Math.PI*2); c.stroke();
+  for(const y of [py+12, py+ph-12-ph*.17]) c.strokeRect(px+pw*.2, y, pw*.6, ph*.17);
   c.restore();
-  c.textAlign = 'center';
-  const pos = sl => [px + 40 + (pw-80)*sl.x/100, py + 46 + (ph-150)*(sl.y-12)/78];
-  for(const sl of SLOTS){
-    const t = S.team[sl.k], [x,y] = pos(sl);
-    c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 12; c.shadowOffsetY = 4;
-    c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, 40, 0, Math.PI*2); c.fill(); c.restore();
-    const face = faces.get(sl.k);
-    if(face){
-      // foto recortada en círculo, encuadrada arriba (la de Transfermarkt, achicada como en .tmf)
-      const r = 37, tmk = esTM(face.src), k = tmk ? 2*r*1.0986/face.height : Math.max(2*r/face.width, 2*r/face.height);
-      c.save(); c.beginPath(); c.arc(x, y, r, 0, Math.PI*2); c.clip();
-      const fw = face.width*k, fh = face.height*k, fx = x - fw/2, lado = r - fw/2 + .5;
-      if(tmk && lado > 0){ // costados: el borde de la foto, estirado
-        c.drawImage(face, 0, 0, 2, face.height, x - r, y - r, lado, fh);
-        c.drawImage(face, face.width - 2, 0, 2, face.height, x + r - lado, y - r, lado, fh);
+  const filas = [];
+  for(const sl of SLOTS.slice().sort((a,b)=>a.y-b.y)){ const f = filas[filas.length-1]; const a = f && f[f.length-1].y; if(f && sl.pos!=='POR' && sl.y - a <= 14 && !(a < 65 && sl.y >= 65)) f.push(sl); else filas.push([sl]); }
+  const sep = 12, alto = Math.min(176, (ph - 48 - sep*(filas.length-1))/filas.length), aire = (ph - 48 - alto*filas.length)/Math.max(1, filas.length-1);
+  filas.forEach((f, i)=>{
+    f.sort((a,b)=>a.x-b.x);
+    const w = Math.min(222, (pw - 40 - sep*(f.length-1))/f.length), x0 = px + (pw - w*f.length - sep*(f.length-1))/2, y = py + 24 + i*(alto+aire);
+    f.forEach((sl, j)=>{
+      const t = S.team[sl.k], x = x0 + j*(w+sep), fw = Math.round(Math.min(alto*.768, w*.5)), face = faces.get(sl.k);
+      c.save(); c.shadowColor = 'rgba(4,20,12,.45)'; c.shadowBlur = 14; c.shadowOffsetY = 4; c.fillStyle = noche; c.fillRect(x, y, w, alto); c.restore();
+      if(face){ // encuadrada arriba, que es donde está la cara
+        const k = Math.max(fw/face.width, alto/face.height), sw = fw/k, sh = alto/k;
+        c.drawImage(azulada(face, (face.width-sw)/2, 0, sw, sh, fw, alto), x, y, fw, alto);
+      } else {
+        c.save(); c.beginPath(); c.rect(x, y, fw, alto); c.clip();
+        c.fillStyle = '#2b3f9e'; c.fillRect(x, y, fw, alto); c.fillStyle = '#7f93d6';
+        c.beginPath(); c.ellipse(x+fw/2, y+alto*.4, fw*.21, alto*.2, 0, 0, Math.PI*2); c.fill();
+        c.beginPath(); c.ellipse(x+fw/2, y+alto*1.02, fw*.42, alto*.36, 0, 0, Math.PI*2); c.fill();
+        c.restore();
       }
-      c.drawImage(face, fx, y - r, fw, fh);
-      c.restore();
-      // puntaje en una plaquita arriba a la derecha
-      c.font = 'condensed 800 30px '+BC; const tw = c.measureText(String(t.eff)).width + 16;
-      c.fillStyle = '#17226b'; rr(c, x + 18, y - 52, tw, 36, 9); c.fill();
-      c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke();
-      c.fillStyle = '#fff'; c.fillText(String(t.eff), x + 18 + tw/2, y - 24);
-    } else {
-      c.fillStyle = '#17226b'; c.font = 'condensed 800 44px '+BC; c.fillText(String(t.eff), x, y+15);
-    }
-  }
-  for(const sl of SLOTS){
-    const t = S.team[sl.k], [x,y] = pos(sl);
-    const nm = t.n.split(' ').slice(-1)[0], yr = fyCorto(t.year);
-    c.font = '700 25px '+IN; let nw = c.measureText(nm).width; const yw = 46;
-    if(nw > 150){ fit(c, nm, 150, 25, 700, IN); nw = 150; }
-    const fnt = c.font, bw = nw + yw + 24;
-    c.fillStyle = 'rgba(10,18,51,.92)'; rr(c, x-bw/2, y+46, bw, 38, 9); c.fill();
-    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = fnt; c.fillText(nm, x-bw/2+10, y+74);
-    c.fillStyle = sky; c.font = '700 22px '+IN; c.fillText(yr, x+bw/2-yw-4, y+73);
-    c.textAlign = 'center';
-  }
-  c.textAlign = 'left';
+      const tx = x + fw + 10, tw = w - fw - 16, nm = t.n.split(' ').slice(-1)[0], yr = fyCorto(t.year);
+      c.fillStyle = tiza; fit(c, String(t.eff), tw, 48, 900, EX); c.fillText(String(t.eff), tx, y + alto*.4);
+      fit(c, nm, tw, 30, 800, BC); c.fillText(nm, tx, y + alto*.66);
+      c.fillStyle = gold; fit(c, yr, tw, 27, 800, BC); c.fillText(yr, tx, y + alto*.87);
+    });
+  });
   // camino
-  let y = py + ph + 30 + Math.max(0, (1790 - (py + ph + 30) - blockH)/2) + 34;
-  c.fillStyle = champ ? gold : sky; c.font = 'condensed 800 40px '+BC; c.fillText('Mi camino en la Copa', 76, y); y += 20;
+  let y = py + ph + 50;
+  c.fillStyle = tiza; c.font = 'expanded 900 34px '+EX; c.fillText('Mi camino', M, y); y += 14;
   for(const p of T.path){
-    c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, 76, y, W-152, rowH-10, 12); c.fill();
-    c.fillStyle = p.won ? '#2fbf6b' : '#e0533f'; rr(c, 76, y, 10, rowH-10, 5); c.fill();
-    const cy = y + (rowH-10)/2 + 11;
-    c.fillStyle = sky; c.font = 'condensed 800 32px '+BC; c.fillText(RSHORT[p.r], 104, cy);
+    const cy = y + 40;
+    c.fillStyle = '#26357f'; c.fillRect(M, y, W - 2*M, 2);
+    const col = p.won ? tiza : '#ff9b8a';
+    c.fillStyle = cielo; c.font = '600 28px '+IN; c.fillText(RSHORT[p.r], M, cy);
     const sc = p.gf+' - '+p.ga, pen = p.pens ? ' ('+p.pens[0]+'-'+p.pens[1]+')' : '';
-    c.font = 'condensed 800 40px '+BC; const sw = c.measureText(sc).width; c.font = '700 24px '+IN; const pw2 = c.measureText(pen).width;
-    c.fillStyle = '#fff'; c.font = 'condensed 800 40px '+BC; c.fillText(sc, W-100-sw-pw2, cy+2);
-    if(pen){ c.font = '700 24px '+IN; c.fillStyle = '#c9d6f0'; c.fillText(pen, W-100-pw2, cy); }
-    const on = 'vs '+sname(p.opp); c.fillStyle = '#fff'; fit(c, on, W-100-sw-pw2-24-250, 30, 600, IN); c.fillText(on, 250, cy);
+    c.font = '600 26px '+IN; const pw2 = c.measureText(pen).width; c.fillStyle = cielo; c.fillText(pen, W - M - pw2, cy);
+    c.font = 'expanded 900 34px '+EX; const sw = c.measureText(sc).width; c.fillStyle = col; c.fillText(sc, W - M - pw2 - sw, cy + 2);
+    fit(c, sname(p.opp), W - 2*M - 150 - sw - pw2 - 24, 32, 700, IN); c.fillText(sname(p.opp), M + 150, cy + 1);
     y += rowH;
   }
-  if(extra.length) y += 20;
-  for(const [k,v,r] of extra){
-    c.fillStyle = champ ? gold : sky; c.font = 'condensed 800 32px '+BC; c.fillText(k, 76, y+30);
-    c.font = '700 26px '+IN; const rw = c.measureText(r).width;
-    c.fillStyle = '#c9d6f0'; c.fillText(r, W-76-rw, y+29);
-    c.fillStyle = '#fff'; fit(c, v, W-76-rw-24-250, 32, 700, IN); c.fillText(v, 250, y+30);
-    y += 54;
-  }
+  c.fillStyle = '#26357f'; c.fillRect(M, y, W - 2*M, 2);
+  // goleador y, si no fuiste vos, el campeón
+  const top = Object.entries(T.goles).sort((a,b)=>b[1]-a[1])[0], extra = [];
+  if(top) extra.push(['Goleador', top[0]+', '+top[1]+(top[1]===1?' gol':' goles')]);
+  if(!champ) extra.push(['Campeón', sname(oppShort(T.champion.name))]);
+  extra.forEach(([k,v], i)=>{
+    const x = M + i*(W - 2*M)/2, ew = (W - 2*M)/extra.length - 24;
+    c.fillStyle = gold; c.font = '700 28px '+IN; c.fillText(k, x, y + 48); const kw = c.measureText(k).width + 14;
+    c.fillStyle = tiza; fit(c, v, ew - kw, 32, 700, IN); c.fillText(v, x + kw, y + 48);
+  });
   // pie
+  c.fillStyle = gold; c.fillRect(0, H - 100, W, 100);
   const link = siteLink();
-  c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '600 30px '+IN; c.textAlign = 'center';
-  c.fillText('¿Llegás más lejos? Armá tu once de la Lepra', W/2, 1840);
-  if(link){ c.fillStyle = sky; fit(c, link, W-152, 30, 700, IN); c.fillText(link, W/2, 1884); }
-  c.textAlign = 'left';
+  c.fillStyle = noche; c.font = 'expanded 900 34px '+EX; c.fillText('¿Llegás más lejos?', M, H - 38);
+  const qw = c.measureText('¿Llegás más lejos?').width;
+  if(link){ c.textAlign = 'right'; fit(c, link, W - 2*M - qw - 30, 28, 700, IN); c.fillText(link, W - M, H - 40); c.textAlign = 'left'; }
   return new Promise(ok=>{ try{ cv.toBlob(ok, 'image/png'); }catch(e){ ok(null); } });
 }
 function storyText(T){
@@ -1297,27 +1297,20 @@ const loadCors = src => new Promise(ok=>{
   i.src = src + (src.includes('?') ? '&' : '?') + 'cv=1';
 });
 async function drawBracketStory(T){
-  try{ await Promise.all(['condensed 800 60px '+BC,'condensed 700 24px '+BC,'600 28px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
+  try{ await Promise.all(['expanded 900 60px '+EX,'condensed 800 60px '+BC,'condensed 700 24px '+BC,'600 28px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
   const [esc, cup] = await Promise.all([loadImg('escudo.png'), loadImg('copa-argentina.png')]);
   const logos = new Map();
   await Promise.all(T.teams.filter(t=>!t.me && t.img).map(t=>loadCors(t.img).then(i=> i || (t.imgTM ? loadCors(t.imgTM) : null)).then(i=>{ if(i) logos.set(t, i); })));
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), champ = T.myAlive, gold = '#efbb3a', sky = '#8fb4e8';
-  let g = c.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, '#080d2c'); g.addColorStop(.5, '#0d1440'); g.addColorStop(1, '#17226b');
-  c.fillStyle = g; c.fillRect(0,0,W,H);
-  c.save(); c.globalAlpha = .04; c.fillStyle = '#fff';
-  for(let x=-H; x<W; x+=90){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+40,0); c.lineTo(x+40+H,H); c.lineTo(x+H,H); c.fill(); }
-  c.restore();
+  const c = cv.getContext('2d'), champ = T.myAlive, gold = '#efbb3a';
+  await fondoFoto(c, champ, 420, .3);
   // encabezado
-  if(esc){ const h = 110, w = esc.width*h/esc.height; c.drawImage(esc, 60, 70, w, h); }
-  c.fillStyle = '#fff'; c.font = 'condensed 800 64px '+BC; c.fillText('Mi Copa Argentina', 196, 132);
-  c.fillStyle = sky; c.font = '600 27px '+IN; c.fillText('El cuadro completo de la Copa de la Lepra', 198, 174);
-  const last = T.path[T.path.length-1];
-  const res = champ ? '¡Campeón con la Lepra!' : 'Eliminado en '+ROUNDS[last.r].toLowerCase();
-  c.fillStyle = champ ? gold : '#fff'; fit(c, res, W-120, 58, 800, BC); c.fillText(res, 60, 262);
+  if(esc){ const h = 128, w = esc.width*h/esc.height; c.drawImage(esc, 60, 56, w, h); }
+  const last = T.path[T.path.length-1], res = champ ? '¡Campeón con la Lepra!' : 'Eliminado en '+ROUNDS[last.r].toLowerCase();
+  c.fillStyle = '#d5e2f3'; c.font = '600 30px '+IN; c.fillText('Mi cuadro de la Copa Argentina', 180, 106);
+  c.fillStyle = champ ? gold : '#f2f3f5'; fit(c, res, W-60-180, 62, 900, EX); c.fillText(res, 178, 168);
   // geometría: 5 columnas por lado + la final en el centro
-  const CW = [96,88,84,80,80], top = 330, bot = 1700, BH = bot-top, R = 17;
+  const CW = [96,88,84,80,80], top = 300, bot = 1690, BH = bot-top, R = 17;
   const colX = []; let x = 20;
   for(let r=0;r<5;r++){ colX[r] = {L:x, w:CW[r]}; x += CW[r]; }
   const fx = x, fw = W - 2*x; // columna de la final
@@ -1363,7 +1356,7 @@ async function drawBracketStory(T){
     else { c.fillStyle = '#17226b'; c.font = 'condensed 800 '+Math.round(rad*.8)+'px '+BC; c.textAlign = 'center'; c.fillText(initials(tName(t)), p.x, p.y + rad*.28); c.textAlign = 'left'; }
     if(t.me){ c.globalAlpha = 1; c.strokeStyle = gold; c.lineWidth = 5; c.beginPath(); c.arc(p.x, p.y, rad+3, 0, Math.PI*2); c.stroke(); }
     if(played && goals!=null){
-      c.fillStyle = won ? '#fff' : '#9fb0d8'; c.font = 'condensed 800 '+(rad>R?34:26)+'px '+BC;
+      c.fillStyle = won ? '#fff' : '#9fb0d8'; c.font = 'condensed 800 '+(rad>R?34:pen!=null?20:26)+'px '+BC;   // con penales va más chico, para no pisar la línea
       const txt = String(goals) + (pen!=null ? '('+pen+')' : '');
       c.textAlign = right ? 'right' : 'left';
       c.fillText(txt, right ? p.x - rad - 6 : p.x + rad + 6, p.y + (rad>R?12:9));
@@ -1381,29 +1374,30 @@ async function drawBracketStory(T){
   }
   // final, trofeo y campeón
   const fm = T.br[5][0], cy = top + BH/2;
-  if(cup){ const h = 240, w = cup.width*h/cup.height; c.save(); c.shadowColor = 'rgba(232,185,49,.6)'; c.shadowBlur = 50; c.drawImage(cup, W/2 - w/2, cy - 70 - h, w, h); c.restore(); }
-  c.fillStyle = gold; c.font = 'condensed 800 30px '+BC; c.textAlign = 'center';
+  if(cup){ const h = 240, w = cup.width*h/cup.height; c.save(); c.shadowColor = 'rgba(8,13,48,.9)'; c.shadowBlur = 40; c.drawImage(cup, W/2 - w/2, cy - 70 - h, w, h); c.restore(); }
+  c.fillStyle = gold; c.font = 'expanded 900 30px '+EX; c.textAlign = 'center';
   c.fillText('Final', W/2, cy - 44);
   c.textAlign = 'left';
   if(fm.a) crest(fm.a, {x:W/2-48, y:cy}, 26, fm.w!==null, fm.w===0, null, null, false);
   if(fm.b) crest(fm.b, {x:W/2+48, y:cy}, 26, fm.w!==null, fm.w===1, null, null, true);
   if(fm.w!==null){
-    c.fillStyle = '#fff'; c.font = 'condensed 800 40px '+BC; c.textAlign = 'center';
+    c.fillStyle = '#fff'; c.font = 'expanded 900 40px '+EX; c.textAlign = 'center';
     c.fillText(fm.ga+' - '+fm.gb, W/2, cy + 74);
     if(fm.pens){ c.font = '600 20px '+IN; c.fillStyle = '#c9d6f0'; c.fillText('pen. '+fm.pens[0]+'-'+fm.pens[1], W/2, cy + 100); }
     c.textAlign = 'left';
   }
   // pie: campeón y link
   const ch = T.champion, chName = ch.me ? 'Independiente Rivadavia' : tName(ch);
-  rr(c, 60, 1740, W-120, 92, 18); c.fillStyle = champ ? 'rgba(232,185,49,.22)' : 'rgba(255,255,255,.08)'; c.fill();
+  c.fillStyle = '#26357f'; c.fillRect(60, 1712, W-120, 2);
   const chImg = ch.me ? esc : logos.get(ch);
-  if(chImg){ const s = 64, k = Math.min(s/chImg.width, s/chImg.height); c.drawImage(chImg, 92, 1786 - chImg.height*k/2, chImg.width*k, chImg.height*k); }
-  c.fillStyle = gold; c.font = 'condensed 800 28px '+BC; c.fillText('Campeón', 180, 1776);
-  c.fillStyle = '#fff'; fit(c, chName, W-120-160, 44, 800, BC); c.fillText(chName, 180, 1818);
+  if(chImg){ const s = 72, k = Math.min(s/chImg.width, s/chImg.height); c.drawImage(chImg, 96 - chImg.width*k/2, 1766 - chImg.height*k/2, chImg.width*k, chImg.height*k); }
+  c.fillStyle = gold; c.font = '700 28px '+IN; c.fillText('Campeón', 156, 1752);
+  c.fillStyle = '#f2f3f5'; fit(c, chName, W-60-156, 42, 900, EX); c.fillText(chName, 155, 1796);
+  c.fillStyle = gold; c.fillRect(0, H-100, W, 100);
   const link = siteLink();
-  c.fillStyle = 'rgba(255,255,255,.85)'; c.font = '600 26px '+IN; c.textAlign = 'center';
-  c.fillText('Armá tu once de la Lepra: '+link, W/2, 1884);
-  c.textAlign = 'left';
+  c.fillStyle = '#0d1440'; c.font = 'expanded 900 34px '+EX; c.fillText('Armá tu once', 60, H-38);
+  const qw = c.measureText('Armá tu once').width;
+  if(link){ c.textAlign = 'right'; fit(c, link, W-120-qw-30, 30, 700, IN); c.fillText(link, W-60, H-39); c.textAlign = 'left'; }
   return new Promise(ok=>{ try{ cv.toBlob(ok, 'image/png'); }catch(e){ ok(null); } });
 }
 // cada imagen: {blob, url, file, data}
