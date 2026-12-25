@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="css/copa.css">
 <script src="js/movimiento.js"></script>
 <script src="js/iconos.js"></script>
+<script src="js/flyer.js"></script>
 </head>
 <body class="j-copa">
 <a class="saltar" href="#juego">Ir al juego</a>
@@ -1144,28 +1145,7 @@ let story = null; // {T, blob, file, url, text}
 const loadImg = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>ok(i); i.onerror = ()=>ok(null); i.src = src; });
 function fit(c, txt, max, size, weight, fam){ do{ c.font = (fam===BC ? 'condensed ' : fam===EX ? 'expanded ' : '')+weight+' '+size+'px '+fam; size -= 2; } while(c.measureText(txt).width > max && size > 10); }
 const BC = 'Saira, "Arial Narrow", sans-serif', IN = 'Saira, system-ui, sans-serif', EX = 'Saira, "Arial Black", sans-serif'; // BC va angosta y EX, ancha: 'condensed 800 40px '+BC, 'expanded 900 90px '+EX
-// una imagen en el azul de las fotos de archivo (el mismo de scripts/og/tarjetas.html). Píxel por píxel, porque Safari no tiene ctx.filter
-function azulada(img, sx, sy, sw, sh, w, h){
-  const l = document.createElement('canvas'); l.width = Math.round(w); l.height = Math.round(h);
-  const q = l.getContext('2d', {willReadFrequently:true}); q.imageSmoothingQuality = 'high'; q.drawImage(img, sx, sy, sw, sh, 0, 0, l.width, l.height);
-  const d = q.getImageData(0, 0, l.width, l.height), p = d.data, A = [8,13,54], B = [77,102,173], C = [242,245,247];
-  for(let i=0;i<p.length;i+=4){
-    const v = (p[i]*.2126 + p[i+1]*.7152 + p[i+2]*.0722)/127.5, [a,b,k] = v<1 ? [A,B,v] : [B,C,v-1];
-    for(let j=0;j<3;j++) p[i+j] = a[j] + (b[j]-a[j])*k;
-  }
-  q.putImageData(d, 0, 0); return l;
-}
-// fondo de las dos imágenes: azul noche con una foto de archivo arriba, que se va perdiendo hasta y = alto.
-// Campeón: el festejo del título de 1967. Si no, el clásico de 1939
-async function fondoFoto(c, champ, alto, oscuro){
-  c.fillStyle = '#0d1440'; c.fillRect(0, 0, 1080, 1920);
-  const [src, x, y, w] = champ ? ['historia/hinchas-1967.webp', 90, 0, 829] : ['historia/clasico-1939.webp', 0, 0, 912];
-  const f = await loadImg(src);
-  if(f){ const h = Math.min(f.height - y, w*alto/1080), w2 = h*1080/alto; c.drawImage(azulada(f, x + (w-w2)/2, y, w2, h, 1080, alto), 0, 0); }
-  let g = c.createLinearGradient(0, 0, 0, alto);
-  g.addColorStop(0, 'rgba(13,20,64,'+(oscuro+.2)+')'); g.addColorStop(.3, 'rgba(13,20,64,'+oscuro+')'); g.addColorStop(.72, 'rgba(13,20,64,.86)'); g.addColorStop(1, '#0d1440');
-  c.fillStyle = g; c.fillRect(0, 0, 1080, alto + 1);
-}
+const {azulada, fondoFoto} = window.Flyer; // js/flyer.js
 const sname = n => n.replace(/^Club (Atlético |de )?/,'');
 const CANON = 'ivancsir.github.io/la-catedral/copa.html';
 function siteLink(){
@@ -1184,7 +1164,7 @@ async function drawStory(T){
   const W = 1080, H = 1920, M = 64, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), champ = T.myAlive;
   const gold = '#efbb3a', cielo = '#d5e2f3', noche = '#0d1440', tiza = '#f2f3f5';
-  await fondoFoto(c, champ, 720, .26);
+  await fondoFoto(c, champ ? 'festejo' : 'clasico', 720, .26);
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
   // encabezado
   if(esc){ const h = 128, w = esc.width*h/esc.height; c.drawImage(esc, M, 64, w, h); }
@@ -1303,7 +1283,7 @@ async function drawBracketStory(T){
   await Promise.all(T.teams.filter(t=>!t.me && t.img).map(t=>loadCors(t.img).then(i=> i || (t.imgTM ? loadCors(t.imgTM) : null)).then(i=>{ if(i) logos.set(t, i); })));
   const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), champ = T.myAlive, gold = '#efbb3a';
-  await fondoFoto(c, champ, 420, .3);
+  await fondoFoto(c, champ ? 'festejo' : 'clasico', 420, .3);
   // encabezado
   if(esc){ const h = 128, w = esc.width*h/esc.height; c.drawImage(esc, 60, 56, w, h); }
   const last = T.path[T.path.length-1], res = champ ? '¡Campeón con la Lepra!' : 'Eliminado en '+ROUNDS[last.r].toLowerCase();

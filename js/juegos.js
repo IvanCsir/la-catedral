@@ -1,4 +1,5 @@
 // juegos.html: el ranking de la semana, los campeones y tu podio para compartir. Las entradas del día están en js/entradas.js
+import './flyer.js';
 import { hoy as today } from './entradas.js';
 import { keyUTC, addDays } from './camiseta-dias.js';
 
@@ -144,14 +145,13 @@ async function cargarCampeones(){
 }
 
 // ---------- pop-up del podio e imagen para compartir (1080x1920, formato historia) ----------
-const BC = 'Saira, "Arial Narrow", sans-serif', IN = 'Saira, system-ui, sans-serif';
+const EX = 'Saira, "Arial Black", sans-serif', IN = 'Saira, system-ui, sans-serif'; // EX va ancha: 'expanded 900 90px '+EX
 const CANON = 'ivancsir.github.io/la-catedral/juegos.html';
 const siteLink = () => (!/^https?:$/.test(location.protocol) || /claude|usercontent|localhost|127\.0\.0\.1/.test(location.host)) ? CANON : (location.host + location.pathname).replace(/\/$/,'');
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
-const METAL = {1:{c:'#e8b931', a:'#fff1b8', b:'#a87a05', bg:['#3d2c00','#1c1607']}, 2:{c:'#d5dbe6', a:'#ffffff', b:'#8a93a6', bg:['#262d3d','#111a33']}, 3:{c:'#de9a5c', a:'#ffd9b0', b:'#8f5222', bg:['#3a1f08','#1d1209']}};
-const TITULO = {1:'¡CAMPEÓN!', 2:'¡SUBCAMPEÓN!', 3:'¡TERCER PUESTO!'};
-const rr = (c,x,y,w,h,r)=>{ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
-const fit = (c, t, max, size, w, fam)=>{ do{ c.font = w+' '+size+'px '+fam; size -= 2; } while(c.measureText(t).width > max && size > 10); };
+const METAL = {1:'#efbb3a', 2:'#d5dbe6', 3:'#de9a5c'};
+const TITULO = {1:'¡Campeón!', 2:'¡Subcampeón!', 3:'¡Tercer puesto!'};
+const fit = (c, t, max, size, w, fam)=>{ do{ c.font = (fam===EX ? 'expanded ' : '')+w+' '+size+'px '+fam; size -= 2; } while(c.measureText(t).width > max && size > 10); };
 const loadImg = src => new Promise(ok=>{ const i = new Image(); i.onload = ()=>ok(i); i.onerror = ()=>ok(null); i.src = src; });
 function textoPodio(r){
   const n = semNum(r.lunes), que = r.puesto===1 ? '🏆 Salí campeón' : r.puesto===2 ? '🥈 Salí segundo' : '🥉 Terminé tercero';
@@ -159,54 +159,52 @@ function textoPodio(r){
     ' (🕵️ '+r.quien+' · 🏆 '+r.copa+' · 🔲 '+r.grilla+' · 📅 '+r.anio+' · 🛡️ '+(r.escudo||0)+' · 👕 '+(r.camiseta||0)+'). ¿Me ganás esta semana? https://'+siteLink();
 }
 async function dibujarPodio(r){
-  try{ await Promise.all(['800 150px '+BC,'700 40px '+BC,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
-  const escudo = await loadImg('escudo.png');
-  const W = 1080, H = 1920, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const c = cv.getContext('2d'), M = METAL[r.puesto] || METAL[3], sky = '#8fb4e8';
-  let g = c.createLinearGradient(0,0,0,H);
-  g.addColorStop(0, M.bg[0]); g.addColorStop(.45, M.bg[1]); g.addColorStop(1, '#17226b');
-  c.fillStyle = g; c.fillRect(0,0,W,H);
-  c.save(); c.globalAlpha = .05; c.fillStyle = '#fff';
-  for(let x=-H; x<W; x+=90){ c.beginPath(); c.moveTo(x,0); c.lineTo(x+40,0); c.lineTo(x+40+H,H); c.lineTo(x+H,H); c.fill(); }
-  c.restore();
-  // encabezado
-  if(escudo){ const h = 130, w = escudo.width*h/escudo.height; c.drawImage(escudo, 76, 100, w, h); }
+  try{ await Promise.all(['expanded 900 150px '+EX,'600 30px '+IN,'700 30px '+IN].map(f=>document.fonts.load(f))); }catch(e){}
+  const TARJ = [['quien-tapado.jpg','¿Quién es?',r.quien],['copa.jpg','Copa del Día',r.copa],['grilla.jpg','La grilla',r.grilla],['anio.jpg','¿De qué año es?',r.anio],['escudo-pixelado.png','El escudo',r.escudo],['camiseta.jpg','La camiseta',r.camiseta]];
+  const [escudo, ...fotos] = await Promise.all([loadImg('escudo.png'), ...TARJ.map(t=>loadImg('entradas/'+t[0]))]);
+  const W = 1080, H = 1920, M = 64, A = W - 2*M, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), metal = METAL[r.puesto] || METAL[3], cielo = '#d5e2f3', noche = '#0d1440', tiza = '#f2f3f5';
+  await window.Flyer.fondoFoto(c, 'festejo', 760, .34);
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
-  c.fillStyle = '#fff'; fit(c, 'LOS JUEGOS DE LA CATEDRAL', W-226-76, 58, 800, BC); c.fillText('LOS JUEGOS DE LA CATEDRAL', 226, 170);
-  c.fillStyle = sky; c.font = '600 28px '+IN; c.fillText('Independiente Rivadavia · ranking general', 228, 214);
-  // medalla con cinta
-  const mx = W/2, my = 560, R = 170;
-  c.fillStyle = '#8fb4e8'; c.beginPath(); c.moveTo(mx-150, 270); c.lineTo(mx-40, 270); c.lineTo(mx+30, my-R+30); c.lineTo(mx-80, my-R+30); c.fill();
-  c.fillStyle = '#2b3f9e'; c.beginPath(); c.moveTo(mx+150, 270); c.lineTo(mx+40, 270); c.lineTo(mx-30, my-R+30); c.lineTo(mx+80, my-R+30); c.fill();
-  c.save(); c.shadowColor = M.c; c.shadowBlur = 70;
-  g = c.createRadialGradient(mx-60, my-70, 20, mx, my, R); g.addColorStop(0, M.a); g.addColorStop(.55, M.c); g.addColorStop(1, M.b);
-  c.fillStyle = g; c.beginPath(); c.arc(mx, my, R, 0, Math.PI*2); c.fill(); c.restore();
-  c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 6; c.beginPath(); c.arc(mx, my, R-26, 0, Math.PI*2); c.stroke();
-  c.fillStyle = 'rgba(40,25,0,.78)'; c.textAlign = 'center'; c.font = '800 230px '+BC; c.fillText(String(r.puesto), mx, my+82);
-  // título
-  c.fillStyle = M.c; fit(c, TITULO[r.puesto], W-152, 150, 800, BC); c.fillText(TITULO[r.puesto], W/2, 900);
-  c.fillStyle = '#fff'; c.font = '800 66px '+BC; c.fillText('DE LA SEMANA '+semNum(r.lunes), W/2, 980);
-  c.fillStyle = '#c9d6f0'; c.font = '600 34px '+IN; c.fillText(semFechas(r.lunes), W/2, 1036);
-  // apodo
-  c.fillStyle = 'rgba(255,255,255,.1)'; rr(c, 120, 1086, W-240, 130, 65); c.fill();
-  c.strokeStyle = M.c; c.lineWidth = 4; rr(c, 120, 1086, W-240, 130, 65); c.stroke();
-  c.fillStyle = '#fff'; fit(c, r.apodo, W-320, 84, 800, BC); c.fillText(r.apodo, W/2, 1180);
-  // puntos
-  c.fillStyle = M.c; c.font = '800 130px '+BC; c.fillText(r.puntos+' PTS', W/2, 1370);
-  if(r.jugadores > 1){ c.fillStyle = '#c9d6f0'; c.font = '600 34px '+IN; c.fillText('entre '+r.jugadores+' hinchas', W/2, 1424); }
-  // desglose
-  const filas = [['🕵️','¿Quién es?',r.quien],['🏆','Copa del Día',r.copa],['🔲','La grilla leprosa',r.grilla],['📅','¿De qué año es?',r.anio],['🛡️','El escudo',r.escudo||0],['👕','La camiseta',r.camiseta||0]];
-  let y = 1446;
-  for(const [em, nm, v] of filas){
-    c.fillStyle = 'rgba(255,255,255,.08)'; rr(c, 120, y, W-240, 50, 13); c.fill();
-    c.textAlign = 'left'; c.fillStyle = '#fff'; c.font = '600 28px '+IN; c.fillText(em+'  '+nm, 150, y+35);
-    c.textAlign = 'right'; c.fillStyle = M.c; c.font = '800 37px '+BC; c.fillText(v+' pts', W-150, y+38);
-    y += 57;
-  }
-  // pie
+  // encabezado
+  if(escudo){ const h = 128, w = escudo.width*h/escudo.height; c.drawImage(escudo, M, 64, w, h); }
+  c.fillStyle = tiza; c.font = 'expanded 900 42px '+EX; c.fillText('Los juegos de la Catedral', M + 116, 138);
+  c.fillStyle = cielo; c.font = '600 30px '+IN; c.fillText('Semana '+semNum(r.lunes)+', '+semFechas(r.lunes), M + 117, 180);
+  // quién y qué
+  c.fillStyle = tiza; fit(c, r.apodo || 'Sin apodo', A, 76, 900, EX); c.fillText(r.apodo || 'Sin apodo', M, 372);
+  c.fillStyle = metal; fit(c, TITULO[r.puesto], A, 164, 900, EX); c.fillText(TITULO[r.puesto], M - 5, 520);
+  c.fillStyle = cielo; c.font = '600 36px '+IN; c.fillText('de la semana'+(r.jugadores > 1 ? ', entre '+r.jugadores+' hinchas' : ''), M, 598);
+  // el podio: tu escalón va del color de tu medalla y con tus puntos
+  const piso = 1100, ew = A/3;
   c.textAlign = 'center';
-  c.fillStyle = 'rgba(255,255,255,.88)'; c.font = '700 34px '+IN; c.fillText('¿Me ganás esta semana?', W/2, 1832);
-  c.fillStyle = sky; fit(c, siteLink(), W-152, 30, 700, IN); c.fillText(siteLink(), W/2, 1878);
+  for(const [p, i, h] of [[2,0,300],[1,1,430],[3,2,240]]){
+    const x = M + i*ew, y = piso - h, yo = p===r.puesto;
+    c.fillStyle = yo ? metal : p===1 ? '#2b3f9e' : '#1f2f7d'; c.fillRect(x, y, ew + (i<2 ? 1 : 0), h);
+    c.fillStyle = yo ? noche : '#7f93d6'; c.font = 'expanded 900 '+(yo ? 130 : 110)+'px '+EX; c.fillText(String(p), x + ew/2, y + 122);
+    if(yo){
+      c.font = 'expanded 900 58px '+EX; c.fillText(String(r.puntos), x + ew/2, y + 182);
+      c.font = '700 26px '+IN; c.fillText(r.puntos===1 ? 'punto' : 'puntos', x + ew/2, y + 212);
+    }
+  }
+  c.textAlign = 'left';
+  // un cuadro por juego, con la foto de su entrada
+  const sep = 14, tw = (A - 2*sep)/3, th = 330, fh = 226;
+  TARJ.forEach(([src, nm, v], i)=>{
+    const x = M + (i%3)*(tw+sep), y = 1128 + Math.floor(i/3)*(th+sep), f = fotos[i];
+    c.fillStyle = '#1a2766'; c.fillRect(x, y, tw, th);
+    if(f && src.endsWith('.png')){ // el escudo, a cuadraditos enteros
+      const k = Math.floor((fh-20)/f.height); c.fillStyle = cielo; c.fillRect(x, y, tw, fh);
+      c.imageSmoothingEnabled = false; c.drawImage(f, Math.round(x + (tw - f.width*k)/2), Math.round(y + (fh - f.height*k)/2), f.width*k, f.height*k); c.imageSmoothingEnabled = true;
+    } else if(f){ const sh = f.width*fh/tw; c.drawImage(f, 0, 0, f.width, sh, x, y, tw, fh); }
+    c.fillStyle = tiza; c.font = 'expanded 900 46px '+EX; const n = String(v || 0); c.fillText(n, x + 16, y + fh + 54);
+    const nw = c.measureText(n).width; c.fillStyle = metal; c.font = '700 26px '+IN; c.fillText(v===1 ? 'punto' : 'puntos', x + 16 + nw + 9, y + fh + 53);
+    c.fillStyle = cielo; fit(c, nm, tw - 32, 29, 600, IN); c.fillText(nm, x + 16, y + fh + 90);
+  });
+  // pie
+  c.fillStyle = '#efbb3a'; c.fillRect(0, H - 100, W, 100);
+  c.fillStyle = noche; c.font = 'expanded 900 34px '+EX; c.fillText('¿Me ganás?', M, H - 38);
+  const qw = c.measureText('¿Me ganás?').width, link = siteLink();
+  c.textAlign = 'right'; fit(c, link, A - qw - 30, 30, 700, IN); c.fillText(link, W - M, H - 39);
   return new Promise(ok=>{ try{ cv.toBlob(ok, 'image/png'); }catch(e){ ok(null); } });
 }
 let podio = null;
