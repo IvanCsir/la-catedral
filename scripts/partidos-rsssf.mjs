@@ -140,6 +140,7 @@ for (const a in T) for (const t of T[a]) t.p.sort((p, q) => orden(p) - orden(q))
 // ---------- Mendoza, los Nacionales y los goleadores ----------
 const plano = f => { const b = fs.readFileSync(`${dir}/${f}.html`); let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); } return t.replace(/<[^>\n]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').split(/\r?\n/); };
 const mza = leerMendoza(plano), nac = JSON.parse(fs.readFileSync(new URL('datos/nacionales-1968-1982.json', aqui))).nacionales, controles = [];
+for (const p of aparte.amistosos) { const v = mza.amistosos[p[8].split('/')[2]] ??= [], i = v.findIndex(q => q[8] === p[8]); if (i < 0) v.push(p); else v[i] = p; } // los que la lista general no trae o trae con menos datos
 for (const [a, n, p, control] of mza.ligas) { torneo(a, n).p.push(...p); if (control) controles.push([a, n, control]); }
 for (const a in nac) torneo(+a, `Campeonato Nacional ${a}`).p.push(...nac[a].partidos.map(([dia, donde, rival, gf, gc, goles]) => ['', rival, gf, gc, donde === 'M' ? 'L' : donde, gf ? goles || null : '', donde === 'M' ? 'En el Malvinas Argentinas.' : null, 0, `${dia}/${a === '1977' && dia.endsWith('/1') ? 1978 : a}`]));
 const dias = f => { const [d, m, y] = f.replace(/^(\d+)(\/\d+)? al (\d+)\/(\d+)\//, (_, d, m, _h, n) => `${d}${m ?? '/' + n}/`).split('/').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
