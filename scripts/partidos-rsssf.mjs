@@ -179,9 +179,10 @@ const formacion = ([nota, dt, once]) => { const v = once.split('; ').map(l => l.
 const temporadas = {};
 const quienes = p => autores.get(p) ?? p[5]?.split(/, (?!uno|de penal|\d)| y /).filter(Boolean).map(x => [x.replace(/ \(.*/, ''), +(x.match(/\((\d)/)?.[1] ?? 1), /contra/.test(x)]), sinIniciales = n => n.replace(/^(?:[A-ZÁÉÍÓÚÑ][a-z]?\.\s?)+(?=\S)/, '');
 const llano = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/rr/g, 'r');
-const conGoleadores = (v, partidos, equipo, aparte) => { // en los años con pocos nombres se suman los del archivo aparte, los de la formación y los que hicieron goles, aunque no se sepa de qué jugaban
-  if (v.length >= 18) return v; const esta = n => v.some(([x]) => llano(' ' + x.replace(/\./, ' ')).includes(' ' + llano(sinIniciales(n)))), suma = new Set;
+const conGoleadores = (v, partidos, equipo, aparte) => { // se suman los del archivo aparte y, en los años con pocos nombres, los de la formación y los que hicieron goles, aunque no se sepa de qué jugaban
+  const largo = v.length >= 18, esta = n => v.some(([x]) => llano(' ' + x.replace(/\./, ' ')).includes(' ' + llano(sinIniciales(n)))), suma = new Set;
   for (const [i, l] of (aparte ?? []).entries()) for (const n of l.split(', ').filter(Boolean)) { const ya = v.find(([x]) => llano(x) === llano(n)); if (!ya) v.push([n, i > 3 ? 5 : i]); else if (ya[1] === 5 && i < 4) ya[1] = i; } // arqueros, defensores, medio, ataque y sin puesto
+  if (largo) return v;
   for (const [n, x] of equipo?.once ?? []) if (!esta(n)) v.push([n, x < .2 ? 0 : x < .4 ? 1 : x < .7 ? 2 : 3]);
   for (const p of partidos) for (const [n, , og] of (p[2] && quienes(p)) || []) if (!og && !esta(n)) suma.add(n.replace(/\.(?=\S)/g, '. '));
   return [...v, ...[...suma].sort((a, b) => sinIniciales(a).localeCompare(sinIniciales(b))).map(n => [n, 5])];
