@@ -1,8 +1,10 @@
-// Arma datos/temporadas-1995-2026.json: los partidos de la Lepra que registra RSSSF, de 1994/95 a 2026, para temporadas.html.
+// Arma datos/temporadas-1968-2026.json: los partidos de la Lepra que registra RSSSF desde 1968, para temporadas.html. Los de Mendoza (la Liga
+// hasta 1995, el Regional, el Interior, los amistosos) y los goleadores los lee partidos-mendoza.mjs; los seis Nacionales salen de nacionales-1968-1982.json.
 //   node scripts/partidos-rsssf.mjs <carpeta> --bajar      baja las páginas de RSSSF a esa carpeta (una sola vez)
 //   node scripts/partidos-rsssf.mjs <carpeta> [--escribir]  las lee, controla cada torneo contra la tabla de RSSSF y escribe el JSON
 // Lo que RSSSF no trae o tiene mal (la Libertadores 2026, los goleadores recientes, los fallos de escritorio) y el texto de cada hoja están en datos/partidos-aparte.json.
 import fs from 'fs';
+import { leerMendoza, PAGINAS, escribir } from './partidos-mendoza.mjs';
 const [dir, ...op] = process.argv.slice(2), aqui = new URL('../', import.meta.url);
 if (!dir) { console.error('Falta la carpeta'); process.exit(1); }
 
@@ -44,7 +46,7 @@ const P = {
 };
 if (op.includes('--bajar')) {
   fs.mkdirSync(dir, { recursive: true });
-  for (const f in P) { const r = await fetch(`https://www.rsssf.org/tablesa/${f}.html`); if (!r.ok) throw new Error(`${f}: ${r.status}`); fs.writeFileSync(`${dir}/${f}.html`, Buffer.from(await r.arrayBuffer())); }
+  for (const u of [...Object.keys(P).map(f => `tablesa/${f}`), ...PAGINAS]) { const f = u.split('/').pop(), r = await fetch(`https://www.rsssf.org/${u}.html`); if (!r.ok) throw new Error(`${f}: ${r.status}`); fs.writeFileSync(`${dir}/${f}.html`, Buffer.from(await r.arrayBuffer())); }
   process.exit();
 }
 
@@ -133,6 +135,20 @@ for (const [a, n, ...p] of aparte.partidos) torneo(a, n).p.push(p);
 for (const [f, buena] of Object.entries(aparte.fechas)) for (const t of Object.values(T).flat()) for (const p of t.p) if (p[8] === f) p[8] = buena;
 const orden = p => { const [d, m, y] = p[8].replace(/^(\d+) al \d+\//, '$1/').replace(/ al .*\//, '/').split('/'); return y * 1e4 + m * 100 + +d; }; // de «16 al 19/3/2000», el primer día
 for (const a in T) for (const t of T[a]) t.p.sort((p, q) => orden(p) - orden(q));
+// ---------- Mendoza, los Nacionales y los goleadores ----------
+const plano = f => { const b = fs.readFileSync(`${dir}/${f}.html`); let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); } return t.replace(/<[^>\n]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').split(/\r?\n/); };
+const mza = leerMendoza(plano), nac = JSON.parse(fs.readFileSync(new URL('datos/nacionales-1968-1982.json', aqui))).nacionales, controles = [];
+for (const [a, n, p, control] of mza.ligas) { torneo(a, n).p.push(...p); if (control) controles.push([a, n, control]); }
+for (const a in nac) torneo(+a, `Campeonato Nacional ${a}`).p.push(...nac[a].partidos.map(([dia, donde, rival, gf, gc, goles]) => ['', rival, gf, gc, donde === 'M' ? 'L' : donde, gf ? goles || null : '', donde === 'M' ? 'En el Malvinas Argentinas.' : null, 0, `${dia}/${a === '1977' && dia.endsWith('/1') ? 1978 : a}`]));
+const dias = f => { const [d, m, y] = f.replace(/^(\d+)(\/\d+)? al (\d+)\/(\d+)\//, (_, d, m, _h, n) => `${d}${m ?? '/' + n}/`).split('/').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const claves = n => n.replace(/Comisión de Actividades Infantiles/, 'CAI').toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').split(' ').filter(x => x.length > 2 && !/^(club|deportivo|atletico|san|los|las|del|juniors|buenos|aires)$/.test(x)), usados = new Set;
+const autores = new Map; // partido → [[nombre, goles]], para sumar los goleadores del año
+for (const a in T) for (const t of T[a]) for (const p of t.p) if (p[2] !== null) {
+  const w = claves(p[1]), g = mza.goles.filter(g => !usados.has(g) && g.gf === p[2] && g.gc === p[3] && Math.abs(dias(g.fecha) - dias(p[8])) <= 9 && claves(g.rival).some(x => w.includes(x) || (x.length > 4 && w.some(z => z.startsWith(x.slice(0, 5)))))).sort((x, y) => Math.abs(dias(x.fecha) - dias(p[8])) - Math.abs(dias(y.fecha) - dias(p[8])))[0];
+  if (!g) continue; usados.add(g); if (g.v) { autores.set(p, g.v); if (p[5] === null) p[5] = escribir(g.v); }
+  if (a === '2000' || / al /.test(p[8])) p[8] = g.fecha; // la página de esa temporada sólo da el día en que empezó cada fecha
+}
+
 // una fecha repetida justo antes de un salto es que la página se olvidó de un encabezado
 const num = p => +(p?.[0].match(/^Fecha (\d+)$/)?.[1] ?? NaN);
 for (const t of Object.values(T).flat()) t.p.forEach((p, i, v) => { if (num(p) === num(v[i - 1]) && num(v[i + 1]) === num(p) + 2) p[0] = `Fecha ${num(p) + 1}`; });
@@ -140,16 +156,25 @@ for (const a of [2025, 2026]) for (const t of T[a]) if (/^Torneo (Apertura|Claus
 for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
 for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
 
-let mal = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , , fuera] of v) if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
-for (const f in P) for (const [, a, n, , control] of P[f]) if (a && control) { const s = suma(torneo(a, n).p); if (`${s}` !== `${control}`) { mal++; console.log(`≠ ${n}: partidos ${s.join('-')}, tabla ${control.join('-')}`); } }
+let mal = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , n, fuera] of v) if (f === null) r[/^Ganó/.test(n) ? 0 : 2]++; else if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
+for (const [a, n, control] of [...Object.values(P).flat().map(s => [s[1], s[2], s[4]]), ...controles]) if (a && control) { const s = suma(torneo(a, n).p); if (`${s}` !== `${control}`) { mal++; console.log(`≠ ${n}: partidos ${s.join('-')}, tabla ${control.join('-')}`); } }
 for (const x of avisos) console.log('día', x);
 const temporadas = {};
-for (const a of Object.keys(T).sort()) { const h = aparte.hojas[a]; if (!h) throw new Error('Falta la hoja de ' + a); temporadas[a] = { ...h, equipos: [], torneos: T[a].sort((p, q) => orden(p.p[0]) - orden(q.p[0])), plantel: [], goles: [], notas: h.notas ?? [], r: suma(T[a].flatMap(t => t.p)) }; }
+const mejores = v => { // sólo si se sabe quién hizo todos los goles del año
+  const c = {}; for (const p of v) { if (!p[2]) continue; const g = autores.get(p) ?? p[5]?.split(/, (?!uno)| y /).map(x => [x.replace(/ \(.*/, ''), +(x.match(/\((\d)/)?.[1] ?? 1), /contra/.test(x)]); if (!g) return []; for (const [n, k, og] of g) if (!og) { const ap = n.replace(/^(?:[A-ZÁÉÍÓÚÑ][a-z]?\.\s?)+(?=\S)/, ''), x = c[ap] ??= { t: 0, n: {} }; x.t += k; x.n[n] = (x.n[n] ?? 0) + k; } }
+  return Object.entries(c).flatMap(([ap, x]) => { const ini = Object.keys(x.n).filter(n => n !== ap); return ini.length > 1 ? Object.entries(x.n).map(([n, k]) => [n.replace(/\.(?=\S)/g, '. '), k]) : [[ap, x.t]]; }).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0])).filter(x => x[1] > 1).slice(0, 12);
+};
+for (const a of Object.keys(T).sort()) {
+  const h = aparte.hojas[a]; if (!h) throw new Error('Falta la hoja de ' + a); const p = T[a].flatMap(t => t.p), am = mza.amistosos[a]; T[a].forEach(t => t.p.sort((x, y) => orden(x) - orden(y)));
+  temporadas[a] = { ...h, equipos: [], torneos: T[a].sort((p, q) => orden(p.p[0]) - orden(q.p[0])), plantel: [], goles: nac[a] ? nac[a].goleadores : mejores(p), ...(nac[a] && { golesDe: 'el Nacional' }), notas: [...(h.notas ?? []), ...(nac[a] ? [`Técnico en el Nacional: ${nac[a].dt}.`] : [])], r: suma(p) };
+  if (am) temporadas[a].torneos.push({ n: 'Amistosos y torneos cortos', p: am.sort((x, y) => orden(x) - orden(y)) });
+}
+const viejos = Object.fromEntries(Object.entries(mza.amistosos).filter(([a]) => a < 1968 && a !== '1937').map(([a, v]) => [a, v.sort((x, y) => orden(x) - orden(y))])); // los de 1937, la gira por América, están en los libros
 const todos = Object.values(temporadas).flatMap(t => t.torneos.flatMap(q => q.p));
 console.log(`${todos.length} partidos en ${Object.keys(temporadas).length} temporadas; ${mal} torneos no cierran con su tabla; sin goleadores: ${todos.filter(p => p[2] && p[5] === null).length}`);
 if (op.includes('--rivales')) console.log([...new Set(todos.map(p => p[1]))].sort().join(' | '));
 if (op.includes('--escribir')) {
   const linea = o => JSON.stringify(o); // un partido por renglón, para que se lea el diff
   const s = Object.entries(temporadas).map(([a, t]) => { const { torneos, ...r } = t; return `"${a}":{${linea(r).slice(1, -1)},"torneos":[\n${torneos.map(q => `{"n":${linea(q.n)},"tabla":[],"p":[\n${q.p.map(linea).join(',\n')}\n]}`).join(',\n')}\n]}`; }).join(',\n');
-  fs.writeFileSync(new URL('datos/temporadas-1995-2026.json', aqui), `{"fuente":${linea(aparte.fuente)},"temporadas":{\n${s}\n}}\n`);
+  fs.writeFileSync(new URL('datos/temporadas-1968-2026.json', aqui), `{"fuente":${linea(aparte.fuente)},"temporadas":{\n${s}\n},"amistosos":{\n${Object.entries(viejos).map(([a, v]) => `"${a}":[\n${v.map(linea).join(',\n')}\n]`).join(',\n')}\n}}\n`);
 }

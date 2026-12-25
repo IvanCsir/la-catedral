@@ -1,7 +1,6 @@
 // temporadas.html: una hoja por temporada, de 1913 a 2026, con la tira de fotos de arriba para elegir el año y el buscador de jugadores.
-// Hasta 1967 los datos salen de los libros de Cristian Minich (datos/temporadas-1913-1967.json); de 1968 a 1982 sólo están los seis
-// Nacionales (datos/nacionales-1968-1982.json) y de 1995 en adelante, los partidos de RSSSF (datos/temporadas-1995-2026.json). Los años
-// sin partidos no tienen hoja. Cada partido es [etapa, rival, goles a favor, en contra, L/V/N, goleadores (null: no hay registro), nota, 1 si no cuenta, día].
+// Hasta 1967 los datos salen de los libros de Cristian Minich (datos/temporadas-1913-1967.json) y de 1968 en adelante, de RSSSF
+// (datos/temporadas-1968-2026.json, que también trae los amistosos anteriores). Cada partido es [etapa, rival, goles a favor, en contra, L/V/N, goleadores (null: no hay registro), nota, 1 si no cuenta, día].
 import { catalogo } from './catalogo.js';
 
 const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)'), dedo = matchMedia('(pointer:coarse)');
@@ -12,13 +11,9 @@ const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const lista = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y ' + v.at(-1);
 
 const traer = f => fetch(`datos/${f}.json`).then(r => r.json());
-const [libros, nacionales, nuevas, ropa] = await Promise.all([traer('temporadas-1913-1967'), traer('nacionales-1968-1982'), traer('temporadas-1995-2026'), catalogo().catch(() => [])]);
-const T = { ...libros.temporadas }, FOTO_NAC = { 1968: { foto: 'historia/club/equipo-1968.webp', w: 1172, h: 890, pie: 'El equipo de 1968.' }, 1982: { foto: 'historia/club/river-1982.webp', w: 648, h: 417, pie: 'Un partido con River, en el Nacional de 1982.' } };
-for (const [a, t] of Object.entries(nacionales.nacionales)) {
-  const p = t.partidos.map(([dia, donde, rival, gf, gc, goles]) => ['', rival, gf, gc, donde === 'M' ? 'L' : donde, goles || null, donde === 'M' ? 'En el Malvinas Argentinas.' : null, 0, `${dia}/${a === '1977' && dia.endsWith('/1') ? 1978 : a}`]);
-  const r = [0, 0, 0, 0, 0]; for (const [, , f, c] of p) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; }
-  T[a] = { titulo: `El Nacional de ${a}`, res: t.res, puesto: `Terminó ${t.puesto}`, ganados: [], equipos: [], foto: FOTO_NAC[a], torneos: [{ n: `Campeonato Nacional ${a}`, p, tabla: [] }], plantel: [], goles: t.goleadores.map(([n, g]) => [n, g]), notas: [`Sólo están los partidos del Nacional: faltan los de la Liga Mendocina. Técnico: ${t.dt}.`], r, nueva: 1 };
-}
+const [libros, nuevas, ropa] = await Promise.all([traer('temporadas-1913-1967'), traer('temporadas-1968-2026'), catalogo().catch(() => [])]);
+const T = { ...libros.temporadas };
+for (const [a, p] of Object.entries(nuevas.amistosos)) T[a]?.torneos.push({ n: 'Amistosos y torneos cortos', p, tabla: [] });
 for (const [a, t] of Object.entries(nuevas.temporadas)) T[a] = { ...t, nueva: 1 };
 const ANIOS = Object.keys(T).map(Number), vecino = (a, d) => ANIOS[ANIOS.indexOf(a) + d];
 const cercano = a => ANIOS.reduce((p, q) => Math.abs(q - a) < Math.abs(p - a) ? q : p);
@@ -64,7 +59,7 @@ function puesto(t) {
 function numeros(t) {
   const [g, e, p, gf, gc] = t.r, n = g + e + p; if (!n) return '';
   const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
-  return `${!t.nueva ? 'En la liga' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
+  return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
 }
 function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
   const hubo = gf !== null, c = !hubo || fuera ? 'n' : gf > gc ? 'g' : gf < gc ? 'p' : 'e0', q = [];
@@ -115,7 +110,7 @@ function pintar() {
   $('gira').hidden = !gira; if (gira) { $('gira').innerHTML = `<h3>El equipo de la gira</h3><figure><img src="${gira.foto}" width="${gira.w}" height="${gira.h}" alt="El equipo con camiseta de franjas celestes y blancas" loading="lazy"><figcaption>${pieFoto(gira)}</figcaption></figure><figure><ul class="cancha" style="--remera:#6fb3e0"></ul><figcaption>${esc(formacion(gira))}</figcaption></figure>`; once($('gira').querySelector('.cancha'), gira.once); }
   $('partidos').innerHTML = t.torneos.map(q => `<section><h3>${esc(q.n)}</h3><ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
   const propios = t.goles.filter(g => !g[2]), contra = t.goles.filter(g => g[2]);
-  $('goleadores').hidden = !propios.length; $('goleadores').innerHTML = `<h3>Goleadores</h3><table><thead><tr><th scope="col">Jugador</th><th scope="col">Goles</th></tr></thead><tbody>${propios.map(([n, c]) => `<tr><th scope="row">${esc(alReves(n))}</th><td>${c}</td></tr>`).join('')}</tbody></table>${contra.length ? `<p class="contra">En contra: ${lista(contra.map(([n, c, q]) => `${esc(alReves(n))} (${esc(q)})${c > 1 ? `, ${c}` : ''}`))}.</p>` : ''}`;
+  $('goleadores').hidden = !propios.length; $('goleadores').innerHTML = `<h3>Goleadores${t.golesDe ? ` en ${esc(t.golesDe)}` : ''}</h3><table><thead><tr><th scope="col">Jugador</th><th scope="col">Goles</th></tr></thead><tbody>${propios.map(([n, c]) => `<tr><th scope="row">${esc(alReves(n))}</th><td>${c}</td></tr>`).join('')}</tbody></table>${contra.length ? `<p class="contra">En contra: ${lista(contra.map(([n, c, q]) => `${esc(alReves(n))} (${esc(q)})${c > 1 ? `, ${c}` : ''}`))}.</p>` : ''}`;
   const con = t.torneos.filter(q => q.tabla.length); $('tabla').hidden = !con.length; $('tabla').innerHTML = con.map((q, i) => `<h3${i ? ' style="margin-top:2.4rem"' : ''}>${i || con.length > 1 ? 'Tabla, ' + esc(q.n) : 'Tabla'}</h3>${tabla(q.tabla)}`).join('');
   $('plantel').hidden = !t.plantel.length; $('plantel').innerHTML = `<h3>${cuantos(t.plantel.length, 'jugador', 'jugadores')} en el plantel</h3><div class="puestos">${PUESTO.map((p, i) => [p, t.plantel.filter(x => x[1] === i)]).filter(x => x[1].length).map(([p, v]) => `<div><h4>${p}</h4>${v.map(([n]) => `<button type="button" data-n="${esc(n)}">${esc(alReves(n))}</button>`).join('')}</div>`).join('')}</div>`;
   $('notas').innerHTML = t.notas.map(n => `<p>${esc(n)}</p>`).join(''); $('notas').hidden = !t.notas.length;
