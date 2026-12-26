@@ -108,5 +108,25 @@
   "w": 1300,
   "h": 845,
   "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
+  "archivo": "1924-chile-visita-la-nacion.webp",
+  "fecha": "1924-11-22",
+  "fuente": "Diario La Nación, Santiago de Chile",
+  "epigrafe": "Durante la visita de la delegación mendocina a nuestra Imprenta",
+  "url": "https://archive.org/details/DiarioLaNacionSantiago_19241122/page/n15/mode/1up",
+  "w": 1164,
+  "h": 699,
+  "nota": "Gira por Chile. Sin nombres en el epígrafe."
+ },
+ {
+  "archivo": "1924-chile-equipo.webp",
+  "fecha": "1924-11-24",
+  "fuente": "Diario La Nación, Santiago de Chile",
+  "epigrafe": "El equipo mendocino",
+  "url": "https://archive.org/details/DiarioLaNacionSantiago_19241124/page/n9/mode/1up",
+  "w": 762,
+  "h": 556,
+  "nota": "El equipo que empató 1 a 1 con el combinado de Santiago el 23 de noviembre. Sin nombres en el epígrafe."
  }
 ]
