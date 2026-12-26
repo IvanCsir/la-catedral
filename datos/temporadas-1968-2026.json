@@ -2805,7 +2805,7 @@
 },"amistosos":{
 "1919":[
 ["Amistoso","Quilmes",3,3,"V",null,null,1,"25/5/1919"],
-["Amistoso","Independiente de Avellaneda",1,2,"V","Rodríguez",null,1,"29/5/1919"]
+["Amistoso","Independiente de Avellaneda",1,2,"V","Rodríguez",null,1,"28/5/1919"]
 ],
 "1920":[
 ["Amistoso","Asociación Amateurs",2,2,"V","A. Portillo y Ávila (de penal)",null,1,"9/7/1920"],
@@ -2813,7 +2813,7 @@
 ],
 "1921":[
 ["Amistoso","Combinado de San Juan",5,2,"V",null,null,1,"25/5/1921"],
-["Amistoso","Talleres de Córdoba",1,3,"L","Odino",null,1,"1/11/1921"],
+["Amistoso","Talleres de Córdoba",1,3,"L","Odino",null,1,"30/10/1921"],
 ["Amistoso","Racing de San Juan",6,1,"L","Ávila (5) y Boveri",null,1,"13/11/1921"]
 ],
 "1922":[
@@ -2821,7 +2821,7 @@
 ],
 "1923":[
 ["Amistoso","Racing de San Juan",5,1,"V",null,null,1,"29/6/1923"],
-["Amistoso","San Martín de San Juan",11,0,"L","Oliva, Deibe (6), Figueroa, Andía (2) y Odino",null,1,"25/7/1923"],
+["Amistoso","San Martín de San Juan",11,0,"L","Oliva, Deibe (6), Figueroa, Andía (2) y Odino",null,1,"25/8/1923"],
 ["Copa XX de Septiembre","Atlético Palmira",0,0,"L","","En la cancha de Asociación Sportiva Italiana.",1,"16/9/1923"],
 ["Copa XX de Septiembre","Atlético Palmira",1,1,"L",null,"En la cancha de Asociación Sportiva Italiana.",1,"20/9/1923"]
 ],
@@ -2847,7 +2847,7 @@
 ],
 "1927":[
 ["Amistoso","Montevideo Wanderers de Uruguay",1,1,"L","V. González",null,1,"22/5/1927"],
-["Amistoso","Montevideo Wanderers de Uruguay",1,3,"L","M. Portillo",null,1,"25/5/1927"],
+["Amistoso","Montevideo Wanderers de Uruguay",1,3,"L","M. Portillo",null,1,"26/5/1927"],
 ["Amistoso","Boca Juniors",2,2,"L","Portillo (2)",null,1,"30/10/1927"]
 ],
 "1928":[
@@ -2911,12 +2911,12 @@
 "1944":[
 ["Torneo Reducido","Andes Talleres",1,0,"V",null,"En la cancha de Gimnasia y Esgrima.",1,"25/5/1944"],
 ["Torneo Reducido","Deportivo Guaymallén y Jorge Newbery",3,1,"L",null,null,1,"27/5/1944"],
-["Torneo Reducido","Gimnasia y Esgrima",5,2,"L",null,null,1,"28/5/1944"]
+["Torneo Reducido","Gimnasia y Esgrima",5,2,"L",null,null,1,"28/5/1944"],
+["Amistoso","Racing",4,1,"L","Soares (2), Baglione y Pérez",null,1,"10/12/1944"]
 ],
 "1945":[
 ["Torneo Cuadrangular","Gimnasia y Esgrima",1,0,"L",null,null,1,"12/5/1945"],
-["Torneo Cuadrangular","Godoy Cruz",1,1,"L",null,"Perdió 2 a 3 por penales.",1,"13/5/1945"],
-["Amistoso","Racing",4,1,"L","Soares (2), Baglione y Pérez",null,1,"9/12/1945"]
+["Torneo Cuadrangular","Godoy Cruz",1,1,"L",null,"Perdió 2 a 3 por penales.",1,"13/5/1945"]
 ],
 "1946":[
 ["Amistoso","Newell's",1,5,"L","López",null,1,"3/2/1946"],
@@ -2942,7 +2942,7 @@
 ],
 "1950":[
 ["Cuadrangular Año del General San Martín","Godoy Cruz",0,1,"V","","En la cancha de Gimnasia y Esgrima.",1,"2/2/1950"],
-["Amistoso","Universidad de Chile",5,0,"L","García, Mourino, Pereyra, Romeaux y Rivas",null,1,"25/5/1950"],
+["Amistoso","Universidad de Chile",5,0,"L","García, Mourino, Pereyra, Romeaux y Rivas",null,1,"26/5/1950"],
 ["Amistoso","Universidad de Chile",2,2,"L","Romeaux y Lourido",null,1,"28/5/1950"],
 ["Torneo Reducido","Leonardo Murialdo",3,1,"L",null,null,1,"8/7/1950"],
 ["Torneo Reducido","Boca de Bermejo",6,1,"L",null,null,1,"8/7/1950"],
@@ -3018,7 +3018,7 @@
 ["Amistoso","Atlético de la Juventud de San Juan",2,3,"V",null,null,1,"19/3/1961"],
 ["Torneo de Verano","Godoy Cruz",1,1,"L",null,"En la cancha de Gimnasia y Esgrima.",1,"29/3/1961"],
 ["Torneo de Verano","Gimnasia y Esgrima",1,2,"L",null,null,1,"3/4/1961"],
-["Amistoso","Botafogo de Brasil",1,1,"L","Aliendro",null,1,"4/11/1961"],
+["Amistoso","Botafogo de Brasil",1,1,"L","Aliendro",null,1,"5/11/1961"],
 ["Amistoso","Independiente de Avellaneda",0,1,"L","",null,1,"19/11/1961"],
 ["Cuadrangular Especial","Atlético de la Juventud de San Juan",3,2,"V","Urquiza y Aliendro (2)",null,1,"17/12/1961"],
 ["Cuadrangular Especial","Atlético Argentino",1,0,"L","Braconi",null,1,"19/12/1961"],
@@ -3048,7 +3048,7 @@
 ["Amistoso","Bangu de Brasil",2,0,"L","Tarelli y Cortez",null,1,"19/2/1964"],
 ["Torneo de Verano","Gimnasia y Esgrima",2,6,"V",null,null,1,"23/2/1964"],
 ["Torneo de Verano","Atlético Palmira",1,1,"L",null,null,1,"29/2/1964"],
-["Amistoso","San Lorenzo",3,2,"L","Cortez, López y Cercetti",null,1,"10/3/1964"],
+["Amistoso","San Lorenzo",3,2,"L","Cortez, López y Cercetti",null,1,"19/6/1964"],
 ["Amistoso","River Plate",3,7,"V","López (3)",null,1,"25/8/1964"],
 ["Torneo de Verano","Atlético San Martín",5,5,"L",null,null,1,"12/11/1964"],
 ["Torneo de Verano","Atlético San Martín",3,2,"V",null,null,1,"22/11/1964"]

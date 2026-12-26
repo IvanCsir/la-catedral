@@ -12,7 +12,7 @@ function lejos({ d, m }) {
   return [a - 1, a, a + 1].map(y => ({ y, n: Math.round((Date.UTC(y, m - 1, d) - hoy) / 864e5) })).reduce((p, q) => Math.abs(q.n) < Math.abs(p.n) || (q.n > 0 && q.n === -p.n) ? q : p);
 }
 function cuando(e) {
-  const { y, n } = lejos(e), k = y - e.a, años = `${k} ${k === 1 ? 'año' : 'años'}`; if (!n) return `Hoy se cumplen ${años}.`;
+  const { y, n } = lejos(e), k = y - e.a, años = `${k} ${k === 1 ? 'año' : 'años'}`; if (!n) return `Hoy ${k === 1 ? 'se cumple' : 'se cumplen'} ${años}.`;
   const v = n < 0 ? (k === 1 ? 'se cumplió' : 'se cumplieron') : (k === 1 ? 'se cumple' : 'se cumplen'), c = n === 1 ? 'mañana' : n === -1 ? 'ayer' : n > 0 ? `en ${n} días` : `hace ${-n} días`;
   return `Hoy no hay ninguna fecha anotada, pero ${c} ${v} ${años} de esto.`;
 }
