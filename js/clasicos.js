@@ -15,8 +15,8 @@ const fila = r => { // el balance es de los oficiales; si nunca jugaron uno, de 
   return `<li><a href="rivales.html#${r.id}">${e ? `<img src="${esc(e)}" alt="" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(r.n[0])}</i>`}<span><b>${esc(r.n)}</b><small>${r.of.n ? '' : b.n === 1 ? 'Un amistoso: ' : 'Amistosos: '}${[b.g && cuantos(b.g, 'ganado', 'ganados'), b.e && cuantos(b.e, 'empatado', 'empatados'), b.p && cuantos(b.p, 'perdido', 'perdidos')].filter(Boolean).join(', ')}</small></span></a></li>`;
 };
 function listar() {
-  if (!R) return; const q = sinTilde(busca.value.trim()).split(/\s+/).filter(Boolean);
-  const v = q.length ? R.filter(r => q.every(p => r.clave.split(/[^a-z0-9]+/).some(c => c.startsWith(p)))) : SUGERIDOS.map(id => R.find(r => r.id === id)).filter(Boolean);
+  if (!R) return; const q = sinTilde(busca.value.trim()).split(/\s+/).filter(Boolean), lejos = r => q.every(p => sinTilde(r.n).includes(p)) ? 0 : 1; // primero los que se llaman así
+  const v = q.length ? R.filter(r => q.every(p => r.clave.split(/[^a-z0-9]+/).some(c => c.startsWith(p)))).sort((a, b) => lejos(a) - lejos(b)) : SUGERIDOS.map(id => R.find(r => r.id === id)).filter(Boolean);
   $('contraLista').innerHTML = v.length ? v.slice(0, 5).map(fila).join('') : '<li><p>No tenemos partidos con ese rival.</p></li>';
   $('contraAviso').textContent = q.length ? cuantos(v.length, 'rival', 'rivales') : '';
 }
