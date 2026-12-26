@@ -43,6 +43,6 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); r
 // ---------- Encabezado: se llena al pasar la portada y marca la sección que se está viendo ----------
 const barra = document.querySelector('.barra');
 new IntersectionObserver(([e]) => barra.classList.toggle('llena', !e.isIntersecting), { rootMargin: '-170px 0px 0px' }).observe($('portada'));
-const links = [...barra.querySelectorAll('nav a')];
+const links = [...barra.querySelectorAll('nav a')].filter(a => a.getAttribute('href')[0] === '#'); // Estadio va a otra página
 const ver = new IntersectionObserver(es => { for (const e of es) { const a = links.find(l => l.hash === '#' + e.target.id); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } }, { rootMargin: '-50% 0px -49%' });
 for (const l of links) ver.observe(document.querySelector(l.hash));

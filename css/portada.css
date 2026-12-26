@@ -1,4 +1,4 @@
-/* La portada: la foto de la tribuna, los juegos de hoy, la percha de camisetas y el plano del estadio. Usa catedral.css */
+/* La portada: la foto de la tribuna, los juegos de hoy, la percha de camisetas y el historial con los rivales. Usa catedral.css */
 
 /* ---------- La tribuna ----------
    La foto (scripts/toma-portada.js) cubre la pantalla: --h es su alto y --prop, ancho sobre alto. Si sobra de alto, se recorta más
@@ -110,33 +110,39 @@
 .ropa-botones{display:flex;flex-wrap:wrap;gap:.6rem}
 #girarla{min-width:12.5rem}
 
-/* ---------- El plano: líneas de cal sobre el pasto ---------- */
-.estadio{background:var(--pasto);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
-.estadio .ancho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(2rem,4vw,4rem);align-items:center}
-.est-txt>p{margin-top:1rem;max-width:34em}
-.est-txt a{color:inherit;font-weight:700;text-underline-offset:.2em}
-.plano{width:100%;max-width:min(27rem,56svh);margin:1.4rem auto 0;overflow:visible}
-.cal{fill:none;stroke:rgba(255,255,255,.75);stroke-width:2}
-.cal .calle{stroke-dasharray:10 9;opacity:.5}
-.plano .lugar{cursor:pointer;outline:none}
-.plano .lugar>path{fill:var(--noche-club);stroke:#fff;stroke-width:2;transition:fill .15s}
-.plano .lugar>circle{fill:#fff}
-.plano text{fill:#fff;font-size:15px;font-weight:700;text-anchor:middle;transition:fill .15s}
-.plano .toque{fill:transparent}
-.plano .lugar:hover>path{fill:var(--azul-claro)}
-.plano .lugar:hover text,.plano .lugar.va text{text-decoration:underline}
-.plano .lugar.va>path{fill:var(--pintura)}
-.plano .lugar.va:not(.punto) text{fill:var(--noche-club);text-decoration:none}
-.plano .lugar.va>circle{fill:var(--oro)}
-.plano .lugar.punto.va text{fill:var(--oro);text-decoration:none}
-.plano .lugar:focus-visible>:is(path,.toque){stroke:var(--oro);stroke-width:4}
-.vista-fotos{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:#174f27}
-.vista-fotos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vista-fotos img.foto-abre{animation:foto-abre .55s var(--curva)}
-@keyframes foto-abre{from{clip-path:circle(0 at var(--dx,50%) var(--dy,50%))}to{clip-path:circle(125% at var(--dx,50%) var(--dy,50%))}}
-.vista figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.1rem}
-.vista b{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2}
-.vista .boton{flex:none}
+/* ---------- La Lepra contra todos: los clásicos y el buscador de rivales (js/clasicos.js) ---------- */
+.contra{--g:var(--azul);--e:#fff;--p:#8395c4;background:var(--pasto);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
+.contra .ancho{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(1.4rem,2.4vw,2.2rem) clamp(2rem,4vw,4rem);align-items:start}
+.contra-cabeza{grid-column:1/-1}
+.contra-cabeza p{margin-top:.7rem}
+.clasicos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,1.2vw,1.1rem)}
+.clasicos a{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;height:100%;min-height:15.2rem;padding:clamp(1rem,1.8vw,1.6rem);border-radius:4px;background:var(--cielo);color:var(--noche-club);text-decoration:none;transition:background .15s}
+.clasicos a:hover{background:var(--pintura)}
+.cl-quien{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.1}
+.cl-quien img{width:56px;height:56px;object-fit:contain}
+.cl-quien b{font-weight:800;letter-spacing:-.01em}
+.clasicos a:hover b{text-decoration:underline;text-underline-offset:.15em}
+.cl-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.7rem .6rem}
+.cl-nums>span{font-size:.98rem;color:#3c4872}
+.cl-nums strong{display:block;font-weight:900;font-stretch:120%;font-size:clamp(2.3rem,3.8vw,3.4rem);line-height:.95;letter-spacing:-.03em;color:var(--azul);font-variant-numeric:tabular-nums}
+.cl-nums .barrita{grid-column:1/-1}
+.contra .barrita{display:flex;gap:2px;height:10px}
+.contra .barrita i{flex:0 1 0;min-width:3px;background:var(--g)}
+.contra .barrita .e{background:var(--e);box-shadow:inset 0 0 0 1px rgba(23,34,107,.25)}
+.contra .barrita .p{background:var(--p)}
+.contra-quien label{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2;margin-bottom:.6rem}
+.contra-quien input{width:100%;height:52px;padding:0 1rem;border:0;border-radius:4px;background:var(--pintura);color:var(--noche-club);font-weight:600}
+.contra-quien input::placeholder{color:#5b668c;font-weight:400;opacity:1}
+.contra-quien ul{min-height:21.2rem;margin:.5rem 0 1rem}
+.contra-quien li+li{border-top:1px solid rgba(255,255,255,.28)}
+.contra-quien li a{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;gap:.8rem;min-height:4.2rem;padding:.4rem 0;color:inherit;text-decoration:none;font-weight:700;line-height:1.2}
+.contra-quien li a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.contra-quien li b{font-weight:700}
+.contra-quien li small{display:block;margin-top:.15rem;font-size:.95rem;font-weight:400;font-variant-numeric:tabular-nums}
+.contra-quien li :is(img,i){width:36px;height:36px;object-fit:contain}
+.contra-quien li i{display:grid;place-items:center;border-radius:4px 4px 50% 50%;background:rgba(255,255,255,.2);font-style:normal;font-weight:800}
+.contra-quien li p{padding:1rem 0}
+.contra-quien .boton{width:100%}
 
 /* ---------- La historia: papel de diario, y una foto por época que abre el recorrido en ese año ---------- */
 .antes-hubo{background:#dcdee2;padding:clamp(3.4rem,5vw,5rem) 0}
@@ -181,10 +187,8 @@
   .epocas li:nth-child(3){flex-basis:min(19rem,74vw)}
   .ep-foto{height:13rem}
   .epocas a:focus-visible{outline-offset:-3px}
-  .estadio .ancho{grid-template-columns:minmax(0,1fr)}
-  .est-txt{display:contents}
-  .est-txt h2{order:-3}.est-txt>p{order:-2;margin-top:-1rem}.vista{order:-1}
-  .plano{margin-top:0}
+  .contra .ancho{grid-template-columns:minmax(0,1fr)}
+  .contra-quien ul{min-height:0}
 }
 @media (max-width:720px){
   .cesped{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.6rem;height:auto;padding-top:4rem;padding-bottom:.9rem}
@@ -197,7 +201,9 @@
   .paso{top:auto;bottom:0;width:52px;height:52px}
   .ropero{height:calc(var(--lado)*1.1 + 20px)}
   .ropa-botones,.ropa-botones .boton{width:100%}
-  .vista figcaption{flex-direction:column;align-items:stretch}
+  .clasicos{grid-template-columns:minmax(0,1fr)}
+  .clasicos a{min-height:10.4rem;gap:.7rem}
+  .cl-quien img{width:42px;height:42px}
   .ah-botones .boton{width:100%}
 }
 @media (max-width:1100px){

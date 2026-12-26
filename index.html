@@ -40,7 +40,7 @@
 <a class="saltar" href="#juegos">Ir al contenido</a>
 <header class="barra">
   <a class="marca" href="#portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
-  <nav aria-label="Secciones"><a href="#portada">Inicio</a><a href="#juegos">Juegos</a><a href="#camisetas">Camisetas</a><a href="#estadio-3d">Estadio</a><a href="#historia">Historia</a></nav>
+  <nav aria-label="Secciones"><a href="#portada">Inicio</a><a href="#juegos">Juegos</a><a href="#camisetas">Camisetas</a><a href="estadio.html">Estadio</a><a href="#historia">Historia</a></nav>
 </header>
 
 <section class="hero" id="portada" aria-label="Portada">
@@ -132,32 +132,25 @@
   <noscript><p class="ancho">Para ver las camisetas hace falta JavaScript.</p></noscript>
 </section>
 
-<section class="estadio" id="estadio-3d" aria-labelledby="tEstadio">
+<section class="contra" id="rivales" aria-labelledby="tRivales">
   <div class="ancho">
-    <div class="est-txt">
-      <h2 id="tEstadio">El Gargantini por dentro</h2>
-      <p>Tocá un lugar del plano y mirá qué se ve desde ahí. En el estadio 3D los recorrés todos caminando. <a href="historia.html">Cómo era en 1925, con velódromo y todo</a></p>
-      <svg class="plano" id="plano" viewBox="0 0 400 470" role="group" aria-label="Plano del estadio">
-        <g class="cal" aria-hidden="true">
-          <rect x="128" y="112" width="144" height="222"/><path d="M128 223h144"/><circle cx="200" cy="223" r="24"/><circle cx="200" cy="223" r="1.500"/>
-          <path d="M157 112v36h86v-36M180 112v13h40v-13M157 334v-36h86v36M180 334v-13h40v13"/><path d="M186 148a18 18 0 0 0 28 0M186 298a18 18 0 0 1 28 0"/>
-          <path class="calle" d="M14 20v430M386 20v430"/>
-        </g>
-        <g class="lugar" role="button" tabindex="0" aria-pressed="false" data-lugar="norte" aria-label="Popular Norte"><path d="M104 40h192l-14 58H118z"/><text x="200" y="76">Popular Norte</text></g>
-        <g class="lugar" role="button" tabindex="0" aria-pressed="false" data-lugar="sur" aria-label="Popular Sur"><path d="M118 348h164l14 58H104z"/><text x="200" y="384">Popular Sur</text></g>
-        <g class="lugar" role="button" tabindex="0" aria-pressed="false" data-lugar="oeste" aria-label="Platea Oeste"><path d="M112 130v158l-54 14V130z"/><text transform="translate(90 214) rotate(-90)">Platea Oeste</text></g>
-        <g class="lugar" role="button" tabindex="0" aria-pressed="false" data-lugar="este" aria-label="Platea Este"><path d="M288 104v238l46 14V90z"/><text transform="translate(308 223) rotate(90)">Platea Este</text></g>
-        <g class="lugar punto" role="button" tabindex="0" aria-pressed="false" data-lugar="cancha" aria-label="El campo de juego"><rect class="toque" x="130" y="150" width="140" height="146"/><text x="200" y="266">Cancha</text></g>
-        <g class="lugar punto" role="button" tabindex="0" aria-pressed="false" data-lugar="playon" aria-label="El playón"><rect class="toque" x="36" y="66" width="68" height="56"/><circle cx="78" cy="90" r="6"/><text x="72" y="113">Playón</text></g>
-        <g class="lugar punto" role="button" tabindex="0" aria-pressed="false" data-lugar="tipas" aria-label="Avenida de las Tipas"><rect class="toque" x="2" y="130" width="50" height="150"/><circle cx="26" cy="152" r="6"/><text transform="translate(31 214) rotate(-90)">Las Tipas</text></g>
-        <g class="lugar punto" role="button" tabindex="0" aria-pressed="false" data-lugar="frente" aria-label="El frente del club, sobre Boulogne Sur Mer"><rect class="toque" x="346" y="150" width="52" height="150"/><circle cx="371" cy="168" r="6"/><text transform="translate(366 232) rotate(90)">Frente</text></g>
-        <g class="lugar punto" role="button" tabindex="0" aria-pressed="false" data-lugar="callecita" aria-label="La callecita del sur"><rect class="toque" x="130" y="410" width="140" height="52"/><circle cx="154" cy="438" r="6"/><text x="214" y="443">La callecita</text></g>
-      </svg>
+    <div class="contra-cabeza">
+      <h2 id="tRivales">La Lepra contra todos</h2>
+      <p>El historial con cada rival, partido por partido, de 1913 a hoy.</p>
     </div>
-    <figure class="vista">
-      <div class="vista-fotos" id="vistaFotos"><img src="estadio-3d.jpg" width="1305" height="897" alt="El estadio Bautista Gargantini visto desde arriba, en el modelo 3D" loading="lazy"></div>
-      <figcaption><div aria-live="polite"><b id="vistaNombre">El estadio desde arriba</b><span id="vistaNota">Todo el Gargantini, con el parque alrededor.</span></div><a class="boton claro" id="vistaIr" href="estadio.html">Entrar al estadio</a></figcaption>
-    </figure>
+    <ul class="clasicos" id="clasicos" aria-label="Los clásicos">
+      <li><a href="rivales.html#gimnasia-y-esgrima-de-mendoza" data-rival="gimnasia-y-esgrima-de-mendoza"><span class="cl-quien"><img src="escudos/14687.png" alt="" loading="lazy" decoding="async"><b>Gimnasia</b></span><span class="cl-nums"></span></a></li>
+      <li><a href="rivales.html#godoy-cruz" data-rival="godoy-cruz"><span class="cl-quien"><img src="escudos/12574.png" alt="" loading="lazy" decoding="async"><b>Godoy Cruz</b></span><span class="cl-nums"></span></a></li>
+      <li><a href="rivales.html#atletico-san-martin" data-rival="atletico-san-martin"><span class="cl-quien"><img src="escudos/8413.png" alt="" loading="lazy" decoding="async"><b>San Martín</b></span><span class="cl-nums"></span></a></li>
+      <li><a href="rivales.html#deportivo-maipu" data-rival="deportivo-maipu"><span class="cl-quien"><img src="escudos/19523.png" alt="" loading="lazy" decoding="async"><b>Deportivo Maipú</b></span><span class="cl-nums"></span></a></li>
+    </ul>
+    <div class="contra-quien">
+      <label for="contraQuien">¿Contra quién?</label>
+      <input type="search" id="contraQuien" autocomplete="off" spellcheck="false" placeholder="Por ejemplo, Boca o Huracán">
+      <p class="oculto" id="contraAviso" role="status"></p>
+      <ul id="contraLista"></ul>
+      <a class="boton claro" id="contraTodos" href="rivales.html">Ver todos los rivales</a>
+    </div>
   </div>
 </section>
 
@@ -166,7 +159,7 @@
     <div class="ah-txt">
       <h2 id="tHistoria">Antes hubo un velódromo</h2>
       <p>La cancha de la Lepra se estrenó en 1925, adentro de una pista de ciclismo. Recorré en 3D cómo fue cambiando, de 1907 a hoy, y date una vuelta en moto por el peralte.</p>
-      <div class="ah-botones"><a class="boton" href="historia.html">Recorrer la historia</a><a class="boton hueco" href="temporadas.html">Ver los partidos año por año</a><a class="boton hueco" href="rivales.html">Ver el historial con cada rival</a></div>
+      <div class="ah-botones"><a class="boton" href="historia.html">Recorrer la historia</a><a class="boton hueco" href="temporadas.html">Ver los partidos año por año</a></div>
     </div>
   </div>
   <ol class="epocas" aria-label="Empezar por una época">
@@ -192,6 +185,6 @@
 <script type="module" src="js/hoy.js"></script>
 <script type="module" src="js/almanaque.js"></script>
 <script type="module" src="js/percha.js"></script>
-<script type="module" src="js/plano.js"></script>
+<script type="module" src="js/clasicos.js"></script>
 </body>
 </html>
