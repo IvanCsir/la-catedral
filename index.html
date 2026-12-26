@@ -135,12 +135,18 @@
 <section class="estadio" id="estadio-3d" aria-labelledby="tEstadio">
   <div class="ancho">
     <div class="est-txt">
-      <h2 id="tEstadio">El Gargantini por dentro</h2>
-      <p>Las tribunas, la cancha, el túnel y los vestuarios, en 3D y para recorrerlos caminando. <a href="historia.html">Cómo era en 1925, con velódromo y todo</a></p>
+      <h2 id="tEstadio">El Gargantini, ayer y hoy</h2>
+      <p>Arrastrá la línea: de un lado, el Stadium de 1925, con su velódromo; del otro, el estadio de hoy, visto desde el mismo lugar. <a href="historia.html#e1925">Cómo fue cambiando</a></p>
     </div>
     <figure class="vista">
-      <img src="estadio-3d.jpg" width="1305" height="897" alt="El estadio Bautista Gargantini visto desde arriba, en el modelo 3D" loading="lazy">
-      <figcaption><div><b>El estadio desde arriba</b>Todo el Gargantini, con el parque alrededor.</div><a class="boton claro" href="estadio.html">Entrar al estadio</a></figcaption>
+      <div class="ayer-hoy" id="ayerHoy">
+        <img src="historia/aerea-1925.webp" width="738" height="479" alt="El Stadium desde el aire en 1925, con la pista del velódromo alrededor de la cancha" loading="lazy" decoding="async">
+        <img class="hoy" src="vistas/estadio-hoy.webp" width="1476" height="958" alt="El Bautista Gargantini de hoy, en el modelo 3D, desde el mismo lugar" loading="lazy" decoding="async">
+        <span class="ah-anio" aria-hidden="true">1925</span><span class="ah-anio der" aria-hidden="true">Hoy</span>
+        <input type="range" id="epoca" min="0" max="100" step="1" value="50" aria-label="Comparar 1925 con hoy">
+        <span class="ah-linea" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.600"/></svg></span>
+      </div>
+      <figcaption><div>La foto de 1925 es del Álbum de Mendoza, de 1939. La de hoy es del modelo en 3D.</div><a class="boton claro" href="estadio.html">Entrar al estadio</a></figcaption>
     </figure>
   </div>
 </section>
@@ -198,6 +204,7 @@
 <script type="module" src="js/hoy.js"></script>
 <script type="module" src="js/almanaque.js"></script>
 <script type="module" src="js/percha.js"></script>
+<script type="module" src="js/ayer-hoy.js"></script>
 <script type="module" src="js/clasicos.js"></script>
 </body>
 </html>
