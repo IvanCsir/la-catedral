@@ -157,6 +157,9 @@ const num = p => +(p?.[0].match(/^Fecha (\d+)$/)?.[1] ?? NaN);
 for (const t of Object.values(T).flat()) t.p.forEach((p, i, v) => { if (num(p) === num(v[i - 1]) && num(v[i + 1]) === num(p) + 2) p[0] = `Fecha ${num(p) + 1}`; });
 for (const a of [2025, 2026]) for (const t of T[a]) if (/^Torneo (Apertura|Clausura)/.test(t.n) && t.p[16]) t.p[16][0] = 'Octavos de final';
 for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = [...Object.values(T).flat().flatMap(t => t.p), ...Object.values(mza.amistosos).flat()].filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
+for (const [f, buena] of Object.entries(aparte.fechas)) for (const [a, v] of Object.entries(mza.amistosos)) for (const p of v.filter(q => q[8] === f)) { // después de los goles, que van con la fecha de RSSSF; puede cambiar de año
+  p[8] = buena; const b = buena.split('/')[2]; if (b !== a) { v.splice(v.indexOf(p), 1); (mza.amistosos[b] ??= []).push(p); }
+}
 for (const [fecha, r] of Object.entries(aparte.resultados)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Resultado del ${fecha}: ${v.length} partidos`); [v[0][2], v[0][3]] = r; } // los que RSSSF tiene al revés
 for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
 
