@@ -1,4 +1,4 @@
-/* La portada: la foto de la tribuna, los juegos de hoy, la percha de camisetas y el historial con los rivales. Usa catedral.css */
+/* La portada: la foto de la tribuna, los juegos de hoy, la percha de camisetas, el estadio y el historial con los rivales. Usa catedral.css */
 
 /* ---------- La tribuna ----------
    La foto (scripts/toma-portada.js) cubre la pantalla: --h es su alto y --prop, ancho sobre alto. Si sobra de alto, se recorta más
@@ -110,8 +110,18 @@
 .ropa-botones{display:flex;flex-wrap:wrap;gap:.6rem}
 #girarla{min-width:12.5rem}
 
+/* ---------- El estadio, sobre el pasto ---------- */
+.estadio{background:var(--pasto);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
+.estadio .ancho{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.4rem,4vw,4rem);align-items:center}
+.est-txt>p{margin-top:1rem;max-width:34em}
+.est-txt a{color:inherit;font-weight:700;text-underline-offset:.2em}
+.vista img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:4px;background:#174f27}
+.vista figcaption{display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;margin-top:1.1rem}
+.vista b{display:block;font-weight:800;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.2}
+.vista .boton{flex:none}
+
 /* ---------- La Lepra contra todos: los clásicos y el buscador de rivales (js/clasicos.js) ---------- */
-.contra{--g:var(--azul);--e:#fff;--p:#8395c4;background:var(--pasto);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
+.contra{--g:var(--azul);--e:#fff;--p:#8395c4;background:var(--azul);color:#fff;padding:clamp(3.4rem,5vw,5rem) 0}
 .contra .ancho{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(1.4rem,2.4vw,2.2rem) clamp(2rem,4vw,4rem);align-items:start}
 .contra-cabeza{grid-column:1/-1}
 .contra-cabeza p{margin-top:.7rem}
@@ -187,7 +197,7 @@
   .epocas li:nth-child(3){flex-basis:min(19rem,74vw)}
   .ep-foto{height:13rem}
   .epocas a:focus-visible{outline-offset:-3px}
-  .contra .ancho{grid-template-columns:minmax(0,1fr)}
+  :is(.estadio,.contra) .ancho{grid-template-columns:minmax(0,1fr)}
   .contra-quien ul{min-height:0}
 }
 @media (max-width:720px){
@@ -201,6 +211,7 @@
   .paso{top:auto;bottom:0;width:52px;height:52px}
   .ropero{height:calc(var(--lado)*1.1 + 20px)}
   .ropa-botones,.ropa-botones .boton{width:100%}
+  .vista figcaption{flex-direction:column;align-items:stretch}
   .clasicos{grid-template-columns:minmax(0,1fr)}
   .clasicos a{min-height:10.4rem;gap:.7rem}
   .cl-quien img{width:42px;height:42px}
