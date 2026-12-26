@@ -1,5 +1,25 @@
 [
  {
+  "archivo": "1913-campeon.webp",
+  "fecha": "1914-01",
+  "fuente": "Fray Mocho n.º 91",
+  "epigrafe": "«MENDOZA. — La temporada de football. El team «Independientes» que jugó con el «Wanders», ganador por 3 a 1, y vencedor del campeonato 1913 de primera división»",
+  "url": "https://archive.org/details/RevistaFrayMocho_091/page/n106/mode/1up",
+  "w": 837,
+  "h": 615,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
+  "archivo": "1913-ganador-de-gimnasia.webp",
+  "fecha": "1913-10",
+  "fuente": "Mundo Argentino n.º 143",
+  "epigrafe": "«DE MENDOZA. Equipo del «Independiente», ganador por 2 a 1, contra «Gimnasia y Esgrima»»",
+  "url": "https://archive.org/details/RevistaMundoArgentino_0143/page/n22/mode/1up",
+  "w": 1080,
+  "h": 550,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
   "archivo": "1914-copa-pro-newbery.webp",
   "fecha": "1914-04-11",
   "fuente": "Caras y Caretas n.º 810",
@@ -20,6 +40,46 @@
   "nota": "El epígrafe no trae los nombres de los jugadores."
  },
  {
+  "archivo": "1914-empate-con-gimnasia.webp",
+  "fecha": "1914-01",
+  "fuente": "Mundo Argentino n.º 159",
+  "epigrafe": "«MENDOZA. — Football. Equipo del «Independiente», que jugó un partido con «Gimnasia y Esgrima», resultando empatados 2 a 2»",
+  "url": "https://archive.org/details/RevistaMundoArgentino_0159/page/n13/mode/1up",
+  "w": 1470,
+  "h": 870,
+  "nota": "El epígrafe no trae los nombres de los jugadores. Es casi la misma toma que la de Fray Mocho n.º 91."
+ },
+ {
+  "archivo": "1916-campeon.webp",
+  "fecha": "1917-01",
+  "fuente": "Fray Mocho n.º 247",
+  "epigrafe": "«Team de Independiente, primera división, vencedor del campeonato en 1916. De pie, de izquierda a derecha: D. Lorenzo, A. Bertolini, V. Millán, S. Garros, F. Franco, A. Macías, R. Zamora (linesmann); sentados, A. Portillo, J. Espinosa, J. Agüero (capitán), C. Trotti y A. Andía»",
+  "url": "https://archive.org/details/RevistaFrayMocho_247/page/n35/mode/1up",
+  "w": 1305,
+  "h": 730,
+  "nota": "Trae todos los nombres, en orden."
+ },
+ {
+  "archivo": "1919-cinco-campeonatos.webp",
+  "fecha": "1919-04",
+  "fuente": "Mundo Argentino n.º 430",
+  "epigrafe": "«MENDOZA. El team de la U. M. de F., ganador de cinco campeonatos consecutivos»",
+  "url": "https://archive.org/details/RevistaMundoArgentino_0430/page/n12/mode/1up",
+  "w": 1020,
+  "h": 620,
+  "nota": "El epígrafe no trae los nombres de los jugadores. No nombra al club: se deduce por la camiseta y los cinco títulos seguidos."
+ },
+ {
+  "archivo": "1920-con-la-liga-rosarina.webp",
+  "fecha": "1920-07",
+  "fuente": "Fray Mocho n.º 431",
+  "epigrafe": "«Team Independiente Rivadavia, de Mendoza, que empató con Liga Rosarina, marcando 1 a 1 goals»",
+  "url": "https://archive.org/details/RevistaFrayMocho_431/page/n20/mode/1up",
+  "w": 834,
+  "h": 560,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
   "archivo": "1922-equipo.webp",
   "fecha": "1922-12-23",
   "fuente": "Caras y Caretas n.º 1264",
@@ -37,6 +97,16 @@
   "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1923-08-25_N_1299/page/n132/mode/1up",
   "w": 933,
   "h": 471,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
+  "archivo": "1923-ex-campeon.webp",
+  "fecha": "1923-07",
+  "fuente": "Fray Mocho n.º 585",
+  "epigrafe": "««Fray Mocho» en Mendoza. Team de Independiente Rivadavia, ex campeón, durante 9 años, cuyo reciente encuentro con Gimnasia y Esgrima, por la copa Competencia, resultó empatado en 2 goals por bando»",
+  "url": "https://archive.org/details/RevistaFrayMocho_585/page/n20/mode/1up",
+  "w": 1300,
+  "h": 845,
   "nota": "El epígrafe no trae los nombres de los jugadores."
  }
 ]
