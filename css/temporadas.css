@@ -90,6 +90,8 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .fechas .p .m{background:#b5c1da;box-shadow:none}
 .fechas .n .m{background:none;box-shadow:none;font-weight:600}
 .fechas .r{font-weight:700;line-height:1.2}
+.fechas .r a{color:inherit;text-decoration:none}
+.fechas .r a:hover{text-decoration:underline;text-underline-offset:.2em}
 .fechas .r small{font-size:.92rem;font-weight:400;color:#3c4872;white-space:nowrap}
 .fechas .q{font-size:.98rem;line-height:1.3;color:#24305f}
 .fechas .q em{font-style:normal;display:block}

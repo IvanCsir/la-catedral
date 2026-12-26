@@ -2,6 +2,7 @@
 // Hasta 1967 los datos salen de los libros de Cristian Minich (datos/temporadas-1913-1967.json) y de 1968 en adelante, de RSSSF
 // (datos/temporadas-1968-2026.json, que también trae los amistosos anteriores; los planteles son los de La Copa). Cada partido es [etapa, rival, goles a favor, en contra, L/V/N (null: no se sabe la cancha), goleadores (null: no hay registro), nota, 1 si no cuenta, día].
 import { catalogo } from './catalogo.js';
+import { idRival } from './rivales-datos.js';
 
 const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)'), dedo = matchMedia('(pointer:coarse)');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -64,7 +65,7 @@ function numeros(t) {
 function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
   const hubo = gf !== null, c = !hubo || fuera ? 'n' : gf > gc ? 'g' : gf < gc ? 'p' : 'e0', q = [];
   if (goles) q.push(esc(goles)); else if (goles === null && gf && !dia) q.push('Sin registro de los goles'); if (nota) q.push(`<em>${esc(nota)}</em>`);
-  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r">${esc(rival)}${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`;
+  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r"><a href="rivales.html#${idRival(rival, anio)}">${esc(rival)}</a>${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`;
 }
 const tabla = v => `<table><thead><tr><th scope="col"><span class="oculto">Puesto</span></th><th scope="col">Equipo</th><th scope="col">Puntos</th></tr></thead><tbody>${v.map(([n, p], i) => `<tr${n === 'Independiente Rivadavia' ? ' class="azul"' : ''}><td>${i + 1}</td><th scope="row">${esc(n)}</th><td>${p ?? '–'}</td></tr>`).join('')}</tbody></table>`;
 

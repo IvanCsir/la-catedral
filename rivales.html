@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1440">
+<title>Historial contra cada rival · La Catedral</title>
+<link rel="icon" type="image/png" href="escudo.png">
+<link rel="apple-touch-icon" href="escudo.png">
+<link rel="canonical" href="https://ivancsir.github.io/la-catedral/rivales.html">
+<meta name="description" content="El historial de Independiente Rivadavia contra cada rival, de 1913 a hoy: ganados, empatados, perdidos, goles, rachas y todos los partidos.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="La Catedral">
+<meta property="og:title" content="La Lepra contra todos">
+<meta property="og:description" content="El historial con cada rival, partido por partido, de 1913 a hoy.">
+<meta property="og:url" content="https://ivancsir.github.io/la-catedral/rivales.html">
+<meta property="og:image" content="https://ivancsir.github.io/la-catedral/og/rivales.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La Lepra contra todos: los escudos de Gimnasia, Godoy Cruz, San Martín y Maipú">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/rivales.css">
+<script src="js/movimiento.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al historial</a>
+<header class="barra llena">
+  <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
+  <nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="juegos.html">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a><a href="historia.html" aria-current="true">Historia</a></nav>
+</header>
+
+<main>
+<section class="grada" aria-labelledby="titulo">
+  <div class="ancho cabeza">
+    <div>
+      <h1 id="titulo">La Lepra contra todos</h1>
+      <p id="bajada">El historial con cada rival, de 1913 a hoy.</p>
+    </div>
+    <div class="buscar">
+      <label for="busca">Buscá un rival</label>
+      <input type="search" id="busca" autocomplete="off" spellcheck="false" placeholder="Por ejemplo, Gimnasia">
+    </div>
+  </div>
+</section>
+
+<section class="hoja" id="contenido" tabindex="-1">
+  <div class="ancho">
+    <div class="controles">
+      <div class="tipos" id="tipos" role="group" aria-label="Qué partidos contar"></div>
+      <ul class="clave" aria-hidden="true"><li class="g">Ganados</li><li class="e">Empatados</li><li class="p">Perdidos</li></ul>
+    </div>
+    <p class="oculto" id="aviso" role="status"></p>
+    <div id="lista">
+      <table class="rivales">
+        <thead><tr id="cabezal"></tr></thead>
+        <tbody id="filas"></tbody>
+      </table>
+      <p class="nadie" id="nadie" hidden>No tenemos partidos con ese rival.</p>
+      <button class="boton" type="button" id="todos" hidden></button>
+    </div>
+    <article id="ficha" hidden aria-labelledby="nombre"></article>
+    <noscript><p>Para ver el historial hace falta JavaScript.</p></noscript>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="ancho">
+    <p>Los partidos definidos por penales cuentan como empates. Los que no se jugaron o se anularon están en la lista de cada rival, pero no se suman. La gira por América de 1937 va con los amistosos.</p>
+    <p>Los clubes que cambiaron de nombre van juntos; los que nacieron de una fusión, aparte. La Liga Mendocina llega hasta 1995: después la jugó un equipo de juveniles.</p>
+    <p>Los partidos hasta 1967 salen de «El campeón del pueblo», de Cristian Minich, y los demás, de <a href="https://www.rsssf.org/tablesa/arghist.html" target="_blank" rel="noopener">RSSSF</a>. En <a href="agradecimientos.html">agradecimientos</a> está de dónde sale cada cosa. Si ves un error o te falta un partido, <a href="agradecimientos.html#aportar">avisanos</a>.</p>
+    <div class="salidas"><a class="boton claro" href="temporadas.html">Ver los partidos año por año</a><a class="boton oscuro" href="historia.html">Recorrer la historia</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt=""><span><b>La Catedral</b>Página de hinchas, no oficial</span></p>
+    <nav aria-label="Sobre el sitio"><a href="agradecimientos.html">Agradecimientos</a><a href="terminos.html">Términos<span>&nbsp;y condiciones</span></a><a href="privacidad.html">Privacidad</a><a href="agradecimientos.html#aportar">¿Tenés datos y querés aportar?</a></nav>
+    <p class="firma">Hecho por <strong>Iván Freiberg</strong><a href="https://www.instagram.com/ivanfreiberg/" target="_blank" rel="noopener" aria-label="Instagram de Iván Freiberg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></svg></a><a href="https://x.com/ivanfreiberg" target="_blank" rel="noopener" aria-label="X de Iván Freiberg"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
+</footer>
+<a class="cafecito asoma" href="https://cafecito.app/ivanfreiberg" target="_blank" rel="noopener" aria-label="Invitanos un cafecito y bancá la web, en cafecito.app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3.500v3M12 3.500v3"/></svg><span><b>Invitanos un cafecito</b> y bancá la web</span></a>
+<script type="module" src="js/rivales.js"></script>
+</body>
+</html>

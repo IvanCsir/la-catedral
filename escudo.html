@@ -273,9 +273,9 @@ function render(){
 }
 
 function historial(id){
-  const h = HISTORIAL[id]; if(!h) return 'No tenemos registrado ningún partido oficial de la Lepra con este club desde 1968.';
-  const [n, g, e, p, gf, gc, a] = h, c = (x, uno, varios) => '<b>'+x+'</b> '+(x===1 ? uno : varios);
-  return 'Contra la Lepra, desde 1968: '+c(n,'partido oficial registrado','partidos oficiales registrados')+'. '+(n===1 ? (g ? 'Lo ganamos' : p ? 'Lo perdimos' : 'Fue empate')+' '+gf+' a '+gc+', en la temporada '+a+'.' : 'Ganamos '+g+', empatamos '+e+' y perdimos '+p+'. El último, en la temporada '+a+'.');
+  const h = HISTORIAL[id]; if(!h) return 'No tenemos registrado ningún partido oficial de la Lepra con este club.';
+  const [n, g, e, p, gf, gc, a, id2] = h, c = (x, uno, varios) => '<b>'+x+'</b> '+(x===1 ? uno : varios);
+  return 'Contra la Lepra, desde 1913: '+c(n,'partido oficial registrado','partidos oficiales registrados')+'. '+(n===1 ? (g ? 'Lo ganamos' : p ? 'Lo perdimos' : 'Fue empate')+' '+gf+' a '+gc+', en la temporada '+a+'.' : 'Ganamos '+g+', empatamos '+e+' y perdimos '+p+'. El último, en la temporada '+a+'.')+' <a href="rivales.html#'+id2+'">Ver el historial</a>';
 }
 function renderEnd(){
   const el = $('end');
