@@ -2,7 +2,7 @@
 // Una tabla es de un torneo si la fila de la Lepra tiene los mismos ganados, empatados, perdidos y goles que suman sus partidos: así no se puede
 // colar la de otro año. Las que RSSSF tiene con un gol o dos de diferencia, y las de zonas que son sólo una parte del torneo, están en APARTE.
 import { rival } from './partidos-mendoza.mjs';
-export const PAGINAS_TABLAS = ['arg68', 'arg73', 'arg77', 'arg79', 'arg80', 'arg82', 'argint80', 'argint85b', 'argint87', 'argint88', 'argint90', 'argint93', 'argint94'].map(f => `tablesa/${f}`);
+export const PAGINAS_TABLAS = ['arg68', 'arg73', 'arg77', 'arg79', 'arg80', 'arg82', 'argint80', 'argint85b', 'argint87', 'argint88', 'argint90', 'argint93', 'argint94', 'arg3-int05'].map(f => `tablesa/${f}`);
 
 const APARTE = [ // [año, torneo, página, fila de la Lepra en la tabla, título si el torneo tiene más de una]
   [1973, 'Liga Mendocina 1973', 'arg-mendoza73', [9, 9, 4, 39, 29]], [1973, 'Torneo de los 7 (1973)', 'arg-mendoza73', [4, 2, 0, 10, 7]], [1975, 'Campeonato Provincial 1975', 'arg-mendoza-prov75', [6, 1, 2, 11, 8]],
