@@ -429,7 +429,11 @@
  ["Torneo Amistad", "Godoy Cruz", 2, 1, "L", "Cabral (de penal) y Pregrasso", null, 1, "23/12/1967"],
  ["Torneo Amistad", "Godoy Cruz", 2, 3, "V", "Pregrasso (2)", null, 1, "27/1/1968"],
  ["Torneo Hermandad", "Gimnasia y Esgrima", 1, 0, "L", null, null, 1, "2/3/1977"],
- ["Cuadrangular Mendoza", "Huracán Las Heras", 7, 0, "L", "Baigorria, Quiroga, Carrizo (de penal), Olmos, J. Funes (2) y Cippitelli (de penal)", "En el Malvinas Argentinas.", 1, "5/2/1982"]
+ ["Cuadrangular Mendoza", "Huracán Las Heras", 7, 0, "L", "Baigorria, Quiroga, Carrizo (de penal), Olmos, J. Funes (2) y Cippitelli (de penal)", "En el Malvinas Argentinas.", 1, "5/2/1982"],
+ ["Amistoso", "Deportivo Guaymallén", 1, 2, "L", "García (de penal)", "Los suplentes empataron 1 a 1, con un gol de Reinoso, de penal.", 1, "14/1/2016"],
+ ["Amistoso", "Atlético Argentino", 1, 0, null, null, "El gol fue en contra. Los suplentes empataron 1 a 1, con un gol de Bruera.", 1, "17/1/2016"],
+ ["Copa Vendimia, semifinal", "Huracán Las Heras", 2, 0, "N", "Agüero y Aguirre (de penal)", "En el Malvinas Argentinas. Para Diario UNO, el primer gol fue de Bruera.", 1, "22/1/2016"],
+ ["Copa Vendimia, final", "Godoy Cruz", 0, 1, "N", "", "En el Malvinas Argentinas.", 1, "9/2/2016"]
 ],
 "partidos":[
  [2005, "Argentino A 2004/05, Apertura", "Fecha 1", "Luján de Cuyo", 3, 0, "L", "Del Bosco (2) y Bogado", null, 0, "12/9/2004"],

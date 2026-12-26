@@ -1,6 +1,6 @@
 // temporadas.html: una hoja por temporada, de 1913 a 2026, con la tira de fotos de arriba para elegir el año y el buscador de jugadores.
 // Hasta 1967 los datos salen de los libros de Cristian Minich (datos/temporadas-1913-1967.json) y de 1968 en adelante, de RSSSF
-// (datos/temporadas-1968-2026.json, que también trae los amistosos anteriores; los planteles son los de La Copa). Cada partido es [etapa, rival, goles a favor, en contra, L/V/N, goleadores (null: no hay registro), nota, 1 si no cuenta, día].
+// (datos/temporadas-1968-2026.json, que también trae los amistosos anteriores; los planteles son los de La Copa). Cada partido es [etapa, rival, goles a favor, en contra, L/V/N (null: no se sabe la cancha), goleadores (null: no hay registro), nota, 1 si no cuenta, día].
 import { catalogo } from './catalogo.js';
 
 const $ = id => document.getElementById(id), quieto = matchMedia('(prefers-reduced-motion:reduce)'), dedo = matchMedia('(pointer:coarse)');
