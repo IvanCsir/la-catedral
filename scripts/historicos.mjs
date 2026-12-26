@@ -263,7 +263,10 @@ export function armarHistoricos(jugadoresExistentes = {}) {
 export function completar(datos, ver) {
   const { sumados, nombres, jugadores, gente } = sumarHojas(datos, { IDOLOS, NIVEL, codigo: idHistorico }, ver);
   Object.assign(datos.jugadores, jugadores);
-  Object.assign(datos, { sumados, nombres });
+  // los planteles ya publicados quedan fijos, para no cambiar los sorteos; con --copa se arman de nuevo
+  const fijos = process.argv.includes('--copa') ? sumados : datos.sumados ?? sumados;
+  const falta = Object.values(fijos.pone).flat().find(r => !datos.jugadores[r[0]]); if (falta) throw new Error('falta en jugadores el ' + falta[0] + ' de la Copa');
+  Object.assign(datos, { sumados: fijos, nombres });
   const c = armarCarreras(datos, gente, idHistorico, ver);
   Object.assign(datos.jugadores, c.jugadores);
   datos.carreras = c.carreras;

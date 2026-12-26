@@ -530,6 +530,24 @@
  "2026": {"titulo": "La primera Libertadores", "res": "Ganó el grupo sin perder y le ganó a Fluminense en el Maracaná. En octavos lo sacó Fluminense, por penales. En los dos torneos de Primera llegó a octavos.", "puesto": "Octavos de la Libertadores", "ganados": [], "foto": {"foto": "historia/club/libertadores-2026.webp", "w": 1440, "h": 960, "pie": "El equipo, en la Libertadores."}}
 },
 "resultados":{"1/12/2002": [1, 4]},
+"nombres":{
+ "1985": {"W. Báez": "Walter Báez", "J. A. Cabrera": "Jorge Cabrera", "J. C. Cabrera": "Juan Carlos Cabrera", "M. Rosende": "Marcelo Rosende"},
+ "1986": {"W. Báez": "Walter Báez", "J. Cabrera": "Jorge Cabrera", "J. C. Cabrera": "Juan Carlos Cabrera", "M. Rosende": "Marcelo Rosende", "R. León": "Rafael León", "P. Ucha": "Pablo Ucha", "E. Storani": "Enzo Storani"},
+ "1987": {"W. Báez": "Walter Báez", "J. Cabrera": "Jorge Cabrera", "M. Giménez": "Marcelo Giménez", "R. León": "Rafael León"},
+ "1988": {"W. Báez": "Walter Báez", "J. Cabrera": "Jorge Cabrera", "Giménez": "Marcelo Giménez", "Straccia": "Marcelo Straccia", "Naves": "Alberto Naves"},
+ "1989": {"Torres": "Luis Torres", "Beigbeder": "C. Beigbeder", "Hválica": "A. Hválica", "Juncos": "Luis Juncos", "J. Cabrera": "Jorge Cabrera", "Naves": "Alberto Naves"},
+ "1990": {"Beigbeder": "C. Beigbeder", "Villarruel": "C. Villarruel"},
+ "1991": {"Galimberti": "Enzo Galimberti", "L. Torres": "Luis Torres", "Hválica": "A. Hválica", "C. Pereyra": "Carlos Pereyra"},
+ "1992": {"Hválica": "A. Hválica", "C. Pereyra": "Carlos Pereyra"},
+ "1993": {"Garín": "Ernesto Garín", "Paz": "Gustavo Paz", "Juncos": "Luis Juncos", "Magallanes": "Marcelo Magallanes", "Naves": "Alberto Naves", "Gasparini": "A. Gasparini", "Pereyra": "Carlos Pereyra"},
+ "1994": {"Paz": "Gustavo Paz", "Juncos": "Luis Juncos", "Magallanes": "Marcelo Magallanes", "Gizzi": "Guillermo Gizzi"}
+},
+"fuera":{
+ "1994": ["Ricardo Dillon"],
+ "1995": ["Ricardo Dillon"],
+ "1996": ["Ricardo Dillon"],
+ "1997": ["Ricardo Dillon"]
+},
 "planteles":{
  "1968": ["L. Pieruz", "J. Dilello, J. Spitalieri, Alderette", "A. Romero, H. Murgia, Mordaz", "O. Dalla Benetta, D. Duarte, A. Pregrasso, J. Muzaber, J. Cerimelli, Arriga", ""],
  "1969": ["Juan Filizzola, Galvarne, Ríos", "Enzo Acosta, Antonio Vergara, Norberto Yácomo, Julio Buitrago, Armando Olivera, J. Spitalieri, Lahora, J. González, Juan Lezcano, Maldonado, Fontana, O. Urquiza, H. Torres, J. Palacios", "Dante Garro, Leyes, Dalombo, Ruotti, O. Villarroel, C. Herrera, Miguel Ángel Guzmán", "José Cabral, A. Pregrasso, Esclavo, Falcioni, R. Martínez, D. Salguero, Alberto Garro, A. Soto", ""],
@@ -550,13 +568,14 @@
  "1985": ["Ernesto Garín", "Roberto Chavero, H. Dalmazzone, Norberto Molina, W. Báez", "J. A. Cabrera, J. C. Cabrera, M. Juárez, R. Lucero", "O. Vaporaki, O. Moyano, Carlos Molina, M. Rosende", ""],
  "1986": ["", "", "", "G. Carrizo, J. Pereyra", "Cossio, Rubén Pérez"],
  "1987": ["Ernesto Garín", "M. Giménez, R. León, J. C. Oyola, W. Molina, C. Beigbeder, W. Báez", "C. Soto, G. Mariani, J. Cabrera, H. Herrera, Juárez, Cruzate", "O. Vaporacki, H. Coria, D. Arce, J. Toledo, Lépore", ""],
- "1988": ["", "", "G. Mariani, Straccia", "", ""],
+ "1988": ["", "", "G. Mariani", "Straccia", ""],
  "1989": ["", "", "", "Cortez", ""],
- "1990": ["", "", "Luis Juncos, Jorge Cabrera", "Alberto Naves, Carrique, Juan Minotto", ""],
+ "1990": ["Luis Torres", "Beigbeder, Villarruel", "Luis Juncos, Jorge Cabrera", "Alberto Naves, Carrique, Juan Minotto", ""],
  "1991": ["Galimberti, L. Torres", "Frassón, Norberto Molina, Hválica, Hassler, Pierani", "Luis Juncos, Marcelo Magallanes, Jorge Cabrera, M. Herrera, M. González", "Carrique, Cepeda, M. Juárez, C. Pereyra", ""],
  "1992": ["Ernesto Garín, J. Bartero", "Luciano Nicotra, Gustavo Paz, Hválica, J. Cabrera, C. Villarruel, J. Alfonso, Felipe Canedo, Daniel Oldrá, Osvaldo Coloccini, E. Jaraslasky", "M. Yáñez, Luis Juncos, M. González, P. Quinteros, D. Cortez, Marcelo Magallanes, F. García, E. Ramírez, M. Rubino", "M. Juárez, Alberto Naves, C. Suárez, C. Pereyra, Ariel Paolorossi, A. Gasparini, Juan Minotto", ""],
- "1994": ["", "", "", "", "Claudio Baravane, Luis Moyano, Claudio Ponce, Ariel Paolorossi, Gustavo Rojas"],
- "1995": ["", "", "Marcelo Magallanes", "Alberto Naves, Juan Minotto", "Claudio Ponce, José Daniel Ponce, Roberto Mogrovejo, Casas"],
+ "1993": ["", "Luis Escobedo, Osvaldo Coloccini", "", "Ariel Paolorossi, Gasparini, Pereyra", ""],
+ "1994": ["", "", "", "Ariel Paolorossi", "Claudio Baravane, Luis Moyano, Claudio Ponce, Gustavo Rojas"],
+ "1995": ["", "", "Marcelo Magallanes, José Daniel Ponce", "Alberto Naves, Juan Minotto", "Claudio Ponce, Roberto Mogrovejo, Casas"],
  "1996": ["Diego Vázquez, Antonio Payero", "Sergio Cornejo, Gastón Rogel, Evaristo Lucero, Arias, S. Ríos", "Marcelo Magallanes, Santos Bontorno, Guillermo Gizzi, Pablo Lucero, Cristian Vargas, Federico Troadello", "Alberto Naves, Jorge Pallero, Claudio Del Bosco, Alberto Núñez", "Darío Botacaulli, Montivero"],
  "1997": ["", "Evaristo Lucero, Eduardo Castro", "Santos Bontorno, Gizzi, Felipe Canedo, Ariel Leyes", "Sergio Di Marco, Alberto Naves", "Gustavo Di Marco, Claudio Ponce, Daniel Ponce, Juan C. Minotto, Daniel Bini, Darío Botacaulli, Héctor Escobar, Carlos Riquelme Agüero, Antonio Torre"],
  "1998": ["", "Pablo Pérez", "Felipe Canedo", "Fernando Wohlfart", "Gabriel Medina, Diego Goyoaga, Claudio Osterrieth, Juan C. Minotto"],

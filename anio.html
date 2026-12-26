@@ -143,9 +143,9 @@ const today = dayKey();
 const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('anioarm', null), deAntes = !!previa && previa.day===today && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(today, practica, deAntes);
-const CARRERAS = Jugadores.conCarreras(today, practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS);
-const P = Jugadores.armar(D, VIEJOS, CARRERAS);
-const planteles = y => CARRERAS && y>=1968 ? D.carreras[y] || [] : D.temporadas[y] && y>=2009 ? D.temporadas[y] : (D.anios[y] || []);
+const CARRERAS = Jugadores.conCarreras(today, practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS), PREVIAS = Jugadores.conPrevias(today, practica);
+const P = Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS);
+const planteles = y => CARRERAS && y>=1968 ? (PREVIAS && D.previas.carreras[y]) || D.carreras[y] || [] : D.temporadas[y] && y>=2009 ? D.temporadas[y] : (D.anios[y] || []);
 // el año misterioso sale de un tramo y se elige entre los de ese tramo: con más de cien botones no alcanzaría el tiempo.
 // El último es el de siempre; los otros entran desde Jugadores.DESDE
 const TRAMOS = [[1913,1930],[1931,1949],[1950,1967],[1968,1989],[CARRERAS ? 1990 : 1993,2009],[2010,2099]].map(([d,h])=>{

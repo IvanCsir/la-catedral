@@ -18,6 +18,9 @@
   // hoy con los datos de antes (la partida guardada tiene v menor que 2) lo sigue con esos.
   const DESDE_CARRERAS = '2026-12-26';
   const conCarreras = (dia, practica, previa) => practica || (dia >= DESDE_CARRERAS && !(previa && previa.day===dia && !(previa.v>=2)));
+  // El juego del 26 salió con las carreras de D.previas, y las de los años que cambiaron después valen desde el 27.
+  // Pasado ese día, D.previas y conPrevias se pueden borrar.
+  const conPrevias = (dia, practica) => !practica && dia === DESDE_CARRERAS;
   // la marca que se guarda con la partida
   const marca = (viejos, carreras) => carreras ? 2 : viejos ? 1 : 0;
 
@@ -26,15 +29,15 @@
   const pudo = (p, y) => p.years.includes(y) || (y < 2008 && y > p.desde && y < p.hasta) || ((y===2016 || y===2017) && p.years.includes(4033-y));
   // Transfermarkt tiene las asistencias de estos años, y de los otros desde 2008 los partidos son sólo los de la liga (las copas que jugó la Lepra)
   const COMPLETOS = [2010,2012,2018,2019,2020,2021,2022,2023,2024,2025,2026], COPAS = {2013:1, 2014:1, 2015:2, 2017:1};
-  function armarCarreras(D){
-    const P = {}, extra = {};
-    const de = id => { const j = D.jugadores[id]; return P[id] || (P[id] = {id:String(id), n:(D.nombres && D.nombres[id]) || j.n, img:j.img, de:j.de||'', years:[], pj:0, g:0, a:0, min:0, pm:{}, er:null, gl:0, viejo:false, hueco:false, pjSabe:false, posY:{}, golesMas:0, pjMas:0, aMas:0}); };
+  function armarCarreras(D, previas){
+    const P = {}, extra = {}, de26 = previas && D.previas || {}, nombres = Object.assign({}, D.nombres, de26.nombres);
+    const de = id => { const j = D.jugadores[id]; return P[id] || (P[id] = {id:String(id), n:nombres[id] || j.n, img:j.img, de:j.de||'', years:[], pj:0, g:0, a:0, min:0, pm:{}, er:null, gl:0, viejo:false, hueco:false, pjSabe:false, posY:{}, golesMas:0, pjMas:0, aMas:0}); };
     for(const [y, l] of Object.entries(D.temporadas)) for(const r of l) extra[y+'-'+r[0]] = r;
     for(const [y, l] of Object.entries(D.anios)) if(+y < 1968) for(const [id,pos,,,gl] of l){
       const p = de(id); p.viejo = true; p.years.push(+y); p.gl += gl||0; p.golesMas = p.pjMas = p.aMas = Infinity;
       if(pos){ p.posY[y] = pos; p.pm[pos] = (p.pm[pos]||0) + 1; }
     }
-    for(const [y, l] of Object.entries(D.carreras)) for(const [id,pos,pj,g] of l){
+    for(const [y, l] of Object.entries(Object.assign({}, D.carreras, de26.carreras))) for(const [id,pos,pj,g] of l){
       const p = de(id), t = extra[y+'-'+id];
       p.years.push(+y); p.g += g; p.pj += pj||0;
       if(pj != null) p.pjSabe = true;
@@ -48,8 +51,8 @@
   }
 
   // {id: jugador}; sin viejos da lo mismo que daba antes de sumarlos
-  function armar(D, viejos, carreras){
-    const P = carreras ? armarCarreras(D) : {};
+  function armar(D, viejos, carreras, previas){
+    const P = carreras ? armarCarreras(D, previas) : {};
     const de = id => { const j = D.jugadores[id]; return j && (P[id] || (P[id] = {id, n:j.n, img:j.img, de:j.de||'', years:[], pj:0, g:0, a:0, min:0, pm:{}, er:null, gl:0, viejo:false, hueco:false, pjSabe:false, posY:{}})); };
     if(!carreras) for(const [y, lista] of Object.entries(D.temporadas)) for(const [id,pos,,,pj,g,a,min,edad] of lista){
       const p = de(id); if(!p) continue;
@@ -84,5 +87,5 @@
     for(const p of l) p.d = veces[p.n] > 1 ? p.rango : '';
     return P;
   }
-  window.Jugadores = {DESDE, conViejos, DESDE_CARRERAS, conCarreras, marca, faltan, pudo, armar};
+  window.Jugadores = {DESDE, conViejos, DESDE_CARRERAS, conCarreras, conPrevias, marca, faltan, pudo, armar};
 })();

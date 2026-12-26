@@ -152,8 +152,8 @@ const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'
 const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('quienarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
-const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS);
-const ALL = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
+const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
+const ALL = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
 const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
 
 // misteriosos posibles, por época. De los de antes de 2009, los que tienen nombre, apellido y puesto.

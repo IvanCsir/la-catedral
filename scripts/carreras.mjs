@@ -41,7 +41,7 @@ export function armarCarreras(datos, gente, codigo, ver = false) {
   // ---------- hasta 2006: las hojas ----------
   const uno = {}, va = p => Math.min(...p.anios), viene = p => Math.max(...p.anios); // uno: de los que tenían dos códigos, cuál queda
   for (const p of gente) if (p.id && va(p) >= 1968) { const o = gente.find(q => q !== p && q.id && q.n === (UNIR[p.n] ?? p.n) && (UNIR[p.n] || va(q) < va(p)) && va(p) - viene(q) <= 3 && va(q) - viene(p) <= 3); if (o) uno[p.id] = o.id; }
-  for (const p of gente) for (const a of p.anios) if (a >= 1968 && a <= HOJAS) { p.id ??= alta(p.n, a); poner(a, uno[p.id] ?? p.id, p.en(a)); }
+  for (const p of gente) for (const a of p.anios) if (a >= 1968 && a <= HOJAS) { if (!p.id) { p.id = alta(p.n, a); if (p.completo) nuevos[p.id].n = p.completo; } poner(a, uno[p.id] ?? p.id, p.en(a)); }
   // ---------- los planteles que ya estaban ----------
   for (const [id, j] of Object.entries(jugadores)) if (ES[j.n] && ES[j.n] !== j.n && j.n !== 'Cristian Gautier') { const o = Object.keys(jugadores).find(x => jugadores[x].n === ES[j.n]); if (o) uno[id] = o; }
   for (const [a, l] of Object.entries(anios)) if (+a >= 1968) for (const [id, pos, pj, g, gl] of l) if (+a > HOJAS || C[a].has(uno[id] ?? id)) poner(a, uno[id] ?? id, { pos, pj: pj || null, g: (g || 0) + (gl || 0) });

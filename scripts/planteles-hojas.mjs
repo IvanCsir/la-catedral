@@ -15,7 +15,10 @@
 import fs from 'node:fs';
 
 const T = JSON.parse(fs.readFileSync(new URL('../datos/temporadas-1968-2026.json', import.meta.url), 'utf8')).temporadas;
-const F = JSON.parse(fs.readFileSync(new URL('../datos/partidos-aparte.json', import.meta.url), 'utf8')).formaciones;
+// NOMBRES: {año: {nombre corto: completo}}. Quién es quién se arma con los cortos, que son los de las formaciones y los goles, y el completo se pone al final.
+// FUERA: {año: [los que ese año jugaban en otro club]}
+const { formaciones: F, nombres: NOMBRES, fuera: FUERA } = JSON.parse(fs.readFileSync(new URL('../datos/partidos-aparte.json', import.meta.url), 'utf8'));
+const corto = (n, a) => Object.entries(NOMBRES[a] ?? {}).find(x => x[1] === n)?.[0] ?? n;
 
 // plantel -> años que junta. Los que tienen menos de diez nombres con puesto van con el de al lado
 const uno = (...v) => Object.fromEntries(v.map(a => [a, [a]]));
@@ -78,10 +81,10 @@ export function sumarHojas({ jugadores, historicos, anios, temporadas = {} }, { 
     return p;
   }
   for (let a = 1968; a <= 2006; a++) {
-    const plantel = T[a].plantel.map(([n, l]) => [MISMO[n] ?? n, l]), nombres = plantel.map(x => x[0]), de = new Map;
+    const plantel = T[a].plantel.map(([n, l]) => [corto(n, a), l]).map(([n, l]) => [MISMO[n] ?? n, l]), nombres = plantel.map(x => x[0]), de = new Map;
     // los nombres completos primero, para que los cortos encuentren a quién juntarse
     for (const [n, l] of [...plantel].sort((x, y) => partir(y[0])[0].join('').length - partir(x[0])[0].join('').length)) {
-      const p = quien(n, a, nombres); de.set(n, p); p.anios.add(a); if (l < 4) p.linea[a] = l;
+      const p = quien(n, a, nombres); de.set(n, p); p.anios.add(a); if (l < 4) p.linea[a] = l; if (NOMBRES[a]?.[n]) p.completo = NOMBRES[a][n];
     }
     // la formación y los goles nombran de otra manera: valen si en el año hay uno solo que pueda ser
     const alguien = x => { const n = x.replace('Vaporacki', 'Vaporaki'), [pila, ap] = partir(n), v = de.has(n) ? [de.get(n)] : [...new Set(de.values())].filter(p => p.ap === ap && compatibles(pila, p.pila)); return v.length === 1 ? v[0] : null; };
@@ -136,14 +139,16 @@ export function sumarHojas({ jugadores, historicos, anios, temporadas = {} }, { 
     pone[k] = filas.map(f => [f.p.id, f.pos, 0, f.rt, f.pj, f.g, 0, 0, 0]);
     detalle[k] = { nivel, filas: filas.map(f => ({ n: f.p.n, pos: f.pos, rt: f.rt, por: f.por, era: f.era })) };
   }
-  const nombres = Object.fromEntries(gente.filter(p => p.id && jugadores[p.id] && jugadores[p.id].n !== p.n && Object.values(pone).some(l => l.some(r => r[0] === p.id))).map(p => [p.id, p.n]));
+  for (const [a, l] of Object.entries(FUERA)) for (const p of gente) if (l.includes(p.n)) p.anios.delete(+a);
+  for (const p of gente) if (p.completo && p.id) p.n = p.completo;
+  const nombres = Object.fromEntries(gente.filter(p => p.id && (jugadores[p.id] ?? nuevos[p.id]).n !== p.n && Object.values(pone).some(l => l.some(r => r[0] === p.id))).map(p => [p.id, p.n]));
   if (ver) {
     for (const [k, d] of Object.entries(detalle)) {
       const top = d.filas.slice(0, 11), c = {}; for (const f of d.filas) c[f.pos] = (c[f.pos] || 0) + 1;
       console.log(`\n=== ${k}: ${d.filas.filter(f => f.era).length} -> ${d.filas.length} · nivel ${d.nivel} · 11 mejores ${(top.reduce((s, x) => s + x.rt, 0) / top.length).toFixed(1)} · ${Object.entries(c).map(x => x.join(' ')).join(', ')}`);
       console.log('  ' + d.filas.map(f => `${f.era ? '' : '+'}${f.n} ${f.pos} ${f.rt} (${f.por})`).join('; '));
     }
-    console.log('\nNombres completos: ' + Object.entries(nombres).map(([id, n]) => `${jugadores[id].n} = ${n}`).join('; ') + '\n\n' + avisos.join('\n'));
+    console.log('\nNombres completos: ' + Object.entries(nombres).map(([id, n]) => `${(jugadores[id] ?? nuevos[id]).n} = ${n}`).join('; ') + '\n\n' + avisos.join('\n'));
   }
   // para scripts/carreras.mjs: la gente con su puesto y sus goles de cada año
   for (const p of gente) p.en = a => ({ pos: puestoEn(p, a) ?? 0, g: Math.max(p.goles[a] || 0, p.total?.[a] || 0) });
