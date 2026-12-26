@@ -2,6 +2,15 @@
 "fuente":"RSSSF, Argentina 1968 a 2026 (Pablo Ciullini, Osvaldo José Gorgazzi, Juan Pablo Andrés, Javier Roimiser y otros autores; rsssf.org), con su reconocimiento. Las páginas de Mendoza las armó Pablo Ciullini con el diario Los Andes. La Libertadores 2026 y las tablas de los Nacionales de 1973 y 1980, de Wikipedia; los goleadores de 2026, de Promiedos, Wikipedia y las crónicas de los diarios. Los partidos del Argentino A 2004/05 y los goleadores del Argentino A que RSSSF no trae, del diario La Nueva de Bahía Blanca; los de 1999, de Los Andes; los de la final de 2007, de Canal 26, y los que faltaban del Argentino A 1995 a 2007, del Clasificatorio de 1986, de los Regionales de 1968 y 1985/86, del Torneo del Interior y de los Nacionales, del blog historiayfutbol, de José Carluccio. Las formaciones contra equipos de Mar del Plata, del blog Historia del Fútbol Marplatense. Los pocos nombres de 1983 y 1984, de «Fútbol Argentino: Crónicas y Estadísticas», de Colussi, Guris y Kurhy (historical-lineups.com). Los planteles, de La Copa (Transfermarkt, los libros de la AFA, RSSSF, Wikipedia y los diarios). Los textos son propios.",
 "fechas":{"8/7/2007": "5/7/2007"},
 "goles":{
+ "12/9/1999": "C. García, Del Bosco y Canedo (de penal)",
+ "20/2/2000": "H. García",
+ "2/3/2000": "Del Bosco y H. García (de penal)",
+ "27/5/2000": "Valdemarín y H. García",
+ "19/4/2014": "F. Guerra",
+ "3/9/2014": "L. Caballero y Tonetto",
+ "8/9/2014": "F. Guerra y Cardozo",
+ "1/10/2014": "C. Velázquez",
+ "31/10/2014": "L. Velázquez",
  "7/3/1999": "Salvatierra (2)",
  "14/3/1999": "Canedo (de penal) y Vargas",
  "20/6/1999": "Canedo (2, de penal) y Martínez",
@@ -539,7 +548,7 @@
  "1983": ["Ernesto Garín, Manuel Abt", "", "Dante Pralong", "Carlos Molina", ""],
  "1984": ["", "Rafael Giardini, Félix Orangel Martínez", "Luis Alberto Petrucci", "David Nolberto Pelletant", ""],
  "1985": ["Ernesto Garín", "Roberto Chavero, H. Dalmazzone, Norberto Molina, W. Báez", "J. A. Cabrera, J. C. Cabrera, M. Juárez, R. Lucero", "O. Vaporaki, O. Moyano, Carlos Molina, M. Rosende", ""],
- "1986": ["", "", "", "G. Carrizo, J. Pereyra", "Cossio"],
+ "1986": ["", "", "", "G. Carrizo, J. Pereyra", "Cossio, Rubén Pérez"],
  "1987": ["Ernesto Garín", "M. Giménez, R. León, J. C. Oyola, W. Molina, C. Beigbeder, W. Báez", "C. Soto, G. Mariani, J. Cabrera, H. Herrera, Juárez, Cruzate", "O. Vaporacki, H. Coria, D. Arce, J. Toledo, Lépore", ""],
  "1988": ["", "", "G. Mariani, Straccia", "", ""],
  "1989": ["", "", "", "Cortez", ""],
@@ -551,9 +560,13 @@
  "1996": ["Diego Vázquez, Antonio Payero", "Sergio Cornejo, Gastón Rogel, Evaristo Lucero, Arias, S. Ríos", "Marcelo Magallanes, Santos Bontorno, Guillermo Gizzi, Pablo Lucero, Cristian Vargas, Federico Troadello", "Alberto Naves, Jorge Pallero, Claudio Del Bosco, Alberto Núñez", "Darío Botacaulli, Montivero"],
  "1997": ["", "Evaristo Lucero, Eduardo Castro", "Santos Bontorno, Gizzi, Felipe Canedo, Ariel Leyes", "Sergio Di Marco, Alberto Naves", "Gustavo Di Marco, Claudio Ponce, Daniel Ponce, Juan C. Minotto, Daniel Bini, Darío Botacaulli, Héctor Escobar, Carlos Riquelme Agüero, Antonio Torre"],
  "1998": ["", "Pablo Pérez", "Felipe Canedo", "Fernando Wohlfart", "Gabriel Medina, Diego Goyoaga, Claudio Osterrieth, Juan C. Minotto"],
- "2000": ["Walter Bernabé, Alejandro Re", "Ariel Macia, Cristian Gautier, Eduardo Castro", "Ariel Saldaño, Gastón Martínez, Felipe Canedo, Roger Morales, Ariel González", "Claudio Lemes, Marcelo Funes", ""],
+ "2000": ["Walter Bernabé, Alejandro Re", "Ariel Macia, Cristian Gautier, Eduardo Castro", "Ariel Saldaño, Gastón Martínez, Felipe Canedo, Roger Morales, Ariel González", "Claudio Lemes, Marcelo Funes", "Horacio García"],
+ "2001": ["", "", "", "", "Roberto Álvarez, Felipe Canedo, Claudio Lemes, Adrián Lucero, Juan Cruz Real"],
+ "2002": ["", "", "", "", "Pablo Cameroni, Adrián Czornomaz, Ángel Guerra, Miguel Guerra, Fernando Wohlfart"],
  "2003": ["", "Pablo Saavedra, Gustavo Molina, Jorge Marcolini", "Juan Yanzón, Miguel Guerra, Diego Bissio, Ariel Leyes", "", "Matías Salinas, Juan Mazzarisi, Pablo Acosta, Leonardo Núñez, José L. Páez, Santiago Ulrich, Néstor Paz, Pablo Cuello, Ezequiel López"],
  "2004": ["", "Juan Yanzón, Mauricio Magistretti, Felipe Canedo, Cristian Gautier, José Giglio, Gerardo Paulino", "Gustavo Ortiz, Martín Navarrete, Rubén Almeida, Sebastián Zúñiga, Sebastián Pérez, Marcelo Frairía, Pablo Panella, Ariel Leyes", "Miguel Prado, Nicolás Aguirre", "Mariano Galeassi, Alejandro Ortiz, Nicolás De Merolis"],
- "2005": ["", "Luciano Ceballos", "Nicolás Aguirre", "Claudio Del Bosco, Cristian Lucero", "Luis Catalán, Mariano Galeassi, Fernando Guzmán, Pablo Malentachi, Luciano Mazzina, Jesús Nievas, Sebastián Pérez"]
+ "2005": ["", "Luciano Ceballos", "Nicolás Aguirre", "Claudio Del Bosco, Cristian Lucero", "Luis Catalán, Mariano Galeassi, Fernando Guzmán, Pablo Malentachi, Luciano Mazzina, Jesús Nievas, Sebastián Pérez"],
+ "2006": ["", "", "", "", "Hernán Cabrera"],
+ "2007": ["", "", "", "", "Rodrigo Gómez"]
 }
 }

@@ -28,6 +28,8 @@ const NACIONALES = [1977, 1979];
 // el nivel de los que no están en NIVEL de historicos.mjs; en la liga, 70 a los que salieron campeones y si no 69
 // de 2000 a 2004 va uno o dos menos que el de los que ya estaban: con el mismo, el once quedaba arriba de los de Primera de 1973
 const NIVEL = { '1996': 70, '1997-98': 71, '2000': 70, '2001': 71, '2003': 70, '2004': 70 };
+// años que se supieron con los planteles ya en juego: van a las carreras (scripts/carreras.mjs) y no a la Copa, para no cambiar los sorteos
+const SIN_COPA = { 'Horacio García': 2000 };
 // el mismo, escrito de otra manera
 const MISMO = { 'O. Vaporacki': 'O. Vaporaki', 'Garín': 'Ernesto Garín' };
 
@@ -109,12 +111,12 @@ export function sumarHojas({ jugadores, historicos, anios, temporadas = {} }, { 
     const nivel = NIVEL[k] ?? NIVELES[k] ?? (son.some(a => T[a].ganados.includes('liga')) ? 70 : 69);
     const filas = [];
     for (const p of gente) {
-      const suyos = son.filter(a => p.anios.has(a)); if (!suyos.length) continue;
+      const suyos = son.filter(a => p.anios.has(a) && SIN_COPA[p.n] !== a); if (!suyos.length) continue;
       const a = suyos.find(x => p.titular?.has(x)) ?? suyos[0], pos = suyos.map(x => puestoEn(p, x)).find(Boolean), ya = suyos.map(x => p.id && filaDe(p.id, x)).find(Boolean);
       // el que ya estaba sólo cambia de "defensor" a "lateral", por ejemplo, si la formación de ese año lo dice
       const queda = ya && (NACIONALES.includes(+k) || !DE_LINEA.includes(ya[1]) || !p.titular?.has(a) || LINEA[p.puesto[a]] !== LINEA[ya[1]]);
       if (!pos) { avisos.push(`${k} ${p.n}: sin puesto, no va`); continue; }
-      const n = p.anios.size, por = []; let v;
+      const n = p.anios.size - (p.n in SIN_COPA), por = []; let v;
       if (IDOLOS[p.n]) { v = IDOLOS[p.n]; por.push('ídolo'); } else {
         v = p.titular?.has(a) ? 3 : n > 1 ? 0 : -3; por.push(v === 3 ? 'titular' : v ? 'un año' : `${n} años`);
         if (n >= 3) { v++; por.push(`${n} años en el club`); }

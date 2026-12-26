@@ -22,8 +22,8 @@ const ES = {
 };
 // los que en las hojas quedaron como dos (y los que tienen el mismo nombre con tres años o menos en el medio)
 const UNIR = { 'A. Pregrasso': 'Adolfo Pregrasso', 'Omar Arturo Antonietti': 'Omar Antonietti' };
-// lo que dos con el mismo apellido hicieron en un año, cuando la hoja no aclara (por StatsCrew y la ficha de Diego Cardozo en Wikipedia)
-const DE_QUIEN = { '2014 Cardozo': 'Diego Cardozo', '2015 Cardozo': 'Diego Cardozo', '2015 Méndez': 'José Méndez', '2015 Torres': 'Emmanuel Torres', '2008 Fernández': 'Marcos Fernández', '2008 Torres': 'Emmanuel Torres' };
+// lo que dos con el mismo apellido hicieron en un año, cuando la hoja no aclara (por StatsCrew, la ficha de Diego Cardozo en Wikipedia y el blog de José Carluccio)
+const DE_QUIEN = { '2007 R. Gómez': 'Rodrigo Gómez', '2014 Cardozo': 'Diego Cardozo', '2015 Cardozo': 'Diego Cardozo', '2015 Méndez': 'José Méndez', '2015 Torres': 'Emmanuel Torres', '2008 Fernández': 'Marcos Fernández', '2008 Torres': 'Emmanuel Torres', '2017 Rodríguez': 'Sergio Rodríguez', '2017 Rodríguez Budes': 'Sergio Rodríguez' };
 
 const palabras = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(Boolean);
 // ¿"R. Gómez" o "Gómez" puede ser "Rodrigo Gómez"?
@@ -71,7 +71,7 @@ export function armarCarreras(datos, gente, codigo, ver = false) {
   // ---------- los goles de cada partido, de 2007 en adelante ----------
   const cuenta = {};
   for (let a = HOJAS + 1; a <= ULTIMO; a++) for (const t of T[a].torneos) if (!/amistosos/i.test(t.n)) for (const x of t.p) for (const [n, g] of goleadores(x[5])) {
-    const id = quien(DE_QUIEN[`${a} ${n}`] ?? n, a) ?? (a === HOJAS + 1 ? alta(n, a) : null);
+    const id = quien(DE_QUIEN[`${a} ${n}`] ?? n, a) ?? (a === HOJAS + 1 ? alta(DE_QUIEN[`${a} ${n}`] ?? n, a) : null);
     if (!id) { avisos.push(`${a} ${n} (${g}): ${id === null ? 'puede ser más de uno' : 'no está en el plantel'}`); continue; }
     (cuenta[id] ??= {})[a] = (cuenta[id][a] || 0) + g;
   }
