@@ -136,12 +136,17 @@
 .contra-cabeza{grid-column:1/-1}
 .contra-cabeza p{margin-top:.7rem}
 .clasicos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.7rem,1.2vw,1.1rem)}
-.clasicos a{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;height:100%;min-height:15.2rem;padding:clamp(1rem,1.8vw,1.6rem);border-radius:4px;background:var(--cielo);color:var(--noche-club);text-decoration:none;transition:background .15s}
+.clasicos a{display:flex;flex-direction:column;justify-content:space-between;gap:1.1rem;height:100%;min-height:18rem;padding:clamp(1rem,1.8vw,1.6rem);border-radius:4px;background:var(--cielo);color:var(--noche-club);text-decoration:none;transition:background .15s}
 .clasicos a:hover{background:var(--pintura)}
 .cl-quien{display:flex;align-items:center;gap:.9rem;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.1}
 .cl-quien img{width:56px;height:56px;object-fit:contain}
 .cl-quien b{font-weight:800;letter-spacing:-.01em}
 .clasicos a:hover b{text-decoration:underline;text-underline-offset:.15em}
+.cl-linea{display:block;height:clamp(3.2rem,6vw,5rem)}
+.cl-linea svg{width:100%;height:100%;overflow:visible;clip-path:inset(-4px 100% -4px 0)}
+.dibuja .cl-linea svg{clip-path:inset(-4px -4px -4px 0);transition:clip-path 1.8s cubic-bezier(.4,0,.3,1)}
+.cl-linea path{fill:none;stroke:var(--azul);stroke-width:2.500;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.cl-linea .cero{stroke:rgba(23,34,107,.35);stroke-width:1}
 .cl-nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.7rem .6rem}
 .cl-nums>span{font-size:.98rem;color:#3c4872}
 .cl-nums strong{display:block;font-weight:900;font-stretch:120%;font-size:clamp(2.3rem,3.8vw,3.4rem);line-height:.95;letter-spacing:-.03em;color:var(--azul);font-variant-numeric:tabular-nums}
@@ -223,7 +228,7 @@
   .ropa-botones,.ropa-botones .boton{width:100%}
   .vista figcaption{flex-direction:column;align-items:stretch}
   .clasicos{grid-template-columns:minmax(0,1fr)}
-  .clasicos a{min-height:10.4rem;gap:.7rem}
+  .clasicos a{min-height:14.4rem;gap:.7rem}
   .cl-quien img{width:42px;height:42px}
   .ah-botones .boton{width:100%}
 }

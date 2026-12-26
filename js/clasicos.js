@@ -1,6 +1,6 @@
 // «La Lepra contra todos», en la portada: el balance de los clásicos y el buscador que lleva a la ficha de cada rival en rivales.html.
 // Las cuentas son las de js/rivales-datos.js. Los partidos se bajan recién cuando la sección está por verse, porque pesan más que el resto de la portada.
-import { rivales, balance } from './rivales-datos.js';
+import { rivales, balance, ventaja } from './rivales-datos.js';
 
 const $ = id => document.getElementById(id), seccion = $('rivales'), busca = $('contraQuien');
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,11 +26,13 @@ async function cargar() {
   R = rivales(libros, nuevas).map(r => ({ ...r, of: balance(r.p.filter(x => x.tipo === 'o')), am: balance(r.p.filter(x => x.tipo === 'a')), clave: sinTilde([r.n, r.nota, ...new Set(r.p.map(x => x.rival))].join(' ')) }))
     .filter(r => r.of.n || r.am.n).sort((a, b) => b.of.n - a.of.n || b.am.n - a.am.n);
   for (const a of seccion.querySelectorAll('[data-rival]')) {
-    const b = R.find(r => r.id === a.dataset.rival)?.of; if (!b) continue;
+    const r = R.find(x => x.id === a.dataset.rival), b = r?.of; if (!b) continue; const l = ventaja(r.p.filter(x => x.tipo === 'o'));
+    a.querySelector('.cl-linea').innerHTML = `<svg viewBox="0 0 ${b.n} ${l.alto}" preserveAspectRatio="none"><path class="cero" d="M0 ${l.max}H${b.n}"/><path d="${l.d}"/></svg>`;
     a.querySelector('.cl-nums').innerHTML = [['g', 'ganados'], ['e', 'empatados'], ['p', 'perdidos']].map(([k, t]) => `<span><strong>${b[k]}</strong> ${t}</span>`).join('') + `<span class="barrita" aria-hidden="true">${['g', 'e', 'p'].map(k => `<i class="${k}" style="flex-grow:${b[k]}"></i>`).join('')}</span>`;
   }
   $('contraTodos').textContent = `Ver los ${R.filter(r => r.of.n).length} rivales`;
   listar();
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); $('clasicos').classList.add('dibuja'); } }, { threshold: .25 }).observe($('clasicos'));
 }
 let pedido = null;
 const pedir = () => pedido ??= cargar().catch(() => { pedido = null; });   // si falla quedan los links, y se vuelve a probar al tocar el buscador

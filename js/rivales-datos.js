@@ -118,3 +118,9 @@ export function balance(p) {
   for (const x of p) if (x.tipo !== 'x') { b.n++; b[x.r]++; b.gf += x.gf; b.gc += x.gc; }
   return b;
 }
+// La ventaja después de cada partido (ganados menos perdidos), arrancando de 0, y la línea que la dibuja en un SVG de n por alto con viewBox: un partido, un paso
+export function ventaja(p) {
+  const v = [0]; for (const x of p) v.push(v.at(-1) + (x.r === 'g' ? 1 : x.r === 'p' ? -1 : 0));
+  const max = Math.max(...v), min = Math.min(...v), alto = Math.max(1, max - min);
+  return { v, max, min, alto, d: 'M' + v.map((y, i) => `${i} ${max - y}`).join('L') };
+}

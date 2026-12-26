@@ -1,5 +1,5 @@
 // rivales.html: el historial de la Lepra contra cada rival. rivales.html#godoy-cruz abre uno. Las cuentas y los nombres de los clubes están en js/rivales-datos.js.
-import { rivales, balance } from './rivales-datos.js';
+import { rivales, balance, ventaja } from './rivales-datos.js';
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -16,10 +16,10 @@ for (const r of RIVALES) r.clave = sinTilde([r.n, r.nota, ...new Set(r.p.map(x =
 
 // ---------- qué partidos se cuentan ----------
 const TIPOS = [['o', 'Oficiales'], ['a', 'Amistosos'], ['t', 'Todos']], DE = { o: 'oficiales', a: 'amistosos', t: 'entre oficiales y amistosos' };
-let tipo = 'o', orden = ['n', -1], entero = false, abierto = null;
+let tipo = 'o', orden = ['n', -1], entero = false, abierto = null, solo = false;   // solo: pasó a amistosos por su cuenta, porque con ese rival no hay otra cosa
 const cuenta = x => x.tipo !== 'x' && (tipo === 't' || x.tipo === tipo), jugados = r => r.p.filter(cuenta);
 $('tipos').innerHTML = TIPOS.map(([k, n]) => `<button type="button" data-t="${k}">${n}</button>`).join('');
-$('tipos').onclick = e => { const b = e.target.closest('button'); if (b) { tipo = b.dataset.t; pintar(); } };
+$('tipos').onclick = e => { const b = e.target.closest('button'); if (b) { tipo = b.dataset.t; solo = false; pintar(); } };
 
 const escudo = r => ESCUDO.has(r.escudo) ? `<img class="esc" src="${esc(ESCUDO.get(r.escudo))}" alt="" loading="lazy" decoding="async">` : `<span class="esc sin" aria-hidden="true">${esc(r.n[0])}</span>`;
 const barra = b => `<span class="barrita" aria-hidden="true">${['g', 'e', 'p'].map(k => b[k] ? `<i class="${k}" style="flex-grow:${b[k]}"></i>` : '').join('')}</span>`;
@@ -45,7 +45,7 @@ function pintarLista() {
   if (q.length) $('aviso').textContent = cuantos(v.length, 'rival', 'rivales');
 }
 $('todos').onclick = () => { entero = true; pintarLista(); $('filas').children[FILAS]?.querySelector('a').focus({ preventScroll: true }); };
-$('busca').oninput = () => { if (abierto) { abierto = null; history.pushState(null, '', location.pathname + location.search); pintar(); } else pintarLista(); };
+$('busca').oninput = () => { if (abierto) { abierto = null; if (solo) { tipo = 'o'; solo = false; } history.pushState(null, '', location.pathname + location.search); pintar(); } else pintarLista(); };
 $('busca').onkeydown = e => { if (e.key === 'Enter') $('filas').querySelector('a')?.click(); };
 
 // ---------- la ficha de un rival ----------
@@ -60,7 +60,55 @@ function ahora(p) { // la racha con la que llega al próximo
   const [n, t] = u === 'g' && largo(gana) >= largo(sinPerder) ? [largo(gana), 'ganados seguidos'] : u === 'p' || largo(sinGanar) > largo(sinPerder) ? [largo(sinGanar), 'sin ganar'] : [largo(sinPerder), 'sin perder'];
   return n > 1 ? `${n} partidos ${t}` : '';
 }
+// ---------- «Reviví el historial»: los partidos en orden, con la ventaja dibujándose ----------
+let cuadro = 0;
+const frenar = () => { cancelAnimationFrame(cuadro); cuadro = 0; };
+const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.500v17l15-8.500z"/></svg>', PAUSA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>';
+function pelicula(p) {
+  const { v, max, min, alto, d } = ventaja(p), n = p.length, y = q => (max - q) / alto * 100, cero = max, marcas = [];
+  p.forEach((x, i) => { const dec = Math.floor(x.a / 10) * 10; if (marcas.at(-1)?.[2] !== dec) marcas.push([x.a, i / n * 100, dec]); });
+  let ult = -99; const anios = marcas.filter(([, x], i) => { const va = x - ult > 15 && x < 73; if (va) ult = x; return va; });
+  if (anios.length > 1 && anios.at(-1)[0] === p[n - 1].a) anios.pop();
+  const desde = v.findLastIndex(q => q <= 0), abajo = v.findLastIndex(q => q >= 0), hoy = v[n], dato = [];
+  if (hoy > 0 && min < 0) dato.push(`La Lepra pasó arriba en ${p[desde].a} y no volvió a perder la ventaja.`); if (hoy < 0 && max > 0) dato.push(`La Lepra quedó abajo en ${p[abajo].a} y no lo pudo dar vuelta.`);
+  if (max > 0) dato.push(`La mayor ventaja fue de ${max}, en ${p[v.indexOf(max) - 1].a}.`); if (min < 0) dato.push(`Lo más abajo que estuvo fue por ${-min}, en ${p[v.indexOf(min) - 1].a}.`);
+  return `<figure class="peli" id="peli"><h3>Reviví el historial</h3><p class="lee">La línea sube cuando gana la Lepra y baja cuando pierde. Dale play o arrastrá hasta un año.</p>
+    <div class="peli-ahora" aria-hidden="true"><b id="peliAnio"></b><p><span><b id="peliG"></b> ganados</span><span><b id="peliE"></b> empatados</span><span><b id="peliP"></b> perdidos</span></p><strong id="peliVa"></strong></div>
+    <div class="peli-linea" id="peliLinea"><svg viewBox="0 0 ${n} ${alto}" preserveAspectRatio="none" aria-hidden="true">
+      <defs><clipPath id="hasta"><rect id="peliHasta" x="0" y="-1" width="${n}" height="${alto + 2}"/></clipPath><clipPath id="arriba"><rect x="0" y="0" width="${n}" height="${cero}"/></clipPath><clipPath id="debajo"><rect x="0" y="${cero}" width="${n}" height="${alto - cero}"/></clipPath></defs>
+      <path class="resto" d="${d}"/><g clip-path="url(#hasta)"><path class="sobre" clip-path="url(#arriba)" d="${d}L${n} ${cero}L0 ${cero}z"/><path class="bajo" clip-path="url(#debajo)" d="${d}L${n} ${cero}L0 ${cero}z"/><path class="va" d="${d}"/></g></svg>
+      <i class="cero" style="top:${y(0)}%"></i>${max > 0 ? `<span class="tope" style="top:0">+${max}</span>` : ''}${min < 0 ? `<span class="tope" style="top:100%">−${-min}</span>` : ''}<i class="punto" id="peliPunto"></i></div>
+    <div class="peli-anios" aria-hidden="true">${anios.map(([a, x]) => `<span style="left:${x}%">${a}</span>`).join('')}${p[n - 1].a !== p[0].a ? `<span style="right:0">${p[n - 1].a}</span>` : ''}</div>
+    <div class="peli-mando"><input type="range" id="peliBarra" min="0" max="${n}" step="1" value="${n}" aria-label="Recorrer los partidos"><button type="button" class="boton" id="peliPlay"></button></div>
+    <p class="peli-cual" id="peliCual"></p><figcaption>${dato.join(' ')}</figcaption></figure>`;
+}
+function proyectar(p) {
+  const { v, max, alto } = ventaja(p), n = p.length, barra = $('peliBarra'), boton = $('peliPlay'), linea = $('peliLinea'), suma = [{ g: 0, e: 0, p: 0 }];
+  for (const x of p) suma.push({ ...suma.at(-1), [x.r]: suma.at(-1)[x.r] + 1 });
+  let en = -1;
+  const poner = i => {
+    if (i === en) return; en = i; const x = p[i - 1], q = v[i], va = q > 0 ? `La Lepra, arriba por ${q}` : q < 0 ? `La Lepra, abajo por ${-q}` : 'Van iguales';
+    $('peliAnio').textContent = (x ?? p[0]).a; for (const k of ['g', 'e', 'p']) $(`peli${k.toUpperCase()}`).textContent = suma[i][k]; $('peliVa').textContent = va;
+    $('peliHasta').setAttribute('width', i); $('peliPunto').style.cssText = `left:${i / n * 100}%;top:${(max - q) / alto * 100}%`;
+    $('peliCual').innerHTML = x ? `${PASO[x.r]} ${partidoCorto(x)}. ${esc(x.torneo)}.` : 'Todavía no se habían enfrentado.';
+    barra.value = i; barra.setAttribute('aria-valuetext', x ? `${x.a}: ${PASO[x.r]} ${x.gf} a ${x.gc}. ${va}` : 'Antes del primer partido');
+  };
+  const rotular = () => { boton.innerHTML = cuadro ? `${PAUSA} Pausar` : `${PLAY} ${en > 0 && en < n ? 'Seguir' : `Ver los ${n} partidos`}`; };
+  const parar = () => { frenar(); rotular(); };
+  boton.onclick = () => {
+    if (cuadro) return parar(); if (en >= n) poner(0);
+    const cada = Math.min(450, Math.max(55, 12000 / n)); let t0 = 0, base = en;   // unos doce segundos, tenga los partidos que tenga
+    cuadro = requestAnimationFrame(function paso(t) { t0 ||= t; poner(Math.min(n, base + Math.floor((t - t0) / cada))); if (en < n) cuadro = requestAnimationFrame(paso); else parar(); });
+    rotular();
+  };
+  barra.oninput = () => { frenar(); poner(+barra.value); rotular(); };
+  const llevar = e => { const c = linea.getBoundingClientRect(); frenar(); poner(Math.round(Math.min(1, Math.max(0, (e.clientX - c.left) / c.width)) * n)); rotular(); };
+  linea.onpointerdown = e => { if (e.button) return; linea.setPointerCapture(e.pointerId); llevar(e); }; linea.onpointermove = e => { if (linea.hasPointerCapture(e.pointerId)) llevar(e); };
+  poner(n); rotular();
+}
+
 function pintarFicha() {
+  frenar();
   const r = abierto, p = jugados(r), b = balance(p), otros = r.p.filter(x => x.tipo === 'x'), nombres = [...new Set(r.p.map(x => x.rival))];
   document.title = `La Lepra contra ${r.n} · La Catedral`;
   const cab = `<a class="volver" href="#">Todos los rivales</a><header class="quien">${escudo(r)}<div><h2 id="nombre" tabindex="-1">${esc(r.n)}</h2>${r.nota ? `<p>${esc(r.nota)}</p>` : ''}${r.ver.length ? `<p>Ver también: ${r.ver.map(v => `<a href="#${v}">${esc(POR_ID.get(v).n)}</a>`).join(', ')}.</p>` : ''}</div></header>`;
@@ -74,10 +122,9 @@ function pintarFicha() {
     <p class="total">${cuantos(b.n, 'partido', 'partidos')} ${tipo === 't' ? DE.t : b.n === 1 ? DE[tipo].slice(0, tipo === 'o' ? -2 : -1) : DE[tipo]}. La Lepra hizo ${cuantos(b.gf, 'gol', 'goles')} y le hicieron ${b.gc}.</p>
     <div class="datos"><dl>${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <table class="lugares"><thead><tr><th scope="col"><span class="oculto">Cancha</span></th>${COL.slice(1, 5).map(([, n, , l]) => `<th scope="col"><abbr title="${l}">${n}</abbr></th>`).join('')}<th scope="col">Goles</th></tr></thead><tbody>${lugares.map(([n, q]) => `<tr><th scope="row">${n}</th><td>${q.n}</td><td>${q.g}</td><td>${q.e}</td><td>${q.p}</td><td>${q.gf}-${q.gc}</td></tr>`).join('')}</tbody></table></div>
-    ${p.length > 5 ? `<figure class="pulso" id="pulso"><h3>Partido por partido</h3><p class="lee">Para arriba, los que ganó; para abajo, los que perdió. Pasá por una raya para ver cuál es.</p>${porDecada(p).map(([d, v]) => `<div class="dec"><span>${d}</span><div>${v.map(x => `<i class="${x.r}" data-i="${p.indexOf(x)}"></i>`).join('')}</div></div>`).join('')}<figcaption id="cual"></figcaption></figure>` : ''}
+    ${p.length > 5 ? pelicula(p) : ''}
     ${listado(r.p.filter(x => cuenta(x) || (x.tipo === 'x' && tipo !== 'a')))}`;
-  const pulso = $('pulso'); if (!pulso) return; const decir = x => { $('cual').innerHTML = `${PASO[x.r]} ${partidoCorto(x)}. ${esc(x.torneo)}.`; }; decir(ult);
-  pulso.onpointerover = pulso.onclick = e => { const i = e.target.closest('i'); if (!i) return; pulso.querySelector('.va')?.classList.remove('va'); i.classList.add('va'); decir(p[i.dataset.i]); };
+  if ($('peli')) proyectar(p);
 }
 const sinJugar = g => { const n = g.filter(x => x.tipo !== 'x').length, m = g.length - n, y = m ? ` y ${m} que no ${m === 1 ? 'cuenta' : 'cuentan'}` : ''; return [n, `partido${y}`, `partidos${y}`]; };
 function listado(v) { // por década, de hoy para atrás; si son muchos queda abierta la última
@@ -91,12 +138,12 @@ function listado(v) { // por década, de hoy para atrás; si son muchos queda ab
 function pintar() {
   for (const b of $('tipos').children) b.setAttribute('aria-pressed', b.dataset.t === tipo);
   $('lista').hidden = !!abierto; $('ficha').hidden = !abierto; pintarLista();
-  if (abierto) pintarFicha(); else { $('ficha').innerHTML = ''; document.title = 'Historial contra cada rival · La Catedral'; }
+  if (abierto) pintarFicha(); else { frenar(); $('ficha').innerHTML = ''; document.title = 'Historial contra cada rival · La Catedral'; }
 }
 let altura = 0;
 $('filas').addEventListener('click', e => { if (e.target.closest('a')) altura = scrollY; });
 function delLink(primera) {
-  const antes = abierto; abierto = POR_ID.get(decodeURIComponent(location.hash.slice(1))) ?? null; if (abierto && tipo === 'o' && !jugados(abierto).length && abierto.p.some(x => x.tipo === 'a')) tipo = 'a';
+  const antes = abierto; abierto = POR_ID.get(decodeURIComponent(location.hash.slice(1))) ?? null; if (solo) { tipo = 'o'; solo = false; } if (abierto && tipo === 'o' && !jugados(abierto).length && abierto.p.some(x => x.tipo === 'a')) { tipo = 'a'; solo = true; }
   pintar(); if (primera && !abierto) return;
   if (abierto) { $('contenido').scrollIntoView({ behavior: 'instant' }); if (!primera) $('nombre').focus({ preventScroll: true }); }
   else if (antes) { scrollTo({ top: altura, behavior: 'instant' }); $('filas').querySelector(`a[href="#${antes.id}"]`)?.focus({ preventScroll: true }); }
