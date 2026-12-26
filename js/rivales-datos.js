@@ -5,22 +5,28 @@ const slug = s => plano(s).replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace
 
 // Los clubes que las hojas nombran de más de una forma, o que conviene aclarar. nombre que se muestra -> { de: cómo figura en las hojas (con @desde-hasta si ese nombre
 // fue de otro club en otra época), nota, antes: los nombres viejos que se aclaran en cada partido, ver: otros rivales con los que tiene que ver, escudo: cómo se llama en escudos/escudos.json, si no es igual }.
-// Los que cambiaron de nombre van juntos; los que nacieron de una fusión y los equipos que dos clubes armaron juntos, aparte.
+// Salen de la tabla histórica de la Liga Mendocina (arg-mendozaalltime) y las fechas de fundación (argfound) de RSSSF, y de Unidiversidad. Los que cambiaron de nombre van juntos; los que nacieron de una fusión y los equipos que dos clubes armaron juntos, aparte.
 const CLUBES = {
   'Gimnasia y Esgrima de Mendoza': { de: ['Gimnasia y Esgrima', 'Gimnasia de Mendoza'], escudo: 'Gimnasia y Esgrima (Mendoza)' },
   'Godoy Cruz': { de: ['Sportivo Godoy Cruz'], antes: ['Sportivo Godoy Cruz'], nota: 'Hasta 1930, cuando se unió con el club de la bodega Tomba, se llamaba Sportivo Godoy Cruz.' },
   'Atlético San Martín': { de: ['San Martín de Mendoza', 'San Martín@1950-2100'], escudo: 'San Martín (Mendoza)', nota: 'El de la ciudad de San Martín, en Mendoza.', ver: ['San Martín (1915 y 1917)', 'Palmira / San Martín'] },
-  'San Martín (1915 y 1917)': { de: ['San Martín@1900-1949'], nota: 'Un equipo de los primeros torneos. No sabemos si tuvo que ver con el Atlético San Martín, así que va aparte.', ver: ['Atlético San Martín'] },
+  'San Martín (1915 y 1917)': { de: ['San Martín@1900-1949'], nota: 'Un equipo de los primeros torneos. No es el Atlético San Martín, que se fundó en 1927.', ver: ['Atlético San Martín'] },
   'Gutiérrez Sport Club': { de: ['General Gutiérrez', 'Gutiérrez Sport Club Giol'], antes: ['General Gutiérrez', 'Gutiérrez Sport Club Giol'], nota: 'Antes se llamó General Gutiérrez y, por unos años, Gutiérrez Sport Club Giol.', ver: ['Deportivo Maipú / Gutiérrez Sport Club', 'Gutiérrez/Martelén'] },
   'Luján Sport Club': { de: [], ver: ['Luján de Cuyo'] },
   'Luján de Cuyo': { de: [], nota: 'Nació en 2000 de la unión de Luján Sport Club, Chacras de Coria y Mayor Drummond. Los partidos con esos tres van aparte.', ver: ['Luján Sport Club', 'Chacras de Coria', 'Mayor Drummond'] },
-  'Andes Talleres': { de: [], nota: 'Nació en 1933 de la unión de Tracción y Talleres con Andes. Los partidos con Tracción y Talleres van aparte.', ver: ['Tracción y Talleres'] },
+  'Andes Talleres': { de: [], nota: 'Nació en 1933 de la unión de Tracción y Talleres con Andes. RSSSF le suma los partidos con Tracción y Talleres; acá van aparte.', ver: ['Tracción y Talleres'] },
   'Tracción y Talleres': { de: [], nota: 'En 1933 se unió con Andes y formaron Andes Talleres.', ver: ['Andes Talleres'] },
   'Atlético Palmira': { de: [], ver: ['Palmira / San Martín'] },
-  'Deportivo Maipú': { de: [], ver: ['Deportivo Maipú / Gutiérrez Sport Club'] },
-  'Deportivo Guaymallén': { de: [], ver: ['Deportivo Guaymallén / Jorge Newbery'] },
+  'Deportivo Maipú': { de: [], nota: 'Se fundó en 1927. RSSSF le suma los partidos con el viejo Sportivo Maipú; acá van aparte.', ver: ['Sportivo Maipú', 'Deportivo Maipú / Gutiérrez Sport Club'] },
+  'Sportivo Maipú': { de: [], ver: ['Deportivo Maipú'] },
+  'Huracán Las Heras': { de: [], nota: 'RSSSF le suma los partidos con Canillitas, Matienzo y Huracán Bombal; acá van aparte.', ver: ['Atlético Canillitas', 'Benjamín Matienzo', 'Huracán Bombal'] },
+  'Atlético Canillitas': { de: [], ver: ['Huracán Las Heras'] },
+  'Benjamín Matienzo': { de: [], ver: ['Huracán Las Heras'] },
+  'Huracán Bombal': { de: [], ver: ['Huracán Las Heras'] },
+  'Atlético Argentino': { de: [], nota: 'RSSSF le suma los partidos con Nacional Vélez Pacífico; acá van aparte.', ver: ['Nacional Vélez Pacífico'] },
+  'Nacional Vélez Pacífico': { de: [], nota: 'El equipo que armaron juntos Nacional, Vélez Sársfield y Pacífico.', ver: ['Nacional F. C.', 'Pacífico', 'Atlético Argentino'] },
+  'Deportivo Guaymallén': { de: ['Rodeo de la Cruz'], antes: ['Rodeo de la Cruz'], nota: 'Hasta 1942 se llamaba Rodeo de la Cruz.', ver: ['Deportivo Guaymallén / Jorge Newbery', 'Jorge Newbery / Rodeo de la Cruz'] },
   'Jorge Newbery': { de: [], ver: ['Deportivo Guaymallén / Jorge Newbery', 'Jorge Newbery / Rodeo de la Cruz'] },
-  'Rodeo de la Cruz': { de: [], ver: ['Jorge Newbery / Rodeo de la Cruz'] },
   'Deportivo Guaymallén / Jorge Newbery': { de: ['Guaymallén / Newbery', 'Deportivo Guaymallén y Jorge Newbery'], ver: ['Deportivo Guaymallén', 'Jorge Newbery'] },
   'Nacional': { de: ['Nacional F. C.@1900-1925'], ver: ['Nacional Sport Club', 'Nacional F. C.'] },
   'Nacional F. C.': { de: [], ver: ['Nacional', 'Nacional Vélez Pacífico'] },
