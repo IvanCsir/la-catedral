@@ -8,10 +8,10 @@ const sinTilde = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower
 const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const traer = f => fetch(f).then(r => { if (!r.ok) throw r; return r.json(); });
 const SUGERIDOS = ['boca-juniors', 'river-plate', 'independiente', 'fluminense', 'fiorentina']; // lo que se ve antes de escribir
-let R = null, escudos = new Map();
+let R = null, escudos = {};
 
 const fila = r => { // el balance es de los oficiales; si nunca jugaron uno, de los amistosos
-  const b = r.of.n ? r.of : r.am, e = escudos.get(r.escudo);
+  const b = r.of.n ? r.of : r.am, e = escudos[r.id];
   return `<li><a href="rivales.html#${r.id}">${e ? `<img src="${esc(e)}" alt="" loading="lazy" decoding="async">` : `<i aria-hidden="true">${esc(r.n[0])}</i>`}<span><b>${esc(r.n)}</b><small>${r.of.n ? '' : b.n === 1 ? 'Un amistoso: ' : 'Amistosos: '}${[b.g && cuantos(b.g, 'ganado', 'ganados'), b.e && cuantos(b.e, 'empatado', 'empatados'), b.p && cuantos(b.p, 'perdido', 'perdidos')].filter(Boolean).join(', ')}</small></span></a></li>`;
 };
 function listar() {
@@ -21,8 +21,8 @@ function listar() {
   $('contraAviso').textContent = q.length ? cuantos(v.length, 'rival', 'rivales') : '';
 }
 async function cargar() {
-  const [libros, nuevas, e] = await Promise.all([traer('datos/temporadas-1913-1967.json'), traer('datos/temporadas-1968-2026.json'), traer('escudos/escudos.json').catch(() => ({ clubes: [] }))]);
-  escudos = new Map(e.clubes.map(c => [c.c, c.archivo]));
+  const [libros, nuevas, e] = await Promise.all([traer('datos/temporadas-1913-1967.json'), traer('datos/temporadas-1968-2026.json'), traer('escudos/rivales.json').catch(() => ({}))]);
+  escudos = e;
   R = rivales(libros, nuevas).map(r => ({ ...r, of: balance(r.p.filter(x => x.tipo === 'o')), am: balance(r.p.filter(x => x.tipo === 'a')), clave: sinTilde([r.n, r.nota, ...new Set(r.p.map(x => x.rival))].join(' ')) }))
     .filter(r => r.of.n || r.am.n).sort((a, b) => b.of.n - a.of.n || b.am.n - a.am.n);
   for (const a of seccion.querySelectorAll('[data-rival]')) {

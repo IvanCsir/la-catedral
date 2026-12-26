@@ -8,9 +8,9 @@ const cuantos = (n, uno, varios) => `${n.toLocaleString('es-AR')} ${n === 1 ? un
 const traer = f => fetch(f).then(r => { if (!r.ok) throw r; return r.json(); });
 
 let datos;
-try { datos = await Promise.all([traer('datos/temporadas-1913-1967.json'), traer('datos/temporadas-1968-2026.json'), traer('escudos/escudos.json').catch(() => ({ clubes: [] }))]); }
+try { datos = await Promise.all([traer('datos/temporadas-1913-1967.json'), traer('datos/temporadas-1968-2026.json'), traer('escudos/rivales.json').catch(() => ({}))]); }
 catch { $('bajada').textContent = 'No se pudieron cargar los partidos. Revisá la conexión y recargá la página.'; throw new Error('sin datos'); }
-const [libros, nuevas, { clubes }] = datos, ESCUDO = new Map(clubes.map(c => [c.c, c.archivo]));
+const [libros, nuevas, ESCUDO] = datos;
 const RIVALES = rivales(libros, nuevas), POR_ID = new Map(RIVALES.map(r => [r.id, r])), HOY = Math.max(...RIVALES.map(r => r.p.at(-1).a));
 for (const r of RIVALES) r.clave = sinTilde([r.n, r.nota, ...new Set(r.p.map(x => x.rival))].join(' '));
 
@@ -21,7 +21,7 @@ const cuenta = x => x.tipo !== 'x' && (tipo === 't' || x.tipo === tipo), jugados
 $('tipos').innerHTML = TIPOS.map(([k, n]) => `<button type="button" data-t="${k}">${n}</button>`).join('');
 $('tipos').onclick = e => { const b = e.target.closest('button'); if (b) { tipo = b.dataset.t; solo = false; pintar(); } };
 
-const escudo = r => ESCUDO.has(r.escudo) ? `<img class="esc" src="${esc(ESCUDO.get(r.escudo))}" alt="" loading="lazy" decoding="async">` : `<span class="esc sin" aria-hidden="true">${esc(r.n[0])}</span>`;
+const escudo = r => ESCUDO[r.id] ? `<img class="esc" src="${esc(ESCUDO[r.id])}" alt="" loading="lazy" decoding="async">` : `<span class="esc sin" aria-hidden="true">${esc(r.n[0])}</span>`;
 const barra = b => `<span class="barrita" aria-hidden="true">${['g', 'e', 'p'].map(k => b[k] ? `<i class="${k}" style="flex-grow:${b[k]}"></i>` : '').join('')}</span>`;
 const porDecada = v => { const m = new Map(); for (const x of v) { const d = Math.floor(x.a / 10) * 10; if (!m.has(d)) m.set(d, []); m.get(d).push(x); } return [...m]; };
 const signo = n => n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0';
@@ -36,10 +36,12 @@ function pintarLista() {
   const todos = RIVALES.map(r => { const p = jugados(r); return { ...r, b: balance(p), desde: p[0]?.a, hasta: p.at(-1)?.a }; }).filter(r => r.b.n), val = COL.find(c => c[0] === orden[0])[2];
   const t = balance(todos.flatMap(jugados));
   $('bajada').innerHTML = `${cuantos(t.n, 'partido', 'partidos')} ${DE[tipo]} contra ${cuantos(todos.length, 'rival', 'rivales')}, de 1913 a hoy: ganó ${t.g.toLocaleString('es-AR')}, empató ${t.e.toLocaleString('es-AR')} y perdió ${t.p.toLocaleString('es-AR')}.`;
-  const v = todos.filter(r => q.every(x => r.clave.includes(x))).sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y, 'es') : x - y) * orden[1] || b.b.n - a.b.n || a.n.localeCompare(b.n, 'es'); });
+  // al buscar salen también los que no tienen partidos de este tipo, con los que sí tienen
+  const otros = q.length ? RIVALES.filter(r => !jugados(r).length).map(r => { const p = r.p.filter(x => x.tipo !== 'x'); return { ...r, b: balance(p), desde: p[0]?.a, hasta: p.at(-1)?.a, solo: tipo === 'o' ? 'sólo amistosos' : 'sólo oficiales' }; }).filter(r => r.b.n) : [];
+  const v = [...todos, ...otros].filter(r => q.every(x => r.clave.includes(x))).sort((a, b) => { const x = val(a), y = val(b); return (typeof x === 'string' ? x.localeCompare(y, 'es') : x - y) * orden[1] || b.b.n - a.b.n || a.n.localeCompare(b.n, 'es'); });
   const corta = !entero && !q.length && v.length > FILAS + 5;
   for (const th of $('cabezal').children) { const k = th.firstChild.dataset.k; if (k === orden[0]) th.setAttribute('aria-sort', orden[1] > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort'); }
-  $('filas').innerHTML = (corta ? v.slice(0, FILAS) : v).map(r => `<tr><th scope="row"><a href="#${r.id}">${escudo(r)}<span class="nom">${esc(r.n)}<small>${r.desde === r.hasta ? r.desde : `${r.desde} a ${r.hasta}`}</small></span></a>${barra(r.b)}</th><td class="pj">${r.b.n}</td><td>${r.b.g}</td><td>${r.b.e}</td><td>${r.b.p}</td><td class="c-dif">${r.b.gf}-${r.b.gc} <small>${signo(r.b.gf - r.b.gc)}</small></td><td class="c-ultimo">${r.hasta}</td></tr>`).join('');
+  $('filas').innerHTML = (corta ? v.slice(0, FILAS) : v).map(r => `<tr><th scope="row"><a href="#${r.id}">${escudo(r)}<span class="nom">${esc(r.n)}<small>${r.desde === r.hasta ? r.desde : `${r.desde} a ${r.hasta}`}${r.solo ? `, ${r.solo}` : ''}</small></span></a>${barra(r.b)}</th><td class="pj">${r.b.n}</td><td>${r.b.g}</td><td>${r.b.e}</td><td>${r.b.p}</td><td class="c-dif">${r.b.gf}-${r.b.gc} <small>${signo(r.b.gf - r.b.gc)}</small></td><td class="c-ultimo">${r.hasta}</td></tr>`).join('');
   $('nadie').hidden = v.length > 0; document.querySelector('.rivales').hidden = !v.length;
   $('todos').hidden = !corta; $('todos').textContent = `Ver los ${v.length} rivales`;
   if (q.length) $('aviso').textContent = cuantos(v.length, 'rival', 'rivales');
