@@ -24,6 +24,8 @@ Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 
 Ya no quedan días sin efeméride en el sitio: [**las 146 que se agregaron**](efemerides-agregadas.md), con su fuente.
 
+[**Fechas de partidos en los libros de Minich**](fechas-de-los-libros.md): las que no coinciden con el almanaque y las que todavía no están.
+
 ## Antes de publicar
 
 - **El texto de los recortes lo leyó una máquina** y tiene errores en nombres, números y tildes. Hay que mirar la página original en el enlace.
