@@ -9,7 +9,7 @@
 import * as T from 'three';
 const AZUL = '#17226b', MARINO = '#0d1440';
 const imagen = src => new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = src; });
-const IDOLOS = ['aguero', 'lopez', 'arce', 'memoli', 'aracena', 'carlovich'];
+const IDOLOS = ['aguero', 'lopez', 'arce', 'memoli', 'carlovich'];
 const [foto, escudo, ...recortes] = await Promise.all([imagen('../../historia/hinchas-1967.webp'), imagen('../../escudo.png'), ...IDOLOS.map(k => imagen(`recortes/${k}.webp`))]);
 const de = Object.fromEntries(IDOLOS.map((k, i) => [k, recortes[i]]));
 await document.fonts.load('900 100px Saira', 'El álbum');
@@ -39,10 +39,9 @@ function dibujoTapa() {
   x.fillStyle = g; x.fillRect(0, 0, W, franja);
   x.save(); x.beginPath(); x.rect(0, 0, W, franja); x.clip();
   idolo(x, 'aguero', 20, 640, 510, true);
-  idolo(x, 'lopez', 890, 622, 455, true);
+  idolo(x, 'lopez', 800, 690, 570, true);
   idolo(x, 'arce', 265, 625, 860);
   idolo(x, 'memoli', -8, 985, 430);
-  idolo(x, 'aracena', 950, 945, 420);
   idolo(x, 'carlovich', 365, 965, 640, true);
   x.restore();
   x.fillStyle = '#fff'; x.fillRect(0, franja, W, H);
