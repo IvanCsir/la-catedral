@@ -197,7 +197,7 @@ function tablero() {
   $('avisoPremio').textContent = premios.length ? avisoDe(premios) : '';
   // Los objetos muestran lo que hay de verdad: los sobres que quedan y las últimas figuritas
   $('abrir').firstElementChild.textContent = dentro && !E.sobres ? 'Ganar sobres' : 'Abrir un sobre';
-  $('cajaSobres').innerHTML = Array.from({ length: dentro ? Math.min(E.sobres, TOPE) : 2 }, (_, i) => `<i class="envase" style="--i:${i}"></i>`).join('');
+  $('cajaSobres').innerHTML = Array.from({ length: dentro ? Math.min(E.sobres, TOPE) : 2 }, (_, i) => `<i class="envase ${dibujo(dentro ? Math.max(0, E.sobres - TOPE) + i + 1 : i)}" style="--i:${i}"></i>`).join('');
   $('datoSobres').textContent = dentro && E.sobres ? `${E.sobres}` : '';
   $('datoMias').textContent = nuevas ? `${nuevas} por pegar` : r ? cuantos(r, 'repetida', 'repetidas') : '';
   $('datoCambios').textContent = sinVer.length ? '¡Cambio hecho!' : esperan ? `${esperan} esperando` : '';
@@ -317,10 +317,12 @@ $('mias').addEventListener('click', e => {
 $('porPegar').onclick = () => abrirEn(pendiente());
 
 // ---- Abrir un sobre ----
+// Hay tres sobres distintos y van rotando: el de adelante es el próximo que se abre
+const dibujo = quedan => `v${3 - quedan % 3}`;
 function apertura() {
   if (!E.sobres) return tablero();
   const caja = $('apertura');
-  caja.innerHTML = `<div><button type="button" class="sobre envase" id="sobre" aria-label="Abrir el sobre, trae ${EN_SOBRE} figuritas"></button><p class="guia">Tocá el sobre para abrirlo</p></div>`;
+  caja.innerHTML = `<div><button type="button" class="sobre envase ${dibujo(E.sobres)}" id="sobre" aria-label="Abrir el sobre, trae ${EN_SOBRE} figuritas"></button><p class="guia">Tocá el sobre para abrirlo</p></div>`;
   $('sobre').onclick = async () => {
     const sobre = $('sobre'), guia = caja.querySelector('.guia');
     sobre.disabled = true;
