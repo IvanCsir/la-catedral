@@ -10,7 +10,7 @@ import * as T from 'three';
 const AZUL = '#17226b', MARINO = '#0d1440';
 const imagen = src => new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = src; });
 const IDOLOS = ['aguero', 'lopez', 'arce', 'memoli', 'carlovich'];
-const [foto, escudo, ...recortes] = await Promise.all([imagen('../../historia/hinchas-1967.webp'), imagen('../../escudo.png'), ...IDOLOS.map(k => imagen(`recortes/${k}.webp`))]);
+const [foto, escudo, ...recortes] = await Promise.all([imagen('../../historia/hinchas-1967.webp'), imagen('../../escudo.png'), ...IDOLOS.map(k => imagen(`recortes/${k === 'aguero' ? 'aguero-tapa' : k}.webp`))]);
 const de = Object.fromEntries(IDOLOS.map((k, i) => [k, recortes[i]]));
 await document.fonts.load('900 100px Saira', 'El álbum');
 const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
