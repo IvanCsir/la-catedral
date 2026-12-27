@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+<title>La Catedral</title>
+<rect width="1000" height="1000" fill="#0d1440"/>
+<rect x="185" y="757" width="630" height="52" fill="#2b3f9e"/>
+<rect x="115" y="827" width="770" height="52" fill="#2b3f9e"/>
+<rect x="45" y="897" width="910" height="103" fill="#2b3f9e"/>
+<path d="M240 739V520A520 520 0 0 1 500 69.7A520 520 0 0 1 760 520V739Z" fill="#f2f3f5"/>
+<g stroke="#0d1440" fill="none" stroke-width="28"><path d="M460 520L412 739M540 520L588 739"/><path stroke-width="20" d="M460.0 520L560.6 614M540.0 520L439.4 614M439.4 614L588.0 739M560.6 614L412.0 739"/></g>
+<rect x="345" y="322" width="310" height="214" rx="12" fill="#0d1440"/>
+<g fill="#efbb3a"><rect x="369" y="346" width="80" height="80" rx="8"/><rect x="460" y="346" width="80" height="80" rx="8"/><rect x="551" y="346" width="80" height="80" rx="8"/><rect x="369" y="432" width="80" height="80" rx="8"/><rect x="460" y="432" width="80" height="80" rx="8"/><rect x="551" y="432" width="80" height="80" rx="8"/></g>
+</svg>
