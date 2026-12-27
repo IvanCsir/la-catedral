@@ -168,6 +168,10 @@
 
 ## 4 de marzo
 
+**Página entera guardada**
+
+- **1991** · [Sólo Fútbol n.º 298](../paginas/1991-03-04-solo-futbol-298.webp): Incorporaciones para 1991: Marcelo González y Marcelo Herrera, de Gutiérrez
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -285,6 +289,7 @@
 **Página entera guardada**
 
 - **1931** · [El Gráfico n.º 608](../paginas/1931-03-07-el-grafico-608.webp): «Vicente González, el mejor delantero mendocino»
+- **2000** · [El Gráfico n.º 4196](../paginas/2000-03-07-el-grafico-4196.webp): Claudio «el Turco» García, a dos meses de retirarse con la camiseta de Independiente Rivadavia
 
 **Ya está en el sitio:** Vélez en Mendoza (1936) · Tres de Caballero a Belgrano (2009)
 
@@ -997,6 +1002,10 @@
 
 ## 21 de marzo
 
+**Página entera guardada**
+
+- **1931** · [El Gráfico n.º 610](../paginas/1931-03-21-el-grafico-610.webp): La gira de Independiente de Avellaneda: en Mendoza le ganó 2-0 a Independiente Rivadavia
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -1104,6 +1113,10 @@
 </details>
 
 ## 23 de marzo
+
+**Página entera guardada**
+
+- **1987** · [Sólo Fútbol n.º 90](../paginas/1987-03-23-solo-futbol-90.webp): Copa de la Vendimia 1987: 1-1 con Boca y 0-1 con San Lorenzo, con las formaciones
 
 **Sin efeméride en el sitio.**
 

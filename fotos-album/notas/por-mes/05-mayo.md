@@ -52,6 +52,10 @@
 
 ## 2 de mayo
 
+**Página entera guardada**
+
+- **1978** · [El Gráfico n.º 3056](../paginas/1978-05-02-el-grafico-3056.webp): «En Mendoza ya se juega»: el clásico con Gimnasia estrena el estadio mundialista y Víctor Jaimes, puntero de la Lepra, hace el primer gol
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -392,6 +396,10 @@
 </details>
 
 ## 8 de mayo
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3109](../paginas/1979-05-08-el-grafico-3109.webp): La «monada» de Funes: 3-0 a Gimnasia y el puntero trepado al alambrado para gritar el gol con la hinchada
 
 **Sin efeméride en el sitio.**
 
@@ -821,6 +829,10 @@
 
 ## 16 de mayo
 
+**Página entera guardada**
+
+- **1978** · [El Gráfico n.º 3058](../paginas/1978-05-16-el-grafico-3058.webp): Néstor Togneri, técnico azul: «Quiero 11 gladiadores en mi equipo»
+
 **Ya está en el sitio:** Primera victoria en Costa Rica (1937) · Cuatro a River (1982)
 
 **Partidos**
@@ -938,6 +950,11 @@
 </details>
 
 ## 18 de mayo
+
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3267](../paginas/1982-05-18-el-grafico-3267.webp): «Para clasificar y archivar»: Ereros en el 4-2 a River que metió a la Lepra en cuartos del Nacional 82 (hoja 1)
+- **1982** · [El Gráfico n.º 3267](../paginas/1982-05-18-el-grafico-3267-2.webp): «Mendoza, 16 años después»: así se vivió el 4-2 a River y la clasificación a cuartos (hoja 2)
 
 **Sin efeméride en el sitio.**
 
@@ -1284,6 +1301,12 @@
 </details>
 
 ## 25 de mayo
+
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3268](../paginas/1982-05-25-el-grafico-3268.webp): «Ferro jugó mal y ganó bien»: cuartos de final del Nacional 82, en Mendoza (hoja 1)
+- **1982** · [El Gráfico n.º 3268](../paginas/1982-05-25-el-grafico-3268-2.webp): «Ferro jugó mal y ganó bien»: Mémoli, Baigorria y el gol de Juárez (hoja 2)
+- **1982** · [El Gráfico n.º 3268](../paginas/1982-05-25-el-grafico-3268-3.webp): «Ferro jugó mal y ganó bien»: final de la crónica (hoja 3)
 
 **Ya está en el sitio:** Un amistoso con los sanjuaninos (1914) · Empate en Buenos Aires (1919) · La primera victoria contra un equipo uruguayo (1934)
 

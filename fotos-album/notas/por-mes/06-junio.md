@@ -147,6 +147,10 @@
 
 ## 4 de junio
 
+**Página entera guardada**
+
+- **1937** · [El Gráfico n.º 934](../paginas/1937-06-04-el-grafico-934.webp): «Las jiras al exterior»: lo que se dijo en México del plantel de la Lepra
+
 **Ya está en el sitio:** Ocho a Godoy Cruz (1938)
 
 **Partidos**

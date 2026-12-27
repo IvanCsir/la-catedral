@@ -39,6 +39,10 @@
 
 ## 2 de febrero
 
+**Página entera guardada**
+
+- **1987** · [Sólo Fútbol n.º 83](../paginas/1987-02-02-solo-futbol-83.webp): Carlos Ereros, ya en Argentinos Juniors: «Tengo que reencontrarme con mi mejor nivel»; recuerda su paso por la Lepra
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -517,6 +521,10 @@
 </details>
 
 ## 11 de febrero
+
+**Página entera guardada**
+
+- **1991** · [Sólo Fútbol n.º 295](../paginas/1991-02-11-solo-futbol-295.webp): Torneo Racimo, con Newell's y Colo Colo, jugado en Mendoza
 
 **Ya está en el sitio:** Cinco goles a los brasileños de Bangú (1964)
 
@@ -1160,6 +1168,11 @@
 </details>
 
 ## 23 de febrero
+
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3255](../paginas/1982-02-23-el-grafico-3255.webp): Quilmes 4, Independiente Rivadavia 3: «la goleada de la fecha», gol por gol (hoja 1)
+- **1982** · [El Gráfico n.º 3255](../paginas/1982-02-23-el-grafico-3255-2.webp): Quilmes 4, Independiente Rivadavia 3: «la goleada de la fecha», gol por gol (hoja 2)
 
 **Ya está en el sitio:** El clásico de la Copa Argentina (2022)
 

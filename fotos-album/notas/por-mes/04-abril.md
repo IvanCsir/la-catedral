@@ -108,6 +108,10 @@
 
 ## 3 de abril
 
+**Página entera guardada**
+
+- **1937** · [El Gráfico n.º 925](../paginas/1937-04-03-el-grafico-925.webp): La gira por México: la derrota 6-0 y cómo los presentaban allá a los jugadores azules
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -1571,6 +1575,7 @@
 **Página entera guardada**
 
 - **1991** · [Sólo Fútbol n.º 306](../paginas/1991-04-29-solo-futbol-306.webp): Minipóster del plantel 1991
+- **1991** · [Sólo Fútbol n.º 306](../paginas/1991-04-29-solo-futbol-306-2.webp): «Independiente Rivadavia es también un club social»: entrevista al presidente Roberto Gutiérrez, los «ilustres» y los planteles de los Nacionales
 
 **Sin efeméride en el sitio.**
 

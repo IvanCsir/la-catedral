@@ -236,6 +236,10 @@
 
 ## 6 de agosto
 
+**Página entera guardada**
+
+- **1937** · [El Gráfico n.º 943](../paginas/1937-08-06-el-grafico-943.webp): «La jira del Independiente Rivadavia»: el dirigente José García González responde desde Cali, con los números en México y Costa Rica
+
 **Ya está en el sitio:** Un gol de Arce a Riestra (2023)
 
 **Partidos**
@@ -627,6 +631,7 @@
 **Página entera guardada**
 
 - **1968** · [El Gráfico n.º 2549](../paginas/1968-08-13-el-grafico-2549.webp): Carlos Villarroel, retrato que abre «De Cuyo, los mejores», sobre el párrafo «Villarroel: la figura del campo»
+- **1968** · [El Gráfico n.º 2549](../paginas/1968-08-13-el-grafico-2549-2.webp): «La sorpresa mendocina»: 4-1 a San Martín en San Juan, con más de tres mil mendocinos en la tribuna, por el pase al Nacional
 
 **Ya está en el sitio:** Tres a tres con Boca (1939)
 
@@ -1461,6 +1466,7 @@
 **Página entera guardada**
 
 - **1979** · [El Gráfico n.º 3125](../paginas/1979-08-28-el-grafico-3125.webp): «Carrió pasó a préstamo a Independiente Rivadavia» (con la camiseta de Atlanta)
+- **1995** · [Sólo Fútbol n.º 532](../paginas/1995-08-28-solo-futbol-532.webp): Clasificación al Argentino «A» tras ganarle 2-1 el clásico a Gimnasia, con goles de Leyes
 
 **Ya está en el sitio:** La Lepra también juega al básquet (1930)
 

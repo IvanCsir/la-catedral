@@ -165,6 +165,11 @@
 
 ## 4 de septiembre
 
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3126](../paginas/1979-09-04-el-grafico-3126.webp): Atlético Tucumán 2, Independiente Rivadavia 0: crónica con foto de Pralong y Mémoli (hoja 1)
+- **1979** · [El Gráfico n.º 3126](../paginas/1979-09-04-el-grafico-3126-2.webp): Atlético Tucumán 2, Independiente Rivadavia 0: Carrizo en el salto con Barrientos (hoja 2)
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -218,6 +223,10 @@
 </details>
 
 ## 5 de septiembre
+
+**Página entera guardada**
+
+- **1952** · [El Gráfico n.º 1726](../paginas/1952-09-05-el-grafico-1726.webp): «Fiesta de fútbol en Mendoza»: Boca 0, combinado local 0, en la cancha de Independiente Rivadavia, con récord de recaudación
 
 **Ya está en el sitio:** A semifinales de la Copa Argentina (2025)
 
@@ -415,6 +424,12 @@
 </details>
 
 ## 9 de septiembre
+
+**Página entera guardada**
+
+- **1980** · [El Gráfico n.º 3179](../paginas/1980-09-09-el-grafico-3179.webp): River 2, Independiente Rivadavia 0, por el Nacional (hoja 1)
+- **1980** · [El Gráfico n.º 3179](../paginas/1980-09-09-el-grafico-3179-2.webp): River 2, Independiente Rivadavia 0, por el Nacional (hoja 2)
+- **1980** · [El Gráfico n.º 3179](../paginas/1980-09-09-el-grafico-3179-3.webp): River 2, Independiente Rivadavia 0, por el Nacional: la crónica (hoja 3)
 
 **Ya está en el sitio:** Once a Nacional (1928)
 

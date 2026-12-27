@@ -292,6 +292,7 @@
 **Página entera guardada**
 
 - **1980** · [El Gráfico n.º 3183](../paginas/1980-10-07-el-grafico-3183.webp): Ernesto Garín, figura del partido, con el apellido al pie
+- **1980** · [El Gráfico n.º 3183](../paginas/1980-10-07-el-grafico-3183-2.webp): «La bronca del Nene»: Enrique Fernández, tras perder la final del Clausura con Gimnasia
 
 **Ya está en el sitio:** Campeones contra Palmira (1945)
 
@@ -1111,6 +1112,7 @@
 
 - **1968** · [El Gráfico n.º 2559](../paginas/1968-10-22-el-grafico-2559.webp): Luis Cortez, figura del partido con San Lorenzo, con el apellido al pie
 - **1968** · [El Gráfico n.º 2559](../paginas/1968-10-22-el-grafico-2559-2.webp): «Cortez, el capitán mendocino», en el partido con San Lorenzo
+- **1968** · [El Gráfico n.º 2559](../paginas/1968-10-22-el-grafico-2559-3.webp): «La decepción quedó en Boedo… el fútbol vino de Mendoza»: el empate con San Lorenzo, con los dichos de Villarroel, Filizzola, Lamelza y el DT Sará
 
 **Ya está en el sitio:** Bicampeones (1961) · Campeones, con un clásico para cerrar (1978)
 
@@ -1316,6 +1318,10 @@
 
 ## 26 de octubre
 
+**Página entera guardada**
+
+- **1956** · [El Gráfico n.º 1940](../paginas/1956-10-26-el-grafico-1940.webp): Los hermanos Zanelli: Arnaldo, arquero de Independiente Rivadavia, en acción frente a Nacional
+
 **Ya está en el sitio:** Un gol de Ramis a San Lorenzo (2024)
 
 **Partidos**
@@ -1488,6 +1494,11 @@
 
 ## 29 de octubre
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2560](../paginas/1968-10-29-el-grafico-2560.webp): «Los 4 goles de Racing» en Mendoza (hoja 1)
+- **1968** · [El Gráfico n.º 2560](../paginas/1968-10-29-el-grafico-2560-2.webp): «Los 4 goles de Racing» en Mendoza (hoja 2)
+
 **Ya está en el sitio:** Seis a los de Tandil (1995) · ¡A Primera! (2023)
 
 **Partidos**
@@ -1573,6 +1584,10 @@
 </details>
 
 ## 30 de octubre
+
+**Página entera guardada**
+
+- **1995** · [Sólo Fútbol n.º 541](../paginas/1995-10-30-solo-futbol-541.webp): «Espectacular goleada de Independiente Rivadavia»: 6-0 a Grupo Universitario de Tandil
 
 **Ya está en el sitio:** Talleres de Córdoba en Mendoza (1921) · Empate con Boca en el Stadium (1927)
 

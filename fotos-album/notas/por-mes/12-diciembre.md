@@ -196,6 +196,10 @@
 
 ## 5 de diciembre
 
+**Página entera guardada**
+
+- **1941** · [El Gráfico n.º 1169](../paginas/1941-12-05-el-grafico-1169.webp): «Argentinos en Venezuela»: el recuerdo del paso de la Lepra, con Malfatti, Sansone y el arquero Brown
+
 **Ya está en el sitio:** Copa Competencia con goleada (1926) · Lanús gana con un gol conocido (1954)
 
 **Partidos**
@@ -780,6 +784,10 @@
 
 ## 18 de diciembre
 
+**Página entera guardada**
+
+- **1989** · [Sólo Fútbol n.º 234](../paginas/1989-12-18-solo-futbol-234.webp): «Independiente Rivadavia, el de más títulos: 21»: lista de campeones mendocinos y síntesis de la final 1989 con Godoy Cruz
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -848,6 +856,10 @@
 </details>
 
 ## 20 de diciembre
+
+**Página entera guardada**
+
+- **1987** · [Sólo Fútbol n.º 129](../paginas/1987-12-20-solo-futbol-129.webp): «Independiente Rivadavia se clasificó en Mendoza» al Torneo del Interior: 2-1 a Atlético Argentino, con dos goles de Arce
 
 **Ya está en el sitio:** Victoria en el torneo de transición (2020)
 
