@@ -2,7 +2,7 @@
 
 [Volver al índice](../README.md)
 
-95 páginas donde la Lepra o un jugador suyo es noticia, de 1913 a 2000, para publicar como efeméride. Hay fotos de equipo, retratos, crónicas, entrevistas y curiosidades.
+97 páginas donde la Lepra o un jugador suyo es noticia, de 1913 a 2000, para publicar como efeméride. Hay fotos de equipo, retratos, crónicas, entrevistas y curiosidades.
 
 **Al publicar, dar siempre el crédito:** revista, número y fecha, más «archivo: archive.org». En las de Caras y Caretas, también Biblioteca Nacional de España. La fecha es la de la revista, no la del partido.
 
@@ -103,3 +103,5 @@
 | 24 de noviembre de 1998 | [El Gráfico n.º 4129](https://archive.org/details/20250128_20250128_1354/1998-4129/page/n75/mode/1up) | Tomás «el Trinche» Carlovich, ex Lepra: «Era mejor que Maradona» (hoja 1) | [ver](1998-11-24-el-grafico-4129.webp) |
 | 24 de noviembre de 1998 | [El Gráfico n.º 4129](https://archive.org/details/20250128_20250128_1354/1998-4129/page/n76/mode/1up) | Tomás «el Trinche» Carlovich: en Mendoza le decían «el Rey» (hoja 2) | [ver](1998-11-24-el-grafico-4129-2.webp) |
 | 7 de marzo de 2000 | [El Gráfico n.º 4196](https://archive.org/details/20250128_20250128_1354/2000-4196/page/n111/mode/1up) | Claudio «el Turco» García, a dos meses de retirarse con la camiseta de Independiente Rivadavia | [ver](2000-03-07-el-grafico-4196.webp) |
+| 7 de agosto de 2010 | [Diario Olé](https://archive.org/details/diario-ole-07-08-2010/page/n27/mode/1up) | La previa del debut en la B Nacional 2010/11 en Tucumán, ante Atlético, con la formación y las caras nuevas; al lado, «Vila 2011 para la AFA» | [ver](2010-08-07-ole.webp) |
+| 21 de marzo de 2011 | [Diario Olé](https://archive.org/details/diario-ole-21-03-2011/page/n46/mode/1up) | Defensa y Justicia 2, Independiente Rivadavia 2: crónica, síntesis y la bronca del DT Jorge Ghiso por el penal | [ver](2011-03-21-ole.webp) |

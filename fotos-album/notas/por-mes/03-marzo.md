@@ -1005,6 +1005,7 @@
 **Página entera guardada**
 
 - **1931** · [El Gráfico n.º 610](../paginas/1931-03-21-el-grafico-610.webp): La gira de Independiente de Avellaneda: en Mendoza le ganó 2-0 a Independiente Rivadavia
+- **2011** · [Diario Olé](../paginas/2011-03-21-ole.webp): Defensa y Justicia 2, Independiente Rivadavia 2: crónica, síntesis y la bronca del DT Jorge Ghiso por el penal
 
 **Sin efeméride en el sitio.**
 

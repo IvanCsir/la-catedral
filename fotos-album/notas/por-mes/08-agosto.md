@@ -294,6 +294,10 @@
 
 ## 7 de agosto
 
+**Página entera guardada**
+
+- **2010** · [Diario Olé](../paginas/2010-08-07-ole.webp): La previa del debut en la B Nacional 2010/11 en Tucumán, ante Atlético, con la formación y las caras nuevas; al lado, «Vila 2011 para la AFA»
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
