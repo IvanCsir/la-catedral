@@ -1,0 +1,56 @@
+/* El video de promoción: un cuadro de 1920x1080. Lo que se mueve lo pone video.js según el segundo; acá sólo está cómo se ve quieto. */
+:root{--noche:#0d1440;--azul:#17226b;--claro:#2b3f9e;--blanco:#f2f3f5;--gris:#c3cbe4;--cielo:#d5e2f3;--oro:#efbb3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;overflow:hidden}
+#cuadro{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--noche);color:#fff;font:500 40px/1.25 Saira,sans-serif;-webkit-font-smoothing:antialiased}
+.esc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.esc *{position:absolute}
+.esc :is(b,span,br,small){position:static}
+.t{font-weight:900;font-stretch:108%;line-height:.98;letter-spacing:-.025em;white-space:nowrap}
+/* cada renglón sube desde atrás de una máscara */
+.r{position:relative!important;display:block;overflow:hidden;padding:.06em .08em .14em;margin:-.06em -.08em -.14em}
+.r>i{position:relative!important;display:block;font-style:normal}
+.lleno{inset:0;width:100%;height:100%;object-fit:cover}
+.num{font-weight:900;font-stretch:120%;line-height:.86;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chico{font-weight:500;color:var(--gris);white-space:nowrap}
+canvas{left:0;top:0}
+/* tribuna */
+.tribuna .marca{left:0;right:0;text-align:center;top:352px;font-size:238px;font-stretch:125%;line-height:.8}
+.tribuna .frente{-webkit-mask:url(../../portada-frente.webp) 0 0/100% 100%;mask:url(../../portada-frente.webp) 0 0/100% 100%}
+.velo{inset:0}
+/* navegador */
+.nav{background:var(--cielo);color:var(--noche)}
+.ventana{left:985px;top:110px;width:1340px;height:900px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 50px 110px rgba(13,20,64,.4)}
+.ventana .tope{inset:0 0 auto;height:54px;background:#fff;z-index:2}
+.ventana .tope i{top:20px;width:14px;height:14px;border-radius:50%;background:#c3cbe4}
+.ventana .dir{left:320px;right:320px;top:11px;height:32px;border-radius:16px;background:#e8edf7;text-align:center;font-size:19px;line-height:32px;font-weight:600}
+.ventana img{top:54px;left:0;width:100%}
+/* un día como hoy */
+.hoy{background:var(--claro)}
+.hoy .dia{left:120px;top:330px;font-size:470px}
+.hoy .mes{left:132px;top:770px;font-size:88px;color:var(--gris)}
+.ficha{left:900px;top:210px;width:940px;height:690px;background:var(--blanco);color:var(--noche);border-radius:10px;overflow:hidden;box-shadow:0 40px 90px rgba(5,9,40,.5)}
+.ficha .foto{left:0;top:0;width:100%;height:400px;object-fit:cover}
+.ficha .an{left:44px;top:432px;font-size:104px;color:var(--claro)}
+.ficha .ti{left:44px;top:536px;font-size:50px;font-weight:800;line-height:1.1;white-space:nowrap}
+.ficha .tx{left:44px;top:602px;font-size:31px;white-space:nowrap;color:#3c4872}
+/* goleador */
+.gol{background:var(--blanco);color:var(--noche)}
+.carta{border:14px solid #fff;border-radius:12px;overflow:hidden;background:var(--azul);box-shadow:0 30px 70px rgba(5,9,40,.45)}
+.carta img{inset:0;width:100%;height:100%;object-fit:cover}
+.carta p{left:0;right:0;bottom:0;background:#fff;color:var(--noche);text-align:center;font-weight:800;white-space:nowrap}
+/* camisetas */
+.ropa{background:#dfe7f4;color:var(--noche)}
+.ropa .anio{right:110px;top:836px;font-size:210px;color:var(--claro)}
+.ropa .fila img{width:820px;height:897px;object-fit:contain;left:550px;top:20px}
+/* ayer y hoy */
+.rotulo{padding:6px 30px;font-weight:900;font-stretch:115%;font-size:84px;line-height:1.15;background:var(--noche);color:#fff}
+/* juegos */
+.juego{inset:0;overflow:hidden}
+.juego .t{left:120px;font-size:128px}
+.juego .de{left:124px;font-size:42px;white-space:nowrap}
+.juego .n{left:120px;top:120px;font-size:44px;font-weight:800;padding:4px 22px;background:var(--oro);color:var(--noche);border-radius:4px}
+.papel{left:1080px;top:140px;width:680px;height:800px;border-radius:12px;overflow:hidden;box-shadow:0 40px 90px rgba(5,9,40,.5);background:var(--cielo)}
+/* cierre */
+.url{left:0;right:0;text-align:center;font-weight:700;white-space:nowrap}
+.banda{top:-200px;height:1500px;transform-origin:0 0}
