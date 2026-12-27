@@ -161,8 +161,9 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .sitio :focus-visible{outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.sitio[open]{animation:none}}
 /* en las pantallas chicas no entran todos: a Inicio va el escudo, y el estadio está en el índice (y en «Entrar a la cancha», en la portada) */
-@media (max-width:780px){.barra nav a:is([href="#portada"],[href="index.html"],[href="#estadio-3d"]){display:none}}
-@media (max-width:540px){.barra:has(.entra) nav a[href="index.html#estadio-3d"]{display:none}.barra:has(.entra) .mas-sitio{font-stretch:86%}}
+@media (max-width:780px){.barra nav a:is([href="#portada"],[href="index.html"],[href$="#estadio-3d"]){display:none}}
+@media (max-width:860px){.barra:has(.entra) nav a:is([href="index.html"],[href$="#estadio-3d"]){display:none}}
+@media (max-width:540px){.barra nav a[href="estadio.html"]{display:none}.barra:has(.entra) .mas-sitio{font-stretch:86%}}
 .ind-listas a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
 @media (max-width:900px){.ind-listas{grid-template-columns:1fr 1fr}.ind-listas>:last-child{grid-column:1/-1}.ind-listas>:last-child ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}}
 @media (max-width:540px){
