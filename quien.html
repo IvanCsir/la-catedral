@@ -81,7 +81,7 @@
   <div class="rows" id="rows" data-juego></div>
   </div>
   <p class="note">
-    Van los jugadores de 1913 a 2026: de cada diez días, cinco son de 2009 en adelante, tres de 1968 a 2008 y dos de 1913 a 1967. Desde 1996 los goles son los de todos los partidos oficiales; de antes, los registrados. Los partidos se cuentan desde 2008. El puesto es en el que más jugó.
+    Van los que jugaron en la Lepra de 2007 en adelante. Si alguno también estuvo antes, cuentan todos sus años. Desde 1996 los goles son los de todos los partidos oficiales; de antes, los registrados. Los partidos se cuentan desde 2008. El puesto es en el que más jugó.
   </p>
 </div>
 </main>
@@ -152,26 +152,40 @@ const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'
 const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('quienarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
-const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
-const ALL = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
-const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
+const DE2007 = Jugadores.con2007(dayKey(), practica, previa);
+const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS, DE2007), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
+const TODOS = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
+const ALL = DE2007 ? TODOS.filter(Jugadores.es2007) : TODOS; // los que se pueden elegir
+const BY = Object.fromEntries(TODOS.map(p=>[p.id,p]));
 
 // misteriosos posibles, por época. De los de antes de 2009, los que tienen nombre, apellido y puesto.
 const porId = (a, b) => a - b;
 const porEpoca = l => ['hoy','media','vieja'].map(e=>l.filter(p=>p.epoca===e && p.pos && p.completo).map(p=>p.id).sort(porId));
-const POOL0E = !VIEJOS ? [[], [], []] : porEpoca(CARRERAS ? Object.values(Jugadores.armar(D, true)) : ALL); // antes de las carreras corregidas
+const POOL0E = !VIEJOS ? [[], [], []] : porEpoca(CARRERAS ? Object.values(Jugadores.armar(D, true)) : TODOS); // antes de las carreras corregidas
 // desde ahí, sólo los que dejaron algo para acordarse: dos temporadas, tres goles o diez partidos
-const POOL = CARRERAS ? porEpoca(ALL.filter(p=>p.temps>=2 || p.goles>=3 || p.pj>=10)) : POOL0E;
+const conocido = p => p.temps>=2 || p.goles>=3 || p.pj>=10;
+const POOL = CARRERAS ? porEpoca(TODOS.filter(conocido)) : POOL0E;
+// los de ahora: de 2007 en adelante, todos en la misma bolsa, menos los que estuvieron en el plantel y no jugaron
+const POOL07 = ALL.filter(p=>p.pos && p.completo && conocido(p) && (p.pj || p.viejo)).map(p=>p.id).sort(porId);
+// los que ya salieron del 18 al 27 de diciembre de 2026 con las listas de antes: quedan para el final
+const YA = ['885621','337922','970518','68575','30773','1131980','6431','334082','5665','-734445700','125906'];
 // hasta que entraron los de antes de 2008 iban sólo los que tienen retrato de Transfermarkt
 const POOL0 = [...new Set(Object.values(D.temporadas).flat().map(r=>r[0]))].filter(id=>BY[id] && BY[id].img && !BY[id].img.startsWith('jugadores/')).sort(porId);
 function mysteryOf0(k){
   const i = dayNum(k) - 1, n = POOL0.length, ciclo = Math.floor(i / n);
   return shuffle(POOL0, seeded('QUIEN-'+ciclo))[((i % n) + n) % n];
 }
-// de cada diez días, cinco son de 2009 en adelante, tres de 1968 a 2008 y dos de 1913 a 1967. Nadie se repite hasta que
+// hasta el 26/12/2026: de cada diez días, cinco son de 2009 en adelante, tres de 1968 a 2008 y dos de 1913 a 1967. Nadie se repite hasta que
 // salieron todos los de su época, y los que ya habían salido antes del cambio quedan para el final
 const DIEZ = [0,0,0,0,0,1,1,1,2,2];
 function mysteryOf(k){
+  if(!DE2007 || k < Jugadores.DESDE_2007) return mysteryOf2(k);
+  // nadie se repite hasta que salieron todos
+  const i = Math.round((keyUTC(k) - keyUTC(Jugadores.DESDE_2007))/864e5), n = POOL07.length, ciclo = Math.floor(i/n);
+  const l = shuffle(POOL07, seeded('QUIEN3-'+ciclo));
+  return (ciclo ? l : l.filter(id=>!YA.includes(id)).concat(l.filter(id=>YA.includes(id))))[i%n];
+}
+function mysteryOf2(k){
   if(!CARRERAS || k < Jugadores.DESDE_CARRERAS) return mysteryOf1(k);
   const ya = new Set(); for(let d=DAY0; d<Jugadores.DESDE_CARRERAS; d=addDays(d, 1)){ ya.add(mysteryOf0(d)); ya.add(mysteryOf1(d)); }
   return turno(k, Jugadores.DESDE_CARRERAS, POOL, 'QUIEN2', ya, true);
@@ -294,10 +308,11 @@ const liveStreak = s => s.ult && (s.ult===today || s.ult===addDays(today,-1)) ? 
 const alAzar = l => l[Math.floor(Math.random()*l.length)];
 function start(){
   if(practica){
-    G = {day:null, mid: alAzar(POOL[alAzar(DIEZ)]), guesses:[], done:false, won:false};
+    G = {day:null, mid: alAzar(POOL07), guesses:[], done:false, won:false};
   } else {
     const a = store.get('quienarm', null);
-    G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, v:MARCA, mid:mysteryOf(today), guesses:[], done:false, won:false};
+    // la que empezó con una lista de antes sigue con su jugador
+    G = a && a.day===today && BY[a.mid] && (!DE2007 || a.mid===mysteryOf(today)) ? a : {day:today, v:MARCA, mid:mysteryOf(today), guesses:[], done:false, won:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
