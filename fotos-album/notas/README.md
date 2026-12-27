@@ -22,7 +22,7 @@ Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 - [Noviembre](por-mes/11-noviembre.md)
 - [Diciembre](por-mes/12-diciembre.md)
 
-[**Los 145 días que no tienen efeméride en el sitio**](dias-sin-efemeride.md), con partidos para elegir.
+Ya no quedan días sin efeméride en el sitio: [**las 146 que se agregaron**](efemerides-agregadas.md), con su fuente.
 
 ## Antes de publicar
 

@@ -4,7 +4,7 @@
 
 ## 1 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Siete goles con Huracán Las Heras (1973)
 
 **Partidos**
 
@@ -106,7 +106,7 @@
 
 ## 3 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El clásico, en el parque (1988)
 
 **Partidos**
 
@@ -170,7 +170,7 @@
 - **1979** · [El Gráfico n.º 3126](../paginas/1979-09-04-el-grafico-3126.webp): Atlético Tucumán 2, Independiente Rivadavia 0: crónica con foto de Pralong y Mémoli (hoja 1)
 - **1979** · [El Gráfico n.º 3126](../paginas/1979-09-04-el-grafico-3126-2.webp): Atlético Tucumán 2, Independiente Rivadavia 0: Carrizo en el salto con Barrientos (hoja 2)
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** A la final por penales (1981)
 
 **Partidos**
 
@@ -322,7 +322,7 @@
 
 ## 7 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** En el Monumental (1980)
 
 **Partidos**
 
@@ -368,7 +368,7 @@
 
 ## 8 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Florencio Varela (2012)
 
 **Partidos**
 
@@ -572,7 +572,7 @@
 
 ## 12 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Siete goles con Aldosivi (2026)
 
 **Partidos**
 
@@ -779,7 +779,7 @@
 
 - **1980** · [El Gráfico n.º 3180](../paginas/1980-09-16-el-grafico-3180.webp): «Osvaldo Ricardo Rinaldi y Luis Eduardo Ruiz quieren la pelota»: Ruiz es el de la Lepra (azul con hombros blancos); Rinaldi, el 5 de San Lorenzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate con los jujeños (1979)
 
 **Partidos**
 
@@ -838,7 +838,7 @@
 
 ## 17 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un clásico en el Argentino A (2006)
 
 **Partidos**
 
@@ -954,7 +954,7 @@
 
 ## 19 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Atlético Argentino (1992)
 
 **Partidos**
 
@@ -1036,7 +1036,7 @@
 
 ## 21 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Florentín, contra Barracas (2026)
 
 **Partidos**
 
@@ -1262,7 +1262,7 @@
 
 ## 25 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Ambrogio, contra Alvarado (2022)
 
 **Partidos**
 
@@ -1363,7 +1363,7 @@
 
 ## 27 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Goles de Saccone y Del Bosco (2000)
 
 **Partidos**
 
@@ -1401,7 +1401,7 @@
 
 ## 28 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Deportivo Guaymallén (1969)
 
 **Partidos**
 
@@ -1456,7 +1456,7 @@
 
 ## 29 de septiembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate con Colón en el primer Nacional (1968)
 
 **Partidos**
 

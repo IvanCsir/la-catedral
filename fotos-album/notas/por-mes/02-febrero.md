@@ -4,7 +4,7 @@
 
 ## 1 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Goles de Goyoaga y Minotto (1998)
 
 **Partidos**
 
@@ -43,7 +43,7 @@
 
 - **1987** · [Sólo Fútbol n.º 83](../paginas/1987-02-02-solo-futbol-83.webp): Carlos Ereros, ya en Argentinos Juniors: «Tengo que reencontrarme con mi mejor nivel»; recuerda su paso por la Lepra
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Victoria en Uruguay (2022)
 
 **Partidos**
 
@@ -157,7 +157,7 @@
 
 ## 4 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** La selección de Checoslovaquia en Mendoza (1979) · Tres a San Martín en el año del ascenso (2007)
 
 **Partidos**
 
@@ -243,7 +243,7 @@
 
 ## 6 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Colo Colo en Mendoza (1991)
 
 **Partidos**
 
@@ -285,7 +285,7 @@
 
 ## 7 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco a Rosario Puerto Belgrano (2005)
 
 **Partidos**
 
@@ -382,7 +382,7 @@
 
 ## 9 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Newell’s, por la Copa Racimo de Oro (1991)
 
 **Partidos**
 
@@ -837,7 +837,7 @@
 
 ## 17 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El clásico del Vendimia (1989)
 
 **Partidos**
 
@@ -896,7 +896,7 @@
 
 ## 18 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a dos con Godoy Cruz (2001)
 
 **Partidos**
 
@@ -1002,7 +1002,7 @@
 
 ## 20 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco goles en el parque (2015)
 
 **Partidos**
 
@@ -1497,7 +1497,7 @@
 
 ## 29 de febrero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Una victoria en año bisiesto (2004)
 
 **Partidos**
 

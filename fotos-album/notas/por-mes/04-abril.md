@@ -112,7 +112,7 @@
 
 - **1937** · [El Gráfico n.º 925](../paginas/1937-04-03-el-grafico-925.webp): La gira por México: la derrota 6-0 y cómo los presentaban allá a los jugadores azules
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Ferradas gana en Córdoba (2010)
 
 **Partidos**
 
@@ -163,7 +163,7 @@
 
 ## 4 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Racing de Córdoba (2001)
 
 **Partidos**
 
@@ -303,7 +303,7 @@
 
 ## 6 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Andes Talleres (1986)
 
 **Partidos**
 
@@ -567,7 +567,7 @@
 
 - **1914** · [Caras y Caretas n.º 810](../paginas/1914-04-11-caras-y-caretas-810.webp): «MENDOZA. — Equipo de «Independientes», ganador del partido pro monumento a Newbery»
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos en la cancha de Almagro (2021)
 
 **Partidos**
 
@@ -632,7 +632,7 @@
 
 ## 12 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Defensores de Esquiú (1987)
 
 **Partidos**
 
@@ -672,7 +672,7 @@
 
 ## 13 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Bahía Blanca (2019)
 
 **Partidos**
 
@@ -897,7 +897,7 @@
 
 ## 17 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Villa Mitre (2000)
 
 **Partidos**
 
@@ -938,7 +938,7 @@
 
 ## 18 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Defensores de Belgrano (2022)
 
 **Partidos**
 
@@ -994,7 +994,7 @@
 
 ## 19 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El clásico, con gol de Rosende (1986)
 
 **Partidos**
 
@@ -1048,7 +1048,7 @@
 
 ## 20 de abril
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Vera (2013)
 
 **Partidos**
 
@@ -1577,7 +1577,7 @@
 - **1991** · [Sólo Fútbol n.º 306](../paginas/1991-04-29-solo-futbol-306.webp): Minipóster del plantel 1991
 - **1991** · [Sólo Fútbol n.º 306](../paginas/1991-04-29-solo-futbol-306-2.webp): «Independiente Rivadavia es también un club social»: entrevista al presidente Roberto Gutiérrez, los «ilustres» y los planteles de los Nacionales
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Velázquez, contra Desamparados (2012)
 
 **Partidos**
 

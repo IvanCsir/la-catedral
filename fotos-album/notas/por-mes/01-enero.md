@@ -4,7 +4,7 @@
 
 ## 1 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** «La historia recién comienza» (2026)
 
 **Prensa publicada ese día**
 
@@ -25,7 +25,7 @@
 
 ## 2 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Campeones entre los veteranos (2010)
 
 **Prensa publicada ese día**
 
@@ -54,7 +54,7 @@
 
 ## 3 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Del parque a Estados Unidos (2022)
 
 **Partidos**
 
@@ -174,7 +174,7 @@
 
 ## 6 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Ortega, en la pretemporada (2009)
 
 **Prensa publicada ese día**
 
@@ -270,7 +270,7 @@
 
 ## 9 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El recuerdo de Médicce (1976)
 
 **Prensa publicada ese día**
 
@@ -514,7 +514,7 @@
 
 ## 16 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** La camiseta con la estrella (2026)
 
 **Partidos**
 
@@ -547,7 +547,7 @@
 
 ## 17 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Paolorossi (1993)
 
 **Partidos**
 
@@ -627,7 +627,7 @@
 
 ## 19 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un punto en La Rioja (1987)
 
 **Partidos**
 
@@ -693,7 +693,7 @@
 
 ## 21 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Carril (1990)
 
 **Partidos**
 
@@ -734,7 +734,7 @@
 
 ## 22 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** A la final de la Copa Vendimia (2016)
 
 **Partidos**
 
@@ -957,7 +957,7 @@
 
 ## 26 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El estreno en Primera (2024)
 
 **Partidos**
 
@@ -1071,7 +1071,7 @@
 
 ## 28 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Una copa en Chile (2011)
 
 **Partidos**
 
@@ -1116,7 +1116,7 @@
 
 ## 29 de enero
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco goles con Godoy Cruz (1975)
 
 **Partidos**
 

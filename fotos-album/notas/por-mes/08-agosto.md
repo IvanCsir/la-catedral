@@ -46,7 +46,7 @@
 
 ## 2 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco goles en Palmira (1987)
 
 **Partidos**
 
@@ -298,7 +298,7 @@
 
 - **2010** · [Diario Olé](../paginas/2010-08-07-ole.webp): La previa del debut en la B Nacional 2010/11 en Tucumán, ante Atlético, con la formación y las caras nuevas; al lado, «Vila 2011 para la AFA»
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres partidos en un día (1932)
 
 **Partidos**
 
@@ -362,7 +362,7 @@
 
 ## 8 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Deportivo Maipú (1968)
 
 **Partidos**
 
@@ -404,7 +404,7 @@
 
 ## 9 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empieza el camino al Argentino A (1995)
 
 **Partidos**
 
@@ -573,7 +573,7 @@
 
 ## 12 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Goles de los González en San Luis (1929)
 
 **Partidos**
 
@@ -700,7 +700,7 @@
 
 ## 14 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Seis a Villa Obrera (1954)
 
 **Partidos**
 
@@ -794,7 +794,7 @@
 
 ## 16 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Luján (1993)
 
 **Partidos**
 
@@ -980,7 +980,7 @@
 
 ## 19 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El estreno en la B Nacional (1999)
 
 **Partidos**
 
@@ -1075,7 +1075,7 @@
 
 ## 21 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos en Santa Fe (2010)
 
 **Partidos**
 
@@ -1186,7 +1186,7 @@
 
 ## 23 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un clásico para entrar al Argentino A (1995)
 
 **Partidos**
 
@@ -1406,7 +1406,7 @@
 
 ## 27 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos en Santiago del Estero (2021)
 
 **Partidos**
 
@@ -1520,7 +1520,7 @@
 
 ## 29 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El partido que no terminó (1971)
 
 **Partidos**
 
@@ -1630,7 +1630,7 @@
 
 ## 31 de agosto
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Uno a cero a Godoy Cruz (1991)
 
 **Partidos**
 

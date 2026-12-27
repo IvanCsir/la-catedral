@@ -56,7 +56,7 @@
 
 ## 2 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Del Bosco y Núñez, contra Villa Mitre (1996)
 
 **Partidos**
 
@@ -246,7 +246,7 @@
 
 ## 6 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un paso más hacia el ascenso (1999)
 
 **Partidos**
 
@@ -293,7 +293,7 @@
 
 ## 7 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos en San Juan (2009)
 
 **Partidos**
 
@@ -421,7 +421,7 @@
 
 ## 10 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Afuera del Reducido (2000)
 
 **Partidos**
 
@@ -500,7 +500,7 @@
 
 ## 12 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Godoy Cruz, de visitante (1993)
 
 **Partidos**
 
@@ -545,7 +545,7 @@
 
 ## 13 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco a Boca de Bermejo (1974)
 
 **Partidos**
 
@@ -591,7 +591,7 @@
 
 ## 14 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** A un partido de la B Nacional (1986)
 
 **Partidos**
 
@@ -717,7 +717,7 @@
 
 ## 17 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Una fecha antes, a salvo (2012)
 
 **Partidos**
 
@@ -768,7 +768,7 @@
 
 ## 18 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos en Maipú (1972)
 
 **Partidos**
 
@@ -893,7 +893,7 @@
 
 ## 21 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Chacarita (2017)
 
 **Partidos**
 
@@ -997,7 +997,7 @@
 
 ## 24 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Diecinueve goles en diecinueve partidos (2023)
 
 **Partidos**
 
@@ -1166,7 +1166,7 @@
 
 ## 28 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Correos y Telégrafos (1926)
 
 **Partidos**
 
@@ -1233,7 +1233,7 @@
 
 ## 30 de junio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Boca de Bermejo (1968)
 
 **Partidos**
 

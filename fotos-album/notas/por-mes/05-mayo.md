@@ -56,7 +56,7 @@
 
 - **1978** · [El Gráfico n.º 3056](../paginas/1978-05-02-el-grafico-3056.webp): «En Mendoza ya se juega»: el clásico con Gimnasia estrena el estadio mundialista y Víctor Jaimes, puntero de la Lepra, hace el primer gol
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Chicago en el Nacional (1982)
 
 **Partidos**
 
@@ -118,7 +118,7 @@
 
 ## 3 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Primeros en la zona (2026)
 
 **Partidos**
 
@@ -225,7 +225,7 @@
 
 ## 5 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El primer partido de Berti (2017)
 
 **Partidos**
 
@@ -347,7 +347,7 @@
 
 ## 7 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** A la final del Apertura (1980)
 
 **Partidos**
 
@@ -401,7 +401,7 @@
 
 - **1979** · [El Gráfico n.º 3109](../paginas/1979-05-08-el-grafico-3109.webp): La «monada» de Funes: 3-0 a Gimnasia y el puntero trepado al alambrado para gritar el gol con la hinchada
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Pérez Tarifa (2010)
 
 **Partidos**
 
@@ -511,7 +511,7 @@
 
 ## 10 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Giarrizo gana en Córdoba (2008)
 
 **Partidos**
 
@@ -566,7 +566,7 @@
 
 ## 11 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** A la semifinal del Reducido (2019)
 
 **Partidos**
 
@@ -691,7 +691,7 @@
 
 ## 13 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Rafaela (2023)
 
 **Partidos**
 
@@ -778,7 +778,7 @@
 
 ## 15 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Ambrogio, contra Rafaela (2022)
 
 **Partidos**
 
@@ -956,7 +956,7 @@
 - **1982** · [El Gráfico n.º 3267](../paginas/1982-05-18-el-grafico-3267.webp): «Para clasificar y archivar»: Ereros en el 4-2 a River que metió a la Lepra en cuartos del Nacional 82 (hoja 1)
 - **1982** · [El Gráfico n.º 3267](../paginas/1982-05-18-el-grafico-3267-2.webp): «Mendoza, 16 años después»: así se vivió el 4-2 a River y la clasificación a cuartos (hoja 2)
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Unión de Villa Krause (1997)
 
 **Partidos**
 
@@ -1073,7 +1073,7 @@
 
 ## 20 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Godoy Cruz (1990)
 
 **Partidos**
 
@@ -1265,7 +1265,7 @@
 
 ## 24 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco goles en Palmira (1970)
 
 **Partidos**
 
@@ -1545,7 +1545,7 @@
 
 ## 29 de mayo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El clásico, de visitante (1982)
 
 **Partidos**
 

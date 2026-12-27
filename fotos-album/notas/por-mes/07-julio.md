@@ -140,7 +140,7 @@
 
 ## 4 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Seis a Benjamín Matienzo (1926)
 
 **Partidos**
 
@@ -587,7 +587,7 @@
 
 ## 14 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un clásico de cuatro goles (1984)
 
 **Partidos**
 
@@ -627,7 +627,7 @@
 
 ## 15 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Tristán Suárez (2023)
 
 **Partidos**
 
@@ -811,7 +811,7 @@
 
 ## 19 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate con Andes Talleres (1980)
 
 **Partidos**
 
@@ -897,7 +897,7 @@
 
 ## 21 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Andes Talleres (1979)
 
 **Partidos**
 
@@ -942,7 +942,7 @@
 - **1980** · [El Gráfico n.º 3172](../paginas/1980-07-22-el-grafico-3172-2.webp): Página de avisos de los comercios que apoyaban a «el campeón del pueblo»: «Vamos azules», «Arriba campeón»
 - **1980** · [El Gráfico n.º 3172](../paginas/1980-07-22-el-grafico-3172-3.webp): «Mendoza es azul», segunda hoja: «Independiente Rivadavia es pueblo, esquina, barrio», la charla con el Nene Fernández y el equipo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Otro año en la B Nacional (2017)
 
 **Partidos**
 
@@ -1142,7 +1142,7 @@
 
 ## 26 de julio
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres en Luján (1979)
 
 **Partidos**
 

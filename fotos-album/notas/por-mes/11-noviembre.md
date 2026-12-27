@@ -62,7 +62,7 @@
 
 ## 2 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Banfield (2026)
 
 **Partidos**
 
@@ -323,7 +323,7 @@
 - **1979** · [El Gráfico n.º 3135](../paginas/1979-11-06-el-grafico-3135.webp): Dante Pralong, figura del partido, con el apellido al pie
 - **1973** · [El Gráfico n.º 2822](../paginas/1973-11-06-el-grafico-2822-2.webp): «El Gringo» Hugo Cirilo Mémoli y sus botines rojos: los hinchas lo llevaron en andas tras el partido con Boca
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Godoy Cruz (1988)
 
 **Partidos**
 
@@ -415,7 +415,7 @@
 
 ## 7 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate en el clásico (2026)
 
 **Partidos**
 
@@ -550,7 +550,7 @@
 
 ## 9 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a los sanjuaninos de Árbol Verde (1930)
 
 **Partidos**
 
@@ -906,7 +906,7 @@
 
 ## 15 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cardozo gana en San Juan (2021)
 
 **Partidos**
 
@@ -1016,7 +1016,7 @@
 
 ## 17 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El cierre de un año de campeón (2025)
 
 **Partidos**
 
@@ -1108,7 +1108,7 @@
 
 ## 19 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Los de Avellaneda en Mendoza (1961)
 
 **Partidos**
 
@@ -1159,7 +1159,7 @@
 
 ## 20 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate en Tucumán por el Nacional (1977)
 
 **Partidos**
 
@@ -1273,7 +1273,7 @@
 
 - **1924** · [Diario La Nación, Santiago de Chile](../paginas/1924-11-22-diario-la-nacion-santiago-de-chile.webp): Durante la visita de la delegación mendocina a nuestra Imprenta
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Huracán Las Heras (1987)
 
 **Partidos**
 
@@ -1526,7 +1526,7 @@
 
 ## 26 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Gimnasia (1952)
 
 **Partidos**
 
@@ -1617,7 +1617,7 @@
 
 ## 28 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco a Huracán Las Heras (1993)
 
 **Partidos**
 
@@ -1665,7 +1665,7 @@
 
 ## 29 de noviembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Medio pasaje al Nacional (1981)
 
 **Partidos**
 

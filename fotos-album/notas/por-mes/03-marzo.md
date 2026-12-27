@@ -53,7 +53,7 @@
 
 - **1982** · [El Gráfico n.º 3256](../paginas/1982-03-02-el-grafico-3256.webp): Antonio Mazza, figura del partido, con el apellido al pie
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate con River (2026)
 
 **Partidos**
 
@@ -172,7 +172,7 @@
 
 - **1991** · [Sólo Fútbol n.º 298](../paginas/1991-03-04-solo-futbol-298.webp): Incorporaciones para 1991: Marcelo González y Marcelo Herrera, de Gutiérrez
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un punto en San Juan (1990)
 
 **Partidos**
 
@@ -215,7 +215,7 @@
 
 ## 5 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Diez goles en las bodas de oro (1963)
 
 **Partidos**
 
@@ -380,7 +380,7 @@
 
 ## 9 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a General Paz Juniors (1997)
 
 **Partidos**
 
@@ -484,7 +484,7 @@
 
 ## 11 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Primer paso de un campeón (1972)
 
 **Partidos**
 
@@ -551,7 +551,7 @@
 
 ## 12 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco en la primera fecha (1989)
 
 **Partidos**
 
@@ -608,7 +608,7 @@
 
 ## 13 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Rosario Puerto Belgrano (2005)
 
 **Partidos**
 
@@ -761,7 +761,7 @@
 
 ## 16 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Empate en Tucumán (2024)
 
 **Partidos**
 
@@ -856,7 +856,7 @@
 
 ## 18 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Ocho goles con Algarrobal (1990)
 
 **Partidos**
 
@@ -900,7 +900,7 @@
 
 ## 19 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a San Martín de Tucumán (2000)
 
 **Partidos**
 
@@ -954,7 +954,7 @@
 
 ## 20 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** La bronca de Ghiso (2011)
 
 **Partidos**
 
@@ -1007,7 +1007,7 @@
 - **1931** · [El Gráfico n.º 610](../paginas/1931-03-21-el-grafico-610.webp): La gira de Independiente de Avellaneda: en Mendoza le ganó 2-0 a Independiente Rivadavia
 - **2011** · [Diario Olé](../paginas/2011-03-21-ole.webp): Defensa y Justicia 2, Independiente Rivadavia 2: crónica, síntesis y la bronca del DT Jorge Ghiso por el penal
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Sarmiento en el Nacional (1982)
 
 **Partidos**
 
@@ -1119,7 +1119,7 @@
 
 - **1987** · [Sólo Fútbol n.º 90](../paginas/1987-03-23-solo-futbol-90.webp): Copa de la Vendimia 1987: 1-1 con Boca y 0-1 con San Lorenzo, con las formaciones
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco en la primera fecha (1975)
 
 **Partidos**
 
@@ -1229,7 +1229,7 @@
 
 ## 25 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Badminton de Chile en Mendoza (1933)
 
 **Partidos**
 
@@ -1414,7 +1414,7 @@
 
 ## 29 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Victoria en el Bajo Belgrano (2021)
 
 **Partidos**
 
@@ -1538,7 +1538,7 @@
 
 ## 31 de marzo
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Trimarchi (2002)
 
 **Partidos**
 

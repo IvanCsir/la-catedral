@@ -4,7 +4,7 @@
 
 ## 1 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** La bronca del Nene (1980)
 
 **Partidos**
 
@@ -51,7 +51,7 @@
 
 ## 2 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Goles de Bogado y Ceballos (2005)
 
 **Partidos**
 
@@ -145,7 +145,7 @@
 
 ## 4 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El día que Perú perdió en el parque (2017)
 
 **Partidos**
 
@@ -354,7 +354,7 @@
 
 ## 8 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro a Juventud Antoniana (2000)
 
 **Partidos**
 
@@ -516,7 +516,7 @@
 
 ## 11 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Afuera de la Copa Argentina (1969)
 
 **Partidos**
 
@@ -708,7 +708,7 @@
 
 ## 15 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Una victoria antes de la final (2023)
 
 **Partidos**
 
@@ -831,7 +831,7 @@
 
 ## 17 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Afuera por un penal (1982)
 
 **Partidos**
 
@@ -996,7 +996,7 @@
 
 - **1928** · [El Gráfico n.º 484](../paginas/1928-10-20-el-grafico-484.webp): Carlos González, retrato con su nombre, nota sobre los hermanos González
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** «El fútbol vino de Mendoza» (1968)
 
 **Partidos**
 
@@ -1161,7 +1161,7 @@
 
 - **1979** · [El Gráfico n.º 3133](../paginas/1979-10-23-el-grafico-3133.webp): Enrique Reggi, figura del partido, con el apellido al pie
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Un gol de Cardozo (2016)
 
 **Partidos**
 
@@ -1259,7 +1259,7 @@
 
 ## 25 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Uno a cero a Andes Talleres (1989)
 
 **Partidos**
 
@@ -1380,7 +1380,7 @@
 
 ## 27 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Tres a Huracán de San Rafael (1996)
 
 **Partidos**
 
@@ -1651,7 +1651,7 @@
 
 ## 31 de octubre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cinco a Energía Atómica (1976)
 
 **Partidos**
 

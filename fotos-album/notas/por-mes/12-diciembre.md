@@ -334,7 +334,7 @@
 
 ## 8 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Vélez en Mendoza (1968)
 
 **Partidos**
 
@@ -542,7 +542,7 @@
 
 ## 12 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Cuatro goles con Godoy Cruz (1992)
 
 **Partidos**
 
@@ -618,7 +618,7 @@
 
 ## 14 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a San Martín de Monte Comán (1997)
 
 **Partidos**
 
@@ -705,7 +705,7 @@
 
 ## 16 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a dos en Tucumán (1973)
 
 **Partidos**
 
@@ -788,7 +788,7 @@
 
 - **1989** · [Sólo Fútbol n.º 234](../paginas/1989-12-18-solo-futbol-234.webp): «Independiente Rivadavia, el de más títulos: 21»: lista de campeones mendocinos y síntesis de la final 1989 con Godoy Cruz
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Dos a Villa Dálmine (2016)
 
 **Partidos**
 
@@ -935,7 +935,7 @@
 
 ## 22 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** El sorteo da clásico (2021)
 
 **Partidos**
 
@@ -1009,7 +1009,7 @@
 
 ## 24 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Luz en la Ciudad Deportiva (1976)
 
 **Prensa publicada ese día**
 
@@ -1044,7 +1044,7 @@
 
 ## 26 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Elecciones en el parque (1976)
 
 **Prensa publicada ese día**
 
@@ -1071,7 +1071,7 @@
 
 - **1977** · [El Gráfico n.º 3038](../paginas/1977-12-27-el-grafico-3038.webp): Carlos Molina, figura del partido, con el apellido al pie
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** La Libertadores, en el Malvinas (2025)
 
 **Partidos**
 
@@ -1176,7 +1176,7 @@
 
 ## 30 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Muere Don Osorio (2018)
 
 **Prensa publicada ese día**
 
@@ -1209,7 +1209,7 @@
 
 ## 31 de diciembre
 
-**Sin efeméride en el sitio.**
+**Ya está en el sitio:** Mémoli vuelve de River (1975)
 
 **Prensa publicada ese día**
 
