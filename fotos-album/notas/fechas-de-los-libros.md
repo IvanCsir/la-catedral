@@ -16,9 +16,10 @@ No se cambió nada. Hay que revisarlas con el diario de la época antes de tocar
 | 3 a 0 a Gimnasia, triangular nocturno | 26/11/1952 | 27/11/1952, tomo 3, p. 45 |
 | 2 a 0 a Gutiérrez con dos de Albornoz, campeones de 1965 | 15/9/1965 (el mismo día que «Debuta la Mona García») | 5/9/1965, tomo 3, p. 113 |
 | La Unión Soviética ganó 5 a 1 | 6/3/1966 (domingo) | 4/3/1966 (viernes), tomo 3, p. 117 |
-| Newell's ganó 5 a 1 (primer gol de Arturo López) | 3/2/1947 | 3/2/1946, tomo 3, p. 21 |
 | 1 a 1 con Independiente de Avellaneda | 3/2/1947 | 21/12/1947 (gol de Bautista Rivas), tomo 3, p. 25 |
 | Final de 1967 con San Martín | 10/11/1967 | ida 18/11/1967 y revancha 23/11/1967, tomo 3, p. 121 |
+
+Ya corregido: el 5 a 1 de Newell's estaba en el almanaque como 3/2/1947. El libro lo da el 3/2/1946, y la foto de los dos equipos sale de Los Andes del 4/2/1946, así que se pasó a 1946.
 
 ## Partidos que se sumaron al almanaque
 
