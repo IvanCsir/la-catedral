@@ -16,9 +16,13 @@ No se cambió nada. Hay que revisarlas con el diario de la época antes de tocar
 | 3 a 0 a Gimnasia, triangular nocturno | 26/11/1952 | 27/11/1952, tomo 3, p. 45 |
 | 2 a 0 a Gutiérrez con dos de Albornoz, campeones de 1965 | 15/9/1965 (el mismo día que «Debuta la Mona García») | 5/9/1965, tomo 3, p. 113 |
 | La Unión Soviética ganó 5 a 1 | 6/3/1966 (domingo) | 4/3/1966 (viernes), tomo 3, p. 117 |
+| Newell's ganó 5 a 1 (primer gol de Arturo López) | 3/2/1947 | 3/2/1946, tomo 3, p. 21 |
+| 1 a 1 con Independiente de Avellaneda | 3/2/1947 | 21/12/1947 (gol de Bautista Rivas), tomo 3, p. 25 |
 | Final de 1967 con San Martín | 10/11/1967 | ida 18/11/1967 y revancha 23/11/1967, tomo 3, p. 121 |
 
-## Partidos con fecha que todavía no están en el almanaque
+## Partidos que se sumaron al almanaque
+
+Estos 19 se agregaron a «Un día como hoy» el 27/12/2026, con los goles que trae cada ficha:
 
 - 17/4/1925: Peñarol ganó 2 a 1 (tomo 1, p. 89)
 - 8/11/1925: Unión de Santa Fe ganó 8 a 0, amistoso (tomo 1, p. 92)
@@ -30,9 +34,7 @@ No se cambió nada. Hay que revisarlas con el diario de la época antes de tocar
 - 10/10/1937: Dos Caminos ganó 2 a 0 en la gira (tomo 2, p. 66)
 - 17/11/1940: Maipú ganó 2 a 1 la primera final (tomo 2, p. 97)
 - 4/11/1945: 3 a 1 a Sportivo Villa Mercedes, Copa de la República (tomo 3, p. 18)
-- 3/2/1946: Newell's ganó 5 a 1, amistoso (tomo 3, p. 21)
 - 29/6/1947: Huracán Las Heras ganó 3 a 2 por la Liga (tomo 3, p. 25)
-- 21/12/1947: 1 a 1 con Independiente de Avellaneda, amistoso (tomo 3, p. 25)
 - 24/10/1953: Gimnasia ganó 2 a 0 por la Liga (tomo 3, p. 49)
 - 5/12/1953: Lanús ganó 3 a 1, amistoso (tomo 3, p. 53)
 - 2/10/1955: 2 a 2 con Cicles Club Lavalle (tomo 3, p. 57)
