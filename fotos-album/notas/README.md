@@ -30,7 +30,7 @@ Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 - **La fecha del recorte es la de la publicación**, no la del hecho: un diario suele contar lo del día anterior. Para el día exacto vale la del partido.
 - **Sólo Fútbol y muchos números de El Gráfico no traen el día** en el archivo; se calculó por el número y puede correrse unos días.
 - **La unión entre recorte y partido es automática**, por rival y fecha. En algún caso el recorte habla de otra cosa.
-- Los recortes son fragmentos cortos, con su fuente. Las páginas completas no están acá, porque pueden tener derechos de autor.
+- Los recortes son fragmentos cortos, con su fuente. Las [páginas enteras](paginas/README.md) van siempre con su crédito, pero el crédito no es un permiso: las más nuevas pueden tener derechos de autor.
 - No es todo lo que se publicó: es lo que apareció en las colecciones revisadas, sobre todo Los Andes de 1975, 1976 y 1980 y Crónica.
 
 ## De dónde salen los recortes
