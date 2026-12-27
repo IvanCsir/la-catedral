@@ -71,7 +71,7 @@
   <button class="giveup" id="giveup" data-juego type="button">Terminar ahora</button>
   </div>
   <p class="note">
-    Van los jugadores de 1913 a 2026. Desde 1996 los goles son los de todos los partidos oficiales, y desde 2008 están todos los que jugaron. De antes el registro está incompleto: si de un jugador nos falta el dato que pide la pista, te avisamos y no gasta intento. El puesto es el que más jugó.
+    Van los que jugaron en la Lepra de 2007 en adelante. Si alguno también estuvo antes, cuentan todos sus años. Desde 1996 los goles son los de todos los partidos oficiales, y desde 2008 están todos los que jugaron. De antes el registro está incompleto: si de un jugador nos falta el dato que pide la pista, te avisamos y no gasta intento. El puesto es el que más jugó.
   </p>
 </div>
 </main>
@@ -91,7 +91,7 @@
   <ul>
     <li>Tenés <b>9 intentos</b>. Cada jugador que probás gasta uno, acierte o no.</li>
     <li>No podés usar el mismo jugador dos veces en la misma grilla.</li>
-    <li>Hay jugadores desde 1913. Si de uno nos falta el dato que pide la pista, no gasta intento.</li>
+    <li>Valen los que jugaron en la Lepra de 2007 en adelante. Si de uno nos falta el dato que pide la pista, no gasta intento.</li>
     <li>Un casillero puede tener muchas respuestas o una sola: <b>cuanto más difícil, más puntos</b>.</li>
     <li>Tenés <b>2 minutos</b> en total desde que tocás Empezar. No se frena si salís o recargás la página.</li>
     <li>Si te quedás sin intentos o sin tiempo, los casilleros vacíos se muestran con un jugador de ejemplo.</li>
@@ -155,9 +155,11 @@ const PUESTO = {POR:'Arquero',DFC:'Defensor central',LI:'Lateral izquierdo',LD:'
 const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('grillaarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
-const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
-const ALL = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
-const BY = Object.fromEntries(ALL.map(p=>[p.id,p]));
+const DE2007 = Jugadores.con2007(dayKey(), practica, previa);
+const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS, DE2007), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
+const TODOS = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
+const ALL = DE2007 ? TODOS.filter(Jugadores.es2007) : TODOS; // los que se pueden elegir
+const BY = Object.fromEntries(TODOS.map(p=>[p.id,p]));
 
 // ---------- pistas posibles ----------
 // Una grilla usa 6 pistas de 6 familias distintas, así ninguna fila repite el tipo de pista de una columna.
@@ -177,10 +179,11 @@ const cerca = (d, h) => CARRERAS
 const hueco = CARRERAS ? p => p.years.some(y=>[y-1, y+1].some(x=>!p.years.includes(x) && (Jugadores.faltan(x) || Jugadores.pudo(p, x)))) : p => p.hueco;
 const enAnios = (d, h) => p => p.years.some(y=>y>=d && y<=h);
 for(const g of ['Arquero','Defensor','Mediocampista','Delantero']) addCond('pos', g, p=>GRUPO[p.pos]===g, p=>!p.pos);
-for(let y=2008; y<=2025; y++) addCond('anio', 'Jugó en '+y, p=>p.years.includes(y), cerca(y, y));
+for(let y=DE2007 ? 2007 : 2008; y<=2025; y++) addCond('anio', 'Jugó en '+y, p=>p.years.includes(y), cerca(y, y));
 addCond('anio', 'Jugó en los 2010', enAnios(2010, 2019), cerca(2010, 2019));
 addCond('anio', 'Jugó en los 2020', enAnios(2020, 2099));
-if(VIEJOS){
+if(DE2007) addCond('anio', 'Jugó en los 2000', enAnios(2000, 2009), cerca(2000, 2009));
+else if(VIEJOS){
   for(const y of [1968,1973,1977,1979,1980,1982]) addCond('anio', 'Jugó el Nacional '+y, p=>((CARRERAS ? D.carreras : D.anios)[y]||[]).some(r=>r[0]===p.id && r[2]>0), null, 'media');
   for(const y of [1999,2007]) addCond('anio', 'Jugó en '+y, enAnios(y, y), cerca(y, y), 'media');
   for(const d of [1970,1980,1990,2000]) addCond('anio', 'Jugó en los '+d, enAnios(d, d+9), cerca(d, d+9), 'media');
@@ -212,8 +215,8 @@ const puntosPorN = n => n<=2 ? 30 : n<=5 ? 20 : n<=10 ? 12 : 6;
 
 function generar(semilla){
   const r = seeded(semilla);
-  // de qué época es la pista de los años: la mitad de las grillas, de 2008 en adelante
-  const x = VIEJOS ? r() : 0, epoca = x < .5 ? '' : x < .8 ? 'media' : 'vieja';
+  // de qué época es la pista de los años; hasta el 26/12/2026, la mitad de las grillas eran de antes de 2008
+  const x = VIEJOS && !DE2007 ? r() : 0, epoca = x < .5 ? '' : x < .8 ? 'media' : 'vieja';
   const deEpoca = CONDS.filter(c=>c.fam!=='anio' || (c.epoca||'')===epoca);
   let mejor = null;
   for(let i=0; i<4000; i++){
