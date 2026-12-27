@@ -1,5 +1,15 @@
 [
  {
+  "archivo": "1913-ganador-de-gimnasia.webp",
+  "fecha": "1913-10",
+  "fuente": "Mundo Argentino n.º 143",
+  "epigrafe": "«DE MENDOZA. Equipo del «Independiente», ganador por 2 a 1, contra «Gimnasia y Esgrima»»",
+  "url": "https://archive.org/details/RevistaMundoArgentino_0143/page/n22/mode/1up",
+  "w": 1080,
+  "h": 550,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
   "archivo": "1913-campeon.webp",
   "fecha": "1914-01",
   "fuente": "Fray Mocho n.º 91",
@@ -10,14 +20,14 @@
   "nota": "El epígrafe no trae los nombres de los jugadores."
  },
  {
-  "archivo": "1913-ganador-de-gimnasia.webp",
-  "fecha": "1913-10",
-  "fuente": "Mundo Argentino n.º 143",
-  "epigrafe": "«DE MENDOZA. Equipo del «Independiente», ganador por 2 a 1, contra «Gimnasia y Esgrima»»",
-  "url": "https://archive.org/details/RevistaMundoArgentino_0143/page/n22/mode/1up",
-  "w": 1080,
-  "h": 550,
-  "nota": "El epígrafe no trae los nombres de los jugadores."
+  "archivo": "1914-empate-con-gimnasia.webp",
+  "fecha": "1914-01",
+  "fuente": "Mundo Argentino n.º 159",
+  "epigrafe": "«MENDOZA. — Football. Equipo del «Independiente», que jugó un partido con «Gimnasia y Esgrima», resultando empatados 2 a 2»",
+  "url": "https://archive.org/details/RevistaMundoArgentino_0159/page/n13/mode/1up",
+  "w": 1470,
+  "h": 870,
+  "nota": "El epígrafe no trae los nombres, pero es la misma foto que publica «El campeón del pueblo», de Cristian Minich: arriba, Oliva, Linner y Romairone; en el medio, Riarte, Macías y Capretti; sentados, Zanni, Burotto, I. Agüero, Mastrantonio y Franco. Es casi la misma toma que la de Fray Mocho n.º 91."
  },
  {
   "archivo": "1914-copa-pro-newbery.webp",
@@ -40,16 +50,6 @@
   "nota": "El epígrafe no trae los nombres de los jugadores."
  },
  {
-  "archivo": "1914-empate-con-gimnasia.webp",
-  "fecha": "1914-01",
-  "fuente": "Mundo Argentino n.º 159",
-  "epigrafe": "«MENDOZA. — Football. Equipo del «Independiente», que jugó un partido con «Gimnasia y Esgrima», resultando empatados 2 a 2»",
-  "url": "https://archive.org/details/RevistaMundoArgentino_0159/page/n13/mode/1up",
-  "w": 1470,
-  "h": 870,
-  "nota": "El epígrafe no trae los nombres, pero es la misma foto que publica «El campeón del pueblo», de Cristian Minich: arriba, Oliva, Linner y Romairone; en el medio, Riarte, Macías y Capretti; sentados, Zanni, Burotto, I. Agüero, Mastrantonio y Franco. Es casi la misma toma que la de Fray Mocho n.º 91."
- },
- {
   "archivo": "1916-campeon.webp",
   "fecha": "1917-01",
   "fuente": "Fray Mocho n.º 247",
@@ -60,6 +60,25 @@
   "nota": "Trae todos los nombres, en orden."
  },
  {
+  "archivo": "1918-equipo.webp",
+  "fecha": "1918",
+  "fuente": "Equipo de 1918, copia de Mendozantigua en el blog Anotando Fútbol; el nombre sale del orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 1600,
+  "h": 1133,
+  "nota": "",
+  "recortados": [
+   "Andrés Andía",
+   "Francisco Benegas",
+   "Francisco Franco",
+   "Carlos Trotti",
+   "Riarte",
+   "Isaac Agüero",
+   "Di Lorenzo"
+  ]
+ },
+ {
   "archivo": "1919-cinco-campeonatos.webp",
   "fecha": "1919-04",
   "fuente": "Mundo Argentino n.º 430",
@@ -68,6 +87,19 @@
   "w": 1020,
   "h": 620,
   "nota": "El epígrafe no nombra al club ni a los jugadores, pero es la misma foto que publica «El campeón del pueblo», de Cristian Minich: fila del medio, Rivamar, Villanueva, I. Agüero, Bravo, F. Benegas, Oliva y J. Portillo; abajo, A. Portillo, Miralles, Espinosa, Urbaneja y Andía."
+ },
+ {
+  "archivo": "1920-campeon.webp",
+  "fecha": "1920",
+  "fuente": "Equipo de 1920, blog Anotando Fútbol; el nombre sale del epígrafe impreso, de izquierda a derecha",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 800,
+  "h": 573,
+  "nota": "Lámina armada con la foto; el epígrafe está impreso abajo.",
+  "recortados": [
+   "Roberto Molina"
+  ]
  },
  {
   "archivo": "1920-con-la-liga-rosarina.webp",
@@ -90,16 +122,6 @@
   "nota": "El epígrafe no trae los nombres de los jugadores."
  },
  {
-  "archivo": "1923-en-san-juan.webp",
-  "fecha": "1923-08-25",
-  "fuente": "Caras y Caretas n.º 1299",
-  "epigrafe": "«Equipo del Club Independiente de Mendoza que obtuvo un pleno triunfo en los partidos de football jugados en esta ciudad» (San Juan)",
-  "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1923-08-25_N_1299/page/n132/mode/1up",
-  "w": 933,
-  "h": 471,
-  "nota": "El epígrafe no trae los nombres de los jugadores."
- },
- {
   "archivo": "1923-ex-campeon.webp",
   "fecha": "1923-07",
   "fuente": "Fray Mocho n.º 585",
@@ -107,6 +129,16 @@
   "url": "https://archive.org/details/RevistaFrayMocho_585/page/n20/mode/1up",
   "w": 1300,
   "h": 845,
+  "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
+  "archivo": "1923-en-san-juan.webp",
+  "fecha": "1923-08-25",
+  "fuente": "Caras y Caretas n.º 1299",
+  "epigrafe": "«Equipo del Club Independiente de Mendoza que obtuvo un pleno triunfo en los partidos de football jugados en esta ciudad» (San Juan)",
+  "url": "https://archive.org/details/Caras_y_Caretas_Buenos_Aires_1923-08-25_N_1299/page/n132/mode/1up",
+  "w": 933,
+  "h": 471,
   "nota": "El epígrafe no trae los nombres de los jugadores."
  },
  {
@@ -128,6 +160,103 @@
   "w": 762,
   "h": 556,
   "nota": "El equipo que empató 1 a 1 con el combinado de Santiago el 23 de noviembre. Sin nombres en el epígrafe."
+ },
+ {
+  "archivo": "1967-equipo.webp",
+  "fecha": "1967",
+  "fuente": "Equipo de 1967, blog Fútbol en América; el nombre sale del orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+  "w": 448,
+  "h": 300,
+  "nota": "",
+  "recortados": [
+   "Norberto Yácomo",
+   "José Cabral",
+   "Carlos Villarroel",
+   "Lahora",
+   "Luis Pieruz",
+   "Osvaldo Dalla Benetta",
+   "Juan Filizzola",
+   "Antonio Vergara",
+   "Luis Cortez",
+   "Roberto López"
+  ]
+ },
+ {
+  "archivo": "1968-los-andes.webp",
+  "fecha": "1968",
+  "fuente": "Los Andes, equipo de 1968, por el orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/mas-deportes/luis-armando-conejo-cortez-el-triste-adios-al-gran-capitan-azul-de-la-decada-del-60",
+  "w": 1100,
+  "h": 619,
+  "nota": "",
+  "recortados": [
+   "Antonio Vergara",
+   "José Cabral",
+   "Enzo Acosta",
+   "Julio Buitrago",
+   "Agustín Merlos",
+   "Domingo Albornoz",
+   "Ricardo Vergara"
+  ]
+ },
+ {
+  "archivo": "1968-equipo-color.webp",
+  "fecha": "1968",
+  "fuente": "Diario UNO (29/10/2023), equipo de 1968; nombres por el epígrafe del blog Fútbol en América",
+  "epigrafe": null,
+  "url": "https://www.diariouno.com.ar/ovacion/futbol/independiente-rivadavia-es-primera-el-antecedente-del-viejo-nacional-n1233397",
+  "w": 1200,
+  "h": 915,
+  "nota": "Es la misma toma que historia/club/equipo-1968.webp, en más tamaño.",
+  "recortados": [
+   "Enzo Acosta",
+   "Mario Herrera",
+   "Juan Fernández",
+   "Miguel Ángel Guzmán",
+   "Julio Buitrago",
+   "Osvaldo Lamelza",
+   "Juan Filizzola",
+   "Norberto Yácomo",
+   "Antonio Vergara",
+   "Luis Cortez",
+   "José Cabral"
+  ]
+ },
+ {
+  "archivo": "1973-equipo-con-nombres.webp",
+  "fecha": "1973",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 839,
+  "h": 712,
+  "nota": "El archivo del blog dice 1968, pero los nombres impresos son los del equipo de 1973. Es la misma toma que historia/club/equipo-1973.webp, en más tamaño.",
+  "recortados": [
+   "Eduardo Miguel Méndez",
+   "Eusebio Ibáñez",
+   "Héctor Cabaleiro",
+   "Ángel Aguirre",
+   "Cayetano Guayama",
+   "Armando Olivera",
+   "Juan Carlos Ibáñez"
+  ]
+ },
+ {
+  "archivo": "1973-refuerzos.webp",
+  "fecha": "1973",
+  "fuente": "Los Andes, 14/6/2017, «La Lepra del ´73»: de izquierda a derecha Sartirana, Méndez, Guayama, Legrotaglie, Felman, Millicay e Ibáñez",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/la-lepra-del-73-los-caudillos-reforzados",
+  "w": 842,
+  "h": 1082,
+  "nota": "Siete jugadores, no el equipo completo.",
+  "recortados": [
+   "Juan Carlos Ibáñez",
+   "Darío Felman"
+  ]
  },
  {
   "archivo": "1975-07-27-los-andes.webp",
@@ -158,6 +287,31 @@
   "w": 1010,
   "h": 690,
   "nota": "Puntero del torneo Provincial. Epígrafe sin nombres."
+ },
+ {
+  "archivo": "1975-12-15-veteranos.webp",
+  "fecha": "1975-12-15",
+  "fuente": "Diario Los Andes, Mendoza",
+  "epigrafe": "Conjunto de Independiente Rivadavia que se adjudicó el torneo de veteranos «Reencuentro»",
+  "url": "https://archive.org/details/los-andes",
+  "w": 1020,
+  "h": 560,
+  "nota": "Venció 5 a 0 a Talleres en la final. Integraban el equipo, entre otros, Filizzola, A. Schanz, C., A. y H. Merlos, M. Herrera, D. Duarte, O. Dalla Benetta y C. Villarroel; el epígrafe no da el orden."
+ },
+ {
+  "archivo": "1976-campeon-color.webp",
+  "fecha": "1976",
+  "fuente": "Los Andes (4/10/2017): campeón 1976, décimo de izquierda a derecha según el rótulo de la foto",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/el-dia-que-en-peru-hablaron-de-la-lepra",
+  "w": 1047,
+  "h": 709,
+  "nota": "",
+  "recortados": [
+   "Vicente Lugo",
+   "Oscar Palavecino",
+   "Pedro Sartirana"
+  ]
  },
  {
   "archivo": "1976-02-20-los-andes.webp",
@@ -230,6 +384,39 @@
   "nota": "Goleada 5 a 0 a Huracán Las Heras. Epígrafe sin nombres."
  },
  {
+  "archivo": "1980-el-grafico.webp",
+  "fecha": "1980",
+  "fuente": "El Gráfico n.º 3172 (1980): equipo de 1980 (el epígrafe está impreso de derecha a izquierda: el arquero Abt es el de la punta derecha)",
+  "epigrafe": null,
+  "url": "https://archive.org/details/1468-1947/1980-3172/page/n23/mode/1up",
+  "w": 1372,
+  "h": 950,
+  "nota": "Recorte de la página. El epígrafe está impreso de derecha a izquierda.",
+  "recortados": [
+   "Roberto Medina",
+   "Roberto Chavero",
+   "Rafael Giardini",
+   "Carlos Quiroga",
+   "Luis Santillán",
+   "Jorge Funes",
+   "Enrique Figueroa",
+   "José Carrizo",
+   "Hugo Mémoli",
+   "Manuel Abt",
+   "Julio Pedernera"
+  ]
+ },
+ {
+  "archivo": "1980-equipo-blog.webp",
+  "fecha": "1980",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 839,
+  "h": 471,
+  "nota": "El epígrafe está impreso abajo, por puesto y no por orden en la foto: debut ante Instituto. Garín, Giardini, Pralong, Carrizo, Chavero; Medina, Bazán, Godoy, Sullivan, Figueroa y Cortez."
+ },
+ {
   "archivo": "1980-02-03-los-andes.webp",
   "fecha": "1980-02-03",
   "fuente": "Diario Los Andes, Mendoza",
@@ -240,13 +427,263 @@
   "nota": "Torneo Regional. Epígrafe sin nombres."
  },
  {
-  "archivo": "1975-12-15-veteranos.webp",
-  "fecha": "1975-12-15",
-  "fuente": "Diario Los Andes, Mendoza",
-  "epigrafe": "Conjunto de Independiente Rivadavia que se adjudicó el torneo de veteranos «Reencuentro»",
-  "url": "https://archive.org/details/los-andes",
-  "w": 1020,
-  "h": 560,
-  "nota": "Venció 5 a 0 a Talleres en la final. Integraban el equipo, entre otros, Filizzola, A. Schanz, C., A. y H. Merlos, M. Herrera, D. Duarte, O. Dalla Benetta y C. Villarroel; el epígrafe no da el orden."
+  "archivo": "1981-el-grafico.webp",
+  "fecha": "1981",
+  "fuente": "El Gráfico n.º 3245 (1981): equipo de 1981, por el orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://archive.org/details/1468-1947/1981-3245/page/n62/mode/1up",
+  "w": 691,
+  "h": 464,
+  "nota": "Recorte de la página.",
+  "recortados": [
+   "Héctor Suárez",
+   "Juan Carlos Cabrera",
+   "Daniel Artigue",
+   "Vargas Ríos",
+   "José Carrizo",
+   "Ernesto Garín"
+  ]
+ },
+ {
+  "archivo": "1982-monumental.webp",
+  "fecha": "1982",
+  "fuente": "Los Andes, «34 años sin Gloria» (28/2/2016): la Lepra de 1982, con epígrafe completo",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/34-anos-sin-gloria",
+  "w": 1220,
+  "h": 908,
+  "nota": "",
+  "recortados": [
+   "Roberto Chavero",
+   "Edgar Fernández",
+   "Hugo Mémoli",
+   "Manuel Abt",
+   "Carlos Ereros",
+   "Antonio Mazza",
+   "Dante Pralong",
+   "Julio Pedernera",
+   "Hugo Olmos",
+   "Humberto Baigorria",
+   "Agustín Lucero",
+   "Carlos Quiroga"
+  ]
+ },
+ {
+  "archivo": "1991-solo-futbol.webp",
+  "fecha": "1991",
+  "fuente": "Sólo Fútbol n.º 306: minipóster de Independiente Rivadavia, temporada 1991 (el epígrafe los nombra en orden): (Luis) Javier Juncos",
+  "epigrafe": null,
+  "url": "https://archive.org/details/20250712_20250712_1339/1991-306/page/n26/mode/1up",
+  "w": 1600,
+  "h": 843,
+  "nota": "Recorte del minipóster.",
+  "recortados": [
+   "Luis Juncos",
+   "Marcelo Magallanes",
+   "Hassler",
+   "Enzo Galimberti",
+   "A. Hválica",
+   "C. Villarruel",
+   "Carrique",
+   "Frassón",
+   "D. Cortez",
+   "Norberto Molina",
+   "W. Molina",
+   "Cepeda",
+   "M. Juárez"
+  ]
+ },
+ {
+  "archivo": "1993-equipo.webp",
+  "fecha": "1993",
+  "fuente": "Diario UNO: equipo de 1992/93, por el orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://www.diariouno.com.ar/ovacion/futbol/felipe-canedo-anticipo-el-clasico-que-jugaran-independiente-rivadavia-y-gimnasia-y-esgrima-n1548999",
+  "w": 1200,
+  "h": 855,
+  "nota": "",
+  "recortados": [
+   "Felipe Canedo",
+   "Luis Escobedo",
+   "Osvaldo Coloccini",
+   "Daniel Oldrá",
+   "Luciano Nicotra",
+   "Luis Juncos",
+   "Marcelo Magallanes",
+   "Carlos Pereyra",
+   "Juan Minotto",
+   "Ariel Paolorossi",
+   "Ariel Leyes"
+  ]
+ },
+ {
+  "archivo": "1993-entrenamiento.webp",
+  "fecha": "1993",
+  "fuente": "Equipo de 1992/93, blog Fútbol en América; el nombre sale del orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://historiascoperas.blogspot.com/2019/03/club-sportivo-independiente-rivadavia.html",
+  "w": 448,
+  "h": 300,
+  "nota": "",
+  "recortados": [
+   "Luis Escobedo",
+   "Osvaldo Coloccini",
+   "Daniel Oldrá",
+   "Luciano Nicotra",
+   "Luis Juncos",
+   "Marcelo Magallanes",
+   "Carlos Pereyra",
+   "Juan Minotto",
+   "Ariel Paolorossi"
+  ]
+ },
+ {
+  "archivo": "1999-equipo-con-chicos.webp",
+  "fecha": "1999",
+  "fuente": "Diario UNO, equipo de 1999, por el orden de los nombres en Anotando Fútbol",
+  "epigrafe": null,
+  "url": "https://www.diariouno.com.ar/ovacion/futbol/el-turco-garcia-fiel-su-estilo-todavia-soy-jugador-independiente-rivadavia-n1560024",
+  "w": 1200,
+  "h": 675,
+  "nota": "",
+  "recortados": [
+   "Pablo Salvatierra",
+   "Ariel Macia",
+   "Pablo Pérez",
+   "Walter Bernabé",
+   "Sergio Di Marco",
+   "Eduardo Moyano",
+   "Cristian Gautier",
+   "Gastón Martínez",
+   "Carlos Rosas",
+   "Felipe Canedo",
+   "Gustavo Di Marco"
+  ]
+ },
+ {
+  "archivo": "1999-ascenso-plantel.webp",
+  "fecha": "1999",
+  "fuente": "Los Andes, 27/6/2019, equipo del ascenso de 1999. Arriba: Re, García, Del Bosco, Pérez, Salvatierra, Macia, Castro, Moyano y Bernabé. Abajo: Di Marco, Gautier, Canedo, Martínez, Lafuré, Wohlfart y Rosas",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/independiente-20-anos-no-es-nada",
+  "w": 720,
+  "h": 336,
+  "nota": "",
+  "recortados": [
+   "Alejandro Re",
+   "Eduardo Castro",
+   "Víctor Lafuré"
+  ]
+ },
+ {
+  "archivo": "1999-06-27-equipo.webp",
+  "fecha": "1999-06-27",
+  "fuente": "Los Andes (6/11/2025), equipo del 27/6/1999; nombres por el epígrafe de «Independiente, 20 años no es nada» (Los Andes, 27/6/2019)",
+  "epigrafe": null,
+  "url": "https://www.losandes.com.ar/deportes/una-huella-eterna-independiente-rivadavia-el-primer-equipo-mendocino-campeon-del-futbol-argentino-n5969044",
+  "w": 1000,
+  "h": 653,
+  "nota": "",
+  "recortados": [
+   "Ariel Macia",
+   "Pablo Pérez",
+   "Eduardo Moyano",
+   "Eduardo Castro",
+   "Víctor Lafuré"
+  ]
+ },
+ {
+  "archivo": "2007-campeon.webp",
+  "fecha": "2007",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 500,
+  "h": 389,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2012-equipo.webp",
+  "fecha": "2012",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 624,
+  "h": 468,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2013-equipo-uno.webp",
+  "fecha": "2013",
+  "fuente": "Foto de equipo de 2013, Diario UNO; el nombre sale del orden del epígrafe",
+  "epigrafe": null,
+  "url": "https://www.diariouno.com.ar/ovacion/presente-les-sonrie-azules-10112013_SkfPYTIDkH",
+  "w": 1200,
+  "h": 675,
+  "nota": "",
+  "recortados": [
+   "Diego González Vega",
+   "Leandro Caballero"
+  ]
+ },
+ {
+  "archivo": "2013-equipo-blog.webp",
+  "fecha": "2013",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 300,
+  "h": 168,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2015-equipo-noche.webp",
+  "fecha": "2015",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 305,
+  "h": 165,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2015-equipo-tarde.webp",
+  "fecha": "2015",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 275,
+  "h": 183,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2016-equipo-blog.webp",
+  "fecha": "2016",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 259,
+  "h": 194,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2017-equipo.webp",
+  "fecha": "2017",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 275,
+  "h": 183,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
+ },
+ {
+  "archivo": "2017-plantel.webp",
+  "fecha": "2017",
+  "fuente": "Blog Anotando Fútbol, «Independiente Rivadavia»",
+  "epigrafe": null,
+  "url": "https://anotandofutbol.blogspot.com/2018/04/independiente-rivadavia.html",
+  "w": 276,
+  "h": 183,
+  "nota": "El año sale del nombre del archivo en el blog; no trae epígrafe."
  }
 ]
