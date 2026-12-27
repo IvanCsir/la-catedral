@@ -1,5 +1,15 @@
 [
  {
+  "archivo": "1909-belgrano.webp",
+  "fecha": "1909",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 1, p. 15, usado con su permiso",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 512,
+  "h": 363,
+  "nota": "El Belgrano Football Club, del que salieron varios fundadores del club. Jugó oficialmente el torneo de 1909: fue campeón y le quitaron el título. Al lado, el libro pone una formación (Fornetti, Jaime y Barretto; Camuzzi, Pearson y Mastrantonio; Ward, H. Burotto, Luciani, Espinosa y Romairone), pero no queda claro que sea la de la foto."
+ },
+ {
   "archivo": "1913-ganador-de-gimnasia.webp",
   "fecha": "1913-10",
   "fuente": "Mundo Argentino n.º 143",
@@ -48,6 +58,16 @@
   "w": 810,
   "h": 507,
   "nota": "El epígrafe no trae los nombres de los jugadores."
+ },
+ {
+  "archivo": "1917-quinta-division.webp",
+  "fecha": "1917",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 1, p. 54, usado con su permiso; original de La Libertad Deportiva",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 639,
+  "h": 428,
+  "nota": "Equipo de 5.ª división del Club Atlético Independiente en 1917."
  },
  {
   "archivo": "1916-campeon.webp",
@@ -160,6 +180,146 @@
   "w": 762,
   "h": 556,
   "nota": "El equipo que empató 1 a 1 con el combinado de Santiago el 23 de noviembre. Sin nombres en el epígrafe."
+ },
+ {
+  "archivo": "1925-con-penarol.webp",
+  "fecha": "1925-04",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 1, p. 89, usado con su permiso; original de Los Andes, 12 de abril de 1925",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 561,
+  "h": 306,
+  "nota": "Posan juntos los futbolistas de Independiente y Peñarol, en la visita de los uruguayos para la inauguración del Stadium."
+ },
+ {
+  "archivo": "1928-en-san-juan.webp",
+  "fecha": "1928-07",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 1, p. 129, usado con su permiso; original de La Palabra, 12 de julio de 1928",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 880,
+  "h": 593,
+  "nota": "Los Azules en el field del stadium Parque de Mayo, en San Juan."
+ },
+ {
+  "archivo": "1928-con-lencinas.webp",
+  "fecha": "1928-07",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 1, p. 129, usado con su permiso; original de La Palabra, 12 de julio de 1928",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 984,
+  "h": 592,
+  "nota": "El plantel de Independiente recibe la visita del gobernador Carlos Washington Lencinas."
+ },
+ {
+  "archivo": "1932-campeon.webp",
+  "fecha": "1932",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 6, usado con su permiso",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 566,
+  "h": 396,
+  "nota": "«Independiente campeón 1932». El libro señala que solo Médicce llevaba el escudo, en el buzo de arquero."
+ },
+ {
+  "archivo": "1937-gira-embarque.webp",
+  "fecha": "1937",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 73, usado con su permiso",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 890,
+  "h": 595,
+  "nota": "El plantel de la gira, pronto a embarcarse. Gentileza Roberto D’Agostino."
+ },
+ {
+  "archivo": "1937-gira-tren.webp",
+  "fecha": "1937",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 79, usado con su permiso",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 897,
+  "h": 688,
+  "nota": "«Viajar en tren»: la delegación de la gira por América."
+ },
+ {
+  "archivo": "1937-gira-venezuela.webp",
+  "fecha": "1937-10",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 66, usado con su permiso; original de Revista Campeón",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 810,
+  "h": 350,
+  "nota": "Jugadores Azules en la previa de un match en Venezuela, durante la gira."
+ },
+ {
+  "archivo": "1938-con-gimnasia.webp",
+  "fecha": "1938-07",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 120, usado con su permiso; original de Los Andes, 25 de julio de 1938",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 992,
+  "h": 580,
+  "nota": "Posan juntos los teams de Independiente y Gimnasia antes del clásico que ganaron Los Azules 3 a 1."
+ },
+ {
+  "archivo": "1938-campeon.webp",
+  "fecha": "1938-11",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 89, usado con su permiso; original de Los Andes, 27 de noviembre de 1938",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 565,
+  "h": 339,
+  "nota": "«El flamante campeón del football mendocino saluda a su público», antes del partido que le dio el título de 1938."
+ },
+ {
+  "archivo": "1940-festejo.webp",
+  "fecha": "1940-12",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 2, p. 122, usado con su permiso; original de Revista Panorama, 8 de diciembre de 1940",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 899,
+  "h": 544,
+  "nota": "Festejo de los campeones de 1940. Gentileza Roberto D’Agostino."
+ },
+ {
+  "archivo": "1945-veteranos.webp",
+  "fecha": "1945",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 3, p. 82, usado con su permiso; original de La Libertad",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 1157,
+  "h": 537,
+  "nota": "Los veteranos de Independiente y Gimnasia, que empataron 1 a 1 en la cancha de Andes Talleres."
+ },
+ {
+  "archivo": "1946-con-newells.webp",
+  "fecha": "1946-02",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 3, p. 21, usado con su permiso; original de Los Andes, 4 de febrero de 1946",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 986,
+  "h": 584,
+  "nota": "Juntos, los futbolistas de Newell’s Old Boys e Independiente, antes del amistoso que ganaron los rosarinos 5 a 1."
+ },
+ {
+  "archivo": "1953-equipo-color.webp",
+  "fecha": "1953",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 3, p. 139, usado con su permiso",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 552,
+  "h": 452,
+  "nota": "Foto coloreada del equipo de 1953. Es la misma que historia/equipo-1953.webp, recortada sobre fondo negro."
+ },
+ {
+  "archivo": "1958-con-palmira.webp",
+  "fecha": "1958-04",
+  "fuente": "«El campeón del pueblo», de Cristian Minich, tomo 3, p. 69, usado con su permiso; original de Los Andes, 6 de abril de 1958",
+  "epigrafe": null,
+  "url": "https://ivancsir.github.io/la-catedral/historia.html",
+  "w": 998,
+  "h": 430,
+  "nota": "Posan juntos Azules y Jarilleros, antes del amistoso que ganó Palmira 4 a 1."
  },
  {
   "archivo": "1967-equipo.webp",
