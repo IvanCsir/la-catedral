@@ -21,8 +21,13 @@
   // El juego del 26 salió con las carreras de D.previas, y las de los años que cambiaron después valen desde el 27.
   // Pasado ese día, D.previas y conPrevias se pueden borrar.
   const conPrevias = (dia, practica) => !practica && dia === DESDE_CARRERAS;
+  // Desde esta fecha, en la grilla y ¿Quién es? van sólo los que jugaron en 2007 o después; en la práctica, siempre. Quien ya había
+  // arrancado el juego de ese día con la lista de antes (v menor que 3) lo sigue con esa.
+  const DESDE_2007 = '2026-12-27';
+  const con2007 = (dia, practica, previa) => practica || (dia >= DESDE_2007 && !(previa && previa.day===dia && !(previa.v>=3)));
+  const es2007 = p => p.hasta >= 2007;
   // la marca que se guarda con la partida
-  const marca = (viejos, carreras) => carreras ? 2 : viejos ? 1 : 0;
+  const marca = (viejos, carreras, de2007) => de2007 ? 3 : carreras ? 2 : viejos ? 1 : 0;
 
   // de 1968 a 2007 faltan planteles; de 2016 y 2017, para los que están en uno solo, no se sabe si estuvieron en el otro
   const faltan = y => y >= 1968 && y <= 2007;
@@ -87,5 +92,5 @@
     for(const p of l) p.d = veces[p.n] > 1 ? p.rango : '';
     return P;
   }
-  window.Jugadores = {DESDE, conViejos, DESDE_CARRERAS, conCarreras, conPrevias, marca, faltan, pudo, armar};
+  window.Jugadores = {DESDE, conViejos, DESDE_CARRERAS, conCarreras, conPrevias, DESDE_2007, con2007, es2007, marca, faltan, pudo, armar};
 })();
