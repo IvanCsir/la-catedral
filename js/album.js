@@ -46,11 +46,19 @@ const cuerpo = f => `${imagen(f)}<span class="pie"><b>${esc(titulo(f))}</b><smal
 // Para que no queden huecos algunas figuritas van más grandes: en cada hoja, primero las que más jugaron.
 const parada = matchMedia('(max-aspect-ratio:1/1)');
 const tamano = () => parada.matches ? [3, 4] : [4, 3];
-function ubicar(cajas, porTipo, filas, columnas, espejo) {
+const NITIDA = 200; // el alto desde el que una foto aguanta un lugar grande
+const alto = f => deTipo(f, 'j') ? jugadorDe(f)[4] : 1000;
+// Los lugares grandes son para las fotos nítidas, y entre ellas para los que más jugaron
+function sacarGrande(v) {
+  let i = v.findIndex(f => !f.blanco && alto(f) >= NITIDA);
+  if (i < 0) i = v.reduce((m, f, k) => !f.blanco && (m < 0 || alto(f) > alto(v[m])) ? k : m, -1);
+  return v.splice(Math.max(i, 0), 1)[0];
+}
+function ubicar(cajas, porTipo, filas, columnas, espejo, grandes) {
   const area = c => c[3] * c[4], hoja = [];
   // Las grandes arriba, y de un lado o del otro según la hoja
   const lugares = cajas.map(([t, x, y, w, h]) => [t, espejo ? columnas - x - w : x, filas - y - h, w, h]).sort((a, b) => area(b) - area(a) || a[2] - b[2] || a[1] - b[1]);
-  for (const [t, x, y, w, h] of lugares) { const f = porTipo[t].shift(); f.caja = [x, y, w, h]; hoja.push(f); }
+  for (const [t, x, y, w, h] of lugares) { const f = t === 'v' && w > 1 && h > 1 ? grandes.shift() : porTipo[t].shift(); f.caja = [x, y, w, h]; hoja.push(f); }
   return hoja.sort((a, b) => a.caja[1] - b.caja[1] || a.caja[0] - b.caja[0]);
 }
 // La primera hoja es la del año, con la foto del equipo
@@ -63,7 +71,7 @@ function repartir(p) {
     hojas = [{ anio: true, figus: p.figus.slice(0, 6), ...(juntas > 1 ? { C: 3, F: 2 } : { C: 2, F: 3 }) }, { figus: p.figus.slice(6), C: 3, F: 3 }];
   } else {
     // La grande de la hoja del año es la foto del equipo; si ese año no hay, un momento, la camiseta o el jugador que más jugó
-    const de = t => p.figus.filter(f => f.k[0] === t), equipo = de('e')[0] ?? de('p')[0] ?? de('r')[0] ?? de('j')[0];
+    const de = t => p.figus.filter(f => f.k[0] === t), equipo = de('e')[0] ?? de('p')[0] ?? de('r')[0] ?? sacarGrande([...de('j')]);
     const resto = t => de(t).filter(f => f !== equipo), v = resto('j');
     v.splice(5, 0, ...resto('r'));
     const porTipo = { a: [...resto('e'), ...resto('p')], v };
@@ -73,7 +81,8 @@ function repartir(p) {
     let cajas = [], blancos = 0;
     if (porTipo.a.length + v.length) while (!(cajas = repartirHojas(C, F, porTipo.a.length, v.length + blancos, juntas)) && blancos < C * F) blancos++;
     v.push(...Array.from({ length: blancos }, () => ({ blanco: true, k: 'b' })));
-    hojas = [{ anio: true, figus: [equipo] }, ...(cajas ?? []).map((c, i) => ({ figus: ubicar(c, porTipo, F, C, i % 2 === 1), C, F }))];
+    const grandes = (cajas ?? []).map(c => c.filter(([t, , , w, h]) => t === 'v' && w > 1 && h > 1).map(() => sacarGrande(v)));
+    hojas = [{ anio: true, figus: [equipo] }, ...(cajas ?? []).map((c, i) => ({ figus: ubicar(c, porTipo, F, C, i % 2 === 1, grandes[i]), C, F }))];
     if (juntas === 2 && hojas.length % 2) hojas.push({ vacia: true, figus: [], C, F });
   }
   hojas.flatMap(x => x.figus).filter(f => !f.blanco).forEach((f, i) => { f.n = i + 1; });
@@ -99,7 +108,7 @@ function deAnio({ p, hojas }) {
   const [g, e, l] = p.n ?? [], gol = p.gol;
   return `<header><h2>${p.a}</h2><p class="lema">${esc(p.lema)}</p></header>
     ${p.copas.length ? `<ul class="copas" aria-label="Títulos">${p.copas.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
-    <div class="grande">${lugar(p.equipo)}</div>
+    <div class="grande${'jr'.includes(p.equipo.k[0]) ? ' acostada' : ''}">${lugar(p.equipo)}</div>
     <p class="texto">${esc(p.texto)}</p>
     <dl class="numeros">${p.n ? `<div><dt>Ganó</dt><dd>${g}</dd></div><div><dt>Empató</dt><dd>${e}</dd></div><div><dt>Perdió</dt><dd>${l}</dd></div>` : ''}${gol ? `<div class="gol"><dt>Goleador</dt><dd>${esc(gol[0])}, ${gol[1]}</dd></div>` : ''}</dl>`;
 }

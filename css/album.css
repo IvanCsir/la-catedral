@@ -143,6 +143,11 @@
 .grande .hueco span{font-size:1.05em;font-weight:600}
 .grande .pie b{font-size:1.15em}
 .grande .pie small{font-size:.95em}
+.grande.acostada .figu{flex-direction:row;padding:4px 0 4px 4px}
+.grande.acostada .cara{flex:0 0 46%}
+.grande.acostada .pie{flex:1;display:flex;flex-direction:column;justify-content:center;margin:-4px 0;border-top:0;border-left:4px solid var(--oro)}
+.grande.acostada .pie b{font-size:1.9em}
+.grande.acostada .pie small{font-size:1.2em}
 .de-anio .texto{margin-top:1em;text-wrap:pretty}
 .numeros{display:flex;flex-wrap:wrap;gap:.3em 1.6em;margin:.9em 0 0}
 .numeros dt{font-size:.92em;font-weight:600}

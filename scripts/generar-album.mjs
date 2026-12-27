@@ -42,6 +42,7 @@ const MOMENTO = {
   'historia/club/centenario-2013.webp': 'La marcha de los cien años', 'historia/club/festejo-2024.webp': 'Un gol en Primera',
   'historia/club/copa-2025.webp': 'La Copa Argentina',
 };
+const REPETIDO = new Set(['1954-j-273765356']); // J. M. García: casi seguro el mismo M. García que ya está en ese año, con la misma foto
 const enEquipo = new Set(); // todas las fotos que ya son de un equipo, de cualquier año: no se repiten como momento
 
 const jugadores = {}, fuentes = {}, paginas = [], momentoUsado = new Set();
@@ -84,11 +85,11 @@ for (const a of Object.keys(T).map(Number).sort((x, y) => x - y)) {
   // ---- Los jugadores del plantel que tienen foto ----
   const plantel = a < 1968 ? (C.anios[a] ?? []).map(([id, pos, pj, g, gl]) => ({ id, pos, pj, g: (g ?? 0) + (gl ?? 0) })) : (C.carreras[a] ?? []).map(([id, pos, pj, g]) => ({ id, pos, pj, g }));
   const vistos = new Set();
-  const jj = plantel.filter(p => conFoto[p.id] && !vistos.has(p.id) && vistos.add(p.id))
+  const jj = plantel.filter(p => conFoto[p.id] && !REPETIDO.has(`${a}-j${p.id}`) && !vistos.has(p.id) && vistos.add(p.id))
     .sort((x, y) => (y.pj ?? -1) - (x.pj ?? -1) || (y.g ?? 0) - (x.g ?? 0) || conFoto[x.id].n.localeCompare(conFoto[y.id].n, 'es'));
   for (const p of jj) {
     const j = conFoto[p.id];
-    jugadores[p.id] ??= [j.n, j.puesto ?? p.pos ?? '', `fotos-album/${j.foto}`, j.fuente];
+    jugadores[p.id] ??= [j.n, j.puesto ?? p.pos ?? '', `fotos-album/${j.foto}`, j.fuente, j.h];
     fuentes[j.fuente] = 1;
     figus.push({ k: `j${p.id}`, ...(p.pj != null ? { pj: p.pj } : {}), ...(p.g ? { g: p.g } : {}) });
   }
