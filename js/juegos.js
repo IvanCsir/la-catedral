@@ -146,7 +146,7 @@ async function cargarCampeones(){
 
 // ---------- pop-up del podio e imagen para compartir (1080x1920, formato historia) ----------
 const EX = 'Saira, "Arial Black", sans-serif', IN = 'Saira, system-ui, sans-serif'; // EX va ancha: 'expanded 900 90px '+EX
-const CANON = 'ivancsir.github.io/la-catedral/juegos.html';
+const CANON = 'lacatedralazul.com.ar/juegos.html';
 const siteLink = () => (!/^https?:$/.test(location.protocol) || /claude|usercontent|localhost|127\.0\.0\.1/.test(location.host)) ? CANON : (location.host + location.pathname).replace(/\/$/,'');
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter/i.test(navigator.userAgent);
 const METAL = {1:'#efbb3a', 2:'#d5dbe6', 3:'#de9a5c'};

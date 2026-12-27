@@ -6,7 +6,7 @@
 // Si un día tiene varias efemérides sale una por año, por turno. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
 
-const RAIZ = new URL('../', import.meta.url), SITIO = 'https://ivancsir.github.io/la-catedral/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia';
+const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
 const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
