@@ -1421,6 +1421,7 @@
 
 **Prensa publicada ese día**
 
+- **1946** · [El Gráfico n.º 1398, hojas 36 y 37](https://archive.org/download/el-grafico-archivo-1940s/1946/1398.pdf#page=37): «Aires mendocinos». Entrevista a Humberto Coloccini: en 1944 pasó a Independiente Rivadavia, que salió segundo. «La tercera es la vencida… Se produjo en 1945, la temporada última. Hicimos una campaña espléndida. Ganamos el campeonato de Mendoza y la zona Centro del Campeonato de la República, eliminando a San Juan, San Luis y Córdoba, pero perdimos con Racing.» En la hoja siguiente, foto del campeón de 1945 con todos los nombres.
 - **1982** · [Crónica](https://archive.org/details/DiarioCronicaBuenosAires19820426_5): «…OS buscando SNNeR ITA Ed Ls , Sigue la Era ponsal).— El oportunismo de Ereros le dio a Independiente Rivadavia un triunfo en el clásico mendocino en un partido que no se le presentó favorable en gran parte de su desarrollo. Fue Gimnasia el que se plantó como neto dominador desde los primeros…»
 - **1982** · [Crónica](https://archive.org/details/DiarioCronicaBuenosAires19820426_5): «…los brazos, pero estos dos puntos nos dejaban ahí nomás. O LA DE CURI El técnico de Independiente Rivadavia de Mendoza, Curi, señaló que “lo más importante de este triunfo es que el equipo respetó un esquema, conseguimos un gol ante un rival muy difícil y lo supimos cuidar. Además jugamos…»
 

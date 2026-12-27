@@ -2,7 +2,7 @@
 
 Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 
-- **4.228 recortes de diarios y revistas**, de 1919 a 2017. 1.828 están unidos a un partido del sitio.
+- **4.229 recortes de diarios y revistas**, de 1919 a 2017. 1.828 están unidos a un partido del sitio.
 - **8.154 titulares de diarios digitales**, de 2006 a 2026, con su enlace.
 - **2.474 partidos con fecha**, que ya estaban en los datos del sitio, puestos en su día.
 
@@ -39,7 +39,7 @@ Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 | Los Andes | 1.703 |
 | Crónica | 1.515 |
 | Sólo Fútbol | 494 |
-| El Gráfico | 404 |
+| El Gráfico | 405 |
 | Crítica | 99 |
 | La Nación (Santiago de Chile) | 10 |
 | Otras | 3 |
