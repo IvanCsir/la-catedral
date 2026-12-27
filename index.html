@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/entradas.css">
 <link rel="stylesheet" href="css/portada.css">
 <link rel="stylesheet" href="css/almanaque.css">
+<link rel="stylesheet" href="css/mesa.css">
 <script type="importmap">
 { "imports": {
   "three": "./vendor/three/build/three.module.min.js",
@@ -40,7 +41,7 @@
 <a class="saltar" href="#juegos">Ir al contenido</a>
 <header class="barra">
   <a class="marca" href="#portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
-  <nav aria-label="Secciones"><a href="#portada">Inicio</a><a href="#juegos">Juegos</a><a href="#camisetas">Camisetas</a><a href="#estadio-3d">Estadio</a><a href="#historia">Historia</a></nav>
+  <nav aria-label="Secciones"><a href="#portada">Inicio</a><a href="#juegos">Juegos</a><a href="#album">Álbum</a><a href="#camisetas">Camisetas</a><a href="#estadio-3d">Estadio</a><a href="#historia">Historia</a></nav>
 </header>
 
 <section class="hero" id="portada" aria-label="Portada">
@@ -108,6 +109,27 @@
       <figure><div><img id="almFoto" alt="" decoding="async"></div><figcaption id="almPie"></figcaption></figure>
     </div>
   </div>
+</section>
+
+<section class="figuritas" id="album" aria-labelledby="tFiguritas">
+  <div class="figuritas-texto">
+    <h2 id="tFiguritas">El álbum de figuritas</h2>
+    <p>Los jugadores de cada año, de 1913 a hoy, con las fotos de cada equipo. Con tu cuenta tenés dos sobres por día, y las repetidas las cambiás con otros hinchas.</p>
+    <div class="acciones"><a class="boton claro" href="album.html">Abrir los de hoy</a><button type="button" class="boton hueco" id="mezclar">Mezclar</button></div>
+    <p class="ayuda">Arrastrá las figuritas, o tocá una para ver ese año.</p>
+  </div>
+  <ul class="mesa" id="mesa">
+    <li><a href="album.html#1913"><img src="historia/temporadas/1913.webp" loading="lazy" decoding="async" alt="">1913</a></li>
+    <li><a href="album.html#1938"><img src="historia/temporadas/1938.webp" loading="lazy" decoding="async" alt="">1938</a></li>
+    <li><a href="album.html#2023"><img src="historia/club/ascenso-2023.webp" loading="lazy" decoding="async" alt="">2023</a></li>
+    <li><a href="album.html#1967"><img src="historia/temporadas/1967.webp" loading="lazy" decoding="async" alt="">1967</a></li>
+    <li><a href="album.html#1920"><img src="historia/temporadas/1920.webp" loading="lazy" decoding="async" alt="">1920</a></li>
+    <li><a href="album.html#2026"><img src="historia/club/libertadores-2026.webp" loading="lazy" decoding="async" alt="">2026</a></li>
+    <li><a href="album.html#1976"><img src="fotos-album/equipos/1976-campeon-color.webp" loading="lazy" decoding="async" alt="">1976</a></li>
+    <li><a href="album.html#1953"><img src="historia/temporadas/1953.webp" loading="lazy" decoding="async" alt="">1953</a></li>
+    <li><a href="album.html#1999"><img src="historia/club/ascenso-1999.webp" loading="lazy" decoding="async" alt="">1999</a></li>
+    <li><a href="album.html#1932"><img src="historia/temporadas/1932.webp" loading="lazy" decoding="async" alt="">1932</a></li>
+  </ul>
 </section>
 
 <section class="ropa" id="camisetas" aria-labelledby="tRopa">
@@ -203,6 +225,7 @@
 
 <script type="module" src="js/hoy.js"></script>
 <script type="module" src="js/almanaque.js"></script>
+<script type="module" src="js/mesa.js"></script>
 <script type="module" src="js/percha.js"></script>
 <script type="module" src="js/ayer-hoy.js"></script>
 <script type="module" src="js/clasicos.js"></script>

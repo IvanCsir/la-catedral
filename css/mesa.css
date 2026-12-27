@@ -1,0 +1,19 @@
+/* La portada: el álbum de figuritas, con figuritas sueltas sobre la mesa que se arrastran (js/mesa.js) */
+.figuritas{background:var(--noche-club);color:var(--pintura);display:grid;grid-template-columns:minmax(280px,4fr) 8fr;gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(4rem,7vw,6rem) var(--borde);overflow:hidden;max-width:calc(1360px + 2*var(--borde));margin-inline:auto}
+#album{scroll-margin-top:64px}
+.figuritas-texto p{margin-top:1rem;font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.45;max-width:30em}
+.figuritas .acciones{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.figuritas .boton.hueco{color:var(--pintura);border-color:var(--pintura)}
+.figuritas .boton.hueco:hover{background:var(--pintura);color:var(--noche-club)}
+.figuritas .ayuda{font-size:.95rem;color:var(--gris)}
+.mesa{position:relative;height:clamp(430px,50vw,680px)}
+.mesa li{position:absolute;left:0;top:0;width:clamp(150px,29%,290px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;transition:translate .5s var(--curva),rotate .5s var(--curva),scale .15s}
+.mesa .en-mano{cursor:grabbing;transition:scale .15s;scale:1.07;filter:drop-shadow(0 18px 22px rgba(0,6,30,.55))}
+.mesa a{display:block;background:#fff;color:var(--noche-club);padding:7px 7px 0;border-radius:4px;box-shadow:0 3px 10px rgba(0,6,30,.45);text-align:center;text-decoration:none;font-weight:850;font-stretch:112%;font-size:clamp(1rem,1.5vw,1.3rem);line-height:2;cursor:inherit;border-bottom:5px solid var(--oro)}
+.mesa img{width:100%;aspect-ratio:3/2;object-fit:cover;pointer-events:none;background:var(--azul)}
+@media (max-width:860px){
+  .figuritas{grid-template-columns:1fr}
+  .mesa{height:470px}
+  .mesa li{width:clamp(130px,42%,220px)}
+}
+@media (prefers-reduced-motion:reduce){.mesa li{transition:none}}

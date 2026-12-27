@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1440">
+<title>El álbum de figuritas de la Lepra, año por año · La Catedral</title>
+<meta name="description" content="Los jugadores de Independiente Rivadavia de 1913 a hoy, con las fotos de cada equipo. Dos sobres de figuritas gratis por día, y las repetidas se cambian con otros hinchas.">
+<link rel="icon" type="image/png" href="escudo.png">
+<link rel="canonical" href="https://ivancsir.github.io/la-catedral/album.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="La Catedral">
+<meta property="og:title" content="El álbum de figuritas de la Lepra">
+<meta property="og:description" content="Los jugadores de cada año, de 1913 a hoy. Dos sobres gratis por día, y las repetidas se cambian con otros hinchas.">
+<meta property="og:url" content="https://ivancsir.github.io/la-catedral/album.html">
+<meta property="og:image" content="https://ivancsir.github.io/la-catedral/portada-og.jpg?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" href="datos/album.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/catedral.css">
+<link rel="stylesheet" href="css/album.css">
+<script src="js/iconos.js"></script>
+</head>
+<body class="album">
+<main>
+<div class="inicio" id="inicio">
+  <section class="puesto" id="puesto" aria-labelledby="tAlbum">
+    <picture class="fondo"><source media="(max-aspect-ratio:62/100)" data-luz="alta"><img data-luz="ancha" alt=""></picture>
+    <header class="arriba"><a class="atras" href="./#album"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>Inicio</a><h1 id="tAlbum">El álbum de la Lepra</h1><span id="total"></span></header>
+    <div class="objetos">
+      <button type="button" class="objeto o-figus" id="verMias"><span class="rotulo">Mis figuritas</span><span class="cuerpo" id="pila"></span><span class="dato" id="datoMias"></span></button>
+      <a class="objeto o-album" id="abrirAlbum" href="#2026"><span class="rotulo">Mirar el álbum</span><span class="cuerpo tapa"><span class="tapa-papel"><img src="escudo.png" width="380" height="440" alt=""><b>El álbum</b><small>de la Lepra</small><i>1913 · 2026</i></span></span><span class="dato" id="datoAlbum"></span></a>
+      <button type="button" class="objeto o-sobres" id="abrir"><span class="rotulo">Abrir un sobre</span><span class="cuerpo"><span id="cajaSobres"></span><span class="frente">Sobres</span></span><span class="dato" id="datoSobres"></span></button>
+      <button type="button" class="objeto o-cambios" id="cambiar"><span class="rotulo">Cambiar</span><span class="cuerpo" id="cartel"></span><span class="dato" id="datoCambios"></span></button>
+    </div>
+    <div class="mostrador">
+      <div>
+        <p id="estado">Cargando el álbum…</p>
+        <p id="proximo"></p>
+        <p id="avisoPremio" role="status" hidden></p>
+        <p id="avisoCambio" role="status" hidden></p>
+        <button type="button" class="liso" id="masSobres">Ganar más sobres</button>
+      </div>
+      <div id="cuenta"></div>
+    </div>
+  </section>
+  <div class="ancho mas">
+    <button type="button" class="entrar" data-indice>Ver todos los años</button>
+    <details class="reglas">
+      <summary>Cómo funciona</summary>
+      <p>Para juntar figuritas hay que entrar con tu cuenta de Google, la misma de los juegos. Todos los días hay dos sobres nuevos, a partir de las 0 h. Cada uno trae doce figuritas al azar, de cualquier año. Si un día no entrás, se guardan: se juntan hasta seis.</p>
+      <p>También se ganan sobres, que no vencen ni cuentan para ese máximo: uno por día si jugás los seis juegos con tu cuenta, uno por tu primer cambio del día y uno cada siete días seguidos que entrás al álbum. Y si alguien entra por primera vez con tu enlace de invitación, ganan uno cada uno, hasta cinco por día para quien invita. Quien invita gana otro más al llegar a 3, 10 y 25 invitados.</p>
+      <p>Cada año tiene las fotos del equipo y a los jugadores del plantel de los que encontramos una foto. Por eso hay años con muchas figuritas y años con pocas: de muchos jugadores, sobre todo de los primeros años y de los ochenta, todavía no hay foto. Un jugador tiene una figurita por cada año que estuvo. Algunos años suman la camiseta titular y momentos de «Un día como hoy».</p>
+      <p>Las repetidas se cambian con otros hinchas, una por una. En «Cambiar» elegís la que ofrecés y por cuáles la cambiás: una, varias o cualquiera que te falte. Si alguien ofrece una de esas y busca la tuya, el cambio se hace solo, aunque no estén conectados. Entre varios, va primero el pedido más viejo. Mientras espera, la que ofreciste queda guardada; si cancelás, vuelve.</p>
+      <p>También podés conseguir la que te falte con tres repetidas. Tocá su lugar vacío en el álbum y cambialas ahí mismo.</p>
+      <p>El álbum queda en tu cuenta: es el mismo en el celular y en la computadora. Las fotos son de los libros «El campeón del pueblo», de Cristian Minich, de diarios, revistas y sitios de la historia de la Lepra: cada figurita dice de dónde sale la suya.</p>
+    </details>
+    <div class="pie-cuenta" id="pieCuenta"></div>
+  </div>
+</div>
+
+<section class="lector" id="lector" aria-label="El álbum abierto" hidden>
+  <div class="atril"><article class="libro" id="libro" tabindex="-1"></article></div>
+  <p class="aviso" id="aviso" role="status"></p>
+  <button type="button" class="seguir" id="porPegar" hidden></button>
+  <nav class="pasar" aria-label="Páginas del álbum">
+    <button type="button" id="volver" aria-label="Cerrar el álbum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H5M12 4l-8 8 8 8"/></svg></button>
+    <button type="button" id="antes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button type="button" id="donde" data-indice></button>
+    <button type="button" id="despues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+  </nav>
+</section>
+</main>
+<footer class="pie">
+  <div class="ancho">
+    <p class="pie-marca"><img src="escudo.png" width="38" height="44" alt=""><span><b>La Catedral</b>Página de hinchas, no oficial</span></p>
+    <nav aria-label="Sobre el sitio"><a href="agradecimientos.html">Agradecimientos</a><a href="terminos.html">Términos<span>&nbsp;y condiciones</span></a><a href="privacidad.html">Privacidad</a><a href="agradecimientos.html#aportar">¿Tenés datos y querés aportar?</a></nav>
+    <p class="firma">Hecho por <strong>Iván Freiberg</strong><a href="https://www.instagram.com/ivanfreiberg/" target="_blank" rel="noopener" aria-label="Instagram de Iván Freiberg"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".6" fill="currentColor"/></svg></a><a href="https://x.com/ivanfreiberg" target="_blank" rel="noopener" aria-label="X de Iván Freiberg"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg></a></p>
+  </div>
+</footer>
+<a class="cafecito" href="https://cafecito.app/ivanfreiberg" target="_blank" rel="noopener" aria-label="Invitanos un cafecito y bancá la web, en cafecito.app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3.500v3M12 3.500v3"/></svg><span><b>Invitanos un cafecito</b> y bancá la web</span></a>
+<dialog class="apertura" id="apertura" aria-label="Sobre de figuritas"></dialog>
+<dialog class="indice" id="indice" aria-labelledby="tIndice"><div>
+  <header><h2 id="tIndice">Todos los años</h2><button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3"/></svg></button></header>
+  <p>En dorado, los años con título. La barra muestra cuánto tenés de cada uno.</p>
+  <div id="decadas"></div>
+</div></dialog>
+<dialog class="cambios mias" id="mias" aria-label="Mis figuritas"></dialog>
+<dialog class="cambios ganar" id="ganar" aria-label="Ganar más sobres"></dialog>
+<dialog class="figu-cerca" id="lupa" aria-label="Figurita"></dialog>
+<dialog class="cambios" id="cambios" aria-label="Cambiar figuritas"></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/dialogos.js"></script>
+<script src="js/cuenta.js"></script>
+<script type="module" src="js/album.js"></script>
+</body>
+</html>
