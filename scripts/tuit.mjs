@@ -16,7 +16,7 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buen
 const largo = t => [...t].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
 const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
 function texto(e) {
-  const base = `📅 Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
+  const base = `🔵 Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
   // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito; si no entra todo, se deja el cierre, y si no, sólo la primera oración y la última, que es el crédito
   const v = e.pie.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : e.pie;
   for (const [pie, fin] of [[e.pie, 1], [e.pie, 0], [corto, 1], [corto, 0], [v.at(-1), 1]]) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
