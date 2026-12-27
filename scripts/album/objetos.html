@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"><meta charset="utf-8"><title>La tapa y los sobres del álbum</title>
-<!-- De acá salen album-img/tapa.webp y album-img/sobre-*.webp. Los arma scripts/album/objetos.mjs -->
+<html lang="es"><meta charset="utf-8"><title>Los sobres del álbum</title>
+<!-- De acá salen album-img/sobre-*.webp (la tapa, de tapa.html). Los arma scripts/album/objetos.mjs -->
 <link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
@@ -11,20 +11,6 @@ img{display:block}
 .troquel{position:absolute;filter:drop-shadow(var(--b) 0 0 #fff) drop-shadow(calc(var(--b)*-1) 0 0 #fff) drop-shadow(0 var(--b) 0 #fff) drop-shadow(0 calc(var(--b)*-1) 0 #fff) drop-shadow(0 6px 12px rgba(4,8,40,.5));--b:4px}
 .troquel img{width:100%}
 .bn img{filter:grayscale(1) contrast(1.12) brightness(1.04)}
-
-/* ---- La tapa: 880 x 1200 ---- */
-#tapa{position:relative;width:880px;height:1200px;overflow:hidden;background:var(--azul);color:#fff;isolation:isolate}
-/* los bastones de la primera camiseta, la de 1913 */
-#tapa .bastones{position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--azul) 0 55px,#2a3c99 55px 110px)}
-#tapa .luz{position:absolute;inset:0;background:radial-gradient(75% 48% at 50% 34%,rgba(150,176,245,.55),transparent 75%),linear-gradient(180deg,rgba(13,20,64,.55),transparent 22%)}
-#tapa .elenco{position:absolute;inset:0 0 318px;overflow:hidden}
-#tapa .titulo{position:absolute;left:0;right:0;bottom:0;height:322px;background:#fff;color:var(--noche);padding:30px 52px 0;box-shadow:0 -10px 26px rgba(4,8,40,.45)}
-#tapa .titulo::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:var(--noche)}
-#tapa .titulo p{font-weight:800;font-stretch:112%;font-size:46px;line-height:1;letter-spacing:-.01em;margin-top:8px}
-#tapa .titulo h1{font-weight:900;font-stretch:125%;font-size:168px;line-height:.9;letter-spacing:-.055em;margin:6px 0 0 -9px;white-space:nowrap}
-#tapa .titulo i{position:absolute;left:54px;bottom:30px;font-style:normal;font-weight:800;font-stretch:112%;font-size:38px;line-height:1}
-#tapa .escudo{position:absolute;right:36px;top:32px;width:108px}
-#tapa .lomo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.08) 3%,rgba(255,255,255,.22) 4.2%,transparent 6%),linear-gradient(118deg,transparent 30%,rgba(255,255,255,.1) 42%,transparent 52%)}
 
 /* ---- Los sobres: 620 x 1000 ---- */
 .sobre{position:relative;width:620px;height:1000px;isolation:isolate;overflow:hidden;color:#fff;
@@ -51,19 +37,6 @@ img{display:block}
 .sobre .cierre{position:absolute;left:0;right:0;height:64px;z-index:5;background:repeating-linear-gradient(90deg,#fff 0 5px,#aab6d6 7px 9px,#e9edf7 11px 12px);box-shadow:0 0 12px rgba(4,8,40,.5)}
 .sobre .cierre.a{top:0}.sobre .cierre.b{bottom:0}
 </style>
-<div id="tapa">
-  <div class="bastones"></div><div class="luz"></div>
-  <div class="elenco">
-    <div class="troquel bn" style="width:340px;left:-14px;top:168px"><img src="recortes/aguero.webp"></div>
-    <div class="troquel bn" style="width:335px;left:572px;top:128px"><img src="recortes/lopez.webp"></div>
-    <div class="troquel" style="width:820px;left:36px;top:34px"><img src="recortes/arce.webp"></div>
-    <div class="troquel" style="width:392px;left:-10px;top:450px"><img src="recortes/memoli.webp"></div>
-    <div class="troquel" style="width:385px;left:560px;top:436px"><img src="recortes/aracena.webp"></div>
-    <div class="troquel bn" style="width:560px;left:170px;top:394px"><img src="recortes/carlovich.webp"></div>
-  </div>
-  <div class="titulo"><p>El álbum de</p><h1>la Lepra</h1><i>1913–2026</i><img class="escudo" src="../../escudo.png" alt=""></div>
-  <div class="lomo"></div>
-</div>
 <div class="sobre azul" id="sobre-1"><div class="fondo"></div><h2><small>El álbum de</small>la Lepra</h2><div class="quien"><div class="troquel bn" style="width:640px;left:-20px;top:300px"><img src="recortes/carlovich.webp"></div></div><div class="pie"><b>12</b>figuritas</div></div>
 <div class="sobre rayas" id="sobre-2"><div class="fondo"></div><h2><small>El álbum de</small>la Lepra</h2><div class="quien"><div class="troquel" style="width:960px;left:-170px;top:290px"><img src="recortes/arce.webp"></div></div><div class="pie"><b>12</b>figuritas</div></div>
 <div class="sobre blanco" id="sobre-3"><div class="fondo"></div><h2><small>El álbum de</small>la Lepra</h2><div class="quien"><div class="troquel" style="width:600px;left:10px;top:300px"><img src="recortes/memoli.webp"></div></div><div class="pie"><b>12</b>figuritas</div></div>
