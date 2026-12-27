@@ -115,7 +115,6 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 }
 /* en el celular el menú se reparte el ancho (sin «Inicio»: el escudo ya lleva arriba); donde además está el botón de la cuenta, la letra va más angosta */
 @media (max-width:540px){
-  .barra nav a[href="#portada"]{display:none}
   .barra{padding-inline:max(.6rem,env(safe-area-inset-left,0px)) .5rem;gap:.4rem}
   .marca img{height:38px}
   .barra:has(.entra) nav a{font-stretch:86%}
@@ -141,3 +140,33 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 #lupaCerrar{right:.8rem;top:.6rem}
 #lupaAntes{left:.8rem;top:.6rem}
 #lupaDespues{left:4.4rem;top:.6rem}
+
+/* ---------- «Más», en la barra: el índice con todas las páginas (js/sitio.js) ---------- */
+.mas-sitio{min-height:48px;padding:0 .6rem;border:0;background:none;color:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.mas-sitio::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.4em;border:solid currentColor;border-width:0 .15em .15em 0;transform:translateY(-.2em) rotate(45deg)}
+.mas-sitio:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}
+.sitio{width:100%;max-width:none;max-height:100dvh;margin:0;padding:0 0 max(2rem,env(safe-area-inset-bottom));border:0;background:var(--noche-club);color:#fff;overflow-y:auto;overscroll-behavior:contain}
+.sitio::backdrop{background:rgba(6,10,38,.65)}
+.sitio[open]{animation:sitio-baja .22s var(--curva)}
+@keyframes sitio-baja{from{transform:translateY(-1.5rem);opacity:0}}
+.ind-cabeza{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;min-height:64px;padding-top:env(safe-area-inset-top,0px);background:var(--noche-club)}
+.ind-cabeza h2{font-size:clamp(1.4rem,2.4vw,1.9rem)}
+.ind-cerrar{display:grid;place-items:center;width:48px;height:48px;margin-right:-12px;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.ind-cerrar:hover{background:var(--azul-claro)}
+.ind-listas{display:grid;grid-template-columns:1.1fr 1.1fr .8fr;gap:1.6rem clamp(1.5rem,4vw,4rem);margin-top:.8rem}
+.ind-listas h3{padding-bottom:.4rem;border-bottom:2px solid #26357f;color:var(--gris);font-size:1rem;font-weight:600}
+.ind-listas a{display:flex;align-items:center;min-height:48px;padding:.3rem 0;color:inherit;font-size:clamp(1.15rem,1.6vw,1.35rem);font-weight:700;line-height:1.2;text-decoration:none}
+.ind-listas>:last-child a{font-size:1.0625rem;font-weight:600}
+.ind-listas a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.sitio :focus-visible{outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.sitio[open]{animation:none}}
+/* en las pantallas chicas no entran todos: a Inicio va el escudo, y el estadio está en el índice (y en «Entrar a la cancha», en la portada) */
+@media (max-width:780px){.barra nav a:is([href="#portada"],[href="index.html"],[href="#estadio-3d"]){display:none}}
+@media (max-width:540px){.barra:has(.entra) nav a[href="index.html#estadio-3d"]{display:none}.barra:has(.entra) .mas-sitio{font-stretch:86%}}
+.ind-listas a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
+@media (max-width:900px){.ind-listas{grid-template-columns:1fr 1fr}.ind-listas>:last-child{grid-column:1/-1}.ind-listas>:last-child ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}}
+@media (max-width:540px){
+  .ind-listas{grid-template-columns:minmax(0,1fr);gap:1.3rem}
+  .ind-listas a{min-height:46px}
+  .mas-sitio{padding:0 .2rem;font-size:clamp(.76rem,3.8vw,1.0625rem)}
+}

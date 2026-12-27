@@ -46,9 +46,3 @@ new IntersectionObserver(([e]) => barra.classList.toggle('llena', !e.isIntersect
 const links = [...barra.querySelectorAll('nav a')];
 const ver = new IntersectionObserver(es => { for (const e of es) { const a = links.find(l => l.hash === '#' + e.target.id); if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); } }, { rootMargin: '-50% 0px -49%' });
 for (const l of links) ver.observe(document.querySelector(l.hash));
-
-// «Más»: el índice con todas las páginas del sitio
-const indice = document.getElementById('indice');
-document.getElementById('mas').onclick = () => { indice.showModal(); indice.scrollTop = 0; };
-document.getElementById('indCerrar').onclick = () => indice.close();
-indice.addEventListener('click', e => { if (e.target === indice || e.target.closest('a')) indice.close(); });   // afuera del panel, o al irse: si vuelve atrás lo encuentra cerrado

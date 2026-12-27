@@ -25,7 +25,7 @@
 <a class="saltar" href="#lista">Ir a la lista</a>
 <header class="barra llena">
   <a class="marca" href="index.html" aria-label="La Catedral, volver a la portada"><img src="escudo.png" width="38" height="44" alt=""><span>La Catedral</span></a>
-  <nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="juegos.html">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a><a href="historia.html">Historia</a></nav>
+  <nav aria-label="Secciones"><a href="index.html">Inicio</a><a href="juegos.html">Juegos</a><a href="camisetas.html">Camisetas</a><a href="index.html#estadio-3d">Estadio</a><a href="historia.html">Historia</a><button type="button" class="mas-sitio" aria-haspopup="dialog">Más</button></nav>
 </header>
 
 <main>
@@ -78,5 +78,6 @@ fetch('datos/fotos-jugadores.json').then(r=>{ if(!r.ok) throw new Error(r.status
     });
 }).catch(()=>{ lista.textContent = 'No se pudo cargar la lista. Probá de nuevo más tarde.'; });
 </script>
+<script type="module" src="js/sitio.js"></script>
 </body>
 </html>
