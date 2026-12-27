@@ -559,6 +559,10 @@
 
 ## 11 de abril
 
+**Página entera guardada**
+
+- **1914** · [Caras y Caretas n.º 810](../paginas/1914-04-11-caras-y-caretas-810.webp): «MENDOZA. — Equipo de «Independientes», ganador del partido pro monumento a Newbery»
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -1346,6 +1350,10 @@
 
 ## 25 de abril
 
+**Página entera guardada**
+
+- **1914** · [Caras y Caretas n.º 812](../paginas/1914-04-25-caras-y-caretas-812.webp): «MENDOZA. — Football. Team «Independiente», ganador de la copa donada por la Sportiva Italiana»
+
 **Ya está en el sitio:** Clásico por el Nacional (1982)
 
 **Partidos**
@@ -1398,6 +1406,11 @@
 </details>
 
 ## 26 de abril
+
+**Página entera guardada**
+
+- **1946** · [El Gráfico n.º 1398](../paginas/1946-04-26-el-grafico-1398.webp): «Aires mendocinos», entrevista a Humberto Coloccini (hoja 36)
+- **1946** · [El Gráfico n.º 1398](../paginas/1946-04-26-el-grafico-1398-2.webp): «Aires mendocinos», entrevista a Humberto Coloccini (hoja 37)
 
 **Ya está en el sitio:** El primer partido oficial en el Stadium (1925) · Cinco en el clásico (2026)
 
@@ -1464,6 +1477,11 @@
 </details>
 
 ## 27 de abril
+
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3264](../paginas/1982-04-27-el-grafico-3264.webp): Carlos Ereros, figura del partido, con el apellido al pie
+- **1982** · [El Gráfico n.º 3264](../paginas/1982-04-27-el-grafico-3264-2.webp): Julio Pedernera, con su nombre al pie (Omar Julio Pedernera)
 
 **Ya está en el sitio:** El primer partido de la historia (1913)
 
@@ -1549,6 +1567,10 @@
 </details>
 
 ## 29 de abril
+
+**Página entera guardada**
+
+- **1991** · [Sólo Fútbol n.º 306](../paginas/1991-04-29-solo-futbol-306.webp): Minipóster del plantel 1991
 
 **Sin efeméride en el sitio.**
 

@@ -162,6 +162,10 @@
 
 ## 4 de mayo
 
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3265](../paginas/1982-05-04-el-grafico-3265.webp): Agustín Lucero, figura del partido, con el apellido al pie
+
 **Ya está en el sitio:** Cuatro en el Reducido (2019)
 
 **Partidos**

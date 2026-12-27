@@ -440,6 +440,10 @@
 
 ## 10 de febrero
 
+**Página entera guardada**
+
+- **1970** · [El Gráfico n.º 2627](../paginas/1970-02-10-el-grafico-2627.webp): Antonio Vergara, nota por su pase a Chacarita; su club de origen es Independiente Rivadavia
+
 **Ya está en el sitio:** Quilmes visita Mendoza (1917)
 
 **Partidos**
@@ -610,6 +614,10 @@
 </details>
 
 ## 13 de febrero
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3097](../paginas/1979-02-13-el-grafico-3097.webp): Carlos Quiroga, con su apellido al pie y el buzo del club
 
 **Ya está en el sitio:** Muere Herminio Lodi (1943)
 
@@ -931,6 +939,10 @@
 </details>
 
 ## 19 de febrero
+
+**Página entera guardada**
+
+- **1959** · [El Gráfico n.º 2058](../paginas/1959-02-19-el-grafico-2058.webp): «Vicente González», nota por su muerte; con la camiseta de la Selección (la foto es de los años 20)
 
 **Ya está en el sitio:** Otra victoria contra Bangú (1964)
 

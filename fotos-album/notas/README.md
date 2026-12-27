@@ -4,6 +4,7 @@ Lo que salió publicado sobre Independiente Rivadavia, ordenado por día y mes.
 
 - **4.229 recortes de diarios y revistas**, de 1919 a 2017. 1.828 están unidos a un partido del sitio.
 - **8.154 titulares de diarios digitales**, de 2006 a 2026, con su enlace.
+- **49 [páginas enteras](paginas/README.md)** de revistas y diarios, de 1913 a 1991, para publicar con su crédito.
 - **2.474 partidos con fecha**, que ya estaban en los datos del sitio, puestos en su día.
 
 ## Por mes

@@ -92,6 +92,10 @@
 
 ## 3 de julio
 
+**Página entera guardada**
+
+- **1963** · [El Gráfico n.º 2282](../paginas/1963-07-03-el-grafico-2282.webp): «Francisco Lombardo. Jugador, capitán y director técnico de Independiente Rivadavia»
+
 **Ya está en el sitio:** Campeones después de quince años (1993)
 
 **Partidos**
@@ -930,6 +934,10 @@
 </details>
 
 ## 22 de julio
+
+**Página entera guardada**
+
+- **1980** · [El Gráfico n.º 3172](../paginas/1980-07-22-el-grafico-3172.webp): «Mendoza es azul»: nota y foto del equipo de 1980
 
 **Sin efeméride en el sitio.**
 

@@ -103,6 +103,10 @@
 
 ## 3 de diciembre
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2565](../paginas/1968-12-03-el-grafico-2565.webp): «Lamelza con la casaca blanca», en el partido con Boca
+
 **Ya está en el sitio:** Dos a dos con River (1960)
 
 **Partidos**
@@ -649,6 +653,10 @@
 
 ## 15 de diciembre
 
+**Página entera guardada**
+
+- **1981** · [El Gráfico n.º 3245](../paginas/1981-12-15-el-grafico-3245.webp): «Independiente Rivadavia, otra vez al Nacional», con foto del equipo
+
 **Ya está en el sitio:** Dos de Juárez por el Regional (1985)
 
 **Partidos**
@@ -950,6 +958,11 @@
 
 ## 23 de diciembre
 
+**Página entera guardada**
+
+- **1922** · [Caras y Caretas n.º 1264](../paginas/1922-12-23-caras-y-caretas-1264.webp): «Equipo del Club Sportivo Independiente Rivadavia, que cuenta con las simpatías de todos los sportsmen de esta ciudad, y que ostenta desde varios años el título de campeón»
+- **1922** · [Caras y Caretas n.º 1264](../paginas/1922-12-23-caras-y-caretas-1264-2.webp): Humberto Giol, presidente, y Mario Marsano, secretario; los trofeos del club y el anuncio de la inauguración de la cancha
+
 **Ya está en el sitio:** Dos a Godoy Cruz (1967)
 
 **Partidos**
@@ -1041,6 +1054,10 @@
 </details>
 
 ## 27 de diciembre
+
+**Página entera guardada**
+
+- **1977** · [El Gráfico n.º 3038](../paginas/1977-12-27-el-grafico-3038.webp): Carlos Molina, figura del partido, con el apellido al pie
 
 **Sin efeméride en el sitio.**
 

@@ -49,6 +49,10 @@
 
 ## 2 de marzo
 
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3256](../paginas/1982-03-02-el-grafico-3256.webp): Antonio Mazza, figura del partido, con el apellido al pie
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -277,6 +281,10 @@
 </details>
 
 ## 7 de marzo
+
+**Página entera guardada**
+
+- **1931** · [El Gráfico n.º 608](../paginas/1931-03-07-el-grafico-608.webp): «Vicente González, el mejor delantero mendocino»
 
 **Ya está en el sitio:** Vélez en Mendoza (1936) · Tres de Caballero a Belgrano (2009)
 
@@ -1455,6 +1463,10 @@
 </details>
 
 ## 30 de marzo
+
+**Página entera guardada**
+
+- **1982** · [El Gráfico n.º 3260](../paginas/1982-03-30-el-grafico-3260.webp): Carlos Quiroga, figura del partido, con el apellido al pie
 
 **Ya está en el sitio:** Seis a Palmira (1975)
 

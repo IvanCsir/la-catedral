@@ -289,6 +289,10 @@
 
 ## 7 de octubre
 
+**Página entera guardada**
+
+- **1980** · [El Gráfico n.º 3183](../paginas/1980-10-07-el-grafico-3183.webp): Ernesto Garín, figura del partido, con el apellido al pie
+
 **Ya está en el sitio:** Campeones contra Palmira (1945)
 
 **Partidos**
@@ -769,6 +773,10 @@
 
 ## 16 de octubre
 
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3132](../paginas/1979-10-16-el-grafico-3132.webp): Carlos Carrio, figura del partido, con el apellido al pie
+
 **Ya está en el sitio:** Adelante en el Reducido (2022)
 
 **Partidos**
@@ -879,6 +887,10 @@
 
 ## 18 de octubre
 
+**Página entera guardada**
+
+- **1983** · [El Gráfico n.º 3341](../paginas/1983-10-18-el-grafico-3341.webp): «Ramón Cabrero (DT de Independiente Rivadavia de Mendoza)»
+
 **Ya está en el sitio:** La sexta final (1972)
 
 **Partidos**
@@ -978,6 +990,10 @@
 </details>
 
 ## 20 de octubre
+
+**Página entera guardada**
+
+- **1928** · [El Gráfico n.º 484](../paginas/1928-10-20-el-grafico-484.webp): Carlos González, retrato con su nombre, nota sobre los hermanos González
 
 **Sin efeméride en el sitio.**
 
@@ -1091,6 +1107,11 @@
 
 ## 22 de octubre
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2559](../paginas/1968-10-22-el-grafico-2559.webp): Luis Cortez, figura del partido con San Lorenzo, con el apellido al pie
+- **1968** · [El Gráfico n.º 2559](../paginas/1968-10-22-el-grafico-2559-2.webp): «Cortez, el capitán mendocino», en el partido con San Lorenzo
+
 **Ya está en el sitio:** Bicampeones (1961) · Campeones, con un clásico para cerrar (1978)
 
 **Partidos**
@@ -1133,6 +1154,10 @@
 </details>
 
 ## 23 de octubre
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3133](../paginas/1979-10-23-el-grafico-3133.webp): Enrique Reggi, figura del partido, con el apellido al pie
 
 **Sin efeméride en el sitio.**
 

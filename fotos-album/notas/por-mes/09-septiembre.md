@@ -760,6 +760,10 @@
 
 ## 16 de septiembre
 
+**Página entera guardada**
+
+- **1980** · [El Gráfico n.º 3180](../paginas/1980-09-16-el-grafico-3180.webp): «Osvaldo Ricardo Rinaldi y Luis Eduardo Ruiz quieren la pelota»: Ruiz es el de la Lepra (azul con hombros blancos); Rinaldi, el 5 de San Lorenzo
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -876,6 +880,10 @@
 </details>
 
 ## 18 de septiembre
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3128](../paginas/1979-09-18-el-grafico-3128.webp): Hugo Mémoli, figura del partido, con el apellido al pie
 
 **Ya está en el sitio:** Arbolito López, goleador del torneo (1965)
 
@@ -1480,6 +1488,10 @@
 </details>
 
 ## 30 de septiembre
+
+**Página entera guardada**
+
+- **1980** · [El Gráfico n.º 3182](../paginas/1980-09-30-el-grafico-3182.webp): Jorge Godoy, figura del partido, con el apellido al pie
 
 **Ya está en el sitio:** Quinto título seguido (1917)
 

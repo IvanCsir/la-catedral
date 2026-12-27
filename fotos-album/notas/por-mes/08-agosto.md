@@ -624,6 +624,10 @@
 
 ## 13 de agosto
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2549](../paginas/1968-08-13-el-grafico-2549.webp): Carlos Villarroel, retrato que abre «De Cuyo, los mejores», sobre el párrafo «Villarroel: la figura del campo»
+
 **Ya está en el sitio:** Tres a tres con Boca (1939)
 
 **Partidos**
@@ -1014,6 +1018,10 @@
 
 ## 20 de agosto
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2550](../paginas/1968-08-20-el-grafico-2550.webp): Nota «El Curita Vergara», marcador de punta de Independiente Rivadavia
+
 **Ya está en el sitio:** Un clásico que valió un Nacional (1978)
 
 **Partidos**
@@ -1260,6 +1268,10 @@
 
 ## 25 de agosto
 
+**Página entera guardada**
+
+- **1923** · [Caras y Caretas n.º 1299](../paginas/1923-08-25-caras-y-caretas-1299.webp): «Equipo del Club Independiente de Mendoza que obtuvo un pleno triunfo en los partidos de football jugados en esta ciudad» (San Juan)
+
 **Ya está en el sitio:** Seis goles de José Deibe (1923)
 
 **Partidos**
@@ -1445,6 +1457,10 @@
 </details>
 
 ## 28 de agosto
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3125](../paginas/1979-08-28-el-grafico-3125.webp): «Carrió pasó a préstamo a Independiente Rivadavia» (con la camiseta de Atlanta)
 
 **Ya está en el sitio:** La Lepra también juega al básquet (1930)
 

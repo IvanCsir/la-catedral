@@ -317,6 +317,11 @@
 
 ## 6 de noviembre
 
+**Página entera guardada**
+
+- **1973** · [El Gráfico n.º 2822](../paginas/1973-11-06-el-grafico-2822.webp): Héctor Cabaleiro, figura del partido, con el apellido al pie
+- **1979** · [El Gráfico n.º 3135](../paginas/1979-11-06-el-grafico-3135.webp): Dante Pralong, figura del partido, con el apellido al pie
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -738,6 +743,10 @@
 
 ## 12 de noviembre
 
+**Página entera guardada**
+
+- **1968** · [El Gráfico n.º 2562](../paginas/1968-11-12-el-grafico-2562.webp): Domingo Albornoz, retrato con el apellido al pie (puntero de Independiente Rivadavia)
+
 **Ya está en el sitio:** El Cosmos de Nueva York en Mendoza (1978) · La Supercopa se escapa en el alargue (2026)
 
 **Partidos**
@@ -803,6 +812,10 @@
 </details>
 
 ## 13 de noviembre
+
+**Página entera guardada**
+
+- **1979** · [El Gráfico n.º 3136](../paginas/1979-11-13-el-grafico-3136.webp): Enrique Figueroa, figura del partido, con el apellido al pie
 
 **Ya está en el sitio:** Cinco goles de Ávila (1921) · Campeones después de quince años (1960)
 
@@ -1254,6 +1267,10 @@
 
 ## 22 de noviembre
 
+**Página entera guardada**
+
+- **1924** · [Diario La Nación, Santiago de Chile](../paginas/1924-11-22-diario-la-nacion-santiago-de-chile.webp): Durante la visita de la delegación mendocina a nuestra Imprenta
+
 **Sin efeméride en el sitio.**
 
 **Partidos**
@@ -1356,6 +1373,10 @@
 </details>
 
 ## 24 de noviembre
+
+**Página entera guardada**
+
+- **1924** · [Diario La Nación, Santiago de Chile](../paginas/1924-11-24-diario-la-nacion-santiago-de-chile.webp): El equipo mendocino
 
 **Ya está en el sitio:** Hay tercera final (1940) · Tres de Abálsamo (2002)
 
