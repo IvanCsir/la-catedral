@@ -4,12 +4,14 @@
 // QUIÉNES   hasta 2007, los planteles de las hojas (scripts/planteles-hojas.mjs); de 2008 en adelante, Transfermarkt más los que faltaban:
 //           de 2009 y de 2013 a 2017 tiene sólo de 4 a 13 partidos por temporada, y se completa con datos/jugados-2008-2018.json (StatsCrew),
 //           que tiene a todos los que jugaron en la liga. Desde 2008 no falta nadie.
+//           Los que están en `planteles` de datos/partidos-aparte.json y no jugaron van con 0 partidos, como en temporadas.html.
 // PARTIDOS  hasta 2007 sólo los de los Nacionales; después, el más alto de las dos fuentes (StatsCrew no cuenta las copas).
 // GOLES     los de los partidos de las hojas, que desde 1996 tienen el goleador de todos los oficiales. Si otra fuente da uno más, va ese.
 import fs from 'node:fs';
 
 const leer = f => JSON.parse(fs.readFileSync(new URL(`../datos/${f}`, import.meta.url), 'utf8')).temporadas;
 const T = leer('temporadas-1968-2026.json'), LIGA = leer('jugados-2008-2018.json');
+const PLANTELES = JSON.parse(fs.readFileSync(new URL('../datos/partidos-aparte.json', import.meta.url), 'utf8')).planteles;
 const HOJAS = 2006, LIGA_HASTA = 2018, ULTIMO = Math.max(...Object.keys(T).map(Number));
 const PUESTO = { G: 'POR', D: 'DFC', M: 'MC', F: 'DC' };
 // el mismo jugador, con otro de sus nombres o escrito distinto (nombre de StatsCrew o de las hojas -> el nuestro)
@@ -81,6 +83,15 @@ export function armarCarreras(datos, gente, codigo, ver = false) {
     const suyas = Object.entries(C).filter(([a, m]) => +a >= LIGA_HASTA && m.has(id)), tm = suyas.reduce((s, [, m]) => s + m.get(id).g, 0), hoja = Object.entries(v).reduce((s, [a, g]) => s + (+a >= LIGA_HASTA ? g : 0), 0);
     if (hoja > tm) { const [a] = suyas.sort((x, y) => (v[y[0]] || 0) - y[1].get(id).g - (v[x[0]] || 0) + x[1].get(id).g)[0]; C[a].get(id).g += hoja - tm; }
   }
+  // ---------- los que estuvieron en el plantel sin jugar, de 2007 en adelante ----------
+  for (const [a, lineas] of Object.entries(PLANTELES)) if (+a > HOJAS) lineas.forEach((l, i) => {
+    for (const n of l.split(', ').filter(Boolean)) {
+      if (quien(n, +a)) continue;
+      const id = quien(n, +a, true) ?? alta(ES[n] ?? n, +a);
+      poner(a, id, { pos: ['POR', 'DFC', 'MC', 'DC', 0][i], pj: 0 });
+      if (ver) avisos.push(`${a} ${n}: en el plantel, sin partidos`);
+    }
+  });
   const carreras = Object.fromEntries(Object.entries(C).map(([a, m]) => [a, [...m].map(([id, f]) => [id, f.pos, f.pj, f.g])]));
   if (ver) {
     console.log('\nCarreras (plantel, y los que se suman a los que tenían los juegos; goles de antes y de ahora):');

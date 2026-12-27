@@ -165,8 +165,8 @@ const POOL0E = !VIEJOS ? [[], [], []] : porEpoca(CARRERAS ? Object.values(Jugado
 // desde ahí, sólo los que dejaron algo para acordarse: dos temporadas, tres goles o diez partidos
 const conocido = p => p.temps>=2 || p.goles>=3 || p.pj>=10;
 const POOL = CARRERAS ? porEpoca(TODOS.filter(conocido)) : POOL0E;
-// los de ahora: de 2007 en adelante, todos en la misma bolsa
-const POOL07 = ALL.filter(p=>p.pos && p.completo && conocido(p)).map(p=>p.id).sort(porId);
+// los de ahora: de 2007 en adelante, todos en la misma bolsa, menos los que estuvieron en el plantel y no jugaron
+const POOL07 = ALL.filter(p=>p.pos && p.completo && conocido(p) && (p.pj || p.viejo)).map(p=>p.id).sort(porId);
 // los que ya salieron del 18 al 27 de diciembre de 2026 con las listas de antes: quedan para el final
 const YA = ['885621','337922','970518','68575','30773','1131980','6431','334082','5665','-734445700','125906'];
 // hasta que entraron los de antes de 2008 iban sólo los que tienen retrato de Transfermarkt
@@ -311,7 +311,8 @@ function start(){
     G = {day:null, mid: alAzar(POOL07), guesses:[], done:false, won:false};
   } else {
     const a = store.get('quienarm', null);
-    G = a && a.day===today && a.mid===mysteryOf(today) ? a : {day:today, v:MARCA, mid:mysteryOf(today), guesses:[], done:false, won:false};
+    // la que empezó con una lista de antes sigue con su jugador
+    G = a && a.day===today && BY[a.mid] && (!DE2007 || a.mid===mysteryOf(today)) ? a : {day:today, v:MARCA, mid:mysteryOf(today), guesses:[], done:false, won:false};
   }
   $('tag').innerHTML = practica ? 'Práctica <small>no cuenta para la racha</small>' : 'N.º '+dayNum(today)+' <small>'+new Date(keyUTC(today)).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+'</small>';
   $('pract').classList.toggle('on', practica);
