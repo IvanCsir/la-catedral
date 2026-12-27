@@ -11,7 +11,7 @@ export function montarCambios({ figus, clase, cuerpo, imagen, titulo, detalle, a
   const caja = $('cambios');
   let ofrece = null, cualquiera = true, hecho = null, indice = null;
   const busca = new Set();
-  const largo = f => f.k[0] === 't' ? f.t : `${titulo(f)}, ${f.a}`;
+  const largo = f => `${titulo(f)}, ${f.k[0] === 'x' ? 'especial' : f.a}`;
   const mini = f => `<span class="mini">${imagen(f)}</span>`;
   const falta = id => figus[id] && !album().tengo[id];
   const parte = s => caja.querySelector(s);
@@ -29,7 +29,7 @@ export function montarCambios({ figus, clase, cuerpo, imagen, titulo, detalle, a
 
   // ---- El pedido nuevo ----
   function formulario() {
-    const E = album(), rep = Object.keys(E.tengo).filter(k => E.tengo[k] > 1 && figus[k]).sort((a, b) => E.tengo[b] - E.tengo[a] || figus[a].a - figus[b].a);
+    const E = album(), rep = Object.keys(E.tengo).filter(k => E.tengo[k] > 1 && figus[k]).sort((a, b) => E.tengo[b] - E.tengo[a] || figus[a].o - figus[b].o);
     if (!rep.includes(ofrece)) ofrece = null;
     const c = parte('#cNuevo');
     if (E.pedidos.length >= PEDIDOS) { c.innerHTML = `<p>Tenés ${PEDIDOS} pedidos esperando, el máximo. Cancelá alguno para publicar otro.</p>`; return; }
@@ -39,7 +39,7 @@ export function montarCambios({ figus, clase, cuerpo, imagen, titulo, detalle, a
         <label class="opcion"><input type="radio" name="modo" value="c"${cualquiera ? ' checked' : ''}><span><b>Cualquiera que me falte</b>Es la forma más rápida de cambiar</span></label>
         <label class="opcion"><input type="radio" name="modo" value="e"${cualquiera ? '' : ' checked'}><span><b>Las que elija</b>Una o varias: te llega una de ellas</span></label>
         <div id="cBuscar"${cualquiera ? ' hidden' : ''}><ul class="elegidas" aria-label="Las que buscás"></ul>
-          <label for="cTexto">Buscá entre las que te faltan</label><input id="cTexto" type="search" autocomplete="off" placeholder="Jugador, rival o año"><div class="resultados"></div></div>
+          <label for="cTexto">Buscá entre las que te faltan</label><input id="cTexto" type="search" autocomplete="off" placeholder="Jugador, año o «especial»"><div class="resultados"></div></div>
       </fieldset><button class="entrar">Publicar el cambio</button><p class="nota" role="status"></p></form>`;
     parte('form').onsubmit = publicar;
     parte('#cTexto').oninput = resultados;

@@ -1,0 +1,41 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Las figuritas especiales</title>
+<!-- El dibujo de cada figurita especial del álbum. Las guarda scripts/album/especiales.mjs en album-img/esp/. El plateado y el brillo los pone css/album.css.
+     data-x, data-y, data-w: dónde va el recorte, en píxeles de 480 × 600. bn: en blanco y negro. -->
+<style>
+body{margin:0;background:#888;display:flex;flex-wrap:wrap;gap:8px}
+.e{position:relative;width:480px;height:600px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#4059c4,#1d2c86 42%,#0d1440 88%)}
+.e::before{content:'';position:absolute;inset:-160px;background:repeating-conic-gradient(from 3deg at 50% 44%,rgba(214,224,255,.17) 0 7deg,transparent 7deg 15deg);-webkit-mask:radial-gradient(circle at 50% 44%,transparent 12%,#000 60%)}
+.e .aro{position:absolute;left:50%;top:41%;width:430px;height:430px;translate:-50% -50%;border-radius:50%;border:3px solid rgba(255,255,255,.28);outline:1px solid rgba(255,255,255,.2);outline-offset:12px}
+.e .r{position:absolute;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 14px rgba(4,7,30,.6))}
+.e .bn{filter:grayscale(1) contrast(1.08) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 14px rgba(4,7,30,.6))}
+.e .o{position:absolute;filter:drop-shadow(0 16px 18px rgba(4,7,30,.65))}
+.e .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.e:not(.f)::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 68%,#0d1440 96%)}
+.e.f::before{display:none}
+.e.f::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(13,20,64,.75) 82%,#0d1440)}
+.e.f.az .foto{filter:grayscale(1) contrast(1.1) brightness(1.08)}
+.e.f.az::before{display:block;inset:0;z-index:1;-webkit-mask:none;background:#5f7de0;mix-blend-mode:multiply;opacity:.42}
+#cortez .r{filter:brightness(.86) contrast(1.12) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff)}
+</style><body><script>
+// clave: [recorte, x, y, ancho, bn]
+const IDOLOS = {
+  aguero: ['aguero', -10, 50, 500, 1], andia: ['andia', 62, 40, 390, 1], gonzalez: ['gonzalez', 62, 36, 360, 1], vazquez: ['vazquez', -8, 60, 500, 1], flores: ['flores', 60, 40, 360, 1],
+  fernandez: ['fernandez', -4, 44, 490, 1], braconi: ['braconi', -10, 44, 500, 1], lopez: ['lopez', 22, 48, 440, 1], cortez: ['cortez', 10, 40, 460, 0], vergara: ['vergara', 10, 44, 460, 1],
+  memoli: ['memoli', 22, 48, 440, 0], carlovich: ['carlovich', 78, 26, 330, 1], delbosco: ['delbosco', 2, 48, 480, 0], caballero: ['caballero', -40, 60, 560, 0], arce: ['arce', -36, 34, 560, 0],
+};
+// clave: [foto, object-position, azulada, ampliación]
+const FOTOS = {
+  gira: ['fotos-album/equipos/1937-gira-tren.webp', '58% 50%', 1], ultima: ['historia/hinchas-1967.webp', '62% 40%', 1], nacionales: ['historia/club/nacionales.webp', '50% 50%', 1],
+  ascenso1999: ['fotos-album/equipos/1999-06-27-equipo.webp', '34% 50%', 0], ascenso2007: ['historia/club/ascenso-2007.webp', '74% 50%', 0], ascenso2023: ['historia/club/ascenso-2023.webp', '50% 50%', 0],
+  copa: ['historia/club/copa-2025.webp', '40% 50%', 0], maracana: ['historia/club/maracana-2026.webp', '54% 50%', 0], clasico: ['historia/club/clasico-2026.webp', '43% 50%', 0],
+  estadio: ['historia/aerea-1933.webp', '50% 50%', 1], himno: ['historia/jazz-casino.webp', '50% 50%', 1], bautista: ['historia/gargantini.webp', '50% 20%', 1],
+};
+// clave: [dibujo, x, y, ancho]
+const OBJETOS = { escudo: ['escudo.png', 100, 40, 280], tricolor: ['camisetas/3d/232626.webp', 30, -14, 420], trofeo: ['copa-argentina.png', 134, 34, 212] };
+const R = '../../';
+let h = '';
+for (const [k, [f, x, y, w, bn]] of Object.entries(IDOLOS)) h += `<div class="e" id="${k}"><i class="aro"></i><img class="r${bn ? ' bn' : ''}" src="recortes/${f}.webp" style="left:${x}px;top:${y}px;width:${w}px"></div>`;
+for (const [k, [f, p, az]] of Object.entries(FOTOS)) h += `<div class="e f${az ? ' az' : ''}" id="${k}"><img class="foto" src="${R}${f}" style="object-position:${p}"></div>`;
+for (const [k, [f, x, y, w]] of Object.entries(OBJETOS)) h += `<div class="e" id="${k}"><i class="aro"></i><img class="o" src="${R}${f}" style="left:${x}px;top:${y}px;width:${w}px"></div>`;
+document.body.innerHTML = h;
+</script></body></html>

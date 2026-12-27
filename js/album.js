@@ -15,6 +15,7 @@ const fecha = f => new Date(utc(f)).toLocaleDateString('es-AR', { day: 'numeric'
 const rotuloEpoca = ([d, h]) => `${d} a ${Math.min(h, ultimo)}`;
 let D, E = VACIO, dentro = false, actual = -1, ultimo;
 const paginas = {}, figus = {};
+const libroEntero = () => [...D.especiales, ...D.paginas]; // las especiales van adelante
 const vistas = []; // lo que se ve de una vez: { p, h, hash, hojas }, con dos hojas, o una en las pantallas paradas. Cada hoja: { anio, figus, C, F }
 const pantalla = f => { if (QUIETO || !document.startViewTransition) return f(); const t = document.startViewTransition(f); t.ready.catch(() => {}); t.finished.catch(() => {}); };
 
@@ -25,18 +26,19 @@ const poner = x => { E = { ...x, nuevas: x.nuevas.filter(k => figus[k]), pedidos
 const tiene = p => p.figus.filter(f => E.tengo[f.id]).length;
 
 // ---- La figurita ----
-// j: jugador; e: foto del equipo; p: un momento del año; r: la camiseta titular
+// j: jugador; e: foto del equipo; p: un momento del año; r: la camiseta titular; x: una especial, con dibujo propio
 const PUESTO = { POR: 'Arquero', DFC: 'Defensor', LD: 'Lateral derecho', LI: 'Lateral izquierdo', VOL: 'Volante', MC: 'Mediocampista', MEI: 'Enganche', ED: 'Extremo derecho', EI: 'Extremo izquierdo', DC: 'Delantero' };
 const jugadorDe = f => D.jugadores[f.k.slice(1)];
 const deTipo = (f, t) => f.k[0] === t;
+const deCual = f => deTipo(f, 'x') ? 'una de las especiales' : `de ${f.a}`;
 const nombreDe = f => deTipo(f, 'j') ? jugadorDe(f)[0] : deTipo(f, 'r') ? 'La camiseta titular' : f.t;
 const titulo = nombreDe;
 const fechaCorta = f => new Date(utc(f)).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-const detalle = f => deTipo(f, 'j') ? (f.pj != null ? `${f.pj} PJ${f.g ? `, ${cuantos(f.g, 'gol', 'goles')}` : ''}` : f.g ? cuantos(f.g, 'gol', 'goles') : PUESTO[jugadorDe(f)[1]] ?? `Plantel ${f.a}`)
+const detalle = f => deTipo(f, 'x') ? f.s : deTipo(f, 'j') ? (f.pj != null ? `${f.pj} PJ${f.g ? `, ${cuantos(f.g, 'gol', 'goles')}` : ''}` : f.g ? cuantos(f.g, 'gol', 'goles') : PUESTO[jugadorDe(f)[1]] ?? `Plantel ${f.a}`)
   : deTipo(f, 'p') ? (f.f ? `${fechaCorta(f.f)} de ${f.f.slice(0, 4)}` : `Temporada ${f.a}`) : deTipo(f, 'e') ? (f.gano ? paginas[f.a].copas[0] ?? `Temporada ${f.a}` : `Temporada ${f.a}`) : `Temporada ${f.t}`;
-const clase = f => `figu ${{ j: 'de-jugador', p: 'de-partido', e: 'de-equipo', r: 'de-ropa' }[f.k[0]]}${f.gano ? ' dorada' : ''}`;
+const clase = f => `figu ${{ j: 'de-jugador', p: 'de-partido', e: 'de-equipo', r: 'de-ropa', x: 'especial-f' }[f.k[0]]}${f.gano ? ' dorada' : ''}`;
 const ruta = f => deTipo(f, 'j') ? jugadorDe(f)[2] : deTipo(f, 'r') ? `camisetas/3d/${f.k.slice(1)}.webp` : f.foto;
-const imagen = f => `<span class="cara">${deTipo(f, 'j') ? SILUETA : ''}<img src="${esc(ruta(f))}" alt="" loading="lazy"${deTipo(f, 'j') ? ' onerror="this.remove()"' : ''}></span>`;
+const imagen = f => `<span class="cara">${deTipo(f, 'j') ? SILUETA : ''}<img src="${esc(ruta(f))}" alt="" loading="lazy"${deTipo(f, 'j') ? ' onerror="this.remove()"' : deTipo(f, 'p') && f.h > f.w ? ' style="object-position:50% 0"' : ''}></span>`;
 const cuerpo = f => `${imagen(f)}<span class="pie"><b>${esc(titulo(f))}</b><small>${esc(detalle(f))}</small></span>`;
 
 // ---- Las hojas ----
@@ -56,7 +58,10 @@ function repartir(p) {
   const [C, F] = tamano(), juntas = parada.matches ? 1 : 2;
   p.vistas = [];
   let hojas;
-  {
+  if (p.especial) { // más grandes que las comunes: seis bajo el título y nueve enfrente
+    for (const f of p.figus) f.caja = null;
+    hojas = [{ anio: true, figus: p.figus.slice(0, 6), ...(juntas > 1 ? { C: 3, F: 2 } : { C: 2, F: 3 }) }, { figus: p.figus.slice(6), C: 3, F: 3 }];
+  } else {
     // La grande de la hoja del año es la foto del equipo; si ese año no hay, un momento, la camiseta o el jugador que más jugó
     const de = t => p.figus.filter(f => f.k[0] === t), equipo = de('e')[0] ?? de('p')[0] ?? de('r')[0] ?? de('j')[0];
     const resto = t => de(t).filter(f => f !== equipo), v = resto('j');
@@ -79,16 +84,18 @@ function repartir(p) {
     vistas.push({ p, h, hojas: estas, hash: h > 1 ? `#${p.a}-${h}` : `#${p.a}` });
   }
 }
+const nombreHoja = p => p.corto ?? p.a;
 const nuevasEn = v => E.nuevas.filter(k => figus[k]?.v === v);
 function lugar(f) {
   if (f.blanco) return '<span class="blanco"></span>';
   const c = E.tengo[f.id];
   return c
-    ? `<button type="button" class="${clase(f)}${E.nuevas.includes(f.id) ? ' pega' : ''}" data-id="${f.id}" style="--gira:${f.k[0] === 'e' ? 0 : ((f.n * 7) % 5 - 2) * .45}deg;--orden:${nuevasEn(f.v).indexOf(f.id)}">${cuerpo(f)}${c > 1 ? `<span class="veces" aria-label="Tenés ${c}">×${c}</span>` : ''}</button>`
+    ? `<button type="button" class="${clase(f)}${E.nuevas.includes(f.id) ? ' pega' : ''}" data-id="${f.id}" style="--gira:${f.k[0] === 'e' ? 0 : ((f.n * 7) % 5 - 2) * (f.k[0] === 'x' ? 0 : .45)}deg;--orden:${nuevasEn(f.v).indexOf(f.id)}">${cuerpo(f)}${c > 1 ? `<span class="veces" aria-label="Tenés ${c}">×${c}</span>` : ''}</button>`
     : `<button type="button" class="hueco${f.oro ? ' oro' : ''}" data-id="${f.id}" aria-label="Te falta la ${f.n}: ${esc(titulo(f))}"><b>${f.n}</b><span>${esc(titulo(f))}</span>${f.k[0] === 'e' ? `<small>${esc(detalle(f))}</small>` : ''}</button>`;
 }
 const lugares = ({ figus: l, C, F }) => `<ul class="lugares" style="--c:${C};--f:${F}">${l.map(f => { const [x, y, w, h] = f.caja ?? []; return `<li${f.caja ? ` class="${h > 1 && w > 1 ? 'gran' : w > 1 && 'jr'.includes(f.k[0]) ? 'acostada' : ''}" style="grid-area:${y + 1}/${x + 1}/span ${h}/span ${w}"` : ''}>${lugar(f)}</li>`; }).join('')}</ul>`;
-function deAnio({ p }) {
+function deAnio({ p, hojas }) {
+  if (p.especial) return `<header><h2>${esc(p.lema)}</h2></header><p class="texto">${esc(p.texto)}</p>${lugares(hojas[0])}`;
   const [g, e, l] = p.n ?? [], gol = p.gol;
   return `<header><h2>${p.a}</h2><p class="lema">${esc(p.lema)}</p></header>
     ${p.copas.length ? `<ul class="copas" aria-label="Títulos">${p.copas.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
@@ -97,7 +104,7 @@ function deAnio({ p }) {
     <dl class="numeros">${p.n ? `<div><dt>Ganó</dt><dd>${g}</dd></div><div><dt>Empató</dt><dd>${e}</dd></div><div><dt>Perdió</dt><dd>${l}</dd></div>` : ''}${gol ? `<div class="gol"><dt>Goleador</dt><dd>${esc(gol[0])}, ${gol[1]}</dd></div>` : ''}</dl>`;
 }
 // El número grande cruza las dos páginas: cada una dibuja su mitad
-const hojasDe = vista => vista.hojas.map((x, i) => `<section class="hoja ${i ? 'der' : 'izq'}${x.anio ? ' de-anio' : ''}${vista.p.copas.length ? ' campeon' : ''}" data-epoca="${epocaDe(vista.p.a)}"><i class="cifra" aria-hidden="true">${String(vista.p.a).slice(-2)}</i>${x.anio ? deAnio(vista) : x.vacia ? '' : lugares(x)}</section>`).join('');
+const hojasDe = vista => vista.hojas.map((x, i) => `<section class="hoja ${i ? 'der' : 'izq'}${x.anio ? ' de-anio' : ''}${vista.p.copas.length ? ' campeon' : ''}${vista.p.especial ? ' especial' : ''}"${vista.p.especial ? '' : ` data-epoca="${epocaDe(vista.p.a)}"`}>${vista.p.especial ? '' : `<i class="cifra" aria-hidden="true">${String(vista.p.a).slice(-2)}</i>`}${x.anio ? deAnio(vista) : x.vacia ? '' : lugares(x)}</section>`).join('');
 
 // Dar vuelta la hoja. Lo nuevo ya está abajo; encima van la página que no se mueve y la que gira, con sus dos caras.
 const GIRO = 720;
@@ -134,11 +141,11 @@ function mostrar(v, { sentido = 0 } = {}) {
   libro.innerHTML = hojasDe(vista);
   if (gira) girar(sentido, viejas);
   const n = tiene(p), van = p.figus.length, partes = p.vistas.length;
-  $('donde').innerHTML = `<b>${p.a}</b><span>${n === van ? 'Año completo' : `Tenés ${n} de ${van}`}${partes > 1 ? `<span>, hoja ${h} de ${partes}</span>` : ''}</span><i class="llena" style="--van:${n / van}"></i>`;
+  $('donde').innerHTML = `<b>${nombreHoja(p)}</b><span>${n === van ? (p.especial ? 'Completas' : 'Año completo') : `Tenés ${n} de ${van}`}${partes > 1 ? `<span>, hoja ${h} de ${partes}</span>` : ''}</span><i class="llena" style="--van:${n / van}"></i>`;
   for (const [id, d, t] of [['antes', -1, 'anterior'], ['despues', 1, 'siguiente']]) {
     const otra = vistas[v + d];
     $(id).disabled = !otra;
-    $(id).setAttribute('aria-label', `Hoja ${t}${!otra ? '' : `, ${otra.p.a}`}`);
+    $(id).setAttribute('aria-label', `Hoja ${t}${!otra ? '' : `, ${nombreHoja(otra.p)}`}`);
     for (const f of otra?.hojas.flatMap(x => x.figus) ?? []) if (E.tengo[f.id]) new Image().src = ruta(f);
   }
   // Al verlas ya quedan pegadas
@@ -146,7 +153,7 @@ function mostrar(v, { sentido = 0 } = {}) {
   if (pegadas.length) { E = { ...E, nuevas: E.nuevas.filter(k => !pegadas.includes(k)) }; pedir('pegar', { p_figuritas: pegadas }).catch(() => {}); }
   if (location.hash !== hash) history.replaceState(history.state, '', hash);
   guardado.poner('album.anio', p.a);
-  document.title = `${p.a}: ${p.lema}${h > 1 ? `, hoja ${h}` : ''}. El álbum de la Lepra`;
+  document.title = `${p.especial ? '' : `${p.a}: `}${p.lema}${h > 1 ? `, hoja ${h}` : ''}. El álbum de la Lepra`;
   $('aviso').textContent = '';
   tablero();
 }
@@ -185,7 +192,7 @@ function tablero() {
     : 'Los jugadores de cada año, de 1913 a hoy. Con tu cuenta tenés dos sobres nuevos por día, con doce figuritas cada uno, y cambiás las repetidas con otros hinchas.';
   const sinVer = E.cambios.filter(c => !c.visto), esperan = E.pedidos.length, nuevas = E.nuevas.length;
   $('avisoCambio').hidden = !sinVer.length;
-  $('avisoCambio').innerHTML = sinVer.length ? `${sinVer.length === 1 ? `¡Cambio hecho! ${esc(sinVer[0].con ?? 'Otro hincha')} te dio ${esc(titulo(figus[sinVer[0].recibi]))}, ${figus[sinVer[0].recibi].a}.` : `¡Se hicieron ${sinVer.length} de tus cambios!`} <button type="button" class="liso">Ver</button>` : '';
+  $('avisoCambio').innerHTML = sinVer.length ? `${sinVer.length === 1 ? `¡Cambio hecho! ${esc(sinVer[0].con ?? 'Otro hincha')} te dio ${esc(titulo(figus[sinVer[0].recibi]))}, ${deCual(figus[sinVer[0].recibi])}.` : `¡Se hicieron ${sinVer.length} de tus cambios!`} <button type="button" class="liso">Ver</button>` : '';
   // Los sobres ganados se avisan en el puesto hasta que se abre uno
   if (E.premios.length && actual < 0) {
     const ids = E.premios.map(p => p.id);
@@ -211,8 +218,8 @@ function tablero() {
   // Con el libro abierto: la próxima hoja con figuritas por pegar
   $('porPegar').hidden = !nuevas;
   $('porPegar').textContent = nuevas ? `Pegar ${nuevas === 1 ? 'la que queda' : `las ${nuevas} que quedan`}` : '';
-  $('decadas').innerHTML = EPOCAS.map(ep => `<section><h3>${rotuloEpoca(ep)}</h3><ul>${D.paginas.filter(p => p.a >= ep[0] && p.a <= ep[1]).map(p =>
-    `<li><a href="#${p.a}" class="${p.copas.length ? 'campeon' : ''}"${p === vistas[actual]?.p ? ' aria-current="page"' : ''} aria-label="${p.a}, ${tiene(p)} de ${p.figus.length}">${p.a}<i class="llena" style="--van:${tiene(p) / p.figus.length}"></i></a></li>`).join('')}</ul></section>`).join('');
+  const enlace = p => `<li><a href="#${p.a}" class="${p.copas.length ? 'campeon' : ''}"${p === vistas[actual]?.p ? ' aria-current="page"' : ''} aria-label="${p.especial ? p.lema : p.a}, ${tiene(p)} de ${p.figus.length}">${p.especial ? p.lema : p.a}<i class="llena" style="--van:${tiene(p) / p.figus.length}"></i></a></li>`;
+  $('decadas').innerHTML = `<section><h3>Especiales</h3><ul class="ancha">${D.especiales.map(enlace).join('')}</ul></section>` + EPOCAS.map(ep => `<section><h3>${rotuloEpoca(ep)}</h3><ul>${D.paginas.filter(p => p.a >= ep[0] && p.a <= ep[1]).map(enlace).join('')}</ul></section>`).join('');
 }
 function falta() {
   if (!dentro) { $('proximo').textContent = ''; return; }
@@ -297,7 +304,7 @@ $('avisoCambio').onclick = e => { if (e.target.closest('button')) cambios.abrir(
 
 // ---- Mis figuritas: las que faltan pegar y las repetidas ----
 function mias() {
-  const caja = $('mias'), rep = Object.keys(E.tengo).filter(k => E.tengo[k] > 1 && figus[k]).sort((a, b) => E.tengo[b] - E.tengo[a] || figus[a].a - figus[b].a);
+  const caja = $('mias'), rep = Object.keys(E.tengo).filter(k => E.tengo[k] > 1 && figus[k]).sort((a, b) => E.tengo[b] - E.tengo[a] || figus[a].o - figus[b].o);
   const tira = (l, nota) => `<ul class="elegir">${l.map(k => `<li><button type="button" class="${clase(figus[k])}" data-id="${k}">${cuerpo(figus[k])}</button><span class="sobran">${nota(k)}</span></li>`).join('')}</ul>`;
   caja.innerHTML = `<div><header><h2>Mis figuritas</h2>${X}</header>
     <section><h3>Por pegar</h3>${E.nuevas.length ? `<button type="button" class="entrar" id="pegarTodas">Pegarlas en el álbum</button>${tira(E.nuevas, k => figus[k].a)}` : `<p>${E.sobres ? 'No te queda ninguna. Abrí un sobre para sumar más.' : 'No te queda ninguna.'}</p>`}</section>
@@ -347,10 +354,11 @@ function apertura() {
   if (!caja.open) caja.showModal();
 }
 function destapar({ salen, estrenos }) {
-  const caja = $('apertura'), n = estrenos.length;
+  const caja = $('apertura'), n = estrenos.length, xs = salen.filter(k => deTipo(figus[k], 'x')).length;
+  salen = [...salen].sort((a, b) => deTipo(figus[a], 'x') - deTipo(figus[b], 'x')); // las especiales, al final
   if (!caja.open) return;
-  caja.innerHTML = `<div class="salieron"><h2 tabindex="-1">${n === salen.length ? '¡Todas nuevas!' : n ? `${cuantos(n, 'nueva', 'nuevas')} y ${cuantos(salen.length - n, 'repetida', 'repetidas')}` : 'Todas repetidas'}</h2>
-    <ul>${salen.map((k, i) => { const f = figus[k]; return `<li class="${'pe'.includes(f.k[0]) ? 'doble' : ''}" style="--orden:${i}"><span class="${clase(f)}">${cuerpo(f)}</span><span class="marca ${estrenos.includes(k) ? 'nueva' : ''}">${f.a}, ${estrenos.includes(k) ? 'nueva' : 'repetida'}</span></li>`; }).join('')}</ul>
+  caja.innerHTML = `<div class="salieron"><h2 tabindex="-1">${xs ? `¡${xs > 1 ? `${xs} especiales` : 'Una especial'}!</h2><p class="cuantas">` : ''}${n === salen.length ? '¡Todas nuevas!' : n ? `${cuantos(n, 'nueva', 'nuevas')} y ${cuantos(salen.length - n, 'repetida', 'repetidas')}` : 'Todas repetidas'}${xs ? '</p>' : '</h2>'}
+    <ul>${salen.map((k, i) => { const f = figus[k]; return `<li class="${'pe'.includes(f.k[0]) ? 'doble' : deTipo(f, 'x') ? 'brilla' : ''}" style="--orden:${i}"><span class="${clase(f)}">${cuerpo(f)}</span><span class="marca ${estrenos.includes(k) ? 'nueva' : ''}">${f.a}, ${estrenos.includes(k) ? 'nueva' : 'repetida'}</span></li>`; }).join('')}</ul>
     <div class="acciones">${n ? `<button type="button" class="entrar" id="pegar">Pegarlas en el álbum</button>` : ''}${E.sobres ? `<button type="button" class="${n ? 'liso' : 'entrar'}" id="otro">Abrir otro (${E.sobres})</button>` : ''}${E.sobres ? '' : '<button type="button" class="liso" id="ganarMas">Ganar más sobres</button>'}${n ? '' : '<button type="button" class="liso" id="cerrar">Cerrar</button>'}</div></div>`;
   caja.querySelector('h2').focus({ preventScroll: true });
   if ($('pegar')) $('pegar').onclick = () => { caja.close(); abrirEn(Math.min(...estrenos.map(k => figus[k].v))); };
@@ -365,14 +373,14 @@ const X = '<button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox
 function lupa(id) {
   const f = figus[id], c = E.tengo[id], caja = $('lupa'), r = repetidas(E);
   if (c) {
-    const link = deTipo(f, 'r') ? [`camisetas.html#c${f.k.slice(1)}`, 'Verla en 3D'] : [`temporadas.html#${f.a}`, `La temporada ${f.a}, partido por partido`];
+    const link = deTipo(f, 'x') ? f.l : deTipo(f, 'r') ? [`camisetas.html#c${f.k.slice(1)}`, 'Verla en 3D'] : [`temporadas.html#${f.a}`, `La temporada ${f.a}, partido por partido`];
     const cred = deTipo(f, 'j') ? D.creditos[jugadorDe(f)[3]] : f.de ? [f.de, null] : null;
-    const texto = deTipo(f, 'j') ? `${PUESTO[jugadorDe(f)[1]] ? `${PUESTO[jugadorDe(f)[1]]}. ` : ''}${f.pj != null ? `En ${f.a} jugó ${cuantos(f.pj, 'partido', 'partidos')} e hizo ${f.g ? cuantos(f.g, 'gol', 'goles') : 'cero goles'}.` : `Estuvo en el plantel de ${f.a}${f.g ? ` e hizo ${cuantos(f.g, 'gol', 'goles')}` : ''}.`}`
+    const texto = deTipo(f, 'x') ? esc(f.x) : deTipo(f, 'j') ? `${PUESTO[jugadorDe(f)[1]] ? `${PUESTO[jugadorDe(f)[1]]}. ` : ''}${f.pj != null ? `En ${f.a} jugó ${cuantos(f.pj, 'partido', 'partidos')} e hizo ${f.g ? cuantos(f.g, 'gol', 'goles') : 'cero goles'}.` : `Estuvo en el plantel de ${f.a}${f.g ? ` e hizo ${cuantos(f.g, 'gol', 'goles')}` : ''}.`}`
       : deTipo(f, 'p') ? `${f.x ? `${esc(f.x)} ` : ''}${f.f ? `Fue el ${fecha(f.f)}.` : ''}${f.pie && !f.x ? ` ${esc(f.pie)}` : ''}`
       : deTipo(f, 'e') ? `${f.gano ? `${esc(paginas[f.a].copas.join(' y '))}. ` : ''}${f.pie ? esc(f.pie) : `Temporada ${f.a}.`}` : `La que usó en la temporada ${esc(f.t)}.`;
     caja.innerHTML = `<div>${X}<span class="${clase(f)}">${cuerpo(f)}</span><div class="datos"><h2>${esc(titulo(f))}</h2><p>${texto}</p>${c > 1 ? `<p>Tenés ${c}: una pegada y ${cuantos(c - 1, 'repetida', 'repetidas')}.</p><button type="button" class="entrar" id="ofrecer">Ofrecerla para cambiar</button>` : ''}<p><a href="${link[0]}">${link[1]}</a></p>${cred ? `<p class="credito">Foto: ${cred[1] ? `<a href="${esc(cred[1])}">${esc(cred[0])}</a>` : esc(cred[0])}</p>` : ''}</div></div>`;
   } else {
-    caja.innerHTML = `<div>${X}<div class="datos"><h2>Te falta</h2><p>${esc(titulo(f))}, de ${f.a}.</p><p>${!dentro ? 'Entrá con tu cuenta para juntar figuritas: puede salir en cualquier sobre.' : r >= CANJE ? `Podés conseguirla ahora con ${CANJE} de tus ${r} repetidas, o buscar a alguien que la cambie por una.` : `Puede salir en cualquier sobre. También la podés cambiar por ${CANJE} repetidas${r ? `: por ahora tenés ${r}` : ''}.${r ? ' O buscar a alguien que la cambie por una.' : ''}`}</p>${dentro && r ? `<div class="acciones">${r >= CANJE ? `<button type="button" class="entrar" id="canjear">Usar ${CANJE} repetidas</button>` : ''}<button type="button" class="${r >= CANJE ? 'liso' : 'entrar'}" id="buscar">Buscarla en un cambio</button></div><p class="credito" role="status"></p>` : dentro ? '' : '<button type="button" class="entrar" id="aEntrar">Ir a entrar</button>'}</div></div>`;
+    caja.innerHTML = `<div>${X}<div class="datos"><h2>Te falta</h2><p>${esc(titulo(f))}, ${deCual(f)}.</p><p>${!dentro ? 'Entrá con tu cuenta para juntar figuritas: puede salir en cualquier sobre.' : r >= CANJE ? `Podés conseguirla ahora con ${CANJE} de tus ${r} repetidas, o buscar a alguien que la cambie por una.` : `Puede salir en cualquier sobre. También la podés cambiar por ${CANJE} repetidas${r ? `: por ahora tenés ${r}` : ''}.${r ? ' O buscar a alguien que la cambie por una.' : ''}`}</p>${dentro && r ? `<div class="acciones">${r >= CANJE ? `<button type="button" class="entrar" id="canjear">Usar ${CANJE} repetidas</button>` : ''}<button type="button" class="${r >= CANJE ? 'liso' : 'entrar'}" id="buscar">Buscarla en un cambio</button></div><p class="credito" role="status"></p>` : dentro ? '' : '<button type="button" class="entrar" id="aEntrar">Ir a entrar</button>'}</div></div>`;
     if ($('aEntrar')) $('aEntrar').onclick = () => { caja.close(); alQuedar(() => $('volver').click()); };
     if ($('buscar')) $('buscar').onclick = () => { caja.close(); cambios.abrir({ busca: id }); };
     if ($('canjear')) $('canjear').onclick = async e => {
@@ -393,6 +401,19 @@ function lupa(id) {
   caja.showModal();
 }
 for (const id of ['lupa', 'apertura', 'indice']) $(id).addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+// El tornasol de las especiales sigue al mouse o al celular cuando se inclina. En reposo se mueve solo (css/album.css).
+addEventListener('pointermove', e => {
+  const f = e.pointerType === 'mouse' && e.target.closest?.('.especial-f');
+  if (!f || QUIETO) return;
+  const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  for (const [k, v] of [['--hx', `${x * 100}%`], ['--hy', `${y * 100}%`], ['--gx', `${(x - .5) * 16}deg`], ['--gy', `${(.5 - y) * 16}deg`]]) f.style.setProperty(k, v);
+}, { passive: true });
+if (!QUIETO) addEventListener('deviceorientation', e => {
+  if (e.gamma === null) return;
+  document.documentElement.style.setProperty('--hx', `${50 + Math.max(-45, Math.min(45, e.gamma)) * 1.1}%`);
+  document.documentElement.style.setProperty('--hy', `${Math.max(0, Math.min(100, e.beta))}%`);
+  document.body.classList.add('inclina');
+}, { passive: true });
 $('libro').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) lupa(b.dataset.id); });
 
 // ---- Moverse ----
@@ -401,7 +422,7 @@ const deHash = () => { const v = vistas.findIndex(v => v.hash === location.hash)
 parada.addEventListener('change', () => {
   const { p, h } = vistas[actual] ?? {};
   vistas.length = 0;
-  for (const q of D.paginas) repartir(q);
+  for (const q of libroEntero()) repartir(q);
   if (p) mostrar(p.vistas[Math.min(h, p.vistas.length) - 1]);
 });
 $('antes').onclick = () => ir(actual - 1);
@@ -440,7 +461,9 @@ $('lector').addEventListener('touchend', e => {
 
 try {
   D = await bajar('album.json');
-  for (const p of D.paginas) { paginas[p.a] = p; for (const f of p.figus) { f.a = p.a; f.id = `${p.a}-${f.k}`; figus[f.id] = f; } repartir(p); }
+  for (const p of D.especiales) Object.assign(p, { especial: true, copas: [] });
+  let orden = 0;
+  for (const p of libroEntero()) { paginas[p.a] = p; for (const f of p.figus) { f.a = p.especial ? 'Especial' : p.a; f.o = orden++; f.id = `${p.a}-${f.k}`; figus[f.id] = f; } repartir(p); }
   ultimo = D.paginas.at(-1).a;
   DE_MUESTRA.forEach((k, i) => { DE_MUESTRA[i] = paginas[parseInt(k)].figus.find(f => f.k[0] === 'j').id; });
   const pedida = deHash();

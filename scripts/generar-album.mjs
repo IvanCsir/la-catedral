@@ -4,6 +4,7 @@
 //
 // Cada año tiene las fotos del equipo, los jugadores que estuvieron en el plantel y tienen foto (fotos-album/jugadores.json),
 // la camiseta titular y algunos momentos de «Un día como hoy» con foto propia. Los años con menos fotos tienen menos figuritas.
+// Adelante van dos hojas de especiales (ídolos, y joyas y hazañas), con dibujo propio: scripts/album/especiales.mjs.
 // Cada vez que cambia el álbum hay que correrlo y ejecutar supabase/figuritas.sql en Supabase (SQL Editor).
 import { readFile, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
@@ -99,12 +100,61 @@ for (const a of Object.keys(T).map(Number).sort((x, y) => x - y)) {
   paginas.push({ a, lema: t.titulo, texto: t.res, copas, ...(t.r ? { n: t.r.slice(0, 3) } : {}), ...(gol ? { gol: [nombreLibro(gol[0]), gol[1]] } : {}), figus });
 }
 
+// ---- Las especiales ----
+const A_ = (a, b) => a === b ? `${a}` : b === a + 1 ? `${a} y ${b}` : `${a} a ${b}`;
+function idolo(k, id, t, x, de) {
+  const suyas = paginas.flatMap(p => p.figus.filter(f => f.k === `j${id}`).map(f => ({ a: p.a, ...f }))), j = conFoto[id];
+  if (!suyas.length) throw new Error(`el ídolo ${t} no está en el álbum`);
+  const suma = q => suyas.reduce((s, f) => s + (f[q] ?? 0), 0);
+  return { k: `x${k}`, t, s: suyas.length === 3 ? `${suyas[0].a}, ${suyas[1].a} y ${suyas[2].a}` : A_(suyas[0].a, suyas.at(-1).a), x: x.replace('{g}', suma('g')).replace('{pj}', suma('pj')), foto: `album-img/esp/${k}.webp`, de: de ?? A.fuentes[j.fuente].txt, l: [`temporadas.html#${suyas[0].a}`, `Su primera temporada, ${suyas[0].a}`] };
+}
+const LIBRO = '«El campeón del pueblo», de Cristian Minich';
+const cosa = (k, t, s, x, de, l) => ({ k: `x${k}`, t, s, x, foto: `album-img/esp/${k}.webp`, ...(de ? { de } : {}), l });
+const anio = (a, h = `La temporada ${a}, partido por partido`) => [`temporadas.html#${a}`, h];
+const especiales = [
+  { a: 'idolos', corto: 'Ídolos', lema: 'Los ídolos', texto: 'Quince que hicieron grande a la Lepra, de los primeros años a la Copa Argentina.', figus: [
+    idolo('aguero', -17706000, 'Isaac Agüero', 'Estuvo desde el primer equipo, el de 1913. Hizo {g} goles con la camiseta tricolor.'),
+    idolo('andia', -43965439, 'Andrés Andía', 'Hizo {g} goles, y uno valió un título: el 1 a 0 a Gimnasia en la final del torneo de 1918.'),
+    idolo('gonzalez', -1229683873, 'Vicente González', 'Hizo {g} goles en cinco temporadas, las primeras en el Stadium del parque.'),
+    idolo('vazquez', -993663133, 'Ernesto Vázquez', 'Hizo {g} goles entre 1929 y 1937.'),
+    idolo('flores', -1036161850, 'Desiderio Flores', 'Hizo {g} goles entre 1936 y 1942.'),
+    idolo('fernandez', -1420618733, 'Domingo Fernández', 'Le bastaron dos temporadas para hacer {g} goles. En la primera, la de 1938, salió campeón.'),
+    idolo('braconi', -1409131482, 'Orlando Braconi', 'Hizo {g} goles. Fue delantero del tricampeón, con Roberto López y Osvaldo Aliendro.'),
+    idolo('lopez', -252841216, 'Roberto «Arbolito» López', 'El que más goles hizo en la Lepra: {g}. Con dos suyos se ganaron las finales de 1967.', `${LIBRO}`),
+    idolo('cortez', -1764101967, 'Luis «Conejo» Cortez', 'Volante. Fue el capitán la tarde de 1966 en que vino la Unión Soviética.', 'Diario UNO, equipo de 1968'),
+    idolo('vergara', -605191199, 'Antonio Vergara', 'Doce temporadas seguidas en el club, con los Nacionales en el medio.'),
+    idolo('memoli', -1985820023, 'Hugo «Gringo» Mémoli', 'Capitán. Jugó cinco Nacionales, fue a River y volvió. Una platea del Gargantini lleva su nombre.'),
+    idolo('carlovich', -1864522888, 'Tomás «Trinche» Carlovich', 'Con él en el equipo se ganó la liga de 1976. Volvió en 1979.', 'El Gráfico'),
+    idolo('delbosco', -872014248, 'Claudio Del Bosco', 'Hizo {g} goles. Con dos suyos a Villa Mitre se consiguió el primer ascenso a la B Nacional.'),
+    idolo('caballero', 87835, 'Diego Caballero', 'Jugó {pj} partidos e hizo {g} goles entre 2008 y 2014.'),
+    idolo('arce', 970518, 'Álex Arce', 'Hizo {g} goles en {pj} partidos. Ascendió a Primera en 2023 y volvió para ganar la Copa Argentina.'),
+  ] },
+  { a: 'joyas', corto: 'Joyas', lema: 'Joyas y hazañas', texto: 'Lo que nos hace ser la Lepra, y los días que no se olvidan.', figus: [
+    cosa('escudo', 'El escudo', 'Con la estrella', 'La estrella es por la Copa Argentina de 2025.', null, ['historia.html', 'La historia del club']),
+    cosa('tricolor', 'La primera camiseta', '1913', 'Rayas finas verdes, bordó y blancas. El azul llegó en 1919.', null, ['camisetas.html#c232626', 'Verla en 3D']),
+    cosa('bautista', 'Bautista Gargantini', 'El que le da nombre', 'Presidente del club y vicegobernador. En 1922 pidió el terreno del parque para la cancha.', LIBRO, ['historia.html#e1922', 'Un pedazo del parque']),
+    cosa('estadio', 'El Gargantini', 'Desde 1925', 'La cancha del parque, desde el aire, en 1933.', 'La Libertad, 26 de junio de 1933. Gentileza Rubén Lloveras', ['estadio.html', 'Recorrer la cancha']),
+    cosa('himno', 'La marcha de Los Azules', '1958', 'La Jazz Casino la tocó en los carnavales de 1958 y quedó como himno del club.', LIBRO, ['historia.html', 'Escucharla en la historia del club']),
+    cosa('trofeo', 'La Copa Argentina', '2025', 'Se ganó sin perder un partido, con tres series por penales.', null, anio(2025)),
+    cosa('gira', 'La gira por América', '1937', 'México, Costa Rica, El Salvador, Colombia y Venezuela.', LIBRO, anio(1937)),
+    cosa('ultima', 'El gol de la última jugada', '1967', 'Arbolito López lo hizo contra Godoy Cruz, forzó las finales con San Martín y terminó en título. La foto es del festejo.', `${LIBRO}. Los Andes, 24 de noviembre de 1967`, anio(1967)),
+    cosa('nacionales', 'Los Nacionales', '1968 a 1982', 'Las seis veces que la Lepra jugó el Nacional con los grandes. El equipo es de esa época; no sabemos de qué año.', null, anio(1968)),
+    cosa('ascenso1999', 'El primer ascenso', '27 de junio de 1999', '2 a 0 a Villa Mitre, con dos goles de Del Bosco, y a la B Nacional.', 'Los Andes', anio(1999)),
+    cosa('ascenso2007', 'El ascenso por penales', '5 de julio de 2007', 'Aranda hizo el 2 a 1 a un minuto del final, y Vivaldo atajó dos penales.', null, anio(2007)),
+    cosa('ascenso2023', '¡A Primera!', '29 de octubre de 2023', '2 a 0 a Almirante Brown en el alargue, en Córdoba, con goles de Sánchez y Ramis.', null, anio(2023)),
+    cosa('copa', 'Campeones de la Copa', '5 de noviembre de 2025', '2 a 2 con Argentinos Juniors y 5 a 3 en los penales.', null, anio(2025)),
+    cosa('maracana', 'Victoria en el Maracaná', '15 de abril de 2026', '2 a 1 a Fluminense en la primera Libertadores, con goles de Sartori y Arce.', null, anio(2026)),
+    cosa('clasico', 'Cinco en el clásico', '26 de abril de 2026', '5 a 1 a Gimnasia en el Gargantini, el primer clásico en Primera desde 1982.', null, anio(2026)),
+  ] },
+];
+for (const f of especiales.flatMap(p => p.figus)) if (!await existe(f.foto)) throw new Error(`falta ${f.foto}`);
+
 const creditos = Object.fromEntries(Object.keys(fuentes).sort().map(k => [k, [A.fuentes[k]?.txt ?? k, A.fuentes[k]?.url ?? null]]));
-const D = { fuente: 'Temporadas: «El campeón del pueblo», de Cristian Minich (1913-1967), y RSSSF (desde 1968). Fotos: ver cada figurita.', jugadores, creditos, paginas };
+const D = { fuente: 'Temporadas: «El campeón del pueblo», de Cristian Minich (1913-1967), y RSSSF (desde 1968). Fotos: ver cada figurita.', jugadores, creditos, especiales, paginas };
 await writeFile(path.join(RAIZ, 'datos', 'album.json'), JSON.stringify(D) + '\n');
 
 // ---- El catálogo para Supabase ----
-const ids = paginas.flatMap(p => p.figus.map(f => `${p.a}-${f.k}`));
+const ids = [...especiales, ...paginas].flatMap(p => p.figus.map(f => `${p.a}-${f.k}`));
 if (new Set(ids).size !== ids.length || ids.some(k => !/^[\w-]+$/.test(k))) throw new Error('hay claves repetidas o raras');
 const renglones = [];
 for (let i = 0; i < ids.length; i += 12) renglones.push(ids.slice(i, i + 12).join(' '));
@@ -116,5 +166,5 @@ update public.figuritas f set fuera = true where not exists (select 1 from catal
 commit;
 `);
 const por = t => paginas.reduce((s, p) => s + p.figus.filter(f => f.k[0] === t).length, 0);
-console.log(`${paginas.length} años, ${ids.length} figuritas: ${por('e')} de equipos, ${por('j')} de jugadores, ${por('p')} momentos, ${por('r')} camisetas`);
+console.log(`${paginas.length} años, ${ids.length} figuritas: ${por('e')} de equipos, ${por('j')} de jugadores, ${por('p')} momentos, ${por('r')} camisetas, ${especiales.flatMap(p => p.figus).length} especiales`);
 console.log(paginas.map(p => `${p.a}:${p.figus.length}`).join(' '));

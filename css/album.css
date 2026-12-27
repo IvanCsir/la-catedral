@@ -147,8 +147,9 @@
 .numeros{display:flex;flex-wrap:wrap;gap:.3em 1.6em;margin:.9em 0 0}
 .numeros dt{font-size:.92em;font-weight:600}
 .numeros dd{margin:0;font:800 1.4em/1.1 Saira,sans-serif;font-stretch:100%;font-variant-numeric:tabular-nums}
-.especial.de-anio h2{font-size:min(3em,4.2cqw);line-height:.95;font-stretch:120%;letter-spacing:-.03em}
-.especial .lugares{margin-top:1.2em}
+.especial.de-anio h2{font-size:min(3.6em,5.2cqw);line-height:.95;font-stretch:120%;letter-spacing:-.03em}
+.especial.de-anio .texto{margin-top:.5em}
+.especial.de-anio .lugares{margin-top:1em}
 .hoja:not(.de-anio) .lugares{margin:0}
 
 /* Las figuritas */
@@ -175,17 +176,32 @@ button.figu{cursor:pointer;color:inherit;transform:rotate(var(--gira,0deg));tran
 button.figu:hover{transform:scale(1.04);box-shadow:0 9px 20px rgba(13,20,64,.5);z-index:2}
 .figu .cara{flex:1;min-height:0;border-radius:2px 2px 0 0}
 .de-partido .cara img{object-position:50% 25%}
-.de-trofeo .cara img{object-position:50% 50%}
 .de-ropa .cara{background:var(--celeste)}
 .de-ropa .cara img{object-fit:contain;object-position:50% 50%}
 .figu .pie{display:block;margin:0 -4px;padding:.3em .3em .4em;background:var(--azul);color:#fff;border-top:4px solid var(--oro)}
 .de-anio .pie{background:var(--marino)}
 .figu .pie b{font:800 .95em/1.1 Saira,sans-serif;font-stretch:80%;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-wrap:balance}
 .figu .pie small{display:block;font-size:.82em;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.especial .hueco{padding:.15em}
-.especial .hueco span{font-size:.82em}
-.lugares .de-trofeo .pie b{font-size:.84em;font-stretch:75%;hyphens:auto}
-.lugares .de-trofeo .pie small{white-space:normal;line-height:1.15}
+/* Las especiales: la hoja es de noche y el marco, plateado, con un tornasol que sigue al mouse o al celular (js/album.js) */
+.hoja.especial{--campo:radial-gradient(circle at 50% 38%,#24349a,var(--azul) 45%,var(--marino));color:#fff}
+.especial :focus-visible{outline-color:#fff}
+.especial .lugares{gap:2.2cqh}
+.especial .hueco{color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .16em rgba(214,224,255,.55)}
+.especial .hueco:hover{background:rgba(255,255,255,.16)}
+.especial .hueco b{color:#cfd9f7}
+.especial .hueco span{font-weight:600}
+.especial-f{--plata:linear-gradient(135deg,#fff,#9aa6c4 18%,#f4f7ff 34%,#8c98b8 52%,#fff 68%,#a9b4d0 84%,#fff);padding:5px;background:var(--plata);box-shadow:0 3px 9px rgba(4,7,30,.6),0 0 0 1px rgba(13,20,64,.5)}
+.especial-f .cara{border-radius:3px;background:var(--marino)}
+.especial-f .cara img{object-position:50% 0}
+.figu.especial-f .pie{position:absolute;z-index:2;inset:auto 5px 5px;margin:0;padding:1.5em .4em .45em;border:0;border-radius:0 0 3px 3px;background:linear-gradient(transparent,rgba(13,20,64,.88) 38%,var(--marino))}
+.figu.especial-f .pie b{-webkit-line-clamp:3;font-weight:900;font-size:1.06em;text-shadow:0 1px 3px var(--marino)}
+.figu.especial-f .pie small{color:#d6e0ff;white-space:normal}
+.especial-f .veces{z-index:3}
+.especial-f .cara::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.42;
+  background:linear-gradient(115deg,transparent 22%,rgba(110,235,255,.55) 34%,rgba(150,150,255,.6) 42%,rgba(255,140,225,.5) 49%,rgba(255,255,255,.75) 53%,rgba(120,255,220,.5) 60%,rgba(120,170,255,.5) 68%,transparent 80%) var(--hx,50%) var(--hy,50%)/300% 300% no-repeat;animation:tornasol 7s ease-in-out infinite}
+@keyframes tornasol{0%,100%{background-position:0% 20%}50%{background-position:100% 80%}}
+button.figu.especial-f:hover{transform:perspective(600px) rotateX(var(--gy,0deg)) rotateY(var(--gx,0deg)) scale(1.05)}
+:is(.especial-f:hover,.inclina .especial-f) .cara::after{animation:none;opacity:.62}
 .dorada{background:#fff;box-shadow:0 0 0 2px var(--azul)}
 .dorada .pie{background:var(--oro);color:var(--marino);border-top-color:var(--marino)}
 .dorada .cara::after{content:'';position:absolute;inset:0;background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.7) 48%,rgba(255,255,255,.2) 54%,transparent 64%) 130% 0/250% 100% no-repeat;animation:brillo 5s ease-in-out infinite}
@@ -241,6 +257,13 @@ button.figu:hover{transform:scale(1.04);box-shadow:0 9px 20px rgba(13,20,64,.5);
 .salieron ul{list-style:none;margin:1.3rem 0 0;padding:0;gap:1rem .8rem;display:flex;flex-wrap:wrap;justify-content:center}
 .salieron li{width:min(132px,29vw);animation:dar .5s cubic-bezier(.2,.7,.3,1) calc(var(--orden)*.13s) backwards}
 .salieron .doble{width:min(212px,60vw)}
+.salieron .cuantas{font-weight:600;margin-top:.3rem}
+/* La especial sale última: espera un momento y aparece con un destello */
+.salieron .brilla{position:relative;isolation:isolate;width:min(168px,40vw);animation:dar-especial .9s cubic-bezier(.2,.8,.3,1.1) calc(var(--orden)*.13s + .5s) backwards}
+.salieron .brilla .figu{height:min(230px,54vw)}
+.salieron .brilla::before{content:'';position:absolute;z-index:-1;left:50%;top:44%;width:210%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(190,208,255,.55) 24%,transparent 62%);animation:destello 1.5s ease-out calc(var(--orden)*.13s + .7s) both}
+@keyframes dar-especial{from{transform:perspective(700px) rotateY(-360deg) scale(.3);opacity:0}}
+@keyframes destello{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:.28;transform:scale(1)}}
 .salieron .figu{height:min(196px,43vw);font-size:1rem}
 @keyframes dar{from{transform:perspective(700px) rotateY(100deg) translateY(24px);opacity:0}}
 .marca{display:block;margin-top:.4rem;font-size:.92rem;font-weight:600;color:var(--celeste)}
@@ -392,7 +415,7 @@ button.figu:hover{transform:scale(1.04);box-shadow:0 9px 20px rgba(13,20,64,.5);
   #volver{position:static}
   #donde{flex:1;min-width:0;width:auto;max-width:24rem;padding:0 .8rem;font-size:.92rem;grid-template-columns:1fr;justify-content:stretch;gap:.15rem;white-space:nowrap}
   #donde b{font-size:1.15rem}
-  .especial.de-anio h2{font-size:min(3em,8.2cqw)}
+  .especial.de-anio h2{font-size:min(3.4em,10cqw)}
   #donde span span{display:none}
   .seguir{position:static;height:48px;order:1;width:100%;max-width:34rem}
   .pasar{order:2;max-width:34rem}
@@ -420,5 +443,5 @@ button.figu:hover{transform:scale(1.04);box-shadow:0 9px 20px rgba(13,20,64,.5);
   .figu-cerca .de-equipo{margin-top:1.8rem}
 }
 ::view-transition-group(album){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
-@media (prefers-reduced-motion:reduce){.pega,.roto,.salieron li,.dorada .cara::after{animation:none}.cuerpo,.sobre{transition:none}}
+@media (prefers-reduced-motion:reduce){.pega,.roto,.salieron li,.salieron .brilla::before,.dorada .cara::after,.especial-f .cara::after{animation:none}.especial-f .cara::after{opacity:.35}.cuerpo,.sobre{transition:none}}
 .leyendo .cafecito{display:none}
