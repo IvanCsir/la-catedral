@@ -1,0 +1,66 @@
+// El tuit de «Un día como hoy»: arma el de la fecha con datos/efemerides.json y lo publica en X por medio de Buffer. Lo corre .github/workflows/tuit.yml.
+//   node scripts/tuit.mjs                     muestra el de hoy, sin publicar; con BUFFER_CLAVE, además prueba la conexión
+//   node scripts/tuit.mjs --fecha 2027-11-10  muestra el de otro día
+//   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
+//   node scripts/tuit.mjs --publicar          publica el de hoy (hace falta BUFFER_CLAVE)
+// Si un día tiene varias efemérides sale una por año, por turno. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
+import fs from 'fs';
+
+const RAIZ = new URL('../', import.meta.url), SITIO = 'https://ivancsir.github.io/la-catedral/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280;
+const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
+const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
+const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
+const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+// X cuenta doble lo que no es alfabeto latino ni puntuación común (los emojis, por ejemplo)
+const largo = t => [...t].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
+const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
+function texto(e) {
+  const base = `Un día como hoy, en ${e.a}: ${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
+  // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito; si no entra, sólo la última oración, que es el crédito
+  for (const pie of [e.pie, e.pie.split(/(?<=\.) (?=\S)/).at(-1)]) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}`; if (largo(t) <= LARGO) return t; }
+  throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
+}
+function elegir(todas, fecha) {
+  const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y);
+  return v.length ? v[y % v.length] : null;
+}
+
+const q = JSON.stringify; // un texto de JSON también vale como texto de GraphQL
+async function buffer(query) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${clave}` }, body: q({ query }), signal: AbortSignal.timeout(30000) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j || j.errors?.length) throw new Error(`Buffer respondió ${r.status}: ${j?.errors?.map(e => e.message).join('; ') ?? 'sin detalle'}${r.status === 401 ? ' (la clave no sirve o venció)' : ''}`);
+  return j.data;
+}
+async function canal() {
+  const { account } = await buffer('query { account { organizations { id name } } }'), v = [];
+  for (const o of account.organizations) v.push(...(await buffer(`query { channels(input: { organizationId: ${q(o.id)} }) { id name service } }`)).channels);
+  const x = v.filter(c => /^(twitter|x)$/i.test(c.service) && (!canalPedido || c.id === canalPedido));
+  if (x.length !== 1) throw new Error(x.length ? `En Buffer hay ${x.length} cuentas de X. Poné en BUFFER_CANAL el id de una: ${x.map(c => `${c.name} = ${c.id}`).join(', ')}` : `No encontré la cuenta de X en Buffer. Conectadas: ${v.map(c => `${c.name} (${c.service})`).join(', ') || 'ninguna'}`);
+  return x[0];
+}
+
+async function main() {
+  const todas = JSON.parse(fs.readFileSync(new URL('datos/efemerides.json', RAIZ)));
+  if (args.includes('--todos')) {
+    let mal = 0;
+    for (const e of todas) { const t = texto(e), falta = !fs.existsSync(new URL(imagen(e), RAIZ)); mal += falta; console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagen(e)}\n${t}\n`); }
+    console.log(`${todas.length} tuits, ${mal} sin imagen`); process.exitCode = mal ? 1 : 0; return;
+  }
+  if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
+  if (publicar && pedida && pedida !== hoy) throw new Error('Sólo se publica el tuit de hoy: dice «Un día como hoy»');
+  if (publicar && !clave) throw new Error('Falta BUFFER_CLAVE');
+  const fecha = pedida || hoy, e = elegir(todas, fecha);
+  if (!e) decir(`No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
+  else decir(`Tuit del ${fecha} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
+  if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
+  if (!e) return;
+  const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); if (!foto.ok) throw new Error(`La imagen no está en el sitio (${foto.status}): ${url}`);
+  const c = await canal(), { createPost: r } = await buffer(`mutation {
+    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: shareNow, assets: [{ image: { url: ${q(url)} } }] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
+  }`);
+  if (!r?.post) throw new Error(`Buffer no aceptó el tuit: ${r?.message ?? r?.__typename ?? 'sin detalle'}`);
+  decir(`Enviado a Buffer para publicar en ${c.name}.`);
+}
+main().catch(e => { decir(`Error: ${e.message}`); process.exitCode = 1; });

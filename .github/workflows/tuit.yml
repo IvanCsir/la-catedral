@@ -1,0 +1,36 @@
+# Publica en X, por medio de Buffer, la efeméride del día. Cómo se prende: README, «El tuit de Un día como hoy».
+name: Tuit del día
+on:
+  schedule:
+    - cron: '17 13 * * *' # 10:17 en Argentina; GitHub puede demorarlo un rato
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha para probar (2027-11-10). Vacío: hoy'
+        default: ''
+      publicar:
+        description: 'Publicar de verdad el de hoy'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: tuit
+jobs:
+  tuit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - env:
+          BUFFER_CLAVE: ${{ secrets.BUFFER_CLAVE }}
+          BUFFER_CANAL: ${{ vars.BUFFER_CANAL }}
+          FECHA: ${{ inputs.fecha }}
+          # el de todos los días sólo sale con la variable TUITS_ACTIVOS en «si»
+          PUBLICAR: ${{ (github.event_name == 'schedule' && vars.TUITS_ACTIVOS == 'si') || inputs.publicar == true }}
+        run: |
+          args=()
+          if [ -n "$FECHA" ]; then args+=(--fecha "$FECHA"); fi
+          if [ "$PUBLICAR" = "true" ]; then args+=(--publicar); fi
+          node scripts/tuit.mjs "${args[@]}"
