@@ -6,7 +6,7 @@
 // Si un día tiene varias efemérides sale una por año, por turno. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
 
-const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia';
+const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
 const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
@@ -33,22 +33,24 @@ function numeros(t) {
   const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
   return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
 }
-// de lo más completo a lo más corto: el puesto y los números, sólo el puesto, nada
+// de lo más completo a lo más corto: el puesto y los números, el puesto con ganados, empatados y perdidos, sólo el puesto, nada
 function temporada(e) {
   const t = e.y && T[e.y], p = t && puesto(t, e.y); if (!p) return [];
   const n = numeros(t), cab = `📊 La temporada ${e.y}: ${p[0].toLowerCase()}${p.slice(1)}.`;
-  return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, cab] : [cab];
+  return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, `${cab.slice(0, -1)}, con ${n.replace(/.*partidos?: |\. Hizo .*/g, '')}.`, cab] : [cab];
 }
 
 function texto(e) {
-  const base = `🔵 Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
+  // el nombre del club va siempre, arriba, para que el tuit salga al buscarlo en X (el hashtag solo no alcanza y a veces no entra)
+  const base = `🔵 ${CLUB} · Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
   // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito, y el link también. Si no entra todo,
-  // se va achicando la temporada (sin el cierre antes que más corta), después se deja el cierre, y si no, sólo la primera oración del epígrafe y la última, que es el crédito
+  // primero se saca el cierre y se va achicando la temporada, y si no, sólo la primera oración del epígrafe y la última, que es el crédito; lo último que se saca es el link
   const v = e.pie.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : e.pie;
   const link = enlace(e), solo = link.slice(link.indexOf('https:')); // sin el rótulo, para cuando no entra
   const prueba = [];
-  for (const d of temporada(e)) prueba.push([d, e.pie, 1, enlace(e, 1)], [d, e.pie, 0, enlace(e, 1)]);
-  prueba.push(...[[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo]].map(x => ['', ...x]));
+  const ts = temporada(e); if (ts.length) prueba.push([ts[0], e.pie, 1, enlace(e, 1)]); // el cierre sólo si entra todo: el nombre ya está arriba
+  for (const d of ts) prueba.push([d, e.pie, 0, enlace(e, 1)]);
+  prueba.push(...[[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo], [v.at(-1), 0, '']].map(x => ['', ...x]));
   for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }

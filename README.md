@@ -86,7 +86,7 @@ Los módulos respetan el orden original: cada uno solo importa de los anteriores
 
 ## El tuit de Un día como hoy
 
-Todos los días, a las 10:17 de Argentina (GitHub puede demorarlo), `.github/workflows/tuit.yml` busca la efeméride de la fecha y la manda a Buffer, que la publica en X con la foto. Si no hay ninguna, no publica nada; si hay varias, sale una por año, por turno. Lleva cómo le fue al club esa temporada (el puesto y, si entra, los partidos, con las cuentas de `temporadas.html`) y el link a la temporada, la historia o la camiseta (el mismo del botón de la portada). Termina con `#IndependienteRivadavia` (`CIERRE`, en el script), salvo que no entre junto con el crédito de la foto. Para prenderlo:
+Todos los días, a las 10:17 de Argentina (GitHub puede demorarlo), `.github/workflows/tuit.yml` busca la efeméride de la fecha y la manda a Buffer, que la publica en X con la foto. Si no hay ninguna, no publica nada; si hay varias, sale una por año, por turno. Arranca siempre con «Independiente Rivadavia», para que salga al buscarlo en X. Lleva cómo le fue al club esa temporada (el puesto y, si entra, los partidos, con las cuentas de `temporadas.html`) y el link a la temporada, la historia o la camiseta (el mismo del botón de la portada). Termina con `#IndependienteRivadavia` (`CIERRE`, en el script), salvo que no entre junto con el crédito de la foto. Para prenderlo:
 
 1. En Buffer (el plan gratis alcanza), conectar la cuenta de X y crear una clave en Settings → API.
 2. En GitHub, Settings → Secrets and variables → Actions → Secrets: guardar la clave como `BUFFER_CLAVE`. Nunca va en el código.
