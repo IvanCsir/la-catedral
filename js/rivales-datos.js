@@ -102,7 +102,7 @@ export function rivales(libros, nuevas) {
     const n = club(rival, a), id = slug(n); if (!R.has(id)) R.set(id, { id, n, nota: CLUBES[n]?.nota, antes: CLUBES[n]?.antes ?? [], ver: (CLUBES[n]?.ver ?? []).map(slug), escudo: CLUBES[n]?.escudo ?? n, p: [] });
     const tipo = gf == null ? 'x' : amistoso || /Jugaron un amistoso/.test(nota) ? 'a' : fuera ? 'x' : 'o';
     const r = gf == null ? '' : /dieron por ganado/.test(nota) ? 'g' : /dieron por perdido(?! y después se jugó)/.test(nota) ? 'p' : gf > gc ? 'g' : gf < gc ? 'p' : 'e';
-    R.get(id).p.push({ a, torneo, etapa, rival, gf, gc, donde: donde || '', goles, nota, dia: d, tipo, r, orden: d ? dia(d) : 0 });
+    R.get(id).p.push({ a, torneo, etapa, rival, gf, gc, donde: donde || '', goles, nota, dia: d, tipo, r, orden: d ? dia(d) : a > 1967 ? a * 1e4 : 0 }); // de 1968 en adelante, los pocos sin día van al empezar su año
   };
   for (const [a, t] of Object.entries(libros.temporadas)) {
     for (const q of t.torneos) for (const x of q.p) sumar(+a, q.n, /^Gira/.test(q.n), x);

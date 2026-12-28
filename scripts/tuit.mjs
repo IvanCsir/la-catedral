@@ -32,7 +32,8 @@ function puesto(t, a) {
 function numeros(t) {
   const [g, e, p, gf, gc] = t.r ?? [0, 0, 0], n = g + e + p; if (!n) return '';
   const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
-  return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
+  const fuera = t.torneos.filter(q => q.p[0][7]); // los amistosos y la Liga de los juveniles no se cuentan
+  return `${!t.nueva ? 'En la liga' : fuera.length ? `Sin contar ${[fuera.some(q => q.juveniles) && 'la Liga de los juveniles', fuera.some(q => !q.juveniles) && 'los amistosos'].filter(Boolean).join(' ni ')}` : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
 }
 // de lo más completo a lo más corto: el puesto y los números, el puesto con ganados, empatados y perdidos, sólo el puesto, nada
 function temporada(e) {

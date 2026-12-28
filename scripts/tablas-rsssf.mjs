@@ -47,12 +47,12 @@ function bloques(L) {
   });
   return v;
 }
-export function leerTablas(texto, paginas, T, nombre, sueltas) { // T: { año: [torneos] }. Le pone a cada torneo sus tablas: [[título, [[equipo, puntos], …]], …]
+export function leerTablas(texto, paginas, T, nombre, sueltas) { // T: { año: [torneos] }; los de la Liga de los juveniles traen la fila de su tabla (fila), porque varias no cierran con sus partidos. Le pone a cada torneo sus tablas: [[título, [[equipo, puntos], …]], …]
   const cache = new Map, leer = f => cache.get(f) ?? cache.set(f, bloques(texto(f))).get(f), sin = [];
   for (const a in T) for (const t of T[a]) {
     const aparte = APARTE.filter(x => x[0] === +a && x[1] === t.n), r = [0, 0, 0, 0, 0]; t.tablas = [];
     for (const [, , f, c, , , , fuera] of t.p) if (f !== null && !fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; }
-    const pedidas = aparte.length ? aparte : /^(Final|Copa Arg|Reducido|Promoción|Desempate|Serie|Supercopa)|Interior \d{4}$/.test(t.n) ? [] : paginas(+a, t.n).map(f => [a, t.n, f, r]);
+    const pedidas = aparte.length ? aparte : /^(Final|Copa Arg|Reducido|Promoción|Desempate|Serie|Supercopa)|Interior \d{4}$|^Liga Mendocina, (.*final|reducido|promoción)/.test(t.n) ? [] : paginas(+a, t.n).map(f => [a, t.n, f, t.fila || r]);
     for (const [, , f, fila, tit, cuantos] of pedidas) {
       const b = leer(f).find(b => b.f.length > 2 && b.f.length <= (cuantos ?? 99) && b.f.some(x => NOS.test(x.n) && `${x.r}` === `${fila}`)); if (!b) continue;
       t.tablas.push([tit ?? '', b.f.map(x => [NOS.test(x.n) ? 'Independiente Rivadavia' : (n => FIJOS[n] ?? n)(equipo(x.n, f, nombre)), x.pt]), `${f}:${b.i}`, b.f.reduce((s, x) => [s[0] + x.r[0] - x.r[2], s[1] + x.r[3] - x.r[4]], [0, 0]), b.f.map(x => x.k)]); if (!aparte.length) break;

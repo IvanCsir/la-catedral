@@ -1,5 +1,5 @@
 // Arma datos/temporadas-1968-2026.json: los partidos de la Lepra que registra RSSSF desde 1968, para temporadas.html. Los de Mendoza (la Liga
-// hasta 1995, el Regional, el Interior, los amistosos) y los goleadores los lee partidos-mendoza.mjs; los seis Nacionales salen de nacionales-1968-1982.json.
+// hasta 1995 y la de los juveniles de 1997 a 2009, que no se cuenta, el Regional, el Interior, los amistosos) y los goleadores los lee partidos-mendoza.mjs; los seis Nacionales salen de nacionales-1968-1982.json.
 //   node scripts/partidos-rsssf.mjs <carpeta> --bajar      baja las páginas de RSSSF a esa carpeta (una sola vez)
 //   node scripts/partidos-rsssf.mjs <carpeta> [--escribir]  las lee, controla cada torneo contra la tabla de RSSSF y escribe el JSON
 // Lo que RSSSF no trae o tiene mal (la Libertadores 2026, los goleadores recientes, los fallos de escritorio) y el texto de cada hoja están en datos/partidos-aparte.json.
@@ -135,18 +135,19 @@ for (const f in P) {
 const aparte = JSON.parse(fs.readFileSync(new URL('datos/partidos-aparte.json', aqui)));
 for (const [a, n, ...p] of aparte.partidos) torneo(a, n).p.push(p);
 for (const [f, buena] of Object.entries(aparte.fechas)) for (const t of Object.values(T).flat()) for (const p of t.p) if (p[8] === f) p[8] = buena;
-const orden = p => { const [d, m, y] = p[8].replace(/^(\d+) al \d+\//, '$1/').replace(/ al .*\//, '/').split('/'); return y * 1e4 + m * 100 + +d; }; // de «16 al 19/3/2000», el primer día
-for (const a in T) for (const t of T[a]) t.p.sort((p, q) => orden(p) - orden(q));
+const orden = p => { if (!p?.[8]) return NaN; const [d, m, y] = p[8].replace(/^(\d+) al \d+\//, '$1/').replace(/ al .*\//, '/').split('/'); return y * 1e4 + m * 100 + +d; }; // de «16 al 19/3/2000», el primer día
+const ordenar = t => { if (t.p.every(p => p[8])) t.p.sort((p, q) => orden(p) - orden(q)); }, empieza = t => orden(t.p[0]); // si hay partidos sin día, quedan en el orden de la página
+for (const a in T) for (const t of T[a]) ordenar(t);
 // ---------- Mendoza, los Nacionales y los goleadores ----------
 const plano = f => { const b = fs.readFileSync(`${dir}/${f}.html`); let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); } return t.replace(/<[^>\n]*>/g, '').replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').split(/\r?\n/); };
 const mza = leerMendoza(plano), nac = JSON.parse(fs.readFileSync(new URL('datos/nacionales-1968-1982.json', aqui))).nacionales, controles = [];
 for (const p of aparte.amistosos) { const v = mza.amistosos[p[8].split('/')[2]] ??= [], i = v.findIndex(q => q[8] === p[8]); if (i < 0) v.push(p); else v[i] = p; } // los que la lista general no trae o trae con menos datos
-for (const [a, n, p, control] of mza.ligas) { torneo(a, n).p.push(...p); if (control) controles.push([a, n, control]); }
+for (const [a, n, p, control, juveniles] of mza.ligas) { const t = torneo(a, n); t.p.push(...p); if (juveniles) Object.assign(t, { juveniles: 1, fila: control }); if (control) controles.push([a, n, control]); }
 for (const a in nac) torneo(+a, `Campeonato Nacional ${a}`).p.push(...nac[a].partidos.map(([dia, donde, rival, gf, gc, goles]) => ['', rival, gf, gc, donde === 'M' ? 'L' : donde, gf ? goles || null : '', donde === 'M' ? 'En el Malvinas Argentinas.' : null, 0, `${dia}/${a === '1977' && dia.endsWith('/1') ? 1978 : a}`]));
 const dias = f => { const [d, m, y] = f.replace(/^(\d+)(\/\d+)? al (\d+)\/(\d+)\//, (_, d, m, _h, n) => `${d}${m ?? '/' + n}/`).split('/').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
 const claves = n => n.replace(/Comisión de Actividades Infantiles/, 'CAI').toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').split(' ').filter(x => x.length > 2 && !/^(club|deportivo|atletico|san|los|las|del|juniors|buenos|aires)$/.test(x)), usados = new Set;
 const autores = new Map; // partido → [[nombre, goles]], para sumar los goleadores del año
-for (const a in T) for (const t of T[a]) for (const p of t.p) if (p[2] !== null) {
+for (const a in T) for (const t of T[a]) if (!t.juveniles) for (const p of t.p) if (p[2] !== null) {
   const w = claves(p[1]), g = mza.goles.filter(g => !usados.has(g) && g.gf === p[2] && g.gc === p[3] && Math.abs(dias(g.fecha) - dias(p[8])) <= 9 && claves(g.rival).some(x => w.includes(x) || (x.length > 4 && w.some(z => z.startsWith(x.slice(0, 5)))))).sort((x, y) => Math.abs(dias(x.fecha) - dias(p[8])) - Math.abs(dias(y.fecha) - dias(p[8])))[0];
   if (!g) continue; usados.add(g); if (g.v) { for (const x of g.v) x[0] = x[0].replace('Valdermarín', 'Valdemarín'); autores.set(p, g.v); if (p[5] === null) p[5] = escribir(g.v); }
   if (a === '2000' || / al /.test(p[8])) p[8] = g.fecha; // la página de esa temporada sólo da el día en que empezó cada fecha
@@ -156,19 +157,21 @@ for (const a in T) for (const t of T[a]) for (const p of t.p) if (p[2] !== null)
 const num = p => +(p?.[0].match(/^Fecha (\d+)$/)?.[1] ?? NaN);
 for (const t of Object.values(T).flat()) t.p.forEach((p, i, v) => { if (num(p) === num(v[i - 1]) && num(v[i + 1]) === num(p) + 2) p[0] = `Fecha ${num(p) + 1}`; });
 for (const a of [2025, 2026]) for (const t of T[a]) if (/^Torneo (Apertura|Clausura)/.test(t.n) && t.p[16]) t.p[16][0] = 'Octavos de final';
-for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = [...Object.values(T).flat().flatMap(t => t.p), ...Object.values(mza.amistosos).flat()].filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
+const deLaPrimera = () => Object.values(T).flat().filter(t => !t.juveniles).flatMap(t => t.p); // las correcciones van por el día, y ese día pudieron jugar también los juveniles
+for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = [...deLaPrimera(), ...Object.values(mza.amistosos).flat()].filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
 for (const [f, buena] of Object.entries(aparte.fechas)) for (const [a, v] of Object.entries(mza.amistosos)) for (const p of v.filter(q => q[8] === f)) { // después de los goles, que van con la fecha de RSSSF; puede cambiar de año
   p[8] = buena; const b = buena.split('/')[2]; if (b !== a) { v.splice(v.indexOf(p), 1); (mza.amistosos[b] ??= []).push(p); }
 }
-for (const [fecha, r] of Object.entries(aparte.resultados)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Resultado del ${fecha}: ${v.length} partidos`); [v[0][2], v[0][3]] = r; } // los que RSSSF tiene al revés
-for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = Object.values(T).flat().flatMap(t => t.p).filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
+for (const [fecha, r] of Object.entries(aparte.resultados)) { const v = deLaPrimera().filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Resultado del ${fecha}: ${v.length} partidos`); [v[0][2], v[0][3]] = r; } // los que RSSSF tiene al revés
+for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = deLaPrimera().filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
 
-let mal = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , n, fuera] of v) if (f === null) r[/^Ganó/.test(n) ? 0 : 2]++; else if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
-for (const [a, n, control] of [...Object.values(P).flat().map(s => [s[1], s[2], s[4]]), ...controles]) if (a && control) { const s = suma(torneo(a, n).p); if (`${s}` !== `${control}`) { mal++; console.log(`≠ ${n}: partidos ${s.join('-')}, tabla ${control.join('-')}`); } }
+let mal = 0, malJuveniles = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , n, fuera] of v) if (f === null) r[/^Ganó/.test(n) ? 0 : 2]++; else if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
+for (const [a, n, control] of [...Object.values(P).flat().map(s => [s[1], s[2], s[4]]), ...controles]) if (a && control) { const s = suma(torneo(a, n).p); if (`${s}` !== `${control}`) { if (torneo(a, n).juveniles) malJuveniles++; else mal++; console.log(`≠ ${n}: partidos ${s.join('-')}, tabla ${control.join('-')}`); } }
 for (const x of avisos) console.log('día', x);
 const enCrudo = new Map([['arg3-int98', texto('arg3-int98')]]), paraTablas = f => enCrudo.get(f) ?? enCrudo.set(f, fs.existsSync(`${dir}/${f}.html`) ? plano(f) : []).get(f);
-const paginasDe = a => { const y = String(a).slice(2); return [`arg-mendoza${y}`, `arg-mendoza-prov${y}`, `arg${y}`, `argint${String(a - 1).slice(2)}b`, `arg3-int${y}`, `arg2-${y}`, `arg2-${a}`, `arg${a}`, `arg${a + 1}`, `arg${a}a`]; };
+const paginasDe = a => { const y = String(a).slice(2); return [`arg-mendoza${y}`, `arg-mendoza-prov${y}`, `arg${y}`, `argint${String(a - 1).slice(2)}b`, `arg3-int${y}`, `arg2-${y}`, `arg2-${a}`, `arg${a}`, `arg${a + 1}`, `arg${a}a`, `arg-mendoza${String(a - 1).slice(2)}`]; }; // la Liga de los juveniles que empezó a mitad del año anterior
 const sinTabla = leerTablas(paraTablas, paginasDe, T, nombre, aparte.tablas); if (sinTabla.length) console.log('sin tabla:', sinTabla.join('; '));
+for (const t of Object.values(T).flat()) if (t.juveniles) for (const p of t.p) p[7] = 1; // ya controlados con su tabla: se ven pero no se cuentan
 if (op.includes('--tablas')) for (const a in T) for (const t of T[a]) for (const [tit, v, de] of t.tablas) console.log(`${a} ${t.n}${tit && `, ${tit}`} (${de ?? 'Wikipedia'}): ${v.map((x, i) => `${i + 1} ${x[0]} ${x[1]}`).join(' · ')}`);
 
 // ---------- los planteles y las formaciones ----------
@@ -201,18 +204,18 @@ const mejores = v => { // sólo si se sabe quién hizo todos los goles del año
   const c = {}; for (const p of v) { if (!p[2]) continue; const g = quienes(p); if (!g) return []; for (const [n, k, og] of g) if (!og) { const ap = sinIniciales(n), x = c[ap] ??= { t: 0, n: {} }; x.t += k; x.n[n] = (x.n[n] ?? 0) + k; } }
   return Object.entries(c).flatMap(([ap, x]) => { const ini = Object.keys(x.n).filter(n => n !== ap); return ini.length > 1 ? Object.entries(x.n).map(([n, k]) => [n.replace(/\.(?=\S)/g, '. '), k]) : [[ap, x.t]]; }).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0])).filter(x => x[1] > 1).slice(0, 12);
 };
-for (const a of Object.keys(T).sort()) {
-  const h = aparte.hojas[a]; if (!h) throw new Error('Falta la hoja de ' + a); const p = T[a].flatMap(t => t.p), am = mza.amistosos[a]; T[a].forEach(t => t.p.sort((x, y) => orden(x) - orden(y)));
+for (const a of Object.keys(T).sort()) { // los torneos de los juveniles van después de los de la Primera y como vienen, que es en orden
+  const h = aparte.hojas[a]; if (!h) throw new Error('Falta la hoja de ' + a); const p = T[a].filter(t => !t.juveniles).flatMap(t => t.p), am = mza.amistosos[a]; T[a].forEach(ordenar);
   const equipos = aparte.formaciones[a] ? [formacion(aparte.formaciones[a])] : [];
-  temporadas[a] = { ...h, equipos, torneos: T[a].sort((p, q) => orden(p.p[0]) - orden(q.p[0])), plantel: corregido(conGoleadores(plantel(a), p, equipos[0], aparte.planteles[a]), a), goles: nac[a] ? nac[a].goleadores : mejores(p), ...(nac[a] && { golesDe: 'el Nacional' }), notas: [...(h.notas ?? []), ...(nac[a] ? [`Técnico en el Nacional: ${nac[a].dt}.`] : [])], r: suma(p) };
+  temporadas[a] = { ...h, equipos, torneos: [...T[a].filter(t => !t.juveniles).sort((p, q) => empieza(p) - empieza(q)), ...T[a].filter(t => t.juveniles)], plantel: corregido(conGoleadores(plantel(a), p, equipos[0], aparte.planteles[a]), a), goles: nac[a] ? nac[a].goleadores : mejores(p), ...(nac[a] && { golesDe: 'el Nacional' }), notas: [...(h.notas ?? []), ...(nac[a] ? [`Técnico en el Nacional: ${nac[a].dt}.`] : [])], r: suma(p) };
   if (am) temporadas[a].torneos.push({ n: 'Amistosos y torneos cortos', p: am.sort((x, y) => orden(x) - orden(y)) });
 }
 const viejos = Object.fromEntries(Object.entries(mza.amistosos).filter(([a]) => a < 1968 && a !== '1937').map(([a, v]) => [a, v.sort((x, y) => orden(x) - orden(y))])); // los de 1937, la gira por América, están en los libros
-const todos = Object.values(temporadas).flatMap(t => t.torneos.flatMap(q => q.p));
-console.log(`${todos.length} partidos en ${Object.keys(temporadas).length} temporadas; ${mal} torneos no cierran con su tabla; sin goleadores: ${todos.filter(p => p[2] && p[5] === null).length}`);
+const todos = Object.values(temporadas).flatMap(t => t.torneos.filter(q => !q.juveniles).flatMap(q => q.p)), juveniles = Object.values(temporadas).flatMap(t => t.torneos.filter(q => q.juveniles).flatMap(q => q.p));
+console.log(`${todos.length} partidos en ${Object.keys(temporadas).length} temporadas, y ${juveniles.length} de la Liga de los juveniles; ${mal} torneos no cierran con su tabla (y ${malJuveniles} de los juveniles, casi todos por un gol o dos: así están en RSSSF); sin goleadores: ${todos.filter(p => p[2] && p[5] === null).length}`);
 if (op.includes('--rivales')) console.log([...new Set(todos.map(p => p[1]))].sort().join(' | '));
 if (op.includes('--escribir')) {
   const linea = o => JSON.stringify(o); // un partido por renglón, para que se lea el diff
-  const s = Object.entries(temporadas).map(([a, t]) => { const { torneos, ...r } = t; return `"${a}":{${linea(r).slice(1, -1)},"torneos":[\n${torneos.map(q => `{"n":${linea(q.n)},${q.tablas?.length ? `"tablas":${linea(q.tablas.map(x => x.slice(0, 2)))},` : ''}"p":[\n${q.p.map(linea).join(',\n')}\n]}`).join(',\n')}\n]}`; }).join(',\n');
+  const s = Object.entries(temporadas).map(([a, t]) => { const { torneos, ...r } = t; return `"${a}":{${linea(r).slice(1, -1)},"torneos":[\n${torneos.map(q => `{"n":${linea(q.n)},${q.juveniles ? '"juveniles":1,' : ''}${q.tablas?.length ? `"tablas":${linea(q.tablas.map(x => x.slice(0, 2)))},` : ''}"p":[\n${q.p.map(linea).join(',\n')}\n]}`).join(',\n')}\n]}`; }).join(',\n');
   fs.writeFileSync(new URL('datos/temporadas-1968-2026.json', aqui), `{"fuente":${linea(aparte.fuente)},"temporadas":{\n${s}\n},"amistosos":{\n${Object.entries(viejos).map(([a, v]) => `"${a}":[\n${v.map(linea).join(',\n')}\n]`).join(',\n')}\n}}\n`);
 }

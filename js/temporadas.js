@@ -60,7 +60,8 @@ function puesto(t) {
 function numeros(t) {
   if (!t.r) return ''; const [g, e, p, gf, gc] = t.r, n = g + e + p; if (!n) return '';
   const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
-  return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
+  const fuera = t.torneos.filter(q => q.p[0][7]); // los amistosos y la Liga de los juveniles no se cuentan
+  return `${!t.nueva ? 'En la liga' : fuera.length ? `Sin contar ${[fuera.some(q => q.juveniles) && 'la Liga de los juveniles', fuera.some(q => !q.juveniles) && 'los amistosos'].filter(Boolean).join(' ni ')}` : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
 }
 function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
   const hubo = gf !== null, c = !hubo || fuera ? 'n' : gf > gc ? 'g' : gf < gc ? 'p' : 'e0', q = [];
@@ -113,7 +114,7 @@ function pintar() {
   $('cronica').hidden = !t.cronica; $('cronica').innerHTML = t.cronica ? `<h3>La temporada, contada</h3>${t.cronica.map(x => `<p>${esc(x)}</p>`).join('')}<p class="de">Según «El campeón del pueblo», de Cristian Minich, tomo ${anio < 1930 ? 1 : anio < 1944 ? 2 : 3}.</p>` : '';
   $('mas').hidden = fotos.length < 2; $('mas').innerHTML = fotos.length < 2 ? '' : `<h3>Más fotos de ${anio}</h3><div class="fotos">${fotos.slice(1).map((x, i) => `<figure><a href="${x.foto}" data-i="${i + 1}"><img src="${x.foto}" width="${x.w}" height="${x.h}" alt="${esc(x.pie)}" loading="lazy" decoding="async"></a><figcaption>${pieFoto(x)}</figcaption></figure>`).join('')}</div>`;
   $('gira').hidden = !gira; if (gira) { $('gira').innerHTML = `<h3>El equipo de la gira</h3><figure><img src="${gira.foto}" width="${gira.w}" height="${gira.h}" alt="El equipo con camiseta de franjas celestes y blancas" loading="lazy"><figcaption>${pieFoto(gira)}</figcaption></figure><figure><ul class="cancha" style="--remera:#6fb3e0"></ul><figcaption>${esc(formacion(gira))}</figcaption></figure>`; once($('gira').querySelector('.cancha'), gira.once); }
-  $('partidos').innerHTML = t.torneos.map(q => `<section><h3>${esc(q.n)}</h3><ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
+  $('partidos').innerHTML = t.torneos.map(q => `<section><h3>${esc(q.n)}</h3>${q.juveniles ? '<p class="juveniles">La jugó un equipo de juveniles: estos partidos no se cuentan.</p>' : ''}<ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
   const propios = t.goles.filter(g => !g[2]), contra = t.goles.filter(g => g[2]);
   $('goleadores').hidden = !propios.length; $('goleadores').innerHTML = `<h3>Goleadores${t.golesDe ? ` en ${esc(t.golesDe)}` : ''}</h3><table><thead><tr><th scope="col">Jugador</th><th scope="col">Goles</th></tr></thead><tbody>${propios.map(([n, c]) => `<tr><th scope="row">${esc(alReves(n))}</th><td>${c}</td></tr>`).join('')}</tbody></table>${contra.length ? `<p class="contra">En contra: ${lista(contra.map(([n, c, q]) => `${esc(alReves(n))} (${esc(q)})${c > 1 ? `, ${c}` : ''}`))}.</p>` : ''}`;
   const con = t.torneos.flatMap(q => (q.tablas ?? (q.tabla?.length ? [['', q.tabla]] : [])).map(([z, v]) => [q.n + (z && `, ${z}`), v])); $('tabla').hidden = !con.length;

@@ -89,7 +89,7 @@ export function sumarHojas({ jugadores, historicos, anios, temporadas = {} }, { 
     // la formación y los goles nombran de otra manera: valen si en el año hay uno solo que pueda ser
     const alguien = x => { const n = x.replace('Vaporacki', 'Vaporaki'), [pila, ap] = partir(n), v = de.has(n) ? [de.get(n)] : [...new Set(de.values())].filter(p => p.ap === ap && compatibles(pila, p.pila)); return v.length === 1 ? v[0] : null; };
     if (F[a]) for (const [n, pos] of Object.entries(puestos(F[a][2]))) { const p = alguien(n); if (p) { (p.titular ??= new Set).add(a); p.puesto[a] = p.puesto[a] && !DE_LINEA.includes(p.puesto[a]) ? p.puesto[a] : pos; } else avisos.push(`${a} ${n}, de la formación: no se sabe quién es`); }
-    for (const t of T[a].torneos) if (!/amistosos/i.test(t.n)) for (const x of t.p) for (const g of (x[2] && x[5] ? x[5].split(/, (?!uno|de penal|\d)| y /) : [])) {
+    for (const t of T[a].torneos) if (!/amistosos/i.test(t.n) && !t.juveniles) for (const x of t.p) for (const g of (x[2] && x[5] ? x[5].split(/, (?!uno|de penal|\d)| y /) : [])) {
       if (/contra/.test(g)) continue; const p = alguien(g.replace(/ \(.*/, '')); if (p) p.goles[a] = (p.goles[a] || 0) + +(g.match(/\((\d)/)?.[1] ?? 1);
     }
     for (const [n, g] of T[a].golesDe ? [] : T[a].goles) { const p = alguien(n); if (p) (p.total ??= {})[a] = g; }

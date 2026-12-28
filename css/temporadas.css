@@ -95,6 +95,7 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .planilla{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.4rem clamp(1.6rem,4vw,4rem);align-items:start;margin-top:clamp(2.2rem,4.5vw,3.6rem)}
 .planilla section+section,#partidos section+section{margin-top:2.4rem}
 .planilla h3{margin-bottom:.7rem}
+.planilla h3+.juveniles{margin:-.3rem 0 .7rem;color:#3c4872}
 .fechas li{display:grid;grid-template-columns:8.6rem 4.6rem minmax(0,1.1fr) minmax(0,1.3fr);gap:.1rem 1rem;align-items:center;padding:.42rem 0;border-top:1px solid rgba(23,34,107,.18);min-height:44px}
 .fechas .e{color:#3c4872;font-size:.98rem;font-variant-numeric:tabular-nums;line-height:1.25}
 .fechas .m{display:grid;place-items:center;min-height:32px;border-radius:3px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;box-shadow:inset 0 0 0 2px var(--azul)}
