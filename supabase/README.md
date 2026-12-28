@@ -23,6 +23,8 @@ El inicio de sesión usa el botón propio de Google (Google Identity Services, I
 - Intentos perdidos por tiempo (`js/reloj.js`): se mandan con un valor reservado, sin cambios en la base. Id 0 en `quien_dia` y `escudo_dia`, temporada '0000' en `camiseta_dia` y año 2100 en `anio_dia`.
 - `mis_resultados()`: los resultados de la cuenta, para tener la misma racha en todos los dispositivos.
 
+- El álbum de figuritas (`album.sql` y después `figuritas.sql`): ver «El álbum de figuritas», más abajo.
+
 Enviar, el perfil y `mis_resultados` solo los puede usar `authenticated`; los rankings y resúmenes, cualquiera. Un resultado por día y por cuenta (no se pisa).
 
 ### Configurar el inicio de sesión con Google
@@ -52,6 +54,16 @@ Hay que hacerlo antes de publicar las páginas con el botón de X; si no, el bot
    - La API de X se paga por uso, con crédito cargado de antemano: cada ingreso con X lee el perfil una vez. Conviene poner un tope de gasto. Sin crédito, el ingreso con X falla; el de Google sigue andando.
 2. **Supabase → Authentication → Sign In / Providers → X / Twitter (OAuth 2.0)** (no la vieja, OAuth 1.0a): activalo, pegá el ID y el secreto, y dejá que entren cuentas sin mail (**Allow users without an email**), porque hay cuentas de X que sólo tienen teléfono.
 3. Las direcciones de *URL Configuration* son las mismas que para Google.
+
+## El álbum de figuritas (`album.sql` + `figuritas.sql`)
+
+Se aplican en ese orden, después de `cuentas.sql` y de los seis juegos: `album.sql` usa `perfiles`, `hoy_ar()` y las tablas `*_dia`. `album.sql` crea las tablas y las funciones, y corre una sola vez: para cambiar una función que ya está en la base hay que usar `create or replace`. `figuritas.sql` carga el catálogo y se puede correr las veces que haga falta.
+
+- Tablas: `figuritas` (el catálogo), `albumes` (sobres, días seguidos y código de invitación de cada cuenta), `tengo` (las figuritas de cada uno), `pedidos` (los cambios, esperando o hechos) y `premios` (los sobres ganados, uno por fila). Están cerradas, como las de los juegos.
+- Todas las funciones que usa la página piden cuenta, de Google o de X, y apodo; con apodo solo no se puede juntar. Son `mi_album()`, `abrir_sobre()`, `pegar(p_figuritas)`, `canjear(p_figurita)`, `publicar_cambio(p_ofrece, p_busca, p_cualquiera)`, `cancelar_cambio(p_id)`, `ver_cambios()`, `ver_premios(p_ids)` y `aceptar_invitacion(p_codigo)`. Qué hace cada una está al principio de `album.sql`.
+- Los sobres los sortea el servidor: dos por día, que se juntan hasta seis, y aparte los ganados (los seis juegos del día, siete días seguidos, el primer cambio del día y las invitaciones), que no vencen.
+- `figuritas.sql` lo escribe `node scripts/generar-album.mjs` junto con `datos/album.json`: no se edita a mano, y hay que ejecutarlo cada vez que cambia el álbum. Las que ya no están quedan con `fuera = true`: no salen más, pero quien las tiene las conserva.
+- Si cambia lo que se guarda o lo que ven los demás, hay que actualizar `privacidad.html`.
 
 ## Por dispositivo (`ranking.sql`, retirado)
 

@@ -1,7 +1,7 @@
 -- El álbum de figuritas y los cambios entre hinchas. Va después de cuentas.sql y de los juegos: usa perfiles, hoy_ar()
 -- y las tablas *_dia de los seis juegos. Las figuritas que existen se cargan con figuritas.sql (sale de `node scripts/generar-album.mjs`).
 --
--- Como en los juegos, nadie toca las tablas directo. Todas estas funciones piden sesión de Google y apodo (perfiles):
+-- Como en los juegos, nadie toca las tablas directo. Todas estas funciones piden sesión, de Google o de X, y apodo (perfiles):
 --   mi_album()                              sobres, figuritas, pedidos y cambios de quien llama
 --   abrir_sobre()                           doce al azar entre todas; {salen, estrenos, album}
 --   pegar(figuritas)                        las nuevas que ya se vieron en su hoja
