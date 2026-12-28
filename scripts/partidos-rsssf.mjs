@@ -14,7 +14,7 @@ if (!dir) { console.error('Falta la carpeta'); process.exit(1); }
 // El control es [ganados, empatados, perdidos, goles a favor, en contra] de la tabla de RSSSF.
 const P = {
   'arg3-int95': [[0, 1995, 'Torneo del Interior 1994/95, primera etapa', 't', [5, 1, 2, 10, 7]], [2265, 1995, 'Torneo del Interior 1994/95, segunda etapa', 't', [1, 2, 3, 6, 15]]],
-  'arg3-int96': [[0, 1996, 'Argentino A 1995/96, Zona Centro', 't', [7, 4, 3, 29, 14]], [560, 1996, 'Argentino A 1995/96, Zona Campeonato', 't', [6, 3, 5, 21, 21]], [1120, 1996, 'Argentino A 1995/96, fase final', 't', [4, 2, 4, 12, 14]]],
+  'arg3-int96': [[0, 1995, 'Argentino A 1995/96, Zona Centro', 'c', [7, 4, 3, 29, 14]], [560, 1996, 'Argentino A 1995/96, Zona Campeonato', 't', [6, 3, 5, 21, 21]], [1120, 1996, 'Argentino A 1995/96, fase final', 't', [4, 2, 4, 12, 14]]],
   'arg3-int97': [[0, 1997, 'Argentino A 1996/97, Zona Cuyo', 't', [3, 2, 3, 10, 6]], [515, 1997, 'Argentino A 1996/97, segunda fase', 't', [7, 2, 5, 20, 16]], [820, 1997, 'Argentino A 1996/97, fase final', 't', [5, 1, 2, 16, 7]]],
   'arg3-int98': [[0, 1998, 'Argentino A 1997/98, primera fase', 't', [7, 4, 5, 21, 14]]],
   'arg3-int99': [[0, 1999, 'Argentino A 1998/99, primera fase', 't', [8, 4, 2, 28, 17]], [233, 1999, 'Argentino A 1998/99, fase final', 't', [7, 1, 2, 21, 9]]],
@@ -169,7 +169,7 @@ let mal = 0, malJuveniles = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; fo
 for (const [a, n, control] of [...Object.values(P).flat().map(s => [s[1], s[2], s[4]]), ...controles]) if (a && control) { const s = suma(torneo(a, n).p); if (`${s}` !== `${control}`) { if (torneo(a, n).juveniles) malJuveniles++; else mal++; console.log(`≠ ${n}: partidos ${s.join('-')}, tabla ${control.join('-')}`); } }
 for (const x of avisos) console.log('día', x);
 const enCrudo = new Map([['arg3-int98', texto('arg3-int98')]]), paraTablas = f => enCrudo.get(f) ?? enCrudo.set(f, fs.existsSync(`${dir}/${f}.html`) ? plano(f) : []).get(f);
-const paginasDe = a => { const y = String(a).slice(2); return [`arg-mendoza${y}`, `arg-mendoza-prov${y}`, `arg${y}`, `argint${String(a - 1).slice(2)}b`, `arg3-int${y}`, `arg2-${y}`, `arg2-${a}`, `arg${a}`, `arg${a + 1}`, `arg${a}a`, `arg-mendoza${String(a - 1).slice(2)}`]; }; // la Liga de los juveniles que empezó a mitad del año anterior
+const paginasDe = a => { const y = String(a).slice(2); return [`arg-mendoza${y}`, `arg-mendoza-prov${y}`, `arg${y}`, `argint${String(a - 1).slice(2)}b`, `arg3-int${y}`, `arg2-${y}`, `arg2-${a}`, `arg${a}`, `arg${a + 1}`, `arg${a}a`, `arg-mendoza${String(a - 1).slice(2)}`, ...(a === 1995 ? ['arg3-int96'] : [])]; }; // la Liga de los juveniles que empezó a mitad del año anterior; la Zona Centro del Argentino A 1995/96 va en 1995
 const sinTabla = leerTablas(paraTablas, paginasDe, T, nombre, aparte.tablas); if (sinTabla.length) console.log('sin tabla:', sinTabla.join('; '));
 for (const t of Object.values(T).flat()) if (t.juveniles) for (const p of t.p) p[7] = 1; // ya controlados con su tabla: se ven pero no se cuentan
 if (op.includes('--tablas')) for (const a in T) for (const t of T[a]) for (const [tit, v, de] of t.tablas) console.log(`${a} ${t.n}${tit && `, ${tit}`} (${de ?? 'Wikipedia'}): ${v.map((x, i) => `${i + 1} ${x[0]} ${x[1]}`).join(' · ')}`);
