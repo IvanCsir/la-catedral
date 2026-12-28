@@ -104,10 +104,12 @@ function pintar() {
   $('anio').textContent = anio; $('antes').disabled = anio === ANIOS[0]; $('despues').disabled = anio === ANIOS.at(-1);
   $('puesto').textContent = puesto(t); $('puesto').classList.toggle('campeon', !!(t.nueva ? t.ganados.length : t.ganados.includes('liga')));
   $('lema').textContent = t.titulo; $('resumen').textContent = t.res; $('numeros').textContent = numeros(t); $('numeros').hidden = !numeros(t);
-  const k = prenda(), im = e?.foto ? e : t.foto, f = $('foto'); f.closest('figure').classList.toggle('prenda', !im); // sin foto de ese año va la camiseta
+  const k = prenda(), im = e?.foto ? e : t.foto ?? t.fotos?.[0], f = $('foto'); fotos = im ? [im, ...(t.fotos ?? []).filter(x => x !== im)] : []; f.closest('figure').classList.toggle('prenda', !im); // sin foto de ese año va la camiseta
   f.width = im?.w ?? 585; f.height = im?.h ?? 640; f.src = im?.foto ?? `camisetas/3d/${k.id}.webp`; f.alt = im ? `Foto de la temporada ${anio}` : ''; $('pie').innerHTML = im ? pieFoto(im) : `<a href="camisetas.html#c${k.id}">${esc(k.t)}</a>`;
   $('medio').hidden = !e?.once.length; if (e?.once.length) { once(cancha, e.once); cancha.style.setProperty('--remera', anio < 1919 ? '#6d1a2d' : '#17226b'); $('formacion').textContent = formacion(e); }
   $('ropa').hidden = !k || !im; if (k) { $('ropa').href = `camisetas.html#c${k.id}`; $('ropaFoto').src = `camisetas/3d/${k.id}.webp`; $('ropaPie').textContent = k.t; }
+  f.classList.toggle('agranda', !!im); f.onclick = im ? () => ampliar(0) : null;
+  $('mas').hidden = fotos.length < 2; $('mas').innerHTML = fotos.length < 2 ? '' : `<h3>Más fotos de ${anio}</h3><div class="fotos">${fotos.slice(1).map((x, i) => `<figure><a href="${x.foto}" data-i="${i + 1}"><img src="${x.foto}" width="${x.w}" height="${x.h}" alt="${esc(x.pie)}" loading="lazy" decoding="async"></a><figcaption>${pieFoto(x)}</figcaption></figure>`).join('')}</div>`;
   $('gira').hidden = !gira; if (gira) { $('gira').innerHTML = `<h3>El equipo de la gira</h3><figure><img src="${gira.foto}" width="${gira.w}" height="${gira.h}" alt="El equipo con camiseta de franjas celestes y blancas" loading="lazy"><figcaption>${pieFoto(gira)}</figcaption></figure><figure><ul class="cancha" style="--remera:#6fb3e0"></ul><figcaption>${esc(formacion(gira))}</figcaption></figure>`; once($('gira').querySelector('.cancha'), gira.once); }
   $('partidos').innerHTML = t.torneos.map(q => `<section><h3>${esc(q.n)}</h3><ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
   const propios = t.goles.filter(g => !g[2]), contra = t.goles.filter(g => g[2]);
@@ -120,6 +122,17 @@ function pintar() {
   for (const [id, d, n] of [['abajoAntes', -1, 'Volver a'], ['abajoDespues', 1, 'Seguir con']]) { const a = vecino(anio, d); $(id).hidden = !a; $(id).textContent = `${n} ${a}`; }
   marcar();
 }
+// ---------- las fotos en grande: la de arriba y las de «Más fotos», con flechas (como en historia.html) ----------
+let fotos = [], cual = 0;
+const lupa = $('lupa'), grande = $('lupaFoto');
+function mostrar(i) { cual = (i + fotos.length) % fotos.length; const x = fotos[cual]; grande.src = x.foto; grande.alt = x.pie; $('lupaPie').textContent = x.pie + (x.cr ? ` ${x.cr}.` : ''); $('lupaAntes').hidden = $('lupaDespues').hidden = fotos.length < 2; }
+function ampliar(i) { mostrar(i); lupa.showModal(); document.documentElement.style.overflow = 'hidden'; }
+$('mas').addEventListener('click', ev => { const a = ev.target.closest('a[data-i]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); ampliar(+a.dataset.i); });
+$('lupaAntes').onclick = () => mostrar(cual - 1); $('lupaDespues').onclick = () => mostrar(cual + 1); $('lupaCerrar').onclick = () => lupa.close();
+lupa.onclick = ev => { if (!ev.target.closest('button, img, figcaption')) lupa.close(); };
+lupa.onkeydown = ev => { if (ev.key === 'ArrowLeft') mostrar(cual - 1); else if (ev.key === 'ArrowRight') mostrar(cual + 1); };
+lupa.onclose = () => { document.documentElement.style.overflow = ''; };
+
 function ir(a, { suave = true, url = true } = {}) { if (a === anio) return; anio = a; pintar(); centrar(suave); if (url) history.replaceState(null, '', `#${a}`); }
 $('antes').onclick = () => ir(vecino(anio, -1)); $('despues').onclick = () => ir(vecino(anio, 1));
 for (const [id, d] of [['abajoAntes', -1], ['abajoDespues', 1]]) $(id).onclick = () => { ir(vecino(anio, d)); $('hoja').focus({ preventScroll: true }); $('hoja').scrollIntoView({ behavior: 'instant' }); };

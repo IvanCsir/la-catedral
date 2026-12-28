@@ -80,6 +80,15 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .gira{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.6rem clamp(1.6rem,4vw,3rem);align-items:start;margin-top:2.4rem}
 .gira h3{grid-column:1/-1}
 .gira img{width:100%;height:auto;border-radius:3px}
+/* más fotos de ese año: se agrandan con el visor (#lupa, en catedral.css) */
+.mas{margin-top:2.4rem}
+.mas .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1.6rem 1.4rem;margin-top:.9rem}
+.mas a{display:block;border-radius:3px;overflow:hidden;background:#e7ebf5}
+.mas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;transition:transform .3s}
+.mas a:hover img{transform:scale(1.03)}
+.mas figcaption{font-size:.9rem;margin-top:.5rem}
+.foto img.agranda{cursor:zoom-in}
+.lupa figcaption{color:inherit;font-size:1rem;margin-top:0}
 
 .planilla{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.4rem clamp(1.6rem,4vw,4rem);align-items:start;margin-top:clamp(2.2rem,4.5vw,3.6rem)}
 .planilla section+section,#partidos section+section{margin-top:2.4rem}
