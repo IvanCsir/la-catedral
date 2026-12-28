@@ -12,14 +12,17 @@ const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF =
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
-// X cuenta doble lo que no es alfabeto latino ni puntuación común (los emojis, por ejemplo)
-const largo = t => [...t].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
+// X cuenta doble lo que no es alfabeto latino ni puntuación común (los emojis, por ejemplo), y cada link, 23
+const largo = t => [...t.replace(/https:\/\/\S+/g, '·'.repeat(23))].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
 const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
+// el mismo destino que el botón del almanaque de la portada (js/almanaque.js)
+const enlace = e => e.y ? `La temporada ${e.y}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
 function texto(e) {
   const base = `🔵 Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
-  // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito; si no entra todo, se deja el cierre, y si no, sólo la primera oración y la última, que es el crédito
+  // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito; el link va siempre; si no entra todo, se deja el cierre, y si no, sólo la primera oración y la última, que es el crédito
   const v = e.pie.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : e.pie;
-  for (const [pie, fin] of [[e.pie, 1], [e.pie, 0], [corto, 1], [corto, 0], [v.at(-1), 1]]) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
+  const link = enlace(e), solo = link.slice(link.indexOf('https:')); // sin el rótulo, para cuando no entra
+  for (const [pie, fin, l] of [[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo]]) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
 function elegir(todas, fecha) {
