@@ -28,6 +28,7 @@
 /* el lugar del cafecito */
 @media (min-width:721px) and (max-width:1100px),(max-width:720px) and (min-aspect-ratio:4/5),(max-height:560px) and (min-aspect-ratio:4/5){.cesped{padding-right:calc(var(--borde) + 3.6rem)}}
 .lema{max-width:40em;min-width:0;line-height:1.4;text-wrap:pretty}
+.lema .corto{display:none}   /* en el celular va la corta, para que la foto respire */
 .botones{display:flex;gap:.6rem;flex:none}
 .cesped button{min-height:54px;border-radius:4px;border:0;font-weight:700;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:background .15s,color .15s}
 .entrar{padding:0 1.7rem;background:var(--pintura);color:var(--noche-club);font-size:1.2rem}
@@ -217,7 +218,8 @@
 }
 @media (max-width:720px){
   .cesped{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:.6rem;height:auto;padding-top:4rem;padding-bottom:.9rem}
-  .lema{display:none}
+  .lema .largo{display:none}
+  .lema .corto{display:inline}
   .cesped button{min-height:50px}
   .botones .entrar{flex:1}
   .ropa{--lado:min(100vw,56svh)}
