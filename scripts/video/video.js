@@ -6,7 +6,7 @@ import { catalogo } from '../../js/catalogo.js';
 
 const Q = new URLSearchParams(location.search);
 const DIRECCION = Q.get('url') || 'lacatedralazul.com.ar';
-export const DURA = 79;
+export const DURA = 89;
 
 const lee = u => fetch(u).then(r => r.json());
 const [libros, nuevas, escudos, album, ropa, plantel] = await Promise.all([lee('datos/temporadas-1913-1967.json'), lee('datos/temporadas-1968-2026.json'), lee('escudos/rivales.json'), lee('datos/album.json'), catalogo(), lee('fotos-album/jugadores.json')]);
@@ -126,13 +126,25 @@ escena(40, 46.5, 'ropa', `<div class="lleno" style="background:linear-gradient(1
     e.style.transform = `scale(${1 + entra(en(t, 6.1, 6.5)) * 1.6})`;
   };
 });
+// 8 bis. El recorrido de historia.html, grabado con scripts/video/recorrido.js
+const RECORRIDO = [['obra', 2.5], ['pista', 1.5], ['luces', 1], ['gol', 1.5], ['river', 1], ['final', 1], ['maracana', 1.5]];
+escena(46.5, 56.5, 'recorrido', `<img class="lleno v"><div class="velo" style="background:linear-gradient(transparent 66%,rgba(8,13,50,.88))"></div><div class="t uno" style="left:110px;top:850px;font-size:108px">${renglones('Recorré la historia')}</div><div class="de" style="left:116px;top:974px;font-size:42px;font-weight:600">De 1907 a hoy, época por época.</div>`, e => {
+  const v = e.querySelector('.v'), uno = e.querySelector('.uno'), de = e.querySelector('.de'); let puesto = '';
+  return async t => {
+    let i = 0, q = Math.max(0, t); while (i < RECORRIDO.length - 1 && q >= RECORRIDO[i][1] - 1e-6) q -= RECORRIDO[i++][1];
+    const [n, s] = RECORRIDO[i], u = `scripts/video/tomas/recorrido/${n}-${String(Math.min(Math.round(s * 30) - 1, Math.floor(q * 30 + 1e-6))).padStart(3, '0')}.jpg`;
+    if (u !== puesto) { puesto = u; v.src = u; await v.decode().catch(() => {}); }
+    v.style.transform = `scale(${1 + .03 * q / s + (i ? .09 * (1 - sale(en(q, 0, .35))) : 0)})`; v.style.transformOrigin = i === 6 ? '85% 10%' : i > 3 ? '20% 10%' : '50% 60%'; sube(uno, t, .5); aparece(de, en(t, 1, 1.5));
+  };
+});
+
 // 9. El estadio: 1925, hoy y el vuelo
-escena(46.5, 50, 'ayer', `<img class="lleno a" src="historia/aerea-1925.webp" style="object-position:50% 100%"><img class="lleno b" src="vistas/estadio-hoy.webp" style="object-position:50% 100%"><div class="linea" style="top:0;bottom:0;width:8px;margin-left:-4px;background:#fff"></div><div class="rotulo r1" style="left:0;bottom:90px">1925</div><div class="rotulo r2" style="right:0;bottom:90px;background:#f2f3f5;color:#0d1440">Hoy</div>`, e => {
+escena(56.5, 60, 'ayer', `<img class="lleno a" src="historia/aerea-1925.webp" style="object-position:50% 100%"><img class="lleno b" src="vistas/estadio-hoy.webp" style="object-position:50% 100%"><div class="linea" style="top:0;bottom:0;width:8px;margin-left:-4px;background:#fff"></div><div class="rotulo r1" style="left:0;bottom:90px">1925</div><div class="rotulo r2" style="right:0;bottom:90px;background:#f2f3f5;color:#0d1440">Hoy</div>`, e => {
   const a = e.querySelector('.a'), b = e.querySelector('.b'), l = e.querySelector('.linea'), r1 = e.querySelector('.r1'), r2 = e.querySelector('.r2');
   return t => { const x = 100 - ida(en(t, 1, 3)) * 100; b.style.clipPath = `inset(0 0 0 ${x}%)`; l.style.left = `${x}%`; l.style.opacity = x < 100 && x > 0 ? 1 : 0; a.style.scale = b.style.scale = 1.03 + .05 * en(t, 0, 3.7); r1.style.transform = `translateX(${(sale(en(t, .2, .7)) - 1) * 110 - entra(en(t, 2.6, 3)) * 110}%)`; r2.style.transform = `translateX(${(1 - sale(en(t, 1.5, 2))) * 110}%)`; };
 });
 const VUELO = 165;
-escena(50, 55.5, 'vuelo', `<img class="lleno v"><div class="velo" style="background:linear-gradient(transparent 55%,rgba(8,13,50,.75))"></div><div class="t uno" style="left:110px;top:760px;font-size:176px">${renglones('El Gargantini, en 3D')}</div><div class="de" style="left:120px;top:944px;font-size:48px;font-weight:600">Entrá y recorrelo de día o de noche.</div>`, e => {
+escena(60, 65.5, 'vuelo', `<img class="lleno v"><div class="velo" style="background:linear-gradient(transparent 55%,rgba(8,13,50,.75))"></div><div class="t uno" style="left:110px;top:760px;font-size:176px">${renglones('El Gargantini, en 3D')}</div><div class="de" style="left:120px;top:944px;font-size:48px;font-weight:600">Entrá y recorrelo de día o de noche.</div>`, e => {
   const v = e.querySelector('.v'), uno = e.querySelector('.uno'), de = e.querySelector('.de'); let puesto = -1;
   return async t => { const n = Math.min(VUELO - 1, Math.floor(ida(en(t, -1.2, 6.2)) * VUELO * 1.0)); if (n !== puesto) { puesto = n; v.src = `scripts/video/tomas/vuelo/${String(n).padStart(4, '0')}.jpg`; await v.decode().catch(() => {}); } sube(uno, t, .9); aparece(de, en(t, 1.5, 2)); };
 });
@@ -146,7 +158,7 @@ const JUEGOS = [
   ['¿De qué año es la camiseta?', 'Girala en 3D y adiviná la temporada.', '#0d1440', '<img class="x" src="camisetas/3d/19501.webp" style="left:0;top:28px;width:680px;height:744px;object-fit:contain">', (p, t) => { p.querySelector('.x').style.transform = `perspective(1400px) rotateY(${mezcla(-75, 22, sale(en(t, 0, 1.3)))}deg)`; }],
 ];
 const PASO = 1.5;
-escena(55.5, 66, 'juegos', JUEGOS.map(([n, d, c, h], i) => { const [a, b] = n.length > 22 ? [n.slice(0, n.lastIndexOf(' ', 16)), n.slice(n.lastIndexOf(' ', 16) + 1)] : [n]; return `<div class="juego" style="background:${c};z-index:${i + 1}"><div class="n">${i + 1} de 6</div><div class="t" style="top:${b ? 370 : 430}px;font-size:${b ? 116 : 112}px">${b ? renglones(a, b) : renglones(n)}</div><div class="de" style="top:${b ? 650 : 590}px">${d}</div><div class="papel">${h}</div></div>`; }).join('') + `<div class="velo todos" style="z-index:9;background:var(--blanco);color:var(--noche)"><div class="t" style="left:0;right:0;top:390px;text-align:center;font-size:190px">${renglones('Seis juegos', 'por día.')}</div></div>`, async e => {
+escena(65.5, 76, 'juegos', JUEGOS.map(([n, d, c, h], i) => { const [a, b] = n.length > 22 ? [n.slice(0, n.lastIndexOf(' ', 16)), n.slice(n.lastIndexOf(' ', 16) + 1)] : [n]; return `<div class="juego" style="background:${c};z-index:${i + 1}"><div class="n">${i + 1} de 6</div><div class="t" style="top:${b ? 370 : 430}px;font-size:${b ? 116 : 112}px">${b ? renglones(a, b) : renglones(n)}</div><div class="de" style="top:${b ? 650 : 590}px">${d}</div><div class="papel">${h}</div></div>`; }).join('') + `<div class="velo todos" style="z-index:9;background:var(--blanco);color:var(--noche)"><div class="t" style="left:0;right:0;top:390px;text-align:center;font-size:190px">${renglones('Seis juegos', 'por día.')}</div></div>`, async e => {
   const J = [...e.querySelectorAll('.juego')], todos = e.querySelector('.todos'), esc = await foto('escudo.png'), grilla = J[2].querySelector('.papel'), z = azar(11);
   const G = Object.values(album.jugadores).filter(j => j[3].startsWith('csir') && j[4] >= 380).map(j => [z(), j[2]]).sort((a, b) => a[0] - b[0]).slice(0, 9); grilla.innerHTML = G.map(([, s], i) => `<div style="left:${14 + i % 3 * 220}px;top:${14 + Math.floor(i / 3) * 260}px;width:212px;height:252px;background:#b9c9e4;border-radius:6px;overflow:hidden"><img src="${s}" style="width:100%;height:100%;object-fit:cover;object-position:50% 0"></div>`).join('');
   return t => {
@@ -157,7 +169,7 @@ escena(55.5, 66, 'juegos', JUEGOS.map(([n, d, c, h], i) => { const [a, b] = n.le
 // 11. El álbum: se rompe el sobre y salen las figuritas
 const ESPECIALES = ['xarce', 'xlopez', 'xcarlovich', 'xmemoli', 'xaguero', 'xcopa', 'xmaracana', 'xtricolor', 'xtrofeo', 'xdelbosco'];
 const todas = album.especiales.flatMap(p => p.figus), elegidas = [...ESPECIALES.map(k => todas.find(f => f.k === k)).filter(Boolean), ...todas.filter(f => !ESPECIALES.includes(f.k))].slice(0, 10);
-escena(66, 72.5, 'album', `<div class="lleno rayos" style="background:repeating-conic-gradient(from 4deg at 50% 44%,rgba(159,182,234,.13) 0 9deg,transparent 9deg 18deg),radial-gradient(circle at 50% 44%,#2b3f9e,#17226b 34%,#0d1440 78%)"></div>${elegidas.map(f => `<div class="carta figu" style="left:825px;top:290px;width:270px;height:372px;border-width:9px"><img src="${f.foto}" style="height:300px"><p style="font-size:${f.t.length > 18 ? 20 : 26}px;line-height:54px;height:54px">${f.t}</p></div>`).join('')}<img class="sobre" src="album-img/sobre-1.webp" style="left:750px;top:120px;width:420px;height:677px"><div class="velo flash" style="background:#fff"></div><div class="t uno" style="left:0;right:0;top:826px;text-align:center;font-size:116px">${renglones('El álbum de la Lepra')}</div><div class="de" style="left:0;right:0;top:958px;text-align:center;font-size:48px;font-weight:600"></div>`, e => {
+escena(76, 82.5, 'album', `<div class="lleno rayos" style="background:repeating-conic-gradient(from 4deg at 50% 44%,rgba(159,182,234,.13) 0 9deg,transparent 9deg 18deg),radial-gradient(circle at 50% 44%,#2b3f9e,#17226b 34%,#0d1440 78%)"></div>${elegidas.map(f => `<div class="carta figu" style="left:825px;top:290px;width:270px;height:372px;border-width:9px"><img src="${f.foto}" style="height:300px"><p style="font-size:${f.t.length > 18 ? 20 : 26}px;line-height:54px;height:54px">${f.t}</p></div>`).join('')}<img class="sobre" src="album-img/sobre-1.webp" style="left:750px;top:120px;width:420px;height:677px"><div class="velo flash" style="background:#fff"></div><div class="t uno" style="left:0;right:0;top:826px;text-align:center;font-size:116px">${renglones('El álbum de la Lepra')}</div><div class="de" style="left:0;right:0;top:958px;text-align:center;font-size:48px;font-weight:600"></div>`, e => {
   const s = e.querySelector('.sobre'), F = [...e.querySelectorAll('.figu')], flash = e.querySelector('.flash'), uno = e.querySelector('.uno'), de = e.querySelector('.de'), rayos = e.querySelector('.rayos');
   return t => {
     rayos.style.transform = `scale(1.5) rotate(${t * 5}deg)`; rayos.style.transformOrigin = '50% 44%';
@@ -168,7 +180,7 @@ escena(66, 72.5, 'album', `<div class="lleno rayos" style="background:repeating-
   };
 });
 // 12. El cierre
-escena(72.5, DURA, 'tribuna', TRIBUNA.replace('<div class="t marca">La Catedral</div>', '') + `<div class="velo" style="background:rgba(8,13,50,.42)"></div><img class="esc-" src="escudo.png" style="left:880px;top:110px;width:160px;height:218px;object-fit:contain"><div class="t uno" style="left:0;right:0;top:372px;text-align:center;font-size:230px;font-stretch:125%">${renglones('La Catedral')}</div><div class="url" style="top:640px;font-size:70px"><span style="background:#f2f3f5;color:#0d1440;padding:12px 40px 16px;border-radius:8px">${DIRECCION}</span></div><div class="url pie" style="top:984px;font-size:32px;font-weight:500;color:var(--gris)">Página de hinchas, no oficial.</div>`, e => {
+escena(82.5, DURA, 'tribuna', TRIBUNA.replace('<div class="t marca">La Catedral</div>', '') + `<div class="velo" style="background:rgba(8,13,50,.42)"></div><img class="esc-" src="escudo.png" style="left:880px;top:110px;width:160px;height:218px;object-fit:contain"><div class="t uno" style="left:0;right:0;top:372px;text-align:center;font-size:230px;font-stretch:125%">${renglones('La Catedral')}</div><div class="url" style="top:640px;font-size:70px"><span style="background:#f2f3f5;color:#0d1440;padding:12px 40px 16px;border-radius:8px">${DIRECCION}</span></div><div class="url pie" style="top:984px;font-size:32px;font-weight:500;color:var(--gris)">Página de hinchas, no oficial.</div>`, e => {
   const f = e.querySelector('.fondo'), noche = e.querySelectorAll('.noche'), dia = e.querySelectorAll('.dia'), esc = e.querySelector('.esc-'), uno = e.querySelector('.uno'), [url, pie] = e.querySelectorAll('.url'), g = lienzo(e);
   return t => {
     f.style.transform = `scale(${1.04 + .06 * en(t, 0, 6.5)})`; f.style.transformOrigin = '50% 60%'; for (const n of noche) n.style.filter = `brightness(${luces(t - .3)})`; for (const n of dia) n.style.opacity = 0;
@@ -178,7 +190,7 @@ escena(72.5, DURA, 'tribuna', TRIBUNA.replace('<div class="t marca">La Catedral<
 });
 
 // ---- Los cortes: tres franjas en diagonal, con los colores del club ----
-export const CORTES = [12, 23, 32.5, 35.5, 40, 50, 55.5, 66, 72.5];
+export const CORTES = [12, 23, 32.5, 35.5, 40, 56.5, 60, 65.5, 76, 82.5];
 const franjas = ['#17226b', '#f2f3f5', '#2b3f9e'].map((c, i) => { const d = document.createElement('div'); d.className = 'banda'; d.style.cssText = `position:absolute;left:0;width:2700px;background:${c};z-index:${500 + i};visibility:hidden`; return d; });
 const cortar = t => { const c = CORTES.find(c => Math.abs(t - c) < .5); franjas.forEach((f, i) => { if (c == null) { f.style.visibility = 'hidden'; return; } const k = (t - c + .5 - i * .06) / .88; f.style.visibility = 'visible'; f.style.transform = `translateX(${mezcla(2500, -3300, ida(acota(k)))}px) skewX(-14deg)`; }); };
 
