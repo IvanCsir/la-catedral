@@ -1,6 +1,6 @@
 // Saca el video cuadro por cuadro y le pone el sonido.
 // node scripts/video/grabar.js <sitio servido> <salida.mp4> [cuadros por segundo, 30] [dirección que se lee al final]
-// Antes: node scripts/video/vuelo.js (el estadio, unos siete minutos) y una captura de la portada en scripts/video/tomas/portada.jpg.
+// Antes: node scripts/video/vuelo.js (el estadio, unos siete minutos) y scripts/video/capturas.js (las páginas que se ven adentro).
 const { chromium } = require('playwright'), { spawn, execFileSync } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path');
 const [, , SITIO, SALIDA, FPS = 30, URL_ = ''] = process.argv, PARTES = 4, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'video-'));
 (async () => {

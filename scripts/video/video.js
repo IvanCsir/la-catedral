@@ -5,7 +5,7 @@ import { balance, rivales } from '../../js/rivales-datos.js';
 import { catalogo } from '../../js/catalogo.js';
 
 const Q = new URLSearchParams(location.search);
-const DIRECCION = Q.get('url') || 'ivancsir.github.io/la-catedral';
+const DIRECCION = Q.get('url') || 'lacatedralazul.com.ar';
 export const DURA = 79;
 
 const lee = u => fetch(u).then(r => r.json());
@@ -55,23 +55,20 @@ escena(7.5, 12, 'nav', `<div class="t" style="left:120px;top:318px;font-size:96p
     i.style.transform = `translateY(${-ida(en(t, 1.1, 4.4)) * (i.offsetHeight - 900)}px)`;
   };
 });
-// 3. Cada punto es un partido
-escena(12, 19, 'puntos', `<div class="t uno" style="left:150px;top:92px;font-size:100px">${renglones('Cada punto es un partido.')}</div><div class="sub chico" style="left:154px;top:212px;font-size:44px"></div>
-${[['ganados', '#f2f3f5', B.g], ['empatados', '#8fa4e6', B.e], ['perdidos', '#4a60c4', B.p]].map(([n, c, v], i) => `<div class="cuenta" data-v="${v}" style="left:${150 + i * 565}px;top:110px;color:${c}"><div class="num" style="position:relative;font-size:150px">0</div><div style="position:relative;font-weight:700;font-size:48px;margin-top:10px">${n}</div></div>`).join('')}`, e => {
-  const g = lienzo(e), color = { g: '#f2f3f5', e: '#8fa4e6', p: '#4a60c4' }, z = azar(7), porAnio = {}, porR = { g: 0, e: 0, p: 0 }, col = { g: 0, e: 1, p: 2 };
-  const P = partidos.map(x => { const i = porAnio[x.a] = (porAnio[x.a] ?? -1) + 1, j = porR[x.r]++; return { c: color[x.r], a: [156 + (x.a - 1913) * 14.2, 960 - i * 10.4], b: [150 + col[x.r] * 565 + j % 36 * 13.4, 390 + Math.floor(j / 36) * 13.4], x0: z() * 1920, y0: -60 - z() * 700, d: z(), k: (x.a - 1913) / 113 }; });
-  const uno = e.querySelector('.uno'), sub = e.querySelector('.sub'), cs = [...e.querySelectorAll('.cuenta')], primero = partidos[0].a, ultimo = partidos.at(-1).a;
+// 3. Los partidos: dos hojas de temporadas.html y, abajo del balance, la tabla de rivales.html
+const HOJA = (n, x, y) => `<div class="hoja" style="left:${x}px;top:${y}px"><img src="scripts/video/tomas/${n}.jpg"></div>`;
+escena(12, 19, 'anios', `${HOJA('anio-1967', 960, 110)}${HOJA('anio-2025', 960, 110)}${HOJA('rivales', 290, 560)}<div class="num n" style="left:112px;top:250px;font-size:250px">0</div><div class="t uno" style="left:120px;top:490px;font-size:92px">${renglones('partidos oficiales,', 'año por año.')}</div><div class="sub chico" style="left:124px;top:712px;font-size:40px;white-space:normal;width:760px">Resultados, goleadores, formaciones y tablas, de ${partidos[0].a} a ${partidos.at(-1).a}.</div>
+${[['ganados', '#f2f3f5', B.g], ['empatados', '#a9b9ec', B.e], ['perdidos', '#7d93d8', B.p]].map(([n, c, v], i) => `<div class="cuenta" data-v="${v}" style="left:${190 + i * 560}px;top:140px;color:${c}"><div class="num" style="position:relative;font-size:164px">0</div><div style="position:relative;font-weight:700;font-size:54px;margin-top:14px">${n}</div></div>`).join('')}<div class="tira" style="left:190px;top:440px;width:1540px;height:26px;overflow:hidden">${[['#f2f3f5', 0, B.g], ['#a9b9ec', B.g, B.e], ['#7d93d8', B.g + B.e, B.p]].map(([c, a, v]) => `<div style="top:0;height:26px;left:${a / B.n * 100}%;width:calc(${v / B.n * 100}% - 4px);background:${c}"></div>`).join('')}</div>`, e => {
+  const [h1, h2, h3] = e.querySelectorAll('.hoja'), n = e.querySelector('.n'), uno = e.querySelector('.uno'), sub = e.querySelector('.sub'), cs = [...e.querySelectorAll('.cuenta')], tira = e.querySelector('.tira');
+  const corre = (h, k, tope) => { h.firstChild.style.transform = `translateY(${-k * tope}px)`; };
   return t => {
-    g.clearRect(0, 0, 1920, 1080); sube(uno, t, .2, 3.5); aparece(sub, en(t, .5, .9) * (1 - en(t, 3.4, 3.7)));
-    sub.textContent = `${mil(B.n * sale(en(t, .5, 2.6)))} oficiales, de ${primero} a ${ultimo}.`;
-    for (const p of P) {
-      const cae = sale(en(t, .2 + p.k * 1.5 + p.d * .3, 1.0 + p.k * 1.5 + p.d * .3)); if (!cae) continue;
-      const va = ida(en(t, 3.7 + p.d * .35, 4.6 + p.d * .35)), arco = Math.sin(va * Math.PI) * (p.d - .5) * 260, s = entra(en(t, 6.45 + p.d * .15, 6.9 + p.d * .1));
-      const x = mezcla(mezcla(p.a[0], p.a[0], cae), p.b[0], va) + arco, y = mezcla(mezcla(p.y0, p.a[1], cae), p.b[1], va) + arco * .4;
-      g.fillStyle = p.c; const q = mezcla(8.6, 10.6, va); g.fillRect(x + (x - 960) * s * 2.2, y + (y - 540) * s * 2.2, q * (1 + s * 2), q * (1 + s * 2));
-    }
-    g.fillStyle = '#c3cbe4'; g.font = '600 26px Saira'; g.globalAlpha = en(t, .8, 1.3) * (1 - en(t, 3.4, 3.7)); g.textAlign = 'center'; for (let a = 1920; a <= 2020; a += 10) g.fillText(a, 160 + (a - 1913) * 14.2, 1008); g.globalAlpha = 1;
-    cs.forEach((c, i) => { aparece(c, en(t, 4 + i * .12, 4.5 + i * .12) * (1 - en(t, 6.5, 6.8))); c.firstChild.textContent = mil(c.dataset.v * sale(en(t, 4 + i * .12, 5.3 + i * .12))); });
+    const s = entra(en(t, 3.5, 3.95)); n.textContent = mil(B.n * sale(en(t, .2, 1.6))); n.style.opacity = en(t, .15, .4) * (1 - s); n.style.translate = `0 ${-s * 200}px`; sube(uno, t, .35, 3.5); aparece(sub, en(t, .8, 1.2) * (1 - en(t, 3.4, 3.7)));
+    const a = sale(en(t, .1, .9)), b = sale(en(t, 1.75, 2.45));
+    h1.style.transform = `perspective(2200px) translate(${(1 - a) * 1000 - b * 70}px,${-b * 30 - s * 1300}px) rotateY(-16deg) rotateX(4deg) scale(${1 - b * .06})`; h1.style.filter = `brightness(${1 - b * .35})`; corre(h1, ida(en(t, .5, 2)), 620);
+    h2.style.transform = `perspective(2200px) translate(${(1 - b) * 1100 + 40}px,${30 - s * 1300}px) rotateY(-16deg) rotateX(4deg)`; corre(h2, ida(en(t, 2.3, 3.6)), 620);
+    cs.forEach((c, i) => { aparece(c, en(t, 3.85 + i * .13, 4.25 + i * .13) * (1 - en(t, 6.6, 6.9))); c.firstChild.textContent = mil(c.dataset.v * sale(en(t, 3.85 + i * .13, 5.3 + i * .13))); });
+    tira.style.clipPath = `inset(0 ${(1 - ida(en(t, 4.1, 5.3))) * 100}% 0 0)`; tira.style.opacity = 1 - en(t, 6.6, 6.9);
+    const c = sale(en(t, 4, 4.9)), f = entra(en(t, 6.5, 7)); h3.style.transform = `perspective(2000px) translateY(${(1 - c) * 700 + f * 700}px) rotateX(16deg)`; corre(h3, ida(en(t, 4.8, 6.9)), 760);
   };
 });
 // 4. Los rivales, en ronda

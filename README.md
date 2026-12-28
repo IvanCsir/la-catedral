@@ -78,8 +78,8 @@ Los módulos respetan el orden original: cada uno solo importa de los anteriores
 `scripts/video/` arma un video de 1920x1080 y 79 segundos con los datos y las imágenes del sitio: los números salen de los mismos archivos que las páginas. `video.js` dibuja cada segundo (en `scripts/video/index.html?ver` se mira en vivo; con `&t=20` arranca en el segundo 20), `sonido.py` hace el sonido desde cero, sin música de nadie, y `grabar.js` lo junta en un mp4. Hace falta Playwright, ffmpeg y Python con numpy, y el sitio servido:
 
 1. `node scripts/video/vuelo.js http://localhost:8123 scripts/video/tomas/vuelo`: el vuelo sobre el estadio, cuadro por cuadro (tarda unos siete minutos).
-2. Una captura de la portada entera, de 1340 px de ancho, en `scripts/video/tomas/portada.jpg`.
-3. `node scripts/video/grabar.js http://localhost:8123 salida.mp4 30 la-direccion.com.ar`: lo último es la dirección que se lee en el video.
+2. `node scripts/video/capturas.js http://localhost:8123`: las páginas del sitio que se ven adentro del video.
+3. `node scripts/video/grabar.js http://localhost:8123 salida.mp4`: 30 cuadros por segundo; se le puede poner atrás otro número y otra dirección para leer en el video.
 
 `tomas/` y el mp4 no se suben. Los tiempos de los golpes de `sonido.py` son los cortes de `video.js`: si cambia uno, hay que cambiar el otro.
 
