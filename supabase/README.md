@@ -29,13 +29,13 @@ Enviar, el perfil y `mis_resultados` solo los puede usar `authenticated`; los ra
 1. **Google Cloud Console** (console.cloud.google.com), en un proyecto nuevo o uno tuyo:
    - *APIs y servicios → Pantalla de consentimiento de OAuth* (o *Google Auth Platform → Branding*): tipo **Externo**, nombre "La Catedral en 3D", tu mail de soporte, logo opcional. Alcances: solo los básicos (`email`, `profile`, `openid`), que no necesitan verificación. Después, en *Público*, tocá **Publicar app** (si queda "en prueba", solo pueden entrar los usuarios de prueba que cargues).
    - *Credenciales → Crear credenciales → ID de cliente de OAuth*, tipo **Aplicación web**:
-     - Orígenes de JavaScript autorizados: `https://ivancsir.github.io` (y `http://localhost:8138` para probar en la compu)
+     - Orígenes de JavaScript autorizados: `https://lacatedralazul.com.ar` y `https://www.lacatedralazul.com.ar` (y `http://localhost:8138` para probar en la compu)
      - URI de redireccionamiento autorizados: `https://czlxunxehmzmhklqhyaf.supabase.co/auth/v1/callback`
    - Copiá el **ID de cliente** y el **Secreto del cliente**.
 2. **Supabase → Authentication → Sign In / Providers → Google**: activalo y pegá el ID y el secreto. Guardá.
 3. **Supabase → Authentication → URL Configuration**:
-   - Site URL: `https://ivancsir.github.io/la-catedral/juegos.html`
-   - Redirect URLs: `https://ivancsir.github.io/la-catedral/**` y, para probar en la compu, `http://localhost:8137/**` y `http://localhost:8138/**`.
+   - Site URL: `https://lacatedralazul.com.ar/juegos.html`
+   - Redirect URLs: `https://lacatedralazul.com.ar/**` y, para probar en la compu, `http://localhost:8137/**` y `http://localhost:8138/**`.
 
 En la pantalla de Google va a figurar la dirección `czlxunxehmzmhklqhyaf.supabase.co`; para que diga otra cosa hace falta un dominio propio en Supabase (es pago).
 
