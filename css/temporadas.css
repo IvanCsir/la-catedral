@@ -76,6 +76,8 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .ropa img{width:min(100%,15rem);height:auto;margin:0 auto .5rem;transition:transform .25s var(--curva)}
 .ropa:hover img{transform:scale(1.04)}
 .ropa span{text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.ropa:not([href]) span{text-decoration:none}
+.ropa:not([href]):hover img{transform:none}
 
 .gira{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.6rem clamp(1.6rem,4vw,3rem);align-items:start;margin-top:2.4rem}
 .gira h3{grid-column:1/-1}

@@ -1,4 +1,4 @@
-// temporadas.html: una hoja por temporada, de 1913 a 2026, con la tira de fotos de arriba para elegir el año y el buscador de jugadores.
+// temporadas.html: una hoja por temporada, de 1913 a 2026 (y antes, la de Belgrano en 1909), con la tira de fotos de arriba para elegir el año y el buscador de jugadores.
 // Hasta 1967 los datos salen de los libros de Cristian Minich (datos/temporadas-1913-1967.json) y de 1968 en adelante, de RSSSF
 // (datos/temporadas-1968-2026.json, que también trae los amistosos anteriores; los planteles son los de La Copa). Cada partido es [etapa, rival, goles a favor, en contra, L/V/N (null: no se sabe la cancha), goleadores (null: no hay registro), nota, 1 si no cuenta, día].
 import { catalogo } from './catalogo.js';
@@ -13,7 +13,7 @@ const lista = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y '
 
 const traer = f => fetch(`datos/${f}.json`).then(r => r.json());
 const [libros, nuevas, ropa] = await Promise.all([traer('temporadas-1913-1967'), traer('temporadas-1968-2026'), catalogo().catch(() => [])]);
-const T = { ...libros.temporadas };
+const T = { ...libros.antes, ...libros.temporadas }; // antes: 1909, la hoja de Belgrano (belgrano: 1), que ninguna otra página cuenta
 for (const [a, p] of Object.entries(nuevas.amistosos)) T[a]?.torneos.push({ n: 'Amistosos y torneos cortos', p, tabla: [] });
 for (const [a, t] of Object.entries(nuevas.temporadas)) T[a] = { ...t, nueva: 1 };
 const ANIOS = Object.keys(T).map(Number), vecino = (a, d) => ANIOS[ANIOS.indexOf(a) + d];
@@ -58,14 +58,14 @@ function puesto(t) {
   return anio === 1921 ? 'Torneo suspendido' : anio === 1942 ? 'Se retiró del torneo' : anio === 1943 ? 'No participó' : `Terminó ${t.pos}º en la liga`;
 }
 function numeros(t) {
-  const [g, e, p, gf, gc] = t.r, n = g + e + p; if (!n) return '';
+  if (!t.r) return ''; const [g, e, p, gf, gc] = t.r, n = g + e + p; if (!n) return '';
   const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
   return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
 }
 function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
   const hubo = gf !== null, c = !hubo || fuera ? 'n' : gf > gc ? 'g' : gf < gc ? 'p' : 'e0', q = [];
   if (goles) q.push(esc(goles)); else if (goles === null && gf && !dia) q.push('Sin registro de los goles'); if (nota) q.push(`<em>${esc(nota)}</em>`);
-  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r"><a href="rivales.html#${idRival(rival, anio)}">${esc(rival)}</a>${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`;
+  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r">${T[anio].belgrano ? esc(rival) : `<a href="rivales.html#${idRival(rival, anio)}">${esc(rival)}</a>`}${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`;
 }
 const tabla = v => `<table><thead><tr><th scope="col"><span class="oculto">Puesto</span></th><th scope="col">Equipo</th><th scope="col">Puntos</th></tr></thead><tbody>${v.map(([n, p], i) => `<tr${n === 'Independiente Rivadavia' ? ' class="azul"' : ''}><td>${i + 1}</td><th scope="row">${esc(n)}</th><td>${p ?? '–'}</td></tr>`).join('')}</tbody></table>`;
 
@@ -93,6 +93,7 @@ const formacion = e => e.nota + (e.dt ? ` Técnico: ${e.dt}.` : '');
 
 const termina = k => k.t.length > 4 ? +(k.t.slice(0, 2) === '19' && k.t.slice(5) === '00' ? '2000' : k.t.slice(0, 2) + k.t.slice(5)) : +k.t; // la de 1998-99 es la de la hoja de 1999
 function prenda() { // la camiseta de ese año o, si no hay, la anterior más cercana
+  if (T[anio].belgrano) return { id: '19091', t: 'La albiceleste de Belgrano', sinFicha: 1 }; // no tiene ficha en camisetas.html
   if (anio < 1919) return { id: '232626', t: 'La tricolor' };
   const c = ropa.filter(k => k.grupo === 'titular' && termina(k) <= anio).at(-1); return c && { id: c.id, t: termina(c) === anio ? `La camiseta de ${c.t}` : `La camiseta de ${c.t}, la más cercana que tenemos` };
 }
@@ -106,8 +107,8 @@ function pintar() {
   $('lema').textContent = t.titulo; $('resumen').textContent = t.res; $('numeros').textContent = numeros(t); $('numeros').hidden = !numeros(t);
   const k = prenda(), im = e?.foto ? e : t.foto ?? t.fotos?.[0], f = $('foto'); fotos = im ? [im, ...(t.fotos ?? []).filter(x => x !== im)] : []; f.closest('figure').classList.toggle('prenda', !im); // sin foto de ese año va la camiseta
   f.width = im?.w ?? 585; f.height = im?.h ?? 640; f.src = im?.foto ?? `camisetas/3d/${k.id}.webp`; f.alt = im ? `Foto de la temporada ${anio}` : ''; $('pie').innerHTML = im ? pieFoto(im) : `<a href="camisetas.html#c${k.id}">${esc(k.t)}</a>`;
-  $('medio').hidden = !e?.once.length; if (e?.once.length) { once(cancha, e.once); cancha.style.setProperty('--remera', anio < 1919 ? '#6d1a2d' : '#17226b'); $('formacion').textContent = formacion(e); }
-  $('ropa').hidden = !k || !im; if (k) { $('ropa').href = `camisetas.html#c${k.id}`; $('ropaFoto').src = `camisetas/3d/${k.id}.webp`; $('ropaPie').textContent = k.t; }
+  $('medio').hidden = !e?.once.length; if (e?.once.length) { once(cancha, e.once); cancha.style.setProperty('--remera', t.belgrano ? '#6fb3e0' : anio < 1919 ? '#6d1a2d' : '#17226b'); $('formacion').textContent = formacion(e); }
+  $('ropa').hidden = !k || !im; if (k) { if (k.sinFicha) $('ropa').removeAttribute('href'); else $('ropa').href = `camisetas.html#c${k.id}`; $('ropaFoto').src = `camisetas/3d/${k.id}.webp`; $('ropaPie').textContent = k.t; }
   f.classList.toggle('agranda', !!im); f.onclick = im ? () => ampliar(0) : null;
   $('mas').hidden = fotos.length < 2; $('mas').innerHTML = fotos.length < 2 ? '' : `<h3>Más fotos de ${anio}</h3><div class="fotos">${fotos.slice(1).map((x, i) => `<figure><a href="${x.foto}" data-i="${i + 1}"><img src="${x.foto}" width="${x.w}" height="${x.h}" alt="${esc(x.pie)}" loading="lazy" decoding="async"></a><figcaption>${pieFoto(x)}</figcaption></figure>`).join('')}</div>`;
   $('gira').hidden = !gira; if (gira) { $('gira').innerHTML = `<h3>El equipo de la gira</h3><figure><img src="${gira.foto}" width="${gira.w}" height="${gira.h}" alt="El equipo con camiseta de franjas celestes y blancas" loading="lazy"><figcaption>${pieFoto(gira)}</figcaption></figure><figure><ul class="cancha" style="--remera:#6fb3e0"></ul><figcaption>${esc(formacion(gira))}</figcaption></figure>`; once($('gira').querySelector('.cancha'), gira.once); }
@@ -169,4 +170,4 @@ busca.closest('.buscar').addEventListener('keydown', e => {
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.buscar')) hallados.hidden = true; });
 $('plantel').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; if (b.getAttribute('aria-pressed') === 'true') return elegir(null); elegir(deEseAnio(b.dataset.n)); $('elegido').scrollIntoView({ block: 'center', behavior: quieto.matches ? 'auto' : 'smooth' }); };
 
-ir(delLink() || ANIOS[0], { suave: false, url: false });
+ir(delLink() || ANIOS.find(a => !T[a].belgrano), { suave: false, url: false });
