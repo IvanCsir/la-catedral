@@ -63,7 +63,7 @@
 .foto.prenda figcaption{max-width:none}
 figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 
-.medio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:1.6rem clamp(1.6rem,4vw,4rem);align-items:end;margin-top:clamp(2rem,4vw,3.4rem)}
+.medio{display:grid;grid-template-columns:minmax(0,44rem) minmax(0,15rem);justify-content:start;gap:1.6rem clamp(1.6rem,4vw,4rem);align-items:end;margin-top:clamp(2rem,4vw,3.4rem)}
 .cancha{position:relative;aspect-ratio:16/7.6;border-radius:4px;overflow:hidden;background:linear-gradient(var(--rayas,90deg),transparent 50%,rgba(255,255,255,.055) 0) 0 0/12.5% 100%,var(--pasto)}
 .cancha::before,.cancha::after{content:"";position:absolute;border:2px solid rgba(255,255,255,.5);pointer-events:none}
 .cancha::before{inset:4% 1.8%}
@@ -160,7 +160,7 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 }
 @media (max-width:640px){
   .medio{grid-template-columns:minmax(0,1fr)}
-  .cancha{aspect-ratio:4/5.2;--rayas:180deg;background-size:100% 12.5%}
+  .cancha{aspect-ratio:4/4.5;--rayas:180deg;background-size:100% 12.5%}
   .cancha::before{inset:2% 3%}
   .cancha::after{inset:auto 26% 2%;width:auto;height:13%;border:2px solid rgba(255,255,255,.5);border-bottom:0}
   .cancha li{font-size:.85rem;max-width:5.6rem;gap:.1rem}
