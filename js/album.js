@@ -1,5 +1,5 @@
 // El álbum de figuritas de la Lepra: el puesto, con los sobres y los cambios, y el libro, que se lee a pantalla completa.
-// Mirarlo puede cualquiera; para juntar hay que entrar con la cuenta de Google de los juegos (js/cuenta.js).
+// Mirarlo puede cualquiera; para juntar hay que entrar con la cuenta de los juegos, de Google o de X (js/cuenta.js).
 // Lo que tiene cada uno está en el servidor, que sortea los sobres y hace los cambios: ver supabase/album.sql.
 // Las figuritas de cada año salen de datos/album.json (scripts/generar-album.mjs).
 import { $, bajar, claveDia, cuantos, esc, guardado, SILUETA, suave, utc } from './album/base.js';

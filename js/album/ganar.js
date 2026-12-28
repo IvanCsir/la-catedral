@@ -9,7 +9,7 @@ const METAS = [3, 10, 25]; // las mismas que en aceptar_invitacion()
 export const avisoDe = premios => `¡Ganaste ${premios.length === 1 ? 'un sobre' : `${premios.length} sobres`}! Por ${[...new Set(premios.map(p => POR[p.motivo]))].join(', por ').replace(/, (por [^,]*)$/, ' y $1')}.`;
 
 // ---- La invitación con la que se llegó ----
-// Queda guardada hasta entrar, y también en la dirección, por si Google vuelve a otra pestaña
+// Queda guardada hasta entrar, y también en la dirección, por si Google o X vuelven a otra pestaña
 const pedida = new URLSearchParams(location.search).get('de');
 if (/^[0-9a-f]{10}$/.test(pedida ?? '')) guardado.poner('invitacion', pedida);
 export const invitacion = () => guardado.leer('invitacion');

@@ -2,13 +2,14 @@
 
 Proyecto `La Catedral` (región sa-east-1). Las tablas están cerradas (RLS sin políticas y sin permisos para `anon` ni `authenticated`): todo el acceso pasa por funciones que las páginas llaman por `/rest/v1/rpc/`. La clave que usan las páginas es la publicable (es pública por diseño).
 
-## Con cuenta de Google o solo con apodo (`cuentas.sql` + `apodo-sin-cuenta.sql`)
+## Con cuenta de Google, de X o solo con apodo (`cuentas.sql` + `apodo-sin-cuenta.sql` + `arroba-x.sql`)
 
-Se entra a los rankings de dos formas (`js/cuenta.js`): con Google (aparece con ✓, columna `cuenta`) o solo con apodo, atado al navegador (`p_device` + `p_apodo`). Cada cuenta tiene un apodo (tabla `perfiles`), que se usa en los dos juegos. Al iniciar sesión, `vincular_dispositivo(p_device)` pasa a la cuenta lo jugado con apodo en ese navegador (si la cuenta ya tenía resultado ese día, el del navegador se descarta). Las funciones de envío y de ranking de abajo aceptan además `p_device` (y `p_apodo` para enviar sin sesión).
+Se entra a los rankings de dos formas (`js/cuenta.js`): con cuenta, de Google o de X (aparece con ✓, columna `cuenta`) o solo con apodo, atado al navegador (`p_device` + `p_apodo`). Cada cuenta tiene un apodo (tabla `perfiles`), que se usa en los dos juegos. Al iniciar sesión, `vincular_dispositivo(p_device)` pasa a la cuenta lo jugado con apodo en ese navegador (si la cuenta ya tenía resultado ese día, el del navegador se descarta). Las funciones de envío y de ranking de abajo aceptan además `p_device` (y `p_apodo` para enviar sin sesión).
 
 El inicio de sesión usa el botón propio de Google (Google Identity Services, ID de cliente en `js/cuenta.js`) y `signInWithIdToken`: la ventana de Google muestra el nombre de la app y la dirección de la página, no la de Supabase. Si ese botón no carga, queda el inicio de sesión por redirección de Supabase.
 
 - `mi_perfil()`, `guardar_apodo(p_apodo)`: el apodo de la cuenta (pasa por el mismo filtro que antes). Con `apodo-fijo.sql` el apodo se elige una sola vez: si la cuenta ya tiene uno, `guardar_apodo` tira `apodo fijo` y no cambia nada.
+- Cuentas de X (`arroba-x.sql`, aplicar después de `apodo-fijo.sql`): el apodo es `@` y el usuario de X. Lo pone `mi_perfil()` con lo que guardó Supabase al entrar (`auth.identities`) y lo actualiza si cambia, así que sale en todos los rankings y en el álbum sin tocar las otras funciones. Nadie puede escribirse un `@` a mano, porque `limpiar_apodo` no lo acepta. Si el @ no pasa el filtro de palabras, la cuenta elige un apodo. Si alguien entra con Google y después con X con el mismo mail, Supabase lo toma como la misma cuenta y pasa a verse el @.
 - Copa del Día: `copa_enviar(...)`, `copa_ranking_dia(p_dia)`, `copa_ranking_semana()`, `copa_resumen_dia(p_dia)`.
 - ¿Quién es?: `quien_enviar(p_dia, p_intentos, p_ok, p_filas, p_ids)`, `quien_ranking_dia(p_dia)`, `quien_ranking_semana()`, `quien_resumen_dia(p_dia)`. Semana: 6 puntos si lo sacás al primer intento, 1 al sexto, 0 si no salió.
 - General (`ranking-general.sql`): `general_ranking_semana(p_device)` suma los dos juegos de la semana, hasta 10 puntos por juego y por día (¿Quién es?: 10/8/6/4/3/2 según el intento; Copa: campeón 10, final 7, semi 5, cuartos 3, octavos 2, 16avos 1). Se ve en la pestaña General del ranking de cada juego.
@@ -38,6 +39,19 @@ Enviar, el perfil y `mis_resultados` solo los puede usar `authenticated`; los ra
    - Redirect URLs: `https://lacatedralazul.com.ar/**` y, para probar en la compu, `http://localhost:8137/**` y `http://localhost:8138/**`.
 
 En la pantalla de Google va a figurar la dirección `czlxunxehmzmhklqhyaf.supabase.co`; para que diga otra cosa hace falta un dominio propio en Supabase (es pago).
+
+### Configurar el inicio de sesión con X
+
+Hay que hacerlo antes de publicar las páginas con el botón de X; si no, el botón lleva a una página de error de Supabase.
+
+1. **Consola de desarrolladores de X** (console.x.com), en un proyecto con su app:
+   - En la app, *User authentication settings*: tipo **Web App**, permisos de lectura (**Read**) y **Request email from users** prendido. No hacen falta permisos para publicar.
+   - Callback URL: `https://czlxunxehmzmhklqhyaf.supabase.co/auth/v1/callback`
+   - Website URL: `https://lacatedralazul.com.ar`; términos: `https://lacatedralazul.com.ar/terminos.html`; privacidad: `https://lacatedralazul.com.ar/privacidad.html`
+   - Copiá el **Client ID** y el **Client Secret** de OAuth 2.0 (no son la API Key ni su secreto).
+   - La API de X se paga por uso, con crédito cargado de antemano: cada ingreso con X lee el perfil una vez. Conviene poner un tope de gasto. Sin crédito, el ingreso con X falla; el de Google sigue andando.
+2. **Supabase → Authentication → Sign In / Providers → X / Twitter (OAuth 2.0)** (no la vieja, OAuth 1.0a): activalo, pegá el ID y el secreto, y dejá que entren cuentas sin mail (**Allow users without an email**), porque hay cuentas de X que sólo tienen teléfono.
+3. Las direcciones de *URL Configuration* son las mismas que para Google.
 
 ## Por dispositivo (`ranking.sql`, retirado)
 

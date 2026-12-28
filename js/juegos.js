@@ -16,7 +16,7 @@ const JUEGOS = [['detective','¿Quién es?','quien'],['trofeo','Copa del Día','
 const rkMed = p => p<=3 ? '<span class="med m'+p+'">'+p+'</span>' : p;
 const rkCab = '<thead><tr><th class="n"><span class="oculto">Puesto</span></th><th>Hincha</th>'+JUEGOS.map(j=>'<th class="j" title="'+j[1]+'">'+ic(j[0])+'<span class="oculto">'+j[1]+'</span></th>').join('')+'<th class="r">Puntos</th></tr></thead>';
 // el detalle por juego va en columnas o, si no entran, abajo del apodo
-const rkFila = r => '<tr'+(r.yo?' class="yo" data-yo':'')+'><td class="n">'+rkMed(r.puesto)+'</td><td class="hincha">'+esc(r.apodo||'Sin apodo')+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'')+(r.yo?' (vos)':'')+
+const rkFila = r => '<tr'+(r.yo?' class="yo" data-yo':'')+'><td class="n">'+rkMed(r.puesto)+'</td><td class="hincha">'+esc(r.apodo||'Sin apodo')+(r.cuenta?' <span class="ck" title="Entró con su cuenta">✓</span>':'')+(r.yo?' (vos)':'')+
   '<div class="bd">'+JUEGOS.map(j=>'<span title="'+j[1]+'">'+ic(j[0])+(r[j[2]]||0)+'</span>').join('')+'</div></td>'+JUEGOS.map(j=>'<td class="j">'+(r[j[2]]||0)+'</td>').join('')+'<td class="r"><b>'+r.puntos+'</b></td></tr>';
 async function cargarRanking(){
   const el = $('rkBody');
@@ -88,7 +88,7 @@ async function cargarCampeones(){
   rows.forEach(r=>{ let s = semanas.find(x=>x.lunes===r.lunes); if(!s) semanas.push(s = {lunes:r.lunes, prov:r.provisorio, rows:[]}); s.rows.push(r); });
   semanas.sort((a,b)=>a.lunes < b.lunes ? 1 : -1);
   const pasada = semanas[0], pasadaEsLaUltima = pasada.lunes === addDays(today, -7 - ((new Date(keyUTC(today)).getUTCDay()+6)%7));
-  const nombre = r => esc(r.apodo)+(r.cuenta?' <span class="ck" title="Entró con Google">✓</span>':'');
+  const nombre = r => esc(r.apodo)+(r.cuenta?' <span class="ck" title="Entró con su cuenta">✓</span>':'');
 
   // tu podio: el de la semana pasada (durante toda la semana siguiente) y tu palmarés
   const yo = rows.filter(r=>r.yo);

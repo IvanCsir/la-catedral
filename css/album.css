@@ -6,8 +6,6 @@
 .album a{color:inherit;text-underline-offset:.18em}
 .entrar{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.4rem;background:var(--oro);color:var(--marino);font-weight:700;font-size:1.1rem;text-decoration:none;border:0;border-radius:4px;padding:.8rem 1.4rem;cursor:pointer;font-family:inherit}
 .entrar:hover{background:#d9dff0}
-.entrar.con-google{background:#fff;color:#1f1f1f}
-.entrar.con-google:hover{background:var(--cielo)}
 .liso{background:none;border:0;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;padding:.5rem 0;cursor:pointer}
 .arriba{display:flex;gap:1rem;align-items:center;max-width:1160px;margin:0 auto;padding:.9rem clamp(1.1rem,4vw,2.5rem) 0;font-weight:600;font-size:.95rem;color:#fff}
 .atras{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;margin-left:-.45rem;padding-right:.6rem;text-decoration:none}

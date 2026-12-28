@@ -319,7 +319,7 @@ let tt;
 function toast(msg, bad){ const t = $('toast'); t.textContent = msg; t.classList.toggle('bad', !!bad); t.classList.add('on'); clearTimeout(tt); tt = setTimeout(()=>t.classList.remove('on'), 2400); }
 
 // ---------- ranking (Supabase) ----------
-// mirar es libre; para entrar hay que iniciar sesión con Google o poner un apodo (js/cuenta.js)
+// mirar es libre; para entrar hay que iniciar sesión con Google o con X, o poner un apodo (js/cuenta.js)
 const Cuenta = window.Cuenta;
 const rpc = (fn, args) => Cuenta ? Cuenta.rpc(fn, args) : Promise.reject(new Error('sin conexion'));
 let sending = null;
@@ -341,7 +341,7 @@ function sendPend(){
     .finally(()=>{ sending = null; });
   return sending;
 }
-// bloque dentro de la tarjeta final: entrar con Google o con apodo, enviar y mostrar el puesto
+// bloque dentro de la tarjeta final: entrar con Google, con X o con apodo, enviar y mostrar el puesto
 function rkInline(aviso){
   const el = $('rkq'); if(!el || practica || !G.done) return;
   const h = loadStats().hist[today], p = store.get('camisetapend', null);
@@ -366,7 +366,7 @@ function rkInline(aviso){
     if(Cuenta.apodo) go(); else ask(ic('medalla')+' Elegí tu apodo para entrar al ranking de hoy', [['Elegir apodo', ()=>Cuenta.pedirApodo()]]);
   } else if(Cuenta.apodoLocal) go();
   else ask(aviso || ic('medalla')+' <b>Entrá al ranking de hoy</b>', [
-    ['Entrar con Google', ()=>Cuenta.pedirEntrar(true).then(r=>{ if(r==='apodo') conApodo(); })],
+    ['Con Google o X', ()=>Cuenta.pedirEntrar(true).then(r=>{ if(r==='apodo') conApodo(); })],
     ['Con apodo', conApodo]
   ]);
 }
@@ -404,7 +404,7 @@ async function openRank(tab){
       body += rows.length ? table(rows, r=>'<b>'+r.puntos+'</b> pts, <small>'+r.aciertos+(r.aciertos==1?' acierto':' aciertos')+' de '+r.dias+'</small>') : '<p class="empty2">Todavía no hay resultados esta semana.</p>';
       body += '<p class="hint">De lunes a domingo: 10 puntos al primer intento, 8, 6, 4 y 2 al quinto.</p>';
     }
-    body += '<p class="hint">✓ entró con su cuenta de Google.'+(Cuenta && !Cuenta.user ? ' <button class="linkish" id="rkLogin">Entrá vos también</button>.' : '')+'</p>';
+    body += '<p class="hint">✓ entró con su cuenta de Google o de X.'+(Cuenta && !Cuenta.user ? ' <button class="linkish" id="rkLogin">Entrá vos también</button>.' : '')+'</p>';
     if(!$('rank').classList.contains('on')) return;
     box.innerHTML = head+body+foot; wire();
   }catch(e){
@@ -450,7 +450,7 @@ if(Cuenta){
   const pintarCuenta = ()=>{
     const b = $('btnCuenta');
     b.innerHTML = '<span class="i">'+ic('usuario')+'</span><span class="l">'+(Cuenta.user ? esc(Cuenta.apodo || 'Mi cuenta') : 'Entrar')+'</span>';
-    b.title = Cuenta.user ? 'Tu cuenta' : 'Entrar con Google';
+    b.title = Cuenta.user ? 'Tu cuenta' : 'Entrar';
   };
   $('btnCuenta').onclick = ()=>Cuenta.abrir();
   pintarCuenta(); Cuenta.onChange(pintarCuenta);

@@ -1,6 +1,7 @@
 // Cuenta para los rankings. La usan la portada, juegos.html y las páginas de los juegos (con css/catedral.css).
 // Se puede entrar al ranking de dos formas:
-//   - con Google (botón propio de Google + Supabase Auth): marcado con ✓, misma racha en todos los dispositivos
+//   - con Google (botón propio de Google + Supabase Auth) o con X (redirección de Supabase): marcado con ✓, misma racha en todos los dispositivos.
+//     Con Google se elige un apodo; con X el apodo es el @ de la cuenta y lo pone el servidor (supabase/arroba-x.sql)
 //   - solo con apodo: queda atado a este navegador (código al azar guardado acá)
 // Necesita antes: <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 //
@@ -10,7 +11,7 @@
 //   Cuenta.apodoLocal         -> apodo para jugar sin cuenta (o null)
 //   Cuenta.onChange(fn)       -> avisa cuando se entra, se sale o cambia el apodo
 //   Cuenta.rpc(fn, args)      -> llama a una función de Supabase con la sesión, si la hay
-//   Cuenta.pedirEntrar()      -> ventana con el botón de Google
+//   Cuenta.pedirEntrar()      -> ventana con los botones de Google y de X
 //   Cuenta.pedirApodo()       -> elegir el apodo de la cuenta; devuelve el apodo o null
 //   Cuenta.pedirApodoLocal()  -> elegir el apodo para jugar sin cuenta; devuelve el apodo o null
 //   Cuenta.abrir()            -> ventana "Tu cuenta"
@@ -18,7 +19,7 @@
 const SB_URL = 'https://czlxunxehmzmhklqhyaf.supabase.co';
 const SB_KEY = 'sb_publishable_ul7AqPk0XI2nFLjq7bZfHg_k4UOwd2E'; // clave publicable: es pública por diseño
 const GOOGLE_CLIENT_ID = '69121708587-3795qqa43d7vhu0h8m818lffd5suqben.apps.googleusercontent.com'; // público
-// navegadores internos de Instagram, Facebook, TikTok, etc.: Google no deja iniciar sesión ahí
+// navegadores internos de Instagram, Facebook, TikTok, etc.: Google no deja iniciar sesión ahí, y X vuelve a otro navegador
 const inApp = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|Bytedance|TikTok|Snapchat|Twitter|; wv\)/i.test(navigator.userAgent);
 const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls = {
@@ -54,6 +55,15 @@ async function cargarPerfil(){
 async function vincular(){
   if(!user || ls.get('vinculado')===user.id) return;
   try{ await rpc('vincular_dispositivo', {p_device: device()}); ls.set('vinculado', user.id); }catch(e){}
+}
+
+// si se canceló o falló el ingreso, Supabase vuelve con el error en la dirección: se limpia y se avisa
+const fallo = new URLSearchParams(location.search).has('error');
+if(fallo){
+  const u = new URL(location.href);
+  for(const k of ['error','error_code','error_description']) u.searchParams.delete(k);
+  if(/(^#|&)error=/.test(u.hash)) u.hash = '';
+  history.replaceState(history.state, '', u.pathname + u.search + u.hash);
 }
 
 let listo;
@@ -107,10 +117,10 @@ async function conGoogle(resp){
   if(error){ if(err) err.textContent = 'No se pudo entrar. Probá de nuevo.'; console.warn(error); return; }
   cerrar(true);
 }
-// por si el botón de Google no carga: el inicio de sesión de siempre, pasando por Supabase
-function entrarRedireccion(){
+// pasando por Supabase: X siempre, y Google si no carga su botón
+function entrarRedireccion(provider){
   if(!client) return;
-  client.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname + location.search}});
+  client.auth.signInWithOAuth({provider, options:{redirectTo: location.origin + location.pathname + location.search}});
 }
 
 async function salir(){ if(client) await client.auth.signOut(); user = null; apodo = null; emit(); }
@@ -139,6 +149,9 @@ css.textContent = `
 .cta-btn.ghost{background:none;color:var(--noche-club)}
 .cta-btn.ghost:hover{background:var(--noche-club);border-color:var(--noche-club);color:#fff}
 .cta-g,.cta-g:hover{background:#fff;color:#1f1f1f;border-color:#c9ccd6}
+.cta-g,.cta-x{width:min(320px,100%);min-height:40px;margin:0 auto;border-radius:99px;font-size:.95rem}
+.cta-x{background:#000;border-color:#000}
+.cta-x:hover{background:#272c30;border-color:#272c30}
 .cta-gbtn{display:flex;justify-content:center;min-height:44px;align-items:center}
 .cta-o{display:flex;align-items:center;gap:.7rem;color:#4a5480}
 .cta-o::before,.cta-o::after{content:"";flex:1;height:2px;background:#d5dae8}
@@ -159,11 +172,12 @@ const montar = ()=>{ if(!sheet.isConnected) document.body.appendChild(sheet); };
 const abrirCon = (html, res)=>{ montar(); if(alCerrar && alCerrar!==res){ const f = alCerrar; alCerrar = null; f(null); } alCerrar = res || null; box.innerHTML = html; sheet.classList.add('on'); };
 
 const G_ICON = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const X_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231zm-1.161 17.520h1.833L7.084 4.126H5.117z"/></svg>';
 
 function abrirEnNavegador(){
   const url = location.href;
   abrirCon('<h3>Abrilo en el navegador</h3>'+
-    '<p>Google no deja iniciar sesión desde el navegador de Instagram, Facebook o TikTok. Abrí esta página en <b>Chrome</b> o <b>Safari</b> y entrá desde ahí.</p>'+
+    '<p>No se puede iniciar sesión desde el navegador de Instagram, Facebook, TikTok o X. Abrí esta página en <b>Chrome</b> o <b>Safari</b> y entrá desde ahí.</p>'+
     '<small>Tocá los tres puntitos (⋯) arriba a la derecha y elegí <b>"Abrir en el navegador"</b>, o copiá el link. También podés seguir jugando solo con apodo.</small>'+
     '<button class="cta-btn" data-copy>Copiar el link</button><button class="cta-btn ghost" data-x>Cerrar</button>');
   box.querySelector('[data-copy]').onclick = e=>{
@@ -176,18 +190,19 @@ function abrirEnNavegador(){
 }
 
 const ACEPTAS = 'Al entrar aceptás los <a href="terminos.html" target="_blank">términos</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>.';
-// ventana con el botón de Google; conApodo: además ofrece seguir solo con apodo (devuelve 'apodo' si eligió eso)
-function pedirEntrar(conApodo){
+// ventana con los botones de Google y de X; conApodo: además ofrece seguir solo con apodo (devuelve 'apodo' si eligió eso)
+function pedirEntrar(conApodo, aviso){
   if(inApp){ abrirEnNavegador(); return Promise.resolve(null); }
   return new Promise(res=>{
     abrirCon('<h3>Entrá al ranking</h3>'+
-      '<p>Con tu cuenta de Google aparecés con un ✓ en el ranking, y tu racha y tus números te siguen en todos tus dispositivos.</p>'+
-      '<div class="cta-gbtn" id="ctaG"><small>Cargando Google…</small></div><div class="cta-err"></div>'+
-      '<small>Solo usamos tu cuenta para reconocerte. En el ranking se muestra el apodo que elijas, nunca tu nombre ni tu mail. '+ACEPTAS+'</small>'+
+      '<p>Con tu cuenta aparecés con un ✓ en el ranking, y tu racha y tus números te siguen en todos tus dispositivos.</p>'+
+      '<div class="cta-gbtn" id="ctaG"><small>Cargando Google…</small></div><button class="cta-btn cta-x" data-tw>'+X_ICON+'Continuar con X</button><div class="cta-err">'+esc(aviso || '')+'</div>'+
+      '<small>Con Google elegís un apodo; con X aparecés con tu @. Tu nombre y tu mail no se muestran nunca. '+ACEPTAS+'</small>'+
       (conApodo ? '<div class="cta-o">o</div><button class="cta-btn ghost" data-ap>Seguir solo con apodo</button>' : '')+
       '<button class="cta-btn ghost" data-x>'+(conApodo ? 'Cancelar' : 'Ahora no')+'</button>', res);
     const g = box.querySelector('#ctaG');
-    const plan = ()=>{ g.innerHTML = '<button class="cta-btn cta-g">'+G_ICON+'Entrar con Google</button>'; g.firstChild.onclick = entrarRedireccion; };
+    const plan = ()=>{ g.innerHTML = '<button class="cta-btn cta-g">'+G_ICON+'Entrar con Google</button>'; g.firstChild.onclick = ()=>entrarRedireccion('google'); };
+    box.querySelector('[data-tw]').onclick = ()=>entrarRedireccion('x');
     cargarGoogle().then(()=>{
       if(!g.isConnected) return;
       g.innerHTML = '';
@@ -253,7 +268,7 @@ function chip(el){
   const pintar = ()=>{
     const yo = window.ic ? ic('usuario') : '👤';  // las páginas sin iconos.js siguen con el emoji
     el.innerHTML = yo+' '+(user ? esc(apodo || 'Mi cuenta') : 'Entrar');
-    el.title = user ? 'Tu cuenta' : 'Entrar con Google';
+    el.title = user ? 'Tu cuenta' : 'Entrar';
   };
   el.onclick = abrir;
   pintar(); subs.push(pintar);
@@ -266,4 +281,5 @@ window.Cuenta = {
   olvidarApodoLocal(){ try{ localStorage.removeItem('lepra.apodo'); }catch(e){} },
   onChange(f){ subs.push(f); }
 };
+if(fallo) ready.then(()=>{ if(!user) pedirEntrar(false, 'No se completó el ingreso. Probá de nuevo.'); });
 })();

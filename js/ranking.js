@@ -12,7 +12,7 @@ let tablas = [];
 
 function fila(t, r){
   return '<tr'+(r.yo ? ' class="yo" data-yo' : '')+'><td>'+med(r.puesto)+'</td><td>'+esc(r.apodo||'Sin apodo')+
-    (r.cuenta ? ' <span class="ck" title="Entró con Google">✓</span>' : '')+(r.yo ? ' (vos)' : '')+detalle(r)+'</td>'+
+    (r.cuenta ? ' <span class="ck" title="Entró con su cuenta">✓</span>' : '')+(r.yo ? ' (vos)' : '')+detalle(r)+'</td>'+
     t.celdas.map(f=>'<td class="r">'+f(r)+'</td>').join('')+'</tr>';
 }
 const salto = t => '<tr class="sep"><td colspan="'+(t.celdas.length+2)+'">⋯</td></tr>';
