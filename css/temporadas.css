@@ -122,14 +122,6 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .sigue{display:flex;gap:.7rem;margin-top:2.4rem}
 .sigue .boton{white-space:nowrap}
 
-.cierre{background:var(--azul);color:var(--pintura);padding:clamp(2.2rem,4vw,3.4rem) 0}
-.cierre p{max-width:70ch}
-.cierre p+p{margin-top:.8em}
-.cierre p a{color:inherit;text-underline-offset:.2em}
-.salidas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
-.boton.oscuro{border-color:var(--pintura)}
-.boton.oscuro:hover{background:var(--pintura);color:var(--noche-club)}
-
 @media (max-width:1000px){
   .planilla{grid-template-columns:minmax(0,1fr)}
   .costado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.4rem 2rem}
