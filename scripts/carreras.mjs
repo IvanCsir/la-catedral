@@ -72,7 +72,7 @@ export function armarCarreras(datos, gente, codigo, ver = false) {
   }
   // ---------- los goles de cada partido, de 2007 en adelante ----------
   const cuenta = {};
-  for (let a = HOJAS + 1; a <= ULTIMO; a++) for (const t of T[a].torneos) if (!/amistosos/i.test(t.n)) for (const x of t.p) for (const [n, g] of goleadores(x[5])) {
+  for (let a = HOJAS + 1; a <= ULTIMO; a++) for (const t of T[a].torneos) if (!/amistosos/i.test(t.n) && !t.juveniles) for (const x of t.p) for (const [n, g] of goleadores(x[5])) {
     const id = quien(DE_QUIEN[`${a} ${n}`] ?? n, a) ?? (a === HOJAS + 1 ? alta(DE_QUIEN[`${a} ${n}`] ?? n, a) : null);
     if (!id) { avisos.push(`${a} ${n} (${g}): ${id === null ? 'puede ser más de uno' : 'no está en el plantel'}`); continue; }
     (cuenta[id] ??= {})[a] = (cuenta[id][a] || 0) + g;
