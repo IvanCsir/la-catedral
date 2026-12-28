@@ -117,7 +117,7 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 @media (max-width:540px){
   .barra{padding-inline:max(.6rem,env(safe-area-inset-left,0px)) .5rem;gap:.4rem}
   .marca img{height:38px}
-  .barra:has(.entra) nav a{font-stretch:86%}
+  .barra nav a,.barra nav .mas-sitio{font-stretch:86%}
   .barra nav{flex:1;margin:0;justify-content:space-between}
   .barra nav a{--p:.2rem;font-size:clamp(.76rem,3.8vw,1.0625rem);padding:0 var(--p)}
   .barra nav a::after{left:var(--p);right:var(--p)}
@@ -160,10 +160,12 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 .ind-listas a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
 .sitio :focus-visible{outline-offset:-3px}
 @media (prefers-reduced-motion:reduce){.sitio[open]{animation:none}}
-/* en las pantallas chicas no entran todos: a Inicio va el escudo, y el estadio está en el índice (y en «Entrar a la cancha», en la portada) */
-@media (max-width:780px){.barra nav a:is([href="#portada"],[href="index.html"],[href$="#estadio-3d"]){display:none}}
-@media (max-width:860px){.barra:has(.entra) nav a:is([href="index.html"],[href$="#estadio-3d"]){display:none}}
+/* en las pantallas chicas no entran todos: a Inicio va el escudo, y el estadio está en el índice (y en «Entrar a la cancha», en la portada). Temporadas se acorta a «Años» */
+@media (max-width:860px){.barra nav a:is([href="#portada"],[href="index.html"],[href$="#estadio-3d"],[href="estadio.html"]){display:none}}
 @media (max-width:540px){.barra nav a[href="estadio.html"]{display:none}.barra:has(.entra) .mas-sitio{font-stretch:86%}}
+/* Temporadas: «Años» donde no entra la palabra entera */
+.barra nav .corto{display:none}
+@media (max-width:900px){.barra nav .largo{display:none}.barra nav .corto{display:inline}}
 .ind-listas a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.25em}
 @media (max-width:900px){.ind-listas{grid-template-columns:1fr 1fr}.ind-listas>:last-child{grid-column:1/-1}.ind-listas>:last-child ul{display:flex;flex-wrap:wrap;gap:0 1.6rem}}
 @media (max-width:540px){
