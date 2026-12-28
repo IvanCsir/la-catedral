@@ -8,7 +8,7 @@ const grupo = t => /^Titular/.test(t) ? 'titular' : /^Suplente/.test(t) ? 'suple
 const nombre = t => t.replace(/^Precalentamiento( \d)?$/, 'Camiseta de precalentamiento$1').replace(/^Entrenamiento$/, 'Camiseta de entrenamiento').replace(/^Arquero$/, 'Camiseta de arquero').replace(/^Especial · /, 'Especial, ').replace(/^Tercera$/, 'Tercera camiseta');
 
 // Las de 1909 a 1967 (camisetas/historicas.json) salen de los libros de Cristian Minich, que dio permiso para usar las fotos
-// (historia/, con su epígrafe en pie). No entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
+// (historia/, con su epígrafe en pie). También va ahí la de 1976, dibujada con una foto de esa temporada. No entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
 export const historicas = async () => (await (await fetch('camisetas/historicas.json')).json()).camisetas.map(k => ({
   ...k, id: String(k.id), ficha: DISENOS[k.id], grupo: grupo(k.tipo), foto: `camisetas/3d/${k.id}.webp`,
   nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base,

@@ -231,6 +231,8 @@ const D = {
   19601: {tela:'punto', base:'#17174a', cuello:{tipo:'polo', molde:'boton', c:'#f4f3ee', tapa:'#f4f3ee', botones:'#f4f3ee'}, punos:'#f4f3ee', anchoPuno:0.05, escudo:{v:'monograma', c:'#17174a', fondo:'#f4f3ee', x:0, y:0.905, h:0.17}, numero:{c:'#f4f3ee'}},
   19651: {larga:true, tela:'punto', base:'#2d4a7a', cuello:{tipo:'redondo', c:'#2a4572', w:0.036}, punos:'#2a4572', escudo:{v:'monograma', c:'#2d4a7a', fondo:'#f4f3ee', x:0.2, y:0.98, h:0.17}, numero:{c:'#f4f3ee'}},
   19671: {larga:true, tela:'punto', base:'#22254a', cuello:{tipo:'polo', c:'#1c1f40'}, punos:'#1c1f40', escudo:{v:'no'}, numero:{c:'#f4f3ee'}},
+  // ---- 1976 · la de 1975 sin botones, redibujada con la foto del 5 a 2 a Gimnasia en el Gambarte (no está en el juego: va con las históricas)
+  19761: {larga:true, base:'#1a2348', cuello:{tipo:'polo', c:'#f2f2ee', botones:false, tapaHasta:10}, punos:'#f2f2ee', anchoPuno:0.06, escudo:{v:'no'}, numero:{c:'#f2f2ee'}},
   // ---- agregadas con la segunda copia de la página (las fotos que faltaban)
   310304: {larga:true, base:'#4a3fb8', capas:[{t:'degradado', c:'#2a8fd8', desde:'arriba', hasta:0.7}, {t:'rombos', c:'#1a1a3a', tam:0.05, y0:1.0, y1:1.3, alfa:0.6}], cuello:{tipo:'redondo', c:'#1a1a3a'},
     escudo:{v:'blanco', h:0.14}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:0.93}, sponsor:{n:'uno', fondo:'#4a8fd6', borde:'#fff', ancho:0.38, y:0.68, sub:false}, numero:{c:'#fff', n:'1'}},
@@ -302,7 +304,7 @@ const D = {
 // Las que no están en ninguna lista son de 2007 en adelante: entalladas, de malla. Una ficha puede traer su propio corte o tela.
 const EPOCAS = [
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [232626, 236442, 455659]], // 1913 y 1975, de camisa
-  [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671]],
+  [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671, 19761]],
   [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624]],
   [{corte:'ancha', tela:'brillo'}, [232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
   [{corte:'ancha', tela:'malla'}, [235130, 463496, 467185, 487812, 487813, 487814, 463495, 535319, 535320, 463494, 535316, 235131, 168078, 544336, 53164, 53165]],

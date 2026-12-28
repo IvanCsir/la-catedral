@@ -17,6 +17,7 @@
     { "id": 19571, "t": "1957", "tipo": "Titular", "tomo": "1944–1967", "nota": "Se termina la época de las camisas: cuello blanco abierto en V y escudo redondo en el pecho.", "img": "historia/equipo-1957.webp", "pie": "El equipo de 1957." },
     { "id": 19601, "t": "1960", "tipo": "Titular", "tomo": "1944–1967", "nota": "La del tricampeón de 1960, 1961 y 1962 que dirigía Raimundo Orsi: cuello y puños blancos, y el escudo grande en el medio.", "img": "historia/delantera-1960.webp", "pie": "Orlando Braconi, Roberto López y Osvaldo Aliendro." },
     { "id": 19651, "t": "1965", "tipo": "Titular", "tomo": "1944–1967", "nota": "Cuello redondo, manga larga y el escudo de vuelta en el corazón. Campeón otra vez con Orsi como técnico.", "img": "historia/equipo-1965.webp", "pie": "El equipo de 1965." },
-    { "id": 19671, "t": "1967", "tipo": "Titular", "tomo": "1944–1967", "nota": "Azul oscuro, con cuello del mismo color y sin escudo. Campeón tras dos finales con San Martín.", "img": "historia/equipo-1967.webp", "pie": "El equipo de 1967." }
+    { "id": 19671, "t": "1967", "tipo": "Titular", "tomo": "1944–1967", "nota": "Azul oscuro, con cuello del mismo color y sin escudo. Campeón tras dos finales con San Martín.", "img": "historia/equipo-1967.webp", "pie": "El equipo de 1967." },
+    { "id": 19761, "t": "1976", "tipo": "Titular", "nota": "La misma azul de manga larga de 1975, con el cuello y los puños blancos, pero sin los botones. Con ésta salió campeón de la liga perdiendo un solo partido.", "img": "historia/temporadas/1976-gimnasia-gambarte.webp", "pie": "La formación del 5 a 2 a Gimnasia y Esgrima, en el Gambarte." }
   ]
 }
