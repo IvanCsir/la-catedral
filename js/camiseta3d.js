@@ -502,6 +502,10 @@ const SPONSORS = {
     texto(c, 'BAYER', s.x+w*0.38, s.y, w*0.18, {c:s.c2 || '#2a3f8f', alto:w*0.06, fuente:INTER, peso:800}); },
   xerox(c, s){ const col = s.c || '#1d3c8f', w = s.ancho||0.34, a = ancla(s.x, s.y); T(c, a, 'XEROX', 0, w*0.05, w, {c:col, alto:w*0.3, fuente:INTER, peso:800, estirar:true});
     T(c, a, 'SIX S.A.', 0, -w*0.17, w*0.5, {c:col, alto:w*0.12, fuente:INTER, peso:800}); },
+  nautilus(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // Gimnasio Nautilus, 1986 (el buzo del arquero)
+    textoArco(c, 'GIMNASIO', a.X(0), a.Y(w*0.2), U(w*0.9), {c:col, tam:U(w*0.08), fuente:INTER, peso:800, ajuste:0.95});
+    T(c, a, 'NAUTILUS', 0, 0, w, {c:col, alto:w*0.2, fuente:INTER, peso:900, estirar:true});
+    T(c, a, 'MENDOZA - ARGENTINA', 0, -w*0.15, w*0.6, {c:s.c2 || '#e05a7a', alto:w*0.05, fuente:INTER, peso:700}); },
   aguila(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // Farmacia del Águila, 1989
     T(c, a, 'FARMACIA', 0, w*0.1, w*0.9, {c:col, alto:w*0.17, fuente:INTER, peso:800, estirar:true});
     T(c, a, 'DEL AGUILA', 0, -w*0.1, w*0.9, {c:col, alto:w*0.17, fuente:INTER, peso:800, estirar:true}); },
