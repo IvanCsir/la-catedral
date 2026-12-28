@@ -3,12 +3,13 @@
 //   node scripts/tuit.mjs --fecha 2027-11-10  muestra el de otro día
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
 //   node scripts/tuit.mjs --publicar          publica el de hoy (hace falta BUFFER_CLAVE)
-// Si un día tiene varias efemérides sale una por año, por turno. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
+//   node scripts/tuit.mjs --turno 2           el segundo del día (hay tres turnos, uno por horario del workflow)
+// Si un día tiene varias efemérides sale una en cada turno; si tiene más que turnos, cuál queda afuera rota con el año. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
 
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
-const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
+const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '', iT = args.indexOf('--turno'), turno = iT < 0 ? 1 : Number(args[iT + 1]), TURNOS = 3;
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -54,9 +55,9 @@ function texto(e) {
   for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
-function elegir(todas, fecha) {
+function elegir(todas, fecha, n) { // la del turno n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
   const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y);
-  return v.length ? v[y % v.length] : null;
+  return n <= v.length ? v[(y + n - 1) % v.length] : null;
 }
 
 const q = JSON.stringify; // un texto de JSON también vale como texto de GraphQL
@@ -84,9 +85,10 @@ async function main() {
   if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
   if (publicar && pedida && pedida !== hoy) throw new Error('Sólo se publica el tuit de hoy: dice «Un día como hoy»');
   if (publicar && !clave) throw new Error('Falta BUFFER_CLAVE');
-  const fecha = pedida || hoy, e = elegir(todas, fecha);
-  if (!e) decir(`No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
-  else decir(`Tuit del ${fecha} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
+  if (!Number.isInteger(turno) || turno < 1 || turno > TURNOS) throw new Error(`El turno va de 1 a ${TURNOS}`);
+  const fecha = pedida || hoy, e = elegir(todas, fecha, turno);
+  if (!e) decir(turno > 1 ? `El ${fecha} no tiene ${turno} efemérides: en el turno ${turno} no sale ningún tuit.` : `No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
+  else decir(`Tuit del ${fecha}, turno ${turno} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
   if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
   if (!e) return;
   const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); if (!foto.ok) throw new Error(`La imagen no está en el sitio (${foto.status}): ${url}`);
