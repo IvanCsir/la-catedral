@@ -36,6 +36,7 @@ MARCAS = {'In-House': 'Sin marca (hecha por el club)'}
 # temporadas que corregimos: el archivo la fecha por la foto, pero se usaba desde antes
 TEMPORADA = {
     232626: '1913',   # la primera camiseta, a rayas: se usó desde la fundación (la foto es de 1919)
+    232625: '1988',   # la blanca de Xerox: en 1989 la publicidad ya era Farmacia del Águila (foto del 8/10/1989) y la azul de Xerox es de 1988
 }
 
 # el archivo pone un solo torneo por temporada, y en estas no es (ver datos/temporadas-1968-2026.json)

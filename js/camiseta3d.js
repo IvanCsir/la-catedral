@@ -502,6 +502,9 @@ const SPONSORS = {
     texto(c, 'BAYER', s.x+w*0.38, s.y, w*0.18, {c:s.c2 || '#2a3f8f', alto:w*0.06, fuente:INTER, peso:800}); },
   xerox(c, s){ const col = s.c || '#1d3c8f', w = s.ancho||0.34, a = ancla(s.x, s.y); T(c, a, 'XEROX', 0, w*0.05, w, {c:col, alto:w*0.3, fuente:INTER, peso:800, estirar:true});
     T(c, a, 'SIX S.A.', 0, -w*0.17, w*0.5, {c:col, alto:w*0.12, fuente:INTER, peso:800}); },
+  aguila(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // Farmacia del Águila, 1989
+    T(c, a, 'FARMACIA', 0, w*0.1, w*0.9, {c:col, alto:w*0.17, fuente:INTER, peso:800, estirar:true});
+    T(c, a, 'DEL AGUILA', 0, -w*0.1, w*0.9, {c:col, alto:w*0.17, fuente:INTER, peso:800, estirar:true}); },
   aconcagua(c, s){ const col = s.c || '#fff', w = s.ancho||0.36, a = ancla(s.x, s.y); // Aconcagua Televisión: el sol y las letras
     c.save(); c.fillStyle = col; const X = a.X(0), Y = a.Y(w*0.3);
     for(let i=0;i<16;i++){ c.save(); c.translate(X, Y); c.rotate(i*Math.PI/8); c.beginPath(); c.ellipse(0, -U(w*0.085), U(w*0.016), U(w*0.06), 0, 0, 7); c.fill(); c.restore(); }

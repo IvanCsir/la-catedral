@@ -199,6 +199,12 @@ const D = {
   537042: {base:'#2f6fd0', capas:[{t:'rayas', c:'#3a7ce0', n:9, w:0.5}], cuello:{tipo:'polo', c:'#efe6cc'}, punos:'#efe6cc', escudo:{v:'blanco', h:0.15},
     sponsor:{n:'yasta', c:'#e0262c', fondo:'#fff', y:0.74, ancho:0.34}, numero:{c:'#fff'}},
   // ---- 1989 / 1988 / 1986
+  // 19891 y 19881 no están en Football Kit Archive: van en camisetas/historicas.json, dibujadas con las fotos del 0 a 2 con Deportivo Maipú
+  // (8/10/1989) y del equipo de 1988
+  19891: {larga:true, base:'#232a66', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#232a66', anchoPuno:0.06,
+    escudo:{v:'blanco', x:0.18, y:1.0, h:0.12}, sponsor:{n:'aguila', c:'#f2f2f2', y:0.76, ancho:0.4}, numero:{c:'#f2f2f2'}},
+  19881: {larga:true, base:'#2a3b8c', capas:[{t:'tira', c:'#f2f2f2', w:0.1, zona:'mangas'}], cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#2a3b8c', anchoPuno:0.06,
+    escudo:{v:'blanco', x:0.18, y:1.0, h:0.12}, sponsor:{n:'xerox', c:'#f2f2f2', y:0.76, ancho:0.4}, numero:{c:'#f2f2f2'}},
   232625: {larga:true, base:'#f2f2f2', capas:[{t:'tira', c:'#1a2148', w:0.1, zona:'mangas'}], cuello:{tipo:'polo', c:'#1a2148'}, punos:'#1a2148', anchoPuno:0.06,
     escudo:{v:'color', c:'#1a2148', x:-0.18, y:1.0, h:0.12}, sponsor:{n:'xerox', c:'#1d3c8f', y:0.76, ancho:0.4}, numero:{c:'#1a2148'}},
   232624: {base:'#1a2148', cuello:{tipo:'redondo', c:'#cfd2d8', w:0.05}, punos:'#cfd2d8', escudo:{v:'no'}, sponsor:{n:'guerreiro', c:'#cfd2d8', y:0.84, ancho:0.46}},
@@ -306,7 +312,7 @@ const EPOCAS = [
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [232626, 236442, 455659]], // 1913 y 1975, de camisa
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671, 19761]],
   [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624]],
-  [{corte:'ancha', tela:'brillo'}, [232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
+  [{corte:'ancha', tela:'brillo'}, [19891, 19881, 232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
   [{corte:'ancha', tela:'malla'}, [235130, 463496, 467185, 487812, 487813, 487814, 463495, 535319, 535320, 463494, 535316, 235131, 168078, 544336, 53164, 53165]],
 ];
 for(const [id, f] of Object.entries(D)){
