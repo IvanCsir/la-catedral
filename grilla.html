@@ -156,8 +156,8 @@ const practica = new URLSearchParams(location.search).has('practica');
 const previa = store.get('grillaarm', null), deAntes = !!previa && previa.day===dayKey() && !previa.v; // ver Jugadores.conViejos
 const VIEJOS = Jugadores.conViejos(dayKey(), practica, deAntes);
 const DE2007 = Jugadores.con2007(dayKey(), practica, previa);
-const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS, DE2007), PREVIAS = Jugadores.conPrevias(dayKey(), practica);
-const TODOS = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS, PREVIAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
+const CARRERAS = Jugadores.conCarreras(dayKey(), practica, previa), MARCA = Jugadores.marca(VIEJOS, CARRERAS, DE2007);
+const TODOS = Object.values(Jugadores.armar(D, VIEJOS, CARRERAS)).map(p=>{ p.k = norm(p.n); return p; }).sort((a,b)=>a.k.localeCompare(b.k) || a.desde-b.desde);
 const ALL = DE2007 ? TODOS.filter(Jugadores.es2007) : TODOS; // los que se pueden elegir
 const BY = Object.fromEntries(TODOS.map(p=>[p.id,p]));
 
