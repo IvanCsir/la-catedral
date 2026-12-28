@@ -76,10 +76,21 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .ropa img{width:min(100%,15rem);height:auto;margin:0 auto .5rem;transition:transform .25s var(--curva)}
 .ropa:hover img{transform:scale(1.04)}
 .ropa span{text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+.ropa:not([href]) span{text-decoration:none}
+.ropa:not([href]):hover img{transform:none}
 
 .gira{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:1.6rem clamp(1.6rem,4vw,3rem);align-items:start;margin-top:2.4rem}
 .gira h3{grid-column:1/-1}
 .gira img{width:100%;height:auto;border-radius:3px}
+/* más fotos de ese año: se agrandan con el visor (#lupa, en catedral.css) */
+.mas{margin-top:2.4rem}
+.mas .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1.6rem 1.4rem;margin-top:.9rem}
+.mas a{display:block;border-radius:3px;overflow:hidden;background:#e7ebf5}
+.mas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 30%;transition:transform .3s}
+.mas a:hover img{transform:scale(1.03)}
+.mas figcaption{font-size:.9rem;margin-top:.5rem}
+.foto img.agranda{cursor:zoom-in}
+.lupa figcaption{color:inherit;font-size:1rem;margin-top:0}
 
 .planilla{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:2.4rem clamp(1.6rem,4vw,4rem);align-items:start;margin-top:clamp(2.2rem,4.5vw,3.6rem)}
 .planilla section+section,#partidos section+section{margin-top:2.4rem}
@@ -117,6 +128,9 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .puestos button{display:block;width:100%;min-height:36px;padding:.25rem .5rem;margin-left:-.5rem;border:0;border-radius:3px;background:none;text-align:left;font-weight:600;cursor:pointer;line-height:1.25}
 .puestos button:hover{background:#fff}
 .puestos [aria-pressed=true],.puestos [aria-pressed=true]:hover{background:var(--azul);color:#fff}
+.cronica{margin-top:2.4rem;max-width:70ch}
+.cronica p{margin-top:.7rem;font-size:1.05rem;line-height:1.6}
+.cronica .de{font-size:.9rem;color:#3c4872}
 .notas{margin-top:2.4rem;color:#3c4872;max-width:70ch}
 .notas p+p{margin-top:.4rem}
 .sigue{display:flex;gap:.7rem;margin-top:2.4rem}

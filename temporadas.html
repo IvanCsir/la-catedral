@@ -50,7 +50,7 @@
   </div>
   <div class="ancho elegido" id="elegido" role="status"></div>
   <div class="tira" id="tira" role="group" aria-label="Temporadas"></div>
-  <div class="ancho linea"><span>1913</span><div><div class="marcas" id="marcas" aria-hidden="true"></div><input type="range" id="linea" min="1913" max="2026" step="1" value="1913" aria-label="Elegir el año"></div><span>2026</span></div>
+  <div class="ancho linea"><span>1909</span><div><div class="marcas" id="marcas" aria-hidden="true"></div><input type="range" id="linea" min="1909" max="2026" step="1" value="1913" aria-label="Elegir el año"></div><span>2026</span></div>
 </section>
 
 <article class="hoja" id="hoja" aria-labelledby="anio" tabindex="-1">
@@ -77,6 +77,8 @@
       <a class="ropa" id="ropa"><img id="ropaFoto" width="585" height="640" alt=""><span id="ropaPie"></span></a>
     </div>
     <div class="gira" id="gira" hidden></div>
+    <section class="cronica" id="cronica" hidden></section>
+    <section class="mas" id="mas" hidden></section>
 
     <div class="planilla">
       <div id="partidos"></div>
@@ -101,6 +103,12 @@
   </div>
 </footer>
 <a class="cafecito asoma" href="https://cafecito.app/ivanfreiberg" target="_blank" rel="noopener" aria-label="Invitanos un cafecito y bancá la web, en cafecito.app"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H16"/><path d="M8 3.500v3M12 3.500v3"/></svg><span><b>Invitanos un cafecito</b> y bancá la web</span></a>
+<dialog class="lupa" id="lupa" aria-label="Foto ampliada">
+  <figure><img id="lupaFoto" alt=""><figcaption id="lupaPie" aria-live="polite"></figcaption></figure>
+  <button type="button" class="lupa-b" id="lupaCerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+  <button type="button" class="lupa-b" id="lupaAntes" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+  <button type="button" class="lupa-b" id="lupaDespues" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+</dialog>
 <script type="module" src="js/temporadas.js"></script>
 <script type="module" src="js/sitio.js"></script>
 </body>
