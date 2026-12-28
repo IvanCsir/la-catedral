@@ -7,7 +7,7 @@ const CORTES = {
   entallada: { pecho: 54.5, largo: 73, ruedo: 53.5, hombro: 21.5, caidaHombro: 4.2, manga: 23, puno: 17.5, anguloManga: 33, sisa: 25, arruga: .055, flexion: 4e-5 },
   ochentas: { pecho: 54, largo: 71, ruedo: 53, hombro: 22, caidaHombro: 4.2, manga: 21, puno: 18.5, anguloManga: 31, sisa: 25, arruga: .058, flexion: 2.5e-5 },
   ancha: { pecho: 60, largo: 77, ruedo: 60, hombro: 25, caidaHombro: 4.4, manga: 26, puno: 21.5, anguloManga: 32, sisa: 28, arruga: .06, flexion: 3e-5 },
-  larga: { pecho: 57, largo: 74, ruedo: 57, hombro: 22.5, caidaHombro: 4.4, manga: 61, puno: 12, anguloManga: 47, sisa: 26, arruga: .09, flexion: 1e-5, brazo: 63, codo: .1, flaco: .7 },
+  larga: { pecho: 57, largo: 74, ruedo: 57, hombro: 22.5, caidaHombro: 4.4, manga: 61, puno: 15, anguloManga: 47, sisa: 26, arruga: .09, flexion: 1e-5, brazo: 63, codo: .1, flaco: .85 },
 };
 // escote: medio ancho en el hombro, profundidad adelante y atrás, forma del frente
 const ESCOTES = {
