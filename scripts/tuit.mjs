@@ -16,13 +16,40 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buen
 const largo = t => [...t.replace(/https:\/\/\S+/g, '·'.repeat(23))].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
 const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
 // el mismo destino que el botón del almanaque de la portada (js/almanaque.js)
-const enlace = e => e.y ? `La temporada ${e.y}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
+const enlace = (e, hay) => e.y ? `${hay ? 'Toda la temporada' : `La temporada ${e.y}`}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
+
+// cómo le fue en la temporada del link, con las mismas cuentas que la hoja de temporadas.html (js/temporadas.js)
+const leer = f => JSON.parse(fs.readFileSync(new URL(`datos/${f}.json`, RAIZ)));
+const T = (() => { const l = leer('temporadas-1913-1967'), n = leer('temporadas-1968-2026'), t = { ...l.temporadas }; for (const [a, v] of Object.entries(n.temporadas)) t[a] = { ...v, nueva: 1 }; return t; })();
+const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`, lista = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y ' + v.at(-1);
+function puesto(t, a) {
+  if (t.puesto) return t.puesto;
+  if (t.ganados.length === 2) return 'Campeón de la liga y de la copa';
+  if (t.ganados.includes('liga')) return a === 1916 ? 'Campeón por decisión de la Federación' : 'Campeón de la liga';
+  return a === 1921 ? 'Torneo suspendido' : a === 1942 ? 'Se retiró del torneo' : a === 1943 ? 'No participó' : t.pos ? `Terminó ${t.pos}º en la liga` : '';
+}
+function numeros(t) {
+  const [g, e, p, gf, gc] = t.r ?? [0, 0, 0], n = g + e + p; if (!n) return '';
+  const v = [g && cuantos(g, 'ganado', 'ganados'), e && cuantos(e, 'empatado', 'empatados'), p && cuantos(p, 'perdido', 'perdidos')].filter(Boolean);
+  return `${!t.nueva ? 'En la liga' : t.torneos.some(q => q.p[0][7]) ? 'Sin contar los amistosos' : t.torneos.length > 1 ? 'Entre todos los torneos' : 'En el torneo'} jugó ${cuantos(n, 'partido', 'partidos')}: ${lista(v)}. Hizo ${cuantos(gf, 'gol', 'goles')} y le hicieron ${gc}.`;
+}
+// de lo más completo a lo más corto: el puesto y los números, sólo el puesto, nada
+function temporada(e) {
+  const t = e.y && T[e.y], p = t && puesto(t, e.y); if (!p) return [];
+  const n = numeros(t), cab = `📊 La temporada ${e.y}: ${p[0].toLowerCase()}${p.slice(1)}.`;
+  return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, cab] : [cab];
+}
+
 function texto(e) {
   const base = `🔵 Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
-  // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito; el link va siempre; si no entra todo, se deja el cierre, y si no, sólo la primera oración y la última, que es el crédito
+  // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito, y el link también. Si no entra todo,
+  // se va achicando la temporada (sin el cierre antes que más corta), después se deja el cierre, y si no, sólo la primera oración del epígrafe y la última, que es el crédito
   const v = e.pie.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : e.pie;
   const link = enlace(e), solo = link.slice(link.indexOf('https:')); // sin el rótulo, para cuando no entra
-  for (const [pie, fin, l] of [[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo]]) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
+  const prueba = [];
+  for (const d of temporada(e)) prueba.push([d, e.pie, 1, enlace(e, 1)], [d, e.pie, 0, enlace(e, 1)]);
+  prueba.push(...[[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo]].map(x => ['', ...x]));
+  for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
 function elegir(todas, fecha) {
@@ -46,7 +73,7 @@ async function canal() {
 }
 
 async function main() {
-  const todas = JSON.parse(fs.readFileSync(new URL('datos/efemerides.json', RAIZ)));
+  const todas = leer('efemerides');
   if (args.includes('--todos')) {
     let mal = 0;
     for (const e of todas) { const t = texto(e), falta = !fs.existsSync(new URL(imagen(e), RAIZ)); mal += falta; console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagen(e)}\n${t}\n`); }
