@@ -20,6 +20,15 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 .sello{left:52px;top:46px;width:118px}
 .duda{font-style:normal;display:grid;place-items:center;font-weight:900;font-stretch:125%;line-height:1;color:var(--noche);background:var(--oro)}
 
+/* la portada: X tapa abajo a la izquierda con el título del link, así que los últimos 90 px van sin texto */
+#portada .f{filter:url(#duo)}
+#portada .tinte{inset:0;background:linear-gradient(90deg,rgba(13,20,64,.9) 12%,rgba(13,20,64,.6) 50%,rgba(13,20,64,.3)),linear-gradient(transparent 60%,rgba(13,20,64,.6))}
+#portada p{left:64px;font-weight:600;line-height:1.2;white-space:nowrap}
+#portada .marca{top:62px;font-size:34px}
+#portada h2{left:60px;top:126px;font-size:86px;line-height:.98}
+#portada .baja{top:430px;font-size:33px}
+#portada img{right:70px;top:92px;height:446px;filter:drop-shadow(0 14px 34px rgba(5,8,30,.7))}
+
 #juegos h2{left:52px;bottom:46px;font-size:122px}
 
 #copa .once{left:0;top:0;width:876px;height:396px;display:grid;grid-template-columns:repeat(30,1fr);gap:6px}
@@ -85,6 +94,9 @@ h2{font-weight:900;font-stretch:125%;line-height:.9;letter-spacing:-.025em;white
 #copa-foto span{position:relative;overflow:hidden}#copa-foto .f{position:absolute;inset:0}
 </style>
 <svg width="0" height="0" style="position:absolute"><filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .30 .95"/><feFuncG type="table" tableValues=".05 .40 .96"/><feFuncB type="table" tableValues=".21 .68 .97"/></feComponentTransfer></filter></svg>
+
+<div class="t" id="portada"><i class="f todo" data-f="scripts/og/estadio-hoy.webp" data-r="0,134,1476"></i><div class="tinte"></div>
+  <p class="marca">La Catedral</p><h2>Independiente<br>Rivadavia,<br>de 1913 a hoy</h2><p class="baja">Juegos, álbum, camisetas y el estadio en 3D</p><img src="/escudo.png" alt=""></div>
 
 <div class="t" id="juegos"><i class="f duo todo" data-f="historia/hinchas-1967.webp" data-r="0,8,919"></i><div class="sube"></div>
   <h2>Los juegos<br>de la Catedral</h2></div>
