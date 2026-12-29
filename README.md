@@ -96,7 +96,7 @@ Cuatro veces por día (a la 1:17, 5:17, 9:17 y 13:17 de Argentina), `.github/wor
 Como GitHub saltea seguido sus horarios, el workflow también lo corre [cron-job.org](https://cron-job.org), que sí llega a horario. Para armarlo:
 
 1. En GitHub, Settings (de la cuenta) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: sólo `la-catedral`. Permissions: Actions, «Read and write»; nada más. La fecha de vencimiento es la que se elija: cuando venza, cron-job.org empieza a fallar y hay que crear otra.
-2. En cron-job.org, Create cronjob: URL `https://api.github.com/repos/IvanCsir/la-catedral/actions/workflows/tuit.yml/dispatches`. En Schedule, todos los días a las 7:00 y a las 13:00, con la zona horaria `America/Argentina/Mendoza`.
+2. En cron-job.org, Create cronjob: URL `https://api.github.com/repos/IvanCsir/la-catedral/actions/workflows/tuit.yml/dispatches`. En Schedule, todos los días a las 13:30, con la zona horaria `America/Argentina/Buenos_Aires` (en Advanced). Una por día alcanza: programa hoy y mañana.
 3. En Advanced: Request method `POST`; en Headers, `Authorization` con `Bearer ` y la clave del paso 1, `Accept` con `application/vnd.github+json` y `X-GitHub-Api-Version` con `2022-11-28`; en Request body, `{"ref":"main","inputs":{"automatico":"true"}}`.
 4. Probarlo con «Test run»: GitHub contesta 204, sin texto, y en Actions aparece una corrida de «Tuit del día».
 
