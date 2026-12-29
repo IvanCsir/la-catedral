@@ -62,6 +62,41 @@ function texto(e) {
   for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? (e.otras?.length ? 'Fotos: ' : 'Foto: ') : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
+// La respuesta, debajo del tuit, con los once. `formo` (el número de la formación en la temporada de la efeméride, contando desde 1) dice que es la del
+// partido de ese día: «Formaron así». Si no, y la foto es de un equipo, va una formación de la temporada con el partido del que es, porque la foto
+// casi nunca es de ese partido. Sin formación en la temporada, los nombres del epígrafe de la foto. Si no hay ninguna de las tres, no hay respuesta.
+const FOTO_EQUIPO = /equipo|formaci[oó]n|plantel|campe[oó]n|refuerzos|minip[oó]ster|juntos|Arriba:|De izquierda a derecha/i; // en el epígrafe, sin los títulos entre comillas («El campeón del pueblo»)
+const NOMBRES = /(?:Arriba|De izquierda a derecha|Parados|Sentados)[:,][\s\S]*/;
+const fotos = new Map; // foto -> [temporada, epígrafe], de las hojas de temporadas.html
+for (const [a, t] of Object.entries(T)) for (const f of [t.foto, ...(t.fotos ?? []), ...(t.equipos ?? [])]) if (f?.foto && !fotos.has(f.foto)) fotos.set(f.foto, [+a, f.pie ?? '']);
+// los once, de atrás para adelante y de derecha a izquierda, como los da js/temporadas.js: una línea nueva donde hay un salto en la cancha
+function lineas(once) {
+  const v = [...once].sort((p, q) => p[1] - q[1]), g = [];
+  for (const j of v) { const u = g.at(-1); if (u && j[1] - u.at(-1)[1] < .1) u.push(j); else g.push([j]); }
+  return g.map(l => l.sort((p, q) => q[2] - p[2]).map(j => j[0]).join(', ')).join('; ') + '.';
+}
+function respuesta(e) {
+  const a = e.y ?? e.a, t = T[a], eq = (t?.equipos ?? []).filter(f => f.once?.length), dt = f => f.dt ? `\nDT: ${f.dt}.` : '';
+  const prueba = [];
+  if (e.formo) {
+    const f = eq[e.formo - 1]; if (!f) throw new Error(`${e.d}/${e.m}/${e.a}: la temporada ${a} no tiene la formación ${e.formo}`);
+    prueba.push(`Formaron así:\n${lineas(f.once)}${dt(f)}`, `Formaron así:\n${lineas(f.once)}`);
+  } else {
+    if (!e.foto) return '';
+    const [af, pf = ''] = fotos.get(e.foto) ?? [];
+    if (!FOTO_EQUIPO.test(`${e.pie} ${pf}`.replace(/«[^»]*»/g, ''))) return '';
+    if (eq.length) {
+      const f = eq.find(x => x.foto === e.foto) ?? eq[0], cab = `Una formación de ${nombreTemporada(a)}:\n${lineas(f.once)}`;
+      prueba.push(`${cab}${dt(f)}\n\n${f.nota}`, `${cab}\n\n${f.nota}`, `${cab}${dt(f)}`, cab);
+    } else {
+      const pie = [pf, e.pie].find(x => NOMBRES.test(x)); if (!pie) return '';
+      const n = pie.match(NOMBRES)[0].trim(), antes = pie.slice(0, pie.indexOf(n)).trim(), cab = `Una formación de ${nombreTemporada(af ?? a)}, la de la foto:\n${n}`;
+      prueba.push(antes ? `${cab}\n\n${antes}` : cab, cab);
+    }
+  }
+  const r = prueba.find(x => largo(x) <= LARGO); if (!r) throw new Error(`No entra la respuesta en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
+  return r;
+}
 function elegir(todas, fecha, n) { // la del horario n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
   const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y);
   return n <= v.length ? v[(y + n - 1) % v.length] : null;
@@ -86,7 +121,7 @@ async function main() {
   const todas = leer('efemerides');
   if (args.includes('--todos')) {
     let mal = 0;
-    for (const e of todas) { const t = texto(e), falta = imagenes(e).some(i => !fs.existsSync(new URL(i, RAIZ))); mal += falta; console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagenes(e).join(' ')}\n${t}\n`); }
+    for (const e of todas) { const t = texto(e), falta = imagenes(e).some(i => !fs.existsSync(new URL(i, RAIZ))); mal += falta; const r = respuesta(e); console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagenes(e).join(' ')}\n${t}\n${r && `\n↳ Respuesta [${largo(r)}]:\n${r}\n`}`); }
     console.log(`${todas.length} tuits, ${mal} sin imagen`); process.exitCode = mal ? 1 : 0; return;
   }
   if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
@@ -98,7 +133,7 @@ async function main() {
     if (!v.length) decir(`No hay ninguna efeméride para el ${fecha}: ese día no sale ningún tuit.`);
     tuits.push(...v);
   }
-  for (const { fecha, h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\n${e.otras?.length ? 'Imágenes' : 'Imagen'}: ${imagenes(e).map(i => SITIO + i).join(' ')}`);
+  for (const { fecha, h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\n${e.otras?.length ? 'Imágenes' : 'Imagen'}: ${imagenes(e).map(i => SITIO + i).join(' ')}${respuesta(e) && `\n\nAbajo, como respuesta (${largo(respuesta(e))} de ${LARGO}):\n\n${respuesta(e)}`}`);
   if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
   if (!tuits.length) return;
   const c = await canal(); let tarde = 0, mal = 0;
@@ -109,9 +144,13 @@ async function main() {
     const urls = imagenes(e).map(i => SITIO + i); let falta = '';
     for (const url of urls) { const foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); if (!foto.ok) { falta = `(${foto.status}): ${url}`; break; } }
     if (falta) { decir(`Error: una imagen del ${fecha} a las ${h} no está en el sitio ${falta}`); mal++; continue; }
-    const { createPost: r } = await buffer(`mutation {
-    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: [${urls.map(url => `{ image: { url: ${q(url)} } }`).join(', ')}] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
+    // con respuesta va como hilo: Buffer publica el primero con la foto y el segundo abajo, como respuesta. Si Buffer no acepta el hilo, sale el tuit solo
+    const fotosB = `[${urls.map(url => `{ image: { url: ${q(url)} } }`).join(', ')}]`, abajo = respuesta(e);
+    const crear = hilo => buffer(`mutation {
+    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: ${fotosB}${hilo ? `, metadata: { twitter: { thread: [{ text: ${q(texto(e))}, assets: ${fotosB} }, { text: ${q(abajo)} }] } }` : ''} }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
   }`);
+    let { createPost: r } = await crear(!!abajo).catch(x => { if (!abajo) throw x; return { createPost: { message: x.message } }; });
+    if (abajo && !r?.post && !/same content/i.test(r?.message ?? '')) { decir(`Buffer no aceptó el hilo del ${fecha} a las ${h} (${r?.message ?? 'sin detalle'}): sale el tuit sin la respuesta.`); ({ createPost: r } = await crear(false)); }
     const hora = cuando.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     if (r?.post) decir(`Programado en Buffer para el ${hora.replace(', ', ' a las ')}, en ${c.name}.`);
     // si el workflow corre dos veces el mismo día, Buffer no acepta el repetido: ya estaba programado
