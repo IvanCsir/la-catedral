@@ -49,6 +49,15 @@ alter table public.fuera_ranking enable row level security;
 alter table public.secreto enable row level security;
 revoke all on public.dispositivos, public.partidas, public.fuera_ranking, public.secreto from anon, authenticated;
 
+-- el primer día de los navegadores que ya jugaron con apodo sale de sus resultados, así no parecen nuevos
+insert into public.dispositivos (device, primero)
+select device, min(dia) from (
+  select device, dia from public.quien_dia union all select device, dia from public.grilla_dia
+  union all select device, dia from public.anio_dia union all select device, dia from public.escudo_dia
+  union all select device, dia from public.camiseta_dia union all select device, dia from public.copa_dia
+) x where device is not null group by device
+on conflict (device) do update set primero = least(public.dispositivos.primero, excluded.primero);
+
 -- el navegador que hace el pedido (encabezado x-lepra-device)
 create function public.req_device() returns uuid language sql stable set search_path = '' as $$
   select case when d ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then d::uuid end
@@ -88,8 +97,6 @@ language plpgsql stable security definer set search_path = '' as $$
 declare r text := public.req_red(p_dia); desde timestamptz;
 begin
   if r is null then return false; end if;
-  -- el primer día no hay historia: todos los navegadores parecen nuevos
-  if not exists (select 1 from public.partidas where dia < p_dia) then return false; end if;
   -- cuándo empezó este navegador (o la cuenta, en cualquiera de sus navegadores)
   select min(created_at) into desde from public.partidas
   where juego = p_juego and dia = p_dia and (device = p_device or (p_user is not null and user_id = p_user));
