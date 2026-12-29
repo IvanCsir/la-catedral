@@ -23,8 +23,10 @@
 .tira button{position:relative;flex:none;width:calc(var(--alto)*.62);height:calc(var(--alto) + 2.7rem);padding:0;border:0;background:none;color:var(--gris);cursor:inherit;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;touch-action:manipulation;transition:opacity .25s}
 .tira i{display:block;height:88%;min-height:0;flex:0 1 calc(var(--alto)*.87);overflow:hidden;background:#5b77e6;transition:flex-basis .3s var(--curva)}
 .tira img{display:block;width:100%;height:var(--alto);object-fit:cover;object-position:50% 0;mix-blend-mode:multiply;pointer-events:none;-webkit-user-drag:none}
-.tira span{flex:none;height:2.7rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.tira span{flex:none;height:2.7rem;display:flex;align-items:center;justify-content:center;gap:.35rem;white-space:nowrap}
 .tira svg{fill:var(--oro)}
+.tira span.doble{font-size:1.05rem;gap:.25rem;letter-spacing:-.015em} /* «1993-94»: en un renglón, aunque esté elegida */
+.tira button[aria-pressed=true] span.doble{font-size:1.2rem}
 .tira button:hover i{background:#a9bbff}
 .tira button[aria-pressed=true]{color:#fff}
 .tira button[aria-pressed=true] i{background:#fff;flex-basis:var(--alto)}
@@ -159,6 +161,8 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
   .cual h2.largo{font-size:clamp(2.1rem,10vw,6rem)}
   .medio{grid-template-columns:minmax(0,1fr) minmax(0,10rem);gap:1.2rem}
   .tira{--alto:9.5rem}
+  .tira span.doble{font-size:.95rem;gap:.2rem;letter-spacing:-.02em}
+  .tira button[aria-pressed=true] span.doble{font-size:1.05rem}
 }
 @media (max-width:640px){
   .medio{grid-template-columns:minmax(0,1fr)}

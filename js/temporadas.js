@@ -37,7 +37,7 @@ const tramos = v => { const t = []; for (const a of v) if (t.length && t.at(-1)[
 const tira = $('tira'), linea = $('linea'), ESTRELLA = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg>';
 for (const a of ANIOS) {
   const t = T[a], b = document.createElement('button'), liga = t.nueva ? t.ganados.length : t.ganados.includes('liga'); b.type = 'button'; b.dataset.a = a;
-  b.setAttribute('aria-label', `${nom(a)}${t.puesto ? `, ${t.puesto}` : liga ? ', campeón' : t.pos ? `, ${t.pos}º` : ''}`); b.innerHTML = `<i><img src="historia/temporadas/tira/${a}.webp" width="240" height="340" alt="" loading="lazy" decoding="async" draggable="false"></i><span>${nom(a)}${liga ? ESTRELLA : ''}</span>`; b.onclick = () => { if (!corrio) ir(a); }; tira.append(b);
+  b.setAttribute('aria-label', `${nom(a)}${t.puesto ? `, ${t.puesto}` : liga ? ', campeón' : t.pos ? `, ${t.pos}º` : ''}`); b.innerHTML = `<i><img src="historia/temporadas/tira/${a}.webp" width="240" height="340" alt="" loading="lazy" decoding="async" draggable="false"></i><span${nom(a).length > 4 ? ' class="doble"' : ''}>${nom(a)}${liga ? ESTRELLA : ''}</span>`; b.onclick = () => { if (!corrio) ir(a); }; tira.append(b);
 }
 const tramo = a => tira.children[ANIOS.indexOf(a)];
 tira.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, Home: -999, End: 999 }[e.key]; if (!d) return; e.preventDefault(); const a = ANIOS[Math.min(ANIOS.length - 1, Math.max(0, ANIOS.indexOf(anio) + d))]; ir(a); tramo(a).focus({ preventScroll: true }); });
