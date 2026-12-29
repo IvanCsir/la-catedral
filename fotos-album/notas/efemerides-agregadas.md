@@ -1,6 +1,6 @@
 # Efemérides agregadas
 
-Con estas 146 el almanaque de la portada tiene al menos una por cada día del año (`datos/efemerides.json`).
+Con estas 147 el almanaque de la portada tiene al menos una por cada día del año (`datos/efemerides.json`).
 
 Donde no dice otra cosa, el resultado, los goles y la fecha salen de los partidos de `datos/temporadas-*.json`. La fuente va cuando el dato viene de la prensa.
 
@@ -185,5 +185,6 @@ Donde no dice otra cosa, el resultado, los goles y la fecha salen de los partido
 - **24/12/1976** · Luz en la Ciudad Deportiva. Los Andes publicó que el club había inaugurado la iluminación de mercurio en el recreo y en otros sectores. Fuente: [Los Andes, hoja 21](https://archive.org/details/los-andes/19761224-31497/page/n21/mode/1up).
 - **26/12/1976** · Elecciones en el parque. Votaron 1.257 socios y la lista Unidad y Progreso ganó con Jorge Nanclares, que siguió como presidente. Fuente: [Los Andes, hoja 13](https://archive.org/details/los-andes/19761227-31499/page/n13/mode/1up).
 - **27/12/2025** · La Libertadores, en el Malvinas. El club confirmó que iba a jugar la Copa en el Malvinas Argentinas y el Apertura en el Gargantini. Fuente: [elsol.com.ar](https://www.elsol.com.ar/deportes/independiente-rivadavia-definio-sus-sedes-en-que-estadio-se-jugara-la-copa-libertadores/).
+- **29/12/1975** · Asamblea en el parque. Los Andes contó la asamblea general ordinaria en la sede del parque: 165 socios aprobaron la memoria y el balance del 62º ejercicio, con Jorge Nanclares en la presidencia, y fijaron en $40 la cuota de los vitalicios especiales para obras. La foto es de la misma nota. Fuente: [Los Andes, hoja 10](https://archive.org/details/los-andes/19751229-31140%20%5B-%5D/page/n10/mode/1up).
 - **30/12/2018** · Muere Don Osorio. Juan Ángel Osorio, socio vitalicio, tenía 95 años e iba a la cancha desde los 18. El año anterior la televisión lo había mostrado llorando por un gol. Fuente: [elsol.com.ar](https://www.elsol.com.ar/el-sol/dolor-por-la-muerte-del-socio-mas-antiguo-de-la-lepra/).
 - **31/12/1975** · Mémoli vuelve de River. River no usó la opción de compra y el Gringo volvió al parque. «No estoy derrotado, soy agradecido de haber estado en River», dijo en Los Andes. Fuente: [Los Andes, hoja 16](https://archive.org/details/los-andes/19751231-31142/page/n16/mode/1up).
