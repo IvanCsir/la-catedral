@@ -377,7 +377,7 @@ function sendPend(){
   sending = rpc('escudo_enviar', args)
     .then(r=>{
       const s = loadStats(), h = s.hist[p.dia];
-      if(h){ h.puesto = r.puesto; h.total = r.total; store.set('escudo', s); }
+      if(h){ h.puesto = r.puesto; h.total = r.total; h.fuera = r.puesto == null || undefined; store.set('escudo', s); }
       localStorage.removeItem('lepra.escudopend'); return r;
     })
     .finally(()=>{ sending = null; });
@@ -387,6 +387,7 @@ function sendPend(){
 function rkInline(aviso){
   const el = $('rkq'); if(!el || practica || !G.done) return;
   const h = loadStats().hist[today], p = store.get('escudopend', null);
+  if(h && h.fuera && !p){ el.innerHTML = ic('medalla')+' Este resultado <b>no suma en el ranking</b>: desde tu conexión ya se había empezado el de hoy en otro navegador. Queda en tus estadísticas y en tu racha.'; return; }
   if(h && h.puesto){ el.innerHTML = ic('medalla')+' Entraste al ranking: <b>'+h.puesto+'.º de '+h.total+'</b>. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
   if(h && !p && Cuenta && Cuenta.user){ el.innerHTML = ic('medalla')+' Ya estás en el ranking de hoy. <button class="linkish" id="rkSee">Ver ranking</button>'; $('rkSee').onclick = ()=>openRank('dia'); return; }
   if(!p || p.dia!==today || !Cuenta){ el.innerHTML = ''; return; }
