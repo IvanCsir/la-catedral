@@ -245,7 +245,10 @@ function seeded(s){ let a = hashStr(s); return ()=>{ a = a + 0x6D2B79F5 | 0; let
 function shuffle(arr, r){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 let RNG = Math.random; // azar de la Copa en juego
 const rnd = n => Math.floor(RNG()*n);
-const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i=0;i<8;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
+// desde esta fecha (hora argentina) los rivales de Primera llevan +1 en vez de +2 (ver lpfBonus)
+const DESDE_LPF1 = '2026-12-30';
+// desde DESDE_LPF1 los códigos nuevos llevan nueve letras: así un desafío sabe si se juega con el +1 de Primera o con el +2 de antes
+const newCode = ()=>{ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', n = dayKey() >= DESDE_LPF1 ? 9 : 8; let s = ''; for(let i=0;i<n;i++) s += A[Math.floor(Math.random()*A.length)]; return s; };
 
 // ---------- fechas (hora de Argentina) ----------
 const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'}).format(d || new Date());
@@ -550,9 +553,11 @@ function place(slot, pl, pen){
 // ---------- Copa ----------
 const ROUNDS = ['32avos de final','16avos de final','Octavos de final','Cuartos de final','Semifinal','Final'];
 const f = v => clamp(58 + 10*Math.log10(Math.max(v,40000)/50000), 55, 90);
-// los de Primera llevan +2: con un equipo armado perfecto se sale campeón ~2-3% de las veces (antes ~5-6%)
-const LPF_BONUS = 2;
-function clubStrength(c){ return clamp(f(c.v*0.75/11), 55, 88) + (c.liga==='ARGC' ? LPF_BONUS : 0); }
+// los de Primera llevan un plus de fuerza. Hasta el 29/12/2026 era +2 (con un equipo armado perfecto se salía campeón ~2-3%
+// de las veces; sin plus, ~5-6%); desde DESDE_LPF1 es +1. La Copa del Día va por su fecha, y el libre y los desafíos por el
+// largo del código (nueve letras: +1; los de antes, +2), así un desafío se juega igual que lo jugó el amigo
+const lpfBonus = () => (MODE.kind==='dia' ? MODE.day >= DESDE_LPF1 : MODE.seed.length>=9) ? 1 : 2;
+function clubStrength(c){ return clamp(f(c.v*0.75/11), 55, 88) + (c.liga==='ARGC' ? lpfBonus() : 0); }
 function teamStats(){
   const eff = k=>S.team[k].eff;
   const ak = atkKeys(), dk = defKeys();
