@@ -1,9 +1,10 @@
 // El tuit de «Un día como hoy»: arma el de la fecha con datos/efemerides.json y lo publica en X por medio de Buffer. Lo corre .github/workflows/tuit.yml.
-//   node scripts/tuit.mjs                     muestra los de hoy, sin publicar; con BUFFER_CLAVE, además prueba la conexión
+//   node scripts/tuit.mjs                     muestra los de hoy y mañana, sin publicar; con BUFFER_CLAVE, además prueba la conexión
 //   node scripts/tuit.mjs --fecha 2027-11-10  muestra los de otro día
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
-//   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy, cada uno a su hora (hace falta BUFFER_CLAVE)
-// Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
+//   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy y mañana, cada uno a su hora (hace falta BUFFER_CLAVE)
+// Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub:
+// el workflow corre varias veces por día porque GitHub a veces saltea corridas, y alcanza con que llegue una entre hoy y ayer. Lo que ya está en Buffer no se repite. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
 
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
@@ -85,28 +86,32 @@ async function main() {
     console.log(`${todas.length} tuits, ${mal} sin imagen`); process.exitCode = mal ? 1 : 0; return;
   }
   if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
-  if (publicar && pedida && pedida !== hoy) throw new Error('Sólo se publica el tuit de hoy: dice «Un día como hoy»');
+  if (publicar && pedida) throw new Error('Con «publicar» no va la fecha: se programan los de hoy y mañana, cada uno en su día, porque dicen «Un día como hoy»');
   if (publicar && !clave) throw new Error('Falta BUFFER_CLAVE');
-  const fecha = pedida || hoy, tuits = HORAS.map((h, i) => ({ h, e: elegir(todas, fecha, i + 1) })).filter(x => x.e);
-  if (!tuits.length) decir(`No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
-  for (const { h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
+  const manana = new Date(Date.parse(`${hoy}T12:00:00Z`) + 864e5).toISOString().slice(0, 10), fechas = pedida ? [pedida] : [hoy, manana], tuits = [];
+  for (const fecha of fechas) {
+    const v = HORAS.map((h, i) => ({ fecha, h, e: elegir(todas, fecha, i + 1) })).filter(x => x.e);
+    if (!v.length) decir(`No hay ninguna efeméride para el ${fecha}: ese día no sale ningún tuit.`);
+    tuits.push(...v);
+  }
+  for (const { fecha, h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
   if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
   if (!tuits.length) return;
   const c = await canal(); let tarde = 0, mal = 0;
-  for (const { h, e } of tuits) {
+  for (const { fecha, h, e } of tuits) {
     // si GitHub corrió tan tarde que la hora ya pasó, sale en un rato, de a uno cada diez minutos
     let cuando = new Date(`${fecha}T${h}:00${ZONA}`); const ya = Date.now() + 5 * 60000;
     if (cuando < ya) cuando = new Date(ya + tarde++ * 10 * 60000);
     const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) });
-    if (!foto.ok) { decir(`Error: la imagen del de las ${h} no está en el sitio (${foto.status}): ${url}`); mal++; continue; }
+    if (!foto.ok) { decir(`Error: la imagen del ${fecha} a las ${h} no está en el sitio (${foto.status}): ${url}`); mal++; continue; }
     const { createPost: r } = await buffer(`mutation {
     createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: [{ image: { url: ${q(url)} } }] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
   }`);
-    const hora = cuando.toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-    if (r?.post) decir(`Programado en Buffer para las ${hora}, en ${c.name}.`);
+    const hora = cuando.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    if (r?.post) decir(`Programado en Buffer para el ${hora.replace(', ', ' a las ')}, en ${c.name}.`);
     // si el workflow corre dos veces el mismo día, Buffer no acepta el repetido: ya estaba programado
-    else if (/same content/i.test(r?.message ?? '')) decir(`El de las ${h} ya estaba en Buffer: no se programó de nuevo.`);
-    else { decir(`Error: Buffer no aceptó el de las ${h}: ${r?.message ?? r?.__typename ?? 'sin detalle'}`); mal++; }
+    else if (/same content/i.test(r?.message ?? '')) decir(`El del ${fecha} a las ${h} ya estaba en Buffer: no se programó de nuevo.`);
+    else { decir(`Error: Buffer no aceptó el del ${fecha} a las ${h}: ${r?.message ?? r?.__typename ?? 'sin detalle'}`); mal++; }
   }
   if (mal) process.exitCode = 1;
 }

@@ -1,16 +1,16 @@
-# Deja programadas en Buffer las efemérides del día, hasta tres, y Buffer las publica en X a las 10:17, 14:17 y 18:17 (HORAS, en scripts/tuit.mjs). Cómo se prende: README, «El tuit de Un día como hoy».
+# Deja programadas en Buffer las efemérides de hoy y mañana, hasta tres por día, y Buffer las publica en X a las 10:17, 14:17 y 18:17 (HORAS, en scripts/tuit.mjs). Cómo se prende: README, «El tuit de Un día como hoy».
 name: Tuit del día
 on:
   schedule:
-    # a las 3:17 de Argentina: GitHub puede demorarlo horas, y aun así llega antes de la primera
-    - cron: '17 6 * * *'
+    # a la 1:17, 5:17, 9:17 y 13:17 de Argentina. GitHub a veces demora o saltea corridas: cada una programa hoy y mañana, y alcanza con que llegue una
+    - cron: '17 4,8,12,16 * * *'
   workflow_dispatch:
     inputs:
       fecha:
         description: 'Fecha para probar (2027-11-10). Vacío: hoy'
         default: ''
       publicar:
-        description: 'Programar de verdad los de hoy en Buffer'
+        description: 'Programar de verdad en Buffer los de hoy y mañana (sin fecha)'
         type: boolean
         default: false
 permissions:
