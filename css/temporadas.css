@@ -93,7 +93,7 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .mas a:hover img{transform:scale(1.03)}
 .mas figcaption{font-size:.9rem;margin-top:.5rem}
 /* videos de ese año: se ve la miniatura y el reproductor de YouTube carga recién al tocarla */
-/* van arriba a la derecha, sobre la foto si la hay */
+/* van arriba a la derecha, sobre la foto si la hay (con videoAbajo, debajo) */
 .derecha{display:grid;gap:1.8rem}
 .videos .lista{display:grid;gap:1.4rem;margin-top:.7rem}
 .videos .yt,.videos iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:3px;overflow:hidden;background:#0d1330;padding:0;cursor:pointer;position:relative}
