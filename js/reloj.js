@@ -40,7 +40,7 @@
         caja.innerHTML = nuevo === 'puerta'
           ? '<div class="rj-puerta"><div class="papel">'+document.getElementById('dibujo').innerHTML+'<div class="que"><b>'+o.titulo+'</b><span>'+o.texto+' El reloj arranca al tocar Empezar y <b>no se frena</b> si salís o recargás la página.</span></div></div><button class="talon" type="button"><span class="como">Empezar</span></button></div>'
           : nuevo === 'anda' ? '<div class="rj-barra" role="timer"><span class="rj-t"></span><small>'+o.unidad+'</small><i></i></div>' : '';
-        if(nuevo === 'puerta') caja.querySelector('button').onclick = ()=>{ otro(); o.guardar(); o.pintar(); dibujar(); caja.scrollIntoView({block:'start', behavior:window.SUAVE || 'auto'}); };
+        if(nuevo === 'puerta') caja.querySelector('button').onclick = ()=>{ avisar(); otro(); o.guardar(); o.pintar(); dibujar(); caja.scrollIntoView({block:'start', behavior:window.SUAVE || 'auto'}); };
       }
       const falta = nuevo === 'anda' ? Math.max(0, g.fin - Date.now()) : 0;
       const s = Math.ceil(falta/1000), poco = s <= 10;
@@ -53,6 +53,11 @@
       document.querySelectorAll('.rj-mini').forEach(m=>{ m.textContent = nuevo === 'anda' ? mmss(s) : ''; m.classList.toggle('poco', poco); });
     }
 
+    // le avisa al servidor que se empezó el de hoy en este navegador (supabase/control-red.sql)
+    function avisar(){
+      const C = window.Cuenta, juego = location.pathname.split('/').pop().replace(/\.html$/, '');
+      if(C) C.ready.then(()=>C.rpc('partida_empezar', {p_juego: juego})).catch(()=>{});
+    }
     // arranca el tiempo del intento que sigue (el que llama guarda la partida)
     function otro(){ if(!o.practica) o.partida().fin = Date.now() + o.segundos()*1000; }
     const paso = ()=>{ if(o.partida()){ revisar(); dibujar(); } };

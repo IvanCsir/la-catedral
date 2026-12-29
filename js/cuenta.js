@@ -69,7 +69,8 @@ if(fallo){
 let listo;
 const ready = new Promise(r=>listo = r);
 try{
-  client = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:'lepra.sesion'}});
+  client = window.supabase.createClient(SB_URL, SB_KEY, {auth:{flowType:'pkce', persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, storageKey:'lepra.sesion'},
+    global:{headers:{'x-lepra-device': device()}}}); // el navegador va en todas las llamadas (supabase/control-red.sql)
   let primera = true;
   client.auth.onAuthStateChange((ev, session)=>{
     const antes = user && user.id, ahora = session && session.user || null;
