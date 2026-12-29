@@ -23,8 +23,10 @@
 .tira button{position:relative;flex:none;width:calc(var(--alto)*.62);height:calc(var(--alto) + 2.7rem);padding:0;border:0;background:none;color:var(--gris);cursor:inherit;display:flex;flex-direction:column;justify-content:flex-end;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums;touch-action:manipulation;transition:opacity .25s}
 .tira i{display:block;height:88%;min-height:0;flex:0 1 calc(var(--alto)*.87);overflow:hidden;background:#5b77e6;transition:flex-basis .3s var(--curva)}
 .tira img{display:block;width:100%;height:var(--alto);object-fit:cover;object-position:50% 0;mix-blend-mode:multiply;pointer-events:none;-webkit-user-drag:none}
-.tira span{flex:none;height:2.7rem;display:flex;align-items:center;justify-content:center;gap:.35rem}
+.tira span{flex:none;height:2.7rem;display:flex;align-items:center;justify-content:center;gap:.35rem;white-space:nowrap}
 .tira svg{fill:var(--oro)}
+.tira span.doble{font-size:1.05rem;gap:.25rem;letter-spacing:-.015em} /* «1993-94»: en un renglón, aunque esté elegida */
+.tira button[aria-pressed=true] span.doble{font-size:1.2rem}
 .tira button:hover i{background:#a9bbff}
 .tira button[aria-pressed=true]{color:#fff}
 .tira button[aria-pressed=true] i{background:#fff;flex-basis:var(--alto)}
@@ -46,6 +48,7 @@
 .tapa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:1.6rem clamp(1.6rem,4vw,4rem);align-items:start}
 .cual{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .cual h2{font-weight:900;font-stretch:125%;font-size:clamp(4.4rem,11vw,9.6rem);line-height:.84;letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--azul);margin-left:-.04em}
+.cual h2.largo{font-size:clamp(3rem,6.4vw,5.6rem);white-space:nowrap} /* las de dos años, «2011-12» */
 .pasos{display:flex;gap:.4rem}
 .pasos button{width:52px;height:52px;border:0;border-radius:4px;background:var(--noche-club);color:var(--pintura);display:grid;place-items:center;cursor:pointer}
 .pasos button:hover{background:var(--azul-claro)}
@@ -143,7 +146,7 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 .cronica .de{font-size:.9rem;color:#3c4872}
 .notas{margin-top:2.4rem;color:#3c4872;max-width:70ch}
 .notas p+p{margin-top:.4rem}
-.sigue{display:flex;gap:.7rem;margin-top:2.4rem}
+.sigue{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.4rem}
 .sigue .boton{white-space:nowrap}
 
 @media (max-width:1000px){
@@ -155,8 +158,11 @@ figcaption{font-size:.98rem;color:#3c4872;margin-top:.6rem;max-width:66ch}
 @media (max-width:860px){
   .cabeza,.tapa,.gira{grid-template-columns:minmax(0,1fr)}
   .cual h2{font-size:clamp(3.2rem,16vw,9rem)}
+  .cual h2.largo{font-size:clamp(2.1rem,10vw,6rem)}
   .medio{grid-template-columns:minmax(0,1fr) minmax(0,10rem);gap:1.2rem}
   .tira{--alto:9.5rem}
+  .tira span.doble{font-size:.95rem;gap:.2rem;letter-spacing:-.02em}
+  .tira button[aria-pressed=true] span.doble{font-size:1.05rem}
 }
 @media (max-width:640px){
   .medio{grid-template-columns:minmax(0,1fr)}

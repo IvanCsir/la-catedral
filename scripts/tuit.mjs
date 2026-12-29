@@ -4,8 +4,10 @@
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
 //   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy y mañana, cada uno a su hora (hace falta BUFFER_CLAVE)
 // Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub:
-// el workflow corre varias veces por día porque GitHub a veces saltea corridas, y alcanza con que llegue una entre hoy y ayer. Lo que ya está en Buffer no se repite. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
+// el workflow corre varias veces por día porque GitHub a veces saltea corridas, y alcanza con que llegue una entre hoy y ayer. Lo que ya está en Buffer no se repite.
+// BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
+import { nombreTemporada } from '../js/nombre-temporada.js';
 
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
@@ -18,8 +20,10 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buen
 // X cuenta doble lo que no es alfabeto latino ni puntuación común (los emojis, por ejemplo), y cada link, 23
 const largo = t => [...t.replace(/https:\/\/\S+/g, '·'.repeat(23))].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
 const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
+// `otras`: más fotos sólo para el tuit (X muestra hasta cuatro), y `pie_tuit`, el epígrafe que las nombra a todas; el almanaque usa `foto` y `pie`
+const imagenes = e => [imagen(e), ...(e.otras ?? [])], epigrafe = e => e.pie_tuit ?? e.pie;
 // el mismo destino que el botón del almanaque de la portada (js/almanaque.js)
-const enlace = (e, hay) => e.y ? `${hay ? 'Toda la temporada' : `La temporada ${e.y}`}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
+const enlace = (e, hay) => e.y ? `${hay ? 'Toda la temporada' : `La temporada ${nombreTemporada(e.y)}`}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
 
 // cómo le fue en la temporada del link, con las mismas cuentas que la hoja de temporadas.html (js/temporadas.js)
 const leer = f => JSON.parse(fs.readFileSync(new URL(`datos/${f}.json`, RAIZ)));
@@ -40,7 +44,7 @@ function numeros(t) {
 // de lo más completo a lo más corto: el puesto y los números, el puesto con ganados, empatados y perdidos, sólo el puesto, nada
 function temporada(e) {
   const t = e.y && T[e.y], p = t && puesto(t, e.y); if (!p) return [];
-  const n = numeros(t), cab = `📊 La temporada ${e.y}: ${p[0].toLowerCase()}${p.slice(1)}.`;
+  const n = numeros(t), cab = `📊 La temporada ${nombreTemporada(e.y)}: ${p[0].toLowerCase()}${p.slice(1)}.`;
   return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, `${cab.slice(0, -1)}, con ${n.replace(/.*partidos?: |\. Hizo .*/g, '')}.`, cab] : [cab];
 }
 
@@ -49,13 +53,13 @@ function texto(e) {
   const base = `🔵 ${CLUB} · Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
   // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito, y el link también. Si no entra todo,
   // primero se saca el cierre y se va achicando la temporada, y si no, sólo la primera oración del epígrafe y la última, que es el crédito; lo último que se saca es el link
-  const v = e.pie.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : e.pie;
+  const pieT = epigrafe(e), v = pieT.split(/(?<=\.) (?=\S)/), corto = v.length > 2 ? `${v[0]} ${v.at(-1)}` : pieT;
   const link = enlace(e), solo = link.slice(link.indexOf('https:')); // sin el rótulo, para cuando no entra
   const prueba = [];
-  const ts = temporada(e); if (ts.length) prueba.push([ts[0], e.pie, 1, enlace(e, 1)]); // el cierre sólo si entra todo: el nombre ya está arriba
-  for (const d of ts) prueba.push([d, e.pie, 0, enlace(e, 1)]);
-  prueba.push(...[[e.pie, 1, link], [e.pie, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo], [v.at(-1), 0, '']].map(x => ['', ...x]));
-  for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
+  const ts = temporada(e); if (ts.length) prueba.push([ts[0], pieT, 1, enlace(e, 1)]); // el cierre sólo si entra todo: el nombre ya está arriba
+  for (const d of ts) prueba.push([d, pieT, 0, enlace(e, 1)]);
+  prueba.push(...[[pieT, 1, link], [pieT, 0, link], [corto, 1, link], [corto, 0, link], [v.at(-1), 1, link], [v.at(-1), 0, link], [v.at(-1), 0, solo], [v.at(-1), 0, '']].map(x => ['', ...x]));
+  for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? (e.otras?.length ? 'Fotos: ' : 'Foto: ') : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
 function elegir(todas, fecha, n) { // la del horario n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
@@ -82,7 +86,7 @@ async function main() {
   const todas = leer('efemerides');
   if (args.includes('--todos')) {
     let mal = 0;
-    for (const e of todas) { const t = texto(e), falta = !fs.existsSync(new URL(imagen(e), RAIZ)); mal += falta; console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagen(e)}\n${t}\n`); }
+    for (const e of todas) { const t = texto(e), falta = imagenes(e).some(i => !fs.existsSync(new URL(i, RAIZ))); mal += falta; console.log(`${falta ? 'FALTA LA IMAGEN ' : ''}[${largo(t)}] ${imagenes(e).join(' ')}\n${t}\n`); }
     console.log(`${todas.length} tuits, ${mal} sin imagen`); process.exitCode = mal ? 1 : 0; return;
   }
   if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
@@ -94,7 +98,7 @@ async function main() {
     if (!v.length) decir(`No hay ninguna efeméride para el ${fecha}: ese día no sale ningún tuit.`);
     tuits.push(...v);
   }
-  for (const { fecha, h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
+  for (const { fecha, h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\n${e.otras?.length ? 'Imágenes' : 'Imagen'}: ${imagenes(e).map(i => SITIO + i).join(' ')}`);
   if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
   if (!tuits.length) return;
   const c = await canal(); let tarde = 0, mal = 0;
@@ -102,10 +106,11 @@ async function main() {
     // si GitHub corrió tan tarde que la hora ya pasó, sale en un rato, de a uno cada diez minutos
     let cuando = new Date(`${fecha}T${h}:00${ZONA}`); const ya = Date.now() + 5 * 60000;
     if (cuando < ya) cuando = new Date(ya + tarde++ * 10 * 60000);
-    const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) });
-    if (!foto.ok) { decir(`Error: la imagen del ${fecha} a las ${h} no está en el sitio (${foto.status}): ${url}`); mal++; continue; }
+    const urls = imagenes(e).map(i => SITIO + i); let falta = '';
+    for (const url of urls) { const foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); if (!foto.ok) { falta = `(${foto.status}): ${url}`; break; } }
+    if (falta) { decir(`Error: una imagen del ${fecha} a las ${h} no está en el sitio ${falta}`); mal++; continue; }
     const { createPost: r } = await buffer(`mutation {
-    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: [{ image: { url: ${q(url)} } }] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
+    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: [${urls.map(url => `{ image: { url: ${q(url)} } }`).join(', ')}] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
   }`);
     const hora = cuando.toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
     if (r?.post) decir(`Programado en Buffer para el ${hora.replace(', ', ' a las ')}, en ${c.name}.`);
