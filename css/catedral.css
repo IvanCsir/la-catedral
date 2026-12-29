@@ -121,11 +121,14 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
   .barra nav{flex:1;margin:0;justify-content:space-between}
   .barra nav a{--p:.2rem;font-size:clamp(.76rem,3.8vw,1.0625rem);padding:0 var(--p)}
   .barra nav a::after{left:var(--p);right:var(--p)}
+  /* con el botón de la cuenta no entraba todo y la cabecita quedaba cortada contra el borde: letra más chica y angosta */
+  .barra:has(.entra) nav{min-width:0}
+  .barra:has(.entra) nav :is(a,.mas-sitio){font-size:clamp(.72rem,3.5vw,1rem);font-stretch:78%}
+  .barra:has(.entra) .mas-sitio{padding-inline:.25rem}
 }
 @media (max-width:349px){
   .barra{padding-inline:.3rem;gap:.3rem}
   .barra nav a{--p:.12rem}
-  .barra:has(.entra) nav a{font-stretch:78%}
   .entra{width:44px}
 }
 
@@ -162,7 +165,7 @@ h1,h2{font-weight:850;font-stretch:112%;font-size:clamp(2.1rem,4.6vw,4rem);line-
 @media (prefers-reduced-motion:reduce){.sitio[open]{animation:none}}
 /* en las pantallas chicas no entran todos: a Inicio va el escudo, y el estadio está en el índice (y en «Entrar a la cancha», en la portada). Temporadas se acorta a «Años» */
 @media (max-width:860px){.barra nav a:is([href="#portada"],[href="index.html"],[href$="#estadio-3d"],[href="estadio.html"]){display:none}}
-@media (max-width:540px){.barra nav a[href="estadio.html"]{display:none}.barra:has(.entra) .mas-sitio{font-stretch:86%}}
+@media (max-width:540px){.barra nav a[href="estadio.html"]{display:none}}
 /* Temporadas: «Años» donde no entra la palabra entera */
 .barra nav .corto{display:none}
 @media (max-width:900px){.barra nav .largo{display:none}.barra nav .corto{display:inline}}
