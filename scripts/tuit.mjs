@@ -13,7 +13,7 @@ const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.co
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
 const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
 // en Argentina, que no cambia la hora en verano. Si se cambian, cambiar también el README
-const HORAS = ['10:17', '14:17', '18:17', '22:17'], ZONA = '-03:00';
+const HORAS = ['10:17', '12:17', '14:17', '16:17'], ZONA = '-03:00';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
