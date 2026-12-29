@@ -1,15 +1,16 @@
 // El tuit de «Un día como hoy»: arma el de la fecha con datos/efemerides.json y lo publica en X por medio de Buffer. Lo corre .github/workflows/tuit.yml.
-//   node scripts/tuit.mjs                     muestra el de hoy, sin publicar; con BUFFER_CLAVE, además prueba la conexión
-//   node scripts/tuit.mjs --fecha 2027-11-10  muestra el de otro día
+//   node scripts/tuit.mjs                     muestra los de hoy, sin publicar; con BUFFER_CLAVE, además prueba la conexión
+//   node scripts/tuit.mjs --fecha 2027-11-10  muestra los de otro día
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
-//   node scripts/tuit.mjs --publicar          publica el de hoy (hace falta BUFFER_CLAVE)
-//   node scripts/tuit.mjs --turno 2           el segundo del día (hay tres turnos, uno por horario del workflow)
-// Si un día tiene varias efemérides sale una en cada turno; si tiene más que turnos, cuál queda afuera rota con el año. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
+//   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy, cada uno a su hora (hace falta BUFFER_CLAVE)
+// Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
 
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
-const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '', iT = args.indexOf('--turno'), turno = iT < 0 ? 1 : Number(args[iT + 1]), TURNOS = 3;
+const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
+// en Argentina, que no cambia la hora en verano. Si se cambian, cambiar también el README
+const HORAS = ['10:17', '14:17', '18:17'], ZONA = '-03:00';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -56,7 +57,7 @@ function texto(e) {
   for (const [d, pie, fin, l] of prueba) { const t = `${base}\n\n${e.foto ? 'Foto: ' : ''}${pie}${d && `\n\n${d}`}${l && `\n\n${l}`}${fin ? `\n\n${CIERRE}` : ''}`; if (largo(t) <= LARGO) return t; }
   throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
 }
-function elegir(todas, fecha, n) { // la del turno n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
+function elegir(todas, fecha, n) { // la del horario n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
   const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y);
   return n <= v.length ? v[(y + n - 1) % v.length] : null;
 }
@@ -86,17 +87,27 @@ async function main() {
   if (pedida && (!/^\d{4}-\d\d-\d\d$/.test(pedida) || isNaN(Date.parse(pedida)))) throw new Error('La fecha va como 2027-11-10');
   if (publicar && pedida && pedida !== hoy) throw new Error('Sólo se publica el tuit de hoy: dice «Un día como hoy»');
   if (publicar && !clave) throw new Error('Falta BUFFER_CLAVE');
-  if (!Number.isInteger(turno) || turno < 1 || turno > TURNOS) throw new Error(`El turno va de 1 a ${TURNOS}`);
-  const fecha = pedida || hoy, e = elegir(todas, fecha, turno);
-  if (!e) decir(turno > 1 ? `El ${fecha} no tiene ${turno} efemérides: en el turno ${turno} no sale ningún tuit.` : `No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
-  else decir(`Tuit del ${fecha}, turno ${turno} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
+  const fecha = pedida || hoy, tuits = HORAS.map((h, i) => ({ h, e: elegir(todas, fecha, i + 1) })).filter(x => x.e);
+  if (!tuits.length) decir(`No hay ninguna efeméride para el ${fecha}: no sale ningún tuit.`);
+  for (const { h, e } of tuits) decir(`Tuit del ${fecha} a las ${h} (${largo(texto(e))} de ${LARGO}):\n\n${texto(e)}\n\nImagen: ${SITIO}${imagen(e)}`);
   if (!publicar) { if (clave) decir(`Conexión con Buffer: bien. Cuenta de X: ${(await canal()).name}.`); decir('Es una prueba: no se publicó nada.'); return; }
-  if (!e) return;
-  const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) }); if (!foto.ok) throw new Error(`La imagen no está en el sitio (${foto.status}): ${url}`);
-  const c = await canal(), { createPost: r } = await buffer(`mutation {
-    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: shareNow, assets: [{ image: { url: ${q(url)} } }] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
+  if (!tuits.length) return;
+  const c = await canal(); let tarde = 0, mal = 0;
+  for (const { h, e } of tuits) {
+    // si GitHub corrió tan tarde que la hora ya pasó, sale en un rato, de a uno cada diez minutos
+    let cuando = new Date(`${fecha}T${h}:00${ZONA}`); const ya = Date.now() + 5 * 60000;
+    if (cuando < ya) cuando = new Date(ya + tarde++ * 10 * 60000);
+    const url = SITIO + imagen(e), foto = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(30000) });
+    if (!foto.ok) { decir(`Error: la imagen del de las ${h} no está en el sitio (${foto.status}): ${url}`); mal++; continue; }
+    const { createPost: r } = await buffer(`mutation {
+    createPost(input: { text: ${q(texto(e))}, channelId: ${q(c.id)}, schedulingType: automatic, mode: customScheduled, dueAt: ${q(cuando.toISOString())}, assets: [{ image: { url: ${q(url)} } }] }) { __typename ... on PostActionSuccess { post { id } } ... on MutationError { message } }
   }`);
-  if (!r?.post) throw new Error(`Buffer no aceptó el tuit: ${r?.message ?? r?.__typename ?? 'sin detalle'}`);
-  decir(`Enviado a Buffer para publicar en ${c.name}.`);
+    const hora = cuando.toLocaleTimeString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    if (r?.post) decir(`Programado en Buffer para las ${hora}, en ${c.name}.`);
+    // si el workflow corre dos veces el mismo día, Buffer no acepta el repetido: ya estaba programado
+    else if (/same content/i.test(r?.message ?? '')) decir(`El de las ${h} ya estaba en Buffer: no se programó de nuevo.`);
+    else { decir(`Error: Buffer no aceptó el de las ${h}: ${r?.message ?? r?.__typename ?? 'sin detalle'}`); mal++; }
+  }
+  if (mal) process.exitCode = 1;
 }
 main().catch(e => { decir(`Error: ${e.message}`); process.exitCode = 1; });

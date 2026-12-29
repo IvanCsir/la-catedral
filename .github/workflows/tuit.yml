@@ -1,23 +1,18 @@
-# Publica en X, por medio de Buffer, las efemérides del día: una por horario, hasta tres. Cómo se prende: README, «El tuit de Un día como hoy».
+# Deja programadas en Buffer las efemérides del día, hasta tres, y Buffer las publica en X a las 10:17, 14:17 y 18:17 (HORAS, en scripts/tuit.mjs). Cómo se prende: README, «El tuit de Un día como hoy».
 name: Tuit del día
 on:
   schedule:
-    # en Argentina, 10:17, 14:17 y 18:17; GitHub puede demorarlos un rato. Si se cambian, cambiar también TURNO abajo
-    - cron: '17 13 * * *'
-    - cron: '17 17 * * *'
-    - cron: '17 21 * * *'
+    # a las 3:17 de Argentina: GitHub puede demorarlo horas, y aun así llega antes de la primera
+    - cron: '17 6 * * *'
   workflow_dispatch:
     inputs:
       fecha:
         description: 'Fecha para probar (2027-11-10). Vacío: hoy'
         default: ''
       publicar:
-        description: 'Publicar de verdad el de hoy'
+        description: 'Programar de verdad los de hoy en Buffer'
         type: boolean
         default: false
-      turno:
-        description: 'Turno: 1, 2 o 3 (la primera, segunda o tercera efeméride del día)'
-        default: '1'
 permissions:
   contents: read
 concurrency: tuit
@@ -33,11 +28,10 @@ jobs:
           BUFFER_CLAVE: ${{ secrets.BUFFER_CLAVE }}
           BUFFER_CANAL: ${{ vars.BUFFER_CANAL }}
           FECHA: ${{ inputs.fecha }}
-          TURNO: ${{ github.event.schedule == '17 17 * * *' && '2' || github.event.schedule == '17 21 * * *' && '3' || inputs.turno || '1' }}
           # el de todos los días sólo sale con la variable TUITS_ACTIVOS en «si»
           PUBLICAR: ${{ (github.event_name == 'schedule' && vars.TUITS_ACTIVOS == 'si') || inputs.publicar == true }}
         run: |
-          args=(--turno "$TURNO")
+          args=()
           if [ -n "$FECHA" ]; then args+=(--fecha "$FECHA"); fi
           if [ "$PUBLICAR" = "true" ]; then args+=(--publicar); fi
           node scripts/tuit.mjs "${args[@]}"
