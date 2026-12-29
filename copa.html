@@ -175,7 +175,7 @@
 <div class="sheet help" id="help" role="dialog" aria-modal="true" aria-label="Cómo se juega"><div class="box2">
   <h3>Cómo se juega</h3>
   <ul>
-    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar, de cualquier año entre 1913 y 2026. Falta sólo 1943, que no jugó; los que tienen muy pocos nombres van con el de al lado (1983–85, 1989–90, 1994–95 y 1997–98).</li>
+    <li><svg class="ico" aria-hidden="true"><use href="#i-dado"/></svg> <b>Tirá el dado</b>: te toca un plantel de la Lepra al azar, de cualquier año entre 1913 y 2026, pero de antes del 2000 te pueden salir como mucho 3. Falta sólo 1943, que no jugó; los que tienen muy pocos nombres van con el de al lado (1983–85, 1989–90, 1994–95 y 1997–98).</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-mano"/></svg> <b>Elegí un jugador</b> de ese plantel y ubicalo en un puesto dorado de la cancha. Si el plantel no te sirve, podés pedir otro hasta 3 veces. Si en el plantel no hay nadie para tus puestos libres, el cambio es gratis.</li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-pelota"/></svg> <b>Completá los 11</b> y jugá la Copa Argentina: 64 equipos, eliminación directa. Cuanto mejor la media de tu once, más chances de salir campeón.</li>
   </ul>
@@ -295,13 +295,17 @@ function ponerPlanteles(){
   if(conSumados()){ HIST = Object.assign({}, HIST, D.sumados.pone); D.sumados.quita.forEach(y=>delete HIST[y]); }
   TEMP = Object.assign({}, D.temporadas, HIST); CAREER = null;
 }
+// planteles de antes del 2000: salen como mucho MAX_VIEJOS veces por partida (cuenta cada vez que aparece, también los cambios);
+// después se saltean en la cola. Rige desde el 29/12/2026 para todos los modos, también la Copa del Día ya empezada
+const MAX_VIEJOS = 3;
+const esViejo = y => parseInt(y, 10) < 2000;
 const queueFor = seed => shuffle(Object.keys(TEMP).filter(y=>TEMP[y].length>=8).sort(), seeded(seed+'|planteles'));
 function fresh(){
   if(MODE.kind==='libre') MODE.seed = newCode();
   if(MODE.kind==='dia') HARD = true; // la Copa del Día va siempre en Difícil
   if(MODE.kind==='reto') HARD = !!MODE.hard;
   ponerPlanteles();
-  S = {used:new Set(), rerolls:3, roll:null, sel:null, team:{}, picked:new Set(), spinning:false, tourney:null, revealed:false, queue:queueFor(MODE.seed), qi:0, copas:0};
+  S = {used:new Set(), rerolls:3, roll:null, sel:null, team:{}, picked:new Set(), spinning:false, tourney:null, revealed:false, queue:queueFor(MODE.seed), qi:0, viejos:0, copas:0};
   SLOTS = buildSlots(FORM);
 }
 fresh();
@@ -344,8 +348,11 @@ function startRoll(isReroll){
   const free = deadRoll();
   const years = Object.keys(TEMP);
   // con varios cambios gratis la cola se puede terminar: vuelve a empezar
-  const target = S.queue[S.qi % S.queue.length];
+  let target = S.queue[S.qi % S.queue.length];
   if(!target) return;
+  // ya salieron los planteles viejos permitidos: se saltean hasta uno del 2000 en adelante
+  for(let n=0; esViejo(target) && S.viejos>=MAX_VIEJOS && n<S.queue.length; n++){ S.qi++; target = S.queue[S.qi % S.queue.length]; }
+  if(esViejo(target)) S.viejos++;
   S.qi++;
   S.spinning = true; S.sel = null;
   const box = $('rollbox'); box.classList.add('spin'); syncMobile();
@@ -926,13 +933,16 @@ const dayResult = k => loadStats().dia.hist[k] || null;
 // Copa del Día en curso: se guarda para que un recargo no la pierda ni permita rearmarla
 function saveDay(){
   if(MODE.kind!=='dia' || S.spinning) return;
-  store.set('diaarm', {day:MODE.day, v:conSumados()?2:todosLosAnios()?1:0, qi:S.qi, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
+  store.set('diaarm', {day:MODE.day, v:conSumados()?2:todosLosAnios()?1:0, qi:S.qi, viejos:S.viejos, used:[...S.used], rerolls:S.rerolls, roll:S.roll, team:S.team, picked:[...S.picked], form:FORM});
 }
 function restoreDay(){
   const a = store.get('diaarm', null);
   if(!a || a.day!==MODE.day) return;
   FORM = FORMS[a.form] ? a.form : '4-3-3'; SLOTS = buildSlots(FORM);
   Object.assign(S, {qi:a.qi||0, used:new Set(a.used||[]), rerolls:a.rerolls==null?3:a.rerolls, roll:a.roll||null, team:a.team||{}, picked:new Set(a.picked||[])});
+  // una Copa del Día guardada antes del tope de viejos: se cuentan los del once y el plantel a la vista
+  if(a.viejos==null){ const ys = Object.values(S.team).map(t=>t.year).concat(S.roll ? [S.roll.year] : []); S.viejos = new Set(ys.filter(esViejo)).size; }
+  else S.viejos = a.viejos;
 }
 
 function shareText(text){
