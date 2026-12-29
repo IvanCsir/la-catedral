@@ -5,6 +5,7 @@
 //   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy, cada uno a su hora (hace falta BUFFER_CLAVE)
 // Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub. BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
+import { nombreTemporada } from '../js/nombre-temporada.js';
 
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
@@ -20,7 +21,7 @@ const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
 // `otras`: más fotos sólo para el tuit (X muestra hasta cuatro), y `pie_tuit`, el epígrafe que las nombra a todas; el almanaque usa `foto` y `pie`
 const imagenes = e => [imagen(e), ...(e.otras ?? [])], epigrafe = e => e.pie_tuit ?? e.pie;
 // el mismo destino que el botón del almanaque de la portada (js/almanaque.js)
-const enlace = (e, hay) => e.y ? `${hay ? 'Toda la temporada' : `La temporada ${e.y}`}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
+const enlace = (e, hay) => e.y ? `${hay ? 'Toda la temporada' : `La temporada ${nombreTemporada(e.y)}`}: ${SITIO}temporadas.html#${e.y}` : e.cap ? `La historia: ${SITIO}historia.html#e${e.cap}` : e.ropa ? `La camiseta: ${SITIO}camisetas.html#c${e.ropa}` : '';
 
 // cómo le fue en la temporada del link, con las mismas cuentas que la hoja de temporadas.html (js/temporadas.js)
 const leer = f => JSON.parse(fs.readFileSync(new URL(`datos/${f}.json`, RAIZ)));
@@ -41,7 +42,7 @@ function numeros(t) {
 // de lo más completo a lo más corto: el puesto y los números, el puesto con ganados, empatados y perdidos, sólo el puesto, nada
 function temporada(e) {
   const t = e.y && T[e.y], p = t && puesto(t, e.y); if (!p) return [];
-  const n = numeros(t), cab = `📊 La temporada ${e.y}: ${p[0].toLowerCase()}${p.slice(1)}.`;
+  const n = numeros(t), cab = `📊 La temporada ${nombreTemporada(e.y)}: ${p[0].toLowerCase()}${p.slice(1)}.`;
   return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, `${cab.slice(0, -1)}, con ${n.replace(/.*partidos?: |\. Hizo .*/g, '')}.`, cab] : [cab];
 }
 

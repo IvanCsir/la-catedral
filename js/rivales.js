@@ -1,5 +1,6 @@
 // rivales.html: el historial de la Lepra contra cada rival. rivales.html#godoy-cruz abre uno. Las cuentas y los nombres de los clubes están en js/rivales-datos.js.
 import { rivales, balance, ventaja } from './rivales-datos.js';
+import { nombreTemporada } from './nombre-temporada.js';
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -53,7 +54,7 @@ $('busca').onkeydown = e => { if (e.key === 'Enter') $('filas').querySelector('a
 
 // ---------- la ficha de un rival ----------
 const DONDE = { L: 'de local', V: 'de visitante', N: 'en cancha neutral' }, PASO = { g: 'Ganó', e: 'Empató', p: 'Perdió' };
-const cuando = x => x.dia ?? `${x.a}`;
+const cuando = x => x.dia ?? nombreTemporada(x.a);
 const partidoCorto = x => `${x.gf} a ${x.gc}${DONDE[x.donde] ? ` ${DONDE[x.donde]}` : ''}, <a href="temporadas.html#${x.a}">${cuando(x)}</a>`;
 const mejor = (p, f) => p.reduce((m, x) => !m || f(x) > f(m) || (f(x) === f(m) && x.gf + x.gc > m.gf + m.gc) ? x : m, null);
 function racha(p, ok) { let m = [], v = []; for (const x of p) { if (ok(x)) { v.push(x); if (v.length > m.length) m = [...v]; } else v = []; } return m; }
@@ -94,7 +95,7 @@ function proyectar(p) {
     $('peliAnio').textContent = (x ?? p[0]).a; for (const k of ['g', 'e', 'p']) $(`peli${k.toUpperCase()}`).textContent = suma[i][k]; $('peliVa').textContent = va;
     $('peliHasta').setAttribute('width', i); $('peliPunto').style.cssText = `left:${i / n * 100}%;top:${(max - q) / alto * 100}%`;
     $('peliCual').innerHTML = x ? `${PASO[x.r]} ${partidoCorto(x)}. ${esc(x.torneo)}.` : 'Todavía no se habían enfrentado.';
-    barra.value = i; barra.setAttribute('aria-valuetext', x ? `${x.a}: ${PASO[x.r]} ${x.gf} a ${x.gc}. ${va}` : 'Antes del primer partido');
+    barra.value = i; barra.setAttribute('aria-valuetext', x ? `${x.dia ?? nombreTemporada(x.a)}: ${PASO[x.r]} ${x.gf} a ${x.gc}. ${va}` : 'Antes del primer partido');
   };
   const rotular = () => { boton.innerHTML = cuadro ? `${PAUSA} Pausar` : `${PLAY} ${en > 0 && en < n ? 'Seguir' : `Ver los ${n} partidos`}`; };
   const parar = () => { frenar(); rotular(); };
@@ -133,7 +134,7 @@ const sinJugar = g => { const n = g.filter(x => x.tipo !== 'x').length, m = g.le
 function listado(v) { // por década, de hoy para atrás; si son muchos queda abierta la última
   v = [...v].reverse();
   const fila = x => { const c = x.tipo === 'x' ? 'n' : x.r === 'e' ? 'e0' : x.r, q = [x.goles && esc(x.goles), x.nota && `<em>${esc(x.nota)}</em>`, abierto.antes.includes(x.rival) && `<em>Se llamaba ${esc(x.rival)}.</em>`].filter(Boolean);
-    return `<li class="${c}"><span class="e"><a href="temporadas.html#${x.a}" aria-label="${cuando(x)}, ver la temporada ${x.a}">${cuando(x)}</a></span><span class="m">${x.gf == null ? '<span aria-hidden="true">–</span>' : `<span class="oculto">${x.tipo === 'x' ? '' : PASO[x.r]} </span>${x.gf} a ${x.gc}`}</span><span class="r">${esc(x.torneo)}${x.etapa && x.etapa !== 'Amistoso' ? `<small>${esc(x.etapa)}</small>` : ''}${DONDE[x.donde] ? `<small>${DONDE[x.donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`; };
+    return `<li class="${c}"><span class="e"><a href="temporadas.html#${x.a}" aria-label="${cuando(x)}, ver la temporada ${nombreTemporada(x.a)}">${cuando(x)}</a></span><span class="m">${x.gf == null ? '<span aria-hidden="true">–</span>' : `<span class="oculto">${x.tipo === 'x' ? '' : PASO[x.r]} </span>${x.gf} a ${x.gc}`}</span><span class="r">${esc(x.torneo)}${x.etapa && x.etapa !== 'Amistoso' ? `<small>${esc(x.etapa)}</small>` : ''}${DONDE[x.donde] ? `<small>${DONDE[x.donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`; };
   return `<section class="todos-los"><h3>Todos los partidos</h3>${v.length > 30 ? porDecada(v).map(([d, g], i) => `<details${i ? '' : ' open'}><summary>De ${Math.max(d, 1913)} a ${Math.min(d + 9, HOY)} <span>${cuantos(...sinJugar(g))}</span></summary><ol class="fechas">${g.map(fila).join('')}</ol></details>`).join('') : `<ol class="fechas">${v.map(fila).join('')}</ol>`}</section>`;
 }
 
