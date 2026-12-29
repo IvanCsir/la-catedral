@@ -93,4 +93,13 @@ Cuatro veces por día (a la 1:17, 5:17, 9:17 y 13:17 de Argentina), `.github/wor
 3. En Actions → Tuit del día → Run workflow, sin tildar «publicar»: muestra el tuit y prueba la conexión. Con «fecha» se ven los de otro día.
 4. En la misma pantalla de los secretos, en Variables: crear `TUITS_ACTIVOS` con el valor `si`. Para frenarlo, borrarla.
 
+Como GitHub saltea seguido sus horarios, el workflow también lo corre [cron-job.org](https://cron-job.org), que sí llega a horario. Para armarlo:
+
+1. En GitHub, Settings (de la cuenta) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Repository access: sólo `la-catedral`. Permissions: Actions, «Read and write»; nada más. La fecha de vencimiento es la que se elija: cuando venza, cron-job.org empieza a fallar y hay que crear otra.
+2. En cron-job.org, Create cronjob: URL `https://api.github.com/repos/IvanCsir/la-catedral/actions/workflows/tuit.yml/dispatches`. En Schedule, todos los días a las 7:00 y a las 13:00, con la zona horaria `America/Argentina/Mendoza`.
+3. En Advanced: Request method `POST`; en Headers, `Authorization` con `Bearer ` y la clave del paso 1, `Accept` con `application/vnd.github+json` y `X-GitHub-Api-Version` con `2022-11-28`; en Request body, `{"ref":"main","inputs":{"automatico":"true"}}`.
+4. Probarlo con «Test run»: GitHub contesta 204, sin texto, y en Actions aparece una corrida de «Tuit del día».
+
+Con `automatico`, programa sólo si `TUITS_ACTIVOS` está en «si», igual que los horarios de GitHub: borrar la variable frena los dos. La clave va sólo en cron-job.org, nunca en el código.
+
 Si en Buffer hay más de una cuenta de X, la prueba dice los id: el que va se guarda en la variable `BUFFER_CANAL`. Correrlo a mano con «publicar» (sin fecha) programa los de hoy y mañana que falten, sin repetir los que ya están. La clave de Buffer vence en la fecha que se elige al crearla. GitHub apaga los horarios de un repositorio público que pasa 60 días sin cambios: se vuelven a prender en Actions.

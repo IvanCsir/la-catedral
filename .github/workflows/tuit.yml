@@ -2,7 +2,8 @@
 name: Tuit del día
 on:
   schedule:
-    # a la 1:17, 5:17, 9:17 y 13:17 de Argentina. GitHub a veces demora o saltea corridas: cada una programa hoy y mañana, y alcanza con que llegue una
+    # a la 1:17, 5:17, 9:17 y 13:17 de Argentina. GitHub a veces demora o saltea corridas: cada una programa hoy y mañana, y alcanza con que llegue una.
+    # Además lo corre cron-job.org (README), que sí llega a horario
     - cron: '17 4,8,12,16 * * *'
   workflow_dispatch:
     inputs:
@@ -11,6 +12,10 @@ on:
         default: ''
       publicar:
         description: 'Programar de verdad en Buffer los de hoy y mañana (sin fecha)'
+        type: boolean
+        default: false
+      automatico:
+        description: 'Lo corre cron-job.org: programa sólo si TUITS_ACTIVOS está en «si», como los horarios de acá'
         type: boolean
         default: false
 permissions:
@@ -28,8 +33,8 @@ jobs:
           BUFFER_CLAVE: ${{ secrets.BUFFER_CLAVE }}
           BUFFER_CANAL: ${{ vars.BUFFER_CANAL }}
           FECHA: ${{ inputs.fecha }}
-          # el de todos los días sólo sale con la variable TUITS_ACTIVOS en «si»
-          PUBLICAR: ${{ (github.event_name == 'schedule' && vars.TUITS_ACTIVOS == 'si') || inputs.publicar == true }}
+          # el de todos los días sólo sale con la variable TUITS_ACTIVOS en «si». Por la API las opciones llegan como texto: por eso también 'true'
+          PUBLICAR: ${{ ((github.event_name == 'schedule' || inputs.automatico == true || inputs.automatico == 'true') && vars.TUITS_ACTIVOS == 'si') || inputs.publicar == true || inputs.publicar == 'true' }}
         run: |
           args=()
           if [ -n "$FECHA" ]; then args+=(--fecha "$FECHA"); fi
