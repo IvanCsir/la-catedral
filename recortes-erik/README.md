@@ -5,7 +5,7 @@ de la Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene 
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
 
 De los partidos con fecha de las hojas, 561 tienen la edición del día siguiente en la biblioteca.
-Van procesados 31: 29 recortes y 3 partidos sin nota encontrada.
+Van procesados 73: 66 recortes y 8 partidos sin nota encontrada.
 
 Cómo se hicieron: cada página pasó por OCR (tesseract, en castellano); la nota es la del título más grande
 que nombra a Independiente o al rival y que tiene cerca menciones de los dos, y el recorte va del título
@@ -41,8 +41,45 @@ los goles de Independiente van primero; L es de local, V de visitante y N en can
 | [1975-10-26-los-andes-social-tupungato.webp](1975-10-26-los-andes-social-tupungato.webp) | 25/10/1975, Social Tupungato 2-1 (V), Campeonato Provincial 1975 (Fecha 2) | 26/10/1975, página 21 | «Independiente ganóa» |  |
 | [1975-10-31-los-andes-huracan-de-san-rafael.webp](1975-10-31-los-andes-huracan-de-san-rafael.webp) | 30/10/1975, Huracán de San Rafael 1-0 (V), Campeonato Provincial 1975 (Fecha 3) | 31/10/1975, página 15 | «los “Azules” en el Sur» |  |
 | [1975-11-16-los-andes-atletico-bowen.webp](1975-11-16-los-andes-atletico-bowen.webp) | 15/11/1975, Atlético Bowen 1-0 (V), Campeonato Provincial 1975 (Fecha 4) | 16/11/1975, página 19 | «Gran triunfo de Bowen  «.wes» | la edición dice 18/11/1975 |
+| [1975-12-08-los-andes-deportivo-la-central.webp](1975-12-08-los-andes-deportivo-la-central.webp) | 7/12/1975, Deportivo La Central 1-0 (V), Campeonato Provincial 1975 (Fecha 7) | 8/12/1975, página 11 | «Independiente ganó 1 a 0 en» |  |
+| [1975-12-14-los-andes-atletico-argentino.webp](1975-12-14-los-andes-atletico-argentino.webp) | 13/12/1975, Atlético Argentino 1-1 (V), Campeonato Provincial 1975 (Fecha 8) | 14/12/1975, página 18 | «Independiente: 1 a 1» |  |
+| [1975-12-19-los-andes-atletico-san-martin.webp](1975-12-19-los-andes-atletico-san-martin.webp) | 18/12/1975, Atlético San Martín 2-1 (L), Campeonato Provincial 1975 (Fecha 9) | 19/12/1975, página 18 | «Independiente derrotó» |  |
 | [1976-01-12-los-andes-deportivo-la-central.webp](1976-01-12-los-andes-deportivo-la-central.webp) | 11/1/1976, Deportivo La Central 2-0 (V), Final del Provincial (Desempate) | 12/1/1976, página 9 | «Independiente campeón provincia» |  |
+| [1976-01-28-los-andes-huracan-las-heras.webp](1976-01-28-los-andes-huracan-las-heras.webp) | 27/1/1976, Huracán Las Heras 2-0 (L), Amistosos y torneos cortos (Cuadrangular 63º Aniversario) | 28/1/1976, página 12 | «Independiente batió a Huracán:» | la edición dice 28/1/1978 |
+| [1976-01-31-los-andes-boca-juniors.webp](1976-01-31-los-andes-boca-juniors.webp) | 30/1/1976, Boca Juniors 1-6 (L), Amistosos y torneos cortos (Cuadrangular 63º Aniversario) | 31/1/1976, página 14 | «Boca Jrs. ganó la copa» | la edición dice 1/1/1976 |
+| [1976-02-14-los-andes-gimnasia-y-esgrima.webp](1976-02-14-los-andes-gimnasia-y-esgrima.webp) | 13/2/1976, Gimnasia y Esgrima 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 14/2/1976, página 16 | «Independiente y Gimnasia igu» |  |
+| [1976-02-21-los-andes-huracan-las-heras.webp](1976-02-21-los-andes-huracan-las-heras.webp) | 20/2/1976, Huracán Las Heras 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 21/2/1976, página 22 | «Azules y el Globito empataron 1 a 1» |  |
+| [1976-02-25-los-andes-gimnasia-y-esgrima.webp](1976-02-25-los-andes-gimnasia-y-esgrima.webp) | 24/2/1976, Gimnasia y Esgrima 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 25/2/1976, página 12 | «Azules y sigue puntero» | la edición dice 25/2/1978 |
+| [1976-02-29-los-andes-godoy-cruz.webp](1976-02-29-los-andes-godoy-cruz.webp) | 28/2/1976, Godoy Cruz 2-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 29/2/1976, página 16 | «Triunfo “Azul” que no alcanzó» |  |
+| [1976-03-22-los-andes-atletico-palmira.webp](1976-03-22-los-andes-atletico-palmira.webp) | 21/3/1976, Atlético Palmira 0-0 (L), Liga Mendocina 1976 (Fecha 1) | 22/3/1976, página 9 | «empate frente a Palmira» |  |
+| [1976-03-28-los-andes-gimnasia-y-esgrima.webp](1976-03-28-los-andes-gimnasia-y-esgrima.webp) | 27/3/1976, Gimnasia y Esgrima 5-2 (V), Liga Mendocina 1976 (Fecha 2) | 28/3/1976, página 14 | «Independiente goleó a Gimnasia por 5 a 2 3» |  |
+| [1976-04-05-los-andes-deportivo-maipu.webp](1976-04-05-los-andes-deportivo-maipu.webp) | 4/4/1976, Deportivo Maipú 2-1 (L), Liga Mendocina 1976 (Fecha 3) | 5/4/1976, página 9 | «Un ajustado triunfo “Azul”» |  |
+| [1976-04-11-los-andes-godoy-cruz.webp](1976-04-11-los-andes-godoy-cruz.webp) | 10/4/1976, Godoy Cruz 2-2 (V), Liga Mendocina 1976 (Fecha 4) | 11/4/1976, página 16 | «Empataron Godoy Cruz» |  |
+| [1976-04-18-los-andes-atletico-argentino.webp](1976-04-18-los-andes-atletico-argentino.webp) | 17/4/1976, Atlético Argentino 1-0 (L), Liga Mendocina 1976 (Fecha 5) | 18/4/1976, página 18 | «Independiente» |  |
+| [1976-04-26-los-andes-deportivo-guaymallen.webp](1976-04-26-los-andes-deportivo-guaymallen.webp) | 25/4/1976, Deportivo Guaymallén 1-1 (V), Liga Mendocina 1976 (Fecha 6) | 26/4/1976, página 9 | «Guaymallén: agónico empate» |  |
+| [1976-05-09-los-andes-andes-talleres.webp](1976-05-09-los-andes-andes-talleres.webp) | 8/5/1976, Andes Talleres 3-1 (L), Liga Mendocina 1976 (Fecha 8) | 9/5/1976, página 23 | «Independiente venció a» | la edición dice 9/5/1978 |
+| [1976-05-13-los-andes-talleres-de-cordoba.webp](1976-05-13-los-andes-talleres-de-cordoba.webp) | 12/5/1976, Talleres de Córdoba 1-1 (L), Amistosos y torneos cortos (Amistoso) | 13/5/1976, página 14 | «Ante Independiente,» |  |
+| [1976-05-23-los-andes-boca-de-bermejo.webp](1976-05-23-los-andes-boca-de-bermejo.webp) | 22/5/1976, Boca de Bermejo 5-1 (L), Liga Mendocina 1976 (Fecha 10) | 23/5/1976, página 15 | «_ Sensacional triunfo “Azul” frente a Boca: 5-1» |  |
+| [1976-05-30-los-andes-huracan-las-heras.webp](1976-05-30-los-andes-huracan-las-heras.webp) | 29/5/1976, Huracán Las Heras 1-0 (V), Liga Mendocina 1976 (Fecha 11) | 30/5/1976, página 23 | «unfo “Azul” ante Huracán: 1a 0» |  |
 | [1976-06-07-los-andes-atletico-palmira.webp](1976-06-07-los-andes-atletico-palmira.webp) | 6/6/1976, Atlético Palmira 3-1 (V), Liga Mendocina 1976 (Fecha 12) | 7/6/1976, página 11 | «Independiente elevó su» |  |
+| [1976-06-13-los-andes-gimnasia-y-esgrima.webp](1976-06-13-los-andes-gimnasia-y-esgrima.webp) | 12/6/1976, Gimnasia y Esgrima 0-0 (L), Liga Mendocina 1976 (Fecha 13) | 13/6/1976, página 40 | «El clásico Independiente-Gimnasia sin goles» |  |
+| [1976-06-21-los-andes-deportivo-maipu.webp](1976-06-21-los-andes-deportivo-maipu.webp) | 20/6/1976, Deportivo Maipú 1-1 (V), Liga Mendocina 1976 (Fecha 14) | 21/6/1976, página 11 | «del puntero Independiente» | la edición dice 21/6/1978 |
+| [1976-06-27-los-andes-godoy-cruz.webp](1976-06-27-los-andes-godoy-cruz.webp) | 26/6/1976, Godoy Cruz 2-0 (L), Liga Mendocina 1976 (Fecha 15) | 27/6/1976, página 18 | «“Azules: Nos sentimos AR ST GAR» |  |
+| [1976-07-04-los-andes-atletico-argentino.webp](1976-07-04-los-andes-atletico-argentino.webp) | 3/7/1976, Atlético Argentino 0-1 (V), Liga Mendocina 1976 (Fecha 16) | 4/7/1976, página 24 | «Argentino se quedó con el invicto» |  |
+| [1976-07-11-los-andes-deportivo-guaymallen.webp](1976-07-11-los-andes-deportivo-guaymallen.webp) | 10/7/1976, Deportivo Guaymallén 1-1 (L), Liga Mendocina 1976 (Fecha 17) | 11/7/1976, página 18 | «Magro empate “Azul” frente a Guaymallén: 1a 1» |  |
+| [1976-07-19-los-andes-atletico-san-martin.webp](1976-07-19-los-andes-atletico-san-martin.webp) | 18/7/1976, Atlético San Martín 3-3 (V), Liga Mendocina 1976 (Fecha 18) | 19/7/1976, página 11 | «o en San Martín» |  |
+| [1976-07-26-los-andes-andes-talleres.webp](1976-07-26-los-andes-andes-talleres.webp) | 25/7/1976, Andes Talleres 0-0 (V), Liga Mendocina 1976 (Fecha 19) | 26/7/1976, página 9 | «Independiente en Talleres» |  |
+| [1976-08-01-los-andes-lujan-sport-club.webp](1976-08-01-los-andes-lujan-sport-club.webp) | 31/7/1976, Luján Sport Club 3-1 (L), Liga Mendocina 1976 (Fecha 20) | 1/8/1976, página 24 | «Ganó Independiente y se as» | la edición dice 19/8/1978 |
+| [1976-08-08-los-andes-boca-de-bermejo.webp](1976-08-08-los-andes-boca-de-bermejo.webp) | 7/8/1976, Boca de Bermejo 2-2 (V), Liga Mendocina 1976 (Fecha 21) | 8/8/1976, página 24 | «Empató Ir Independiente y se clasificó campeón» |  |
+| [1976-08-18-los-andes-talleres-de-cordoba.webp](1976-08-18-los-andes-talleres-de-cordoba.webp) | 17/8/1976, Talleres de Córdoba 1-1 (L), Amistosos y torneos cortos (Amistoso) | 18/8/1976, página 14 | «Independient o» |  |
+| [1976-08-23-los-andes-huracan-las-heras.webp](1976-08-23-los-andes-huracan-las-heras.webp) | 22/8/1976, Huracán Las Heras 5-0 (L), Liga Mendocina 1976 (Fecha 22) | 23/8/1976, página 16 | «y derrota de Huracán» |  |
+| [1976-08-27-los-andes-seleccion-de-peru.webp](1976-08-27-los-andes-seleccion-de-peru.webp) | 26/8/1976, Selección de Perú 2-0 (L), Amistosos y torneos cortos (Amistoso) | 27/8/1976, página 14 | «Gran triunfo “Azul” ante» |  |
+| [1976-10-13-los-andes-santiago-wanderers-de-chile.webp](1976-10-13-los-andes-santiago-wanderers-de-chile.webp) | 12/10/1976, Santiago Wanderers de Chile 1-2 (L), Amistosos y torneos cortos (Amistoso) | 13/10/1976, página 18 | «Wanderers venció a Independiente: 2-1» |  |
+| [1976-10-25-los-andes-sportivo-la-consulta.webp](1976-10-25-los-andes-sportivo-la-consulta.webp) | 24/10/1976, Sportivo La Consulta 1-1 (L), Campeonato Provincial 1976 (Fecha 1) | 25/10/1976, página 5 | «Consultarla» |  |
+| [1976-11-01-los-andes-energia-atomica-de-malargue.webp](1976-11-01-los-andes-energia-atomica-de-malargue.webp) | 31/10/1976, Energía Atómica de Malargüe 5-0 (L), Campeonato Provincial 1976 (Fecha 2) | 1/11/1976, página 13 | «Independiente goleó a Malargiie» | la edición dice 19/11/1976 |
+| [1976-11-08-los-andes-la-pampa-de-tupungato.webp](1976-11-08-los-andes-la-pampa-de-tupungato.webp) | 7/11/1976, La Pampa de Tupungato 4-1 (V), Campeonato Provincial 1976 (Fecha 3) | 8/11/1976, página 17 | «o Independiente venció a La Pamp» |  |
+| [1976-11-26-los-andes-river-plate.webp](1976-11-26-los-andes-river-plate.webp) | 25/11/1976, River Plate 0-0 (L), Amistosos y torneos cortos (Amistoso) | 26/11/1976, página 18 | «Independie» |  |
+| [1976-11-28-los-andes-godoy-cruz.webp](1976-11-28-los-andes-godoy-cruz.webp) | 27/11/1976, Godoy Cruz 2-1 (L), Campeonato Provincial 1976 (Fecha 6) | 28/11/1976, página 24 | «Triunfo “Azul” ante Godoy Cruz E» |  |
 | [1980-06-26-los-andes-gimnasia-y-esgrima.webp](1980-06-26-los-andes-gimnasia-y-esgrima.webp) | 25/6/1980, Gimnasia y Esgrima 0-2 (L), Torneo Clausura 1980 (Fecha 6) | 26/6/1980, página 12 | «Independiente: 2 a 0» |  |
 | [1987-06-01-los-andes-huracan-las-heras.webp](1987-06-01-los-andes-huracan-las-heras.webp) | 31/5/1987, Huracán Las Heras 1-3 (L), Torneo Apertura 1987 (Fecha 7) | 1/6/1987, página 19 | «Volvió Huracán con» |  |
 | [1991-06-17-los-andes-deportivo-algarrobal.webp](1991-06-17-los-andes-deportivo-algarrobal.webp) | 16/6/1991, Deportivo Algarrobal 5-0 (L), Torneo Oficial 1991 (Fecha 4) | 17/6/1991, página 18 | «Independiente sustentó» |  |
@@ -56,6 +93,11 @@ Partidos con edición del día siguiente en los que el OCR no encontró un títu
 | 31/8/1975, Luján Sport Club 0-1 (L), Torneo de los 4 (1975) (Fecha 2) | LA19750901.pdf | la edición dice 19/9/1975 |
 | 19/11/1975, Sportivo Pedal 1-3 (V), Campeonato Provincial 1975 (Fecha 5) | LA19751120.pdf |  |
 | 30/11/1975, Deportivo Sarmiento 1-0 (V), Campeonato Provincial 1975 (Fecha 6) | LA19751201.pdf | la edición dice 19/12/1975 |
+| 10/2/1976, Huracán Las Heras 2-2 (L), Amistosos y torneos cortos (Torneo Vendimia) | LA19760211.pdf |  |
+| 17/2/1976, Godoy Cruz 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | LA19760218.pdf |  |
+| 1/5/1976, Atlético San Martín 1-0 (L), Liga Mendocina 1976 (Fecha 7) | LA19760502.pdf |  |
+| 16/5/1976, Luján Sport Club 0-0 (V), Liga Mendocina 1976 (Fecha 9) | LA19760517.pdf |  |
+| 21/11/1976, Pacífico 1-3 (V), Campeonato Provincial 1976 (Fecha 5) | LA19761122.pdf |  |
 
 ## Ediciones con otra fecha
 
@@ -66,3 +108,10 @@ En estas, la fecha impresa en la página no es la del archivo de la biblioteca (
 | LA19750901.pdf | 1/9/1975 | 19/9/1975 |
 | LA19751116.pdf | 16/11/1975 | 18/11/1975 |
 | LA19751201.pdf | 1/12/1975 | 19/12/1975 |
+| LA19760128.pdf | 28/1/1976 | 28/1/1978 |
+| LA19760131.pdf | 31/1/1976 | 1/1/1976 |
+| LA19760225.pdf | 25/2/1976 | 25/2/1978 |
+| LA19760509.pdf | 9/5/1976 | 9/5/1978 |
+| LA19760621.pdf | 21/6/1976 | 21/6/1978 |
+| LA19760801.pdf | 1/8/1976 | 19/8/1978 |
+| LA19761101.pdf | 1/11/1976 | 19/11/1976 |
