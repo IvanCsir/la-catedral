@@ -5,7 +5,7 @@ Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene el dia
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
 
 De los partidos con fecha de las hojas, 561 tienen la edición del día siguiente en la biblioteca.
-Van 108 partidos recortados (139 imágenes), 0 sin nota y 33 a la espera de que se marque el recuadro.
+Van 108 partidos recortados (139 imágenes), 0 sin nota y 35 a la espera de que se marque el recuadro.
 
 Un programa baja la edición, la lee con OCR y propone la página; el recuadro se marca mirando la página
 entera (lo hace Claude). Son rectángulos: cuando la nota dobla en L entra algo de la nota de al lado o de un aviso, y
@@ -37,7 +37,7 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | [1975-08-24-los-andes-gimnasia-y-esgrima.webp](1975-08-24-los-andes-gimnasia-y-esgrima.webp) | 23/8/1975, Gimnasia y Esgrima 1-1 (L), Torneo de los 4 (1975) (Fecha 1) | 24/8/1975, imagen 22 | «Independiente y Gimnasia igualaron 1 a 1» |
 | [1975-10-26-los-andes-social-tupungato.webp](1975-10-26-los-andes-social-tupungato.webp) · [2](1975-10-26-los-andes-social-tupungato-2.webp) | 25/10/1975, Social Tupungato 2-1 (V), Campeonato Provincial 1975 (Fecha 2) | 26/10/1975, imagen 21 | «Independiente ganó a Social Tupungato 2 a 1» |
 | [1975-10-31-los-andes-huracan-de-san-rafael.webp](1975-10-31-los-andes-huracan-de-san-rafael.webp) | 30/10/1975, Huracán de San Rafael 1-0 (V), Campeonato Provincial 1975 (Fecha 3) | 31/10/1975, imagen 15 | «Importante triunfo de los “Azules” en el Sur» |
-| [1975-11-16-los-andes-atletico-bowen.webp](1975-11-16-los-andes-atletico-bowen.webp) | 15/11/1975, Atlético Bowen 1-0 (V), Campeonato Provincial 1975 (Fecha 4) | 16/11/1975, imagen 19 | «Gran triunfo de Bowen en cancha “Azul” 1 a 0» |
+| [1975-11-16-los-andes-atletico-bowen.webp](1975-11-16-los-andes-atletico-bowen.webp) | 15/11/1975, Atlético Bowen 0-1 (L), Campeonato Provincial 1975 (Fecha 4) | 16/11/1975, imagen 19 | «Gran triunfo de Bowen en cancha “Azul” 1 a 0» |
 | [1975-12-08-los-andes-deportivo-la-central.webp](1975-12-08-los-andes-deportivo-la-central.webp) | 7/12/1975, Deportivo La Central 1-0 (V), Campeonato Provincial 1975 (Fecha 7) | 8/12/1975, imagen 11 | «Independiente ganó 1 a 0 en Rivadavia y alcanzó la punta» |
 | [1975-12-14-los-andes-atletico-argentino.webp](1975-12-14-los-andes-atletico-argentino.webp) | 13/12/1975, Atlético Argentino 1-1 (V), Campeonato Provincial 1975 (Fecha 8) | 14/12/1975, imagen 18 | «Atlético Argentino e Independiente: 1 a 1» |
 | [1975-12-19-los-andes-atletico-san-martin.webp](1975-12-19-los-andes-atletico-san-martin.webp) | 18/12/1975, Atlético San Martín 2-1 (L), Campeonato Provincial 1975 (Fecha 9) | 19/12/1975, imagen 18 | «Independiente derrotó a San Martín por 2 a 1» |
