@@ -5,7 +5,7 @@ de la Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene 
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
 
 De los partidos con fecha de las hojas, 561 tienen la edición del día siguiente en la biblioteca.
-Van procesados 73: 66 recortes y 8 partidos sin nota encontrada.
+Van procesados 96: 87 recortes y 11 partidos sin nota encontrada.
 
 Cómo se hicieron: cada página pasó por OCR (tesseract, en castellano); la nota es la del título más grande
 que nombra a Independiente o al rival y que tiene cerca menciones de los dos, y el recorte va del título
@@ -80,6 +80,27 @@ los goles de Independiente van primero; L es de local, V de visitante y N en can
 | [1976-11-08-los-andes-la-pampa-de-tupungato.webp](1976-11-08-los-andes-la-pampa-de-tupungato.webp) | 7/11/1976, La Pampa de Tupungato 4-1 (V), Campeonato Provincial 1976 (Fecha 3) | 8/11/1976, página 17 | «o Independiente venció a La Pamp» |  |
 | [1976-11-26-los-andes-river-plate.webp](1976-11-26-los-andes-river-plate.webp) | 25/11/1976, River Plate 0-0 (L), Amistosos y torneos cortos (Amistoso) | 26/11/1976, página 18 | «Independie» |  |
 | [1976-11-28-los-andes-godoy-cruz.webp](1976-11-28-los-andes-godoy-cruz.webp) | 27/11/1976, Godoy Cruz 2-1 (L), Campeonato Provincial 1976 (Fecha 6) | 28/11/1976, página 24 | «Triunfo “Azul” ante Godoy Cruz E» |  |
+| [1976-12-06-los-andes-deportivo-sarmiento-de-tunuyan.webp](1976-12-06-los-andes-deportivo-sarmiento-de-tunuyan.webp) | 5/12/1976, Deportivo Sarmiento de Tunuyán 3-3 (V), Campeonato Provincial 1976 (Fecha 7) | 6/12/1976, página 17 | «a E A Independiente empató» |  |
+| [1976-12-13-los-andes-san-carlos-chapanay.webp](1976-12-13-los-andes-san-carlos-chapanay.webp) | 12/12/1976, San Carlos Chapanay 2-1 (V), Campeonato Provincial 1976 (Fecha 8) | 13/12/1976, página 20 | «igualó Independiente y cayó Ráci» |  |
+| [1977-02-05-los-andes-huracan-las-heras.webp](1977-02-05-los-andes-huracan-las-heras.webp) | 4/2/1977, Huracán Las Heras 1-2 (L), Amistosos y torneos cortos (Torneo Vendimia) | 5/2/1977, página 16 | «Huracán venció a Independiente: 2 - 1» |  |
+| [1977-02-11-los-andes-godoy-cruz.webp](1977-02-11-los-andes-godoy-cruz.webp) | 10/2/1977, Godoy Cruz 0-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 11/2/1977, página 14 | «Azules el Ex reso; 0-0 A» |  |
+| [1977-02-16-los-andes-gimnasia-y-esgrima.webp](1977-02-16-los-andes-gimnasia-y-esgrima.webp) | 15/2/1977, Gimnasia y Esgrima 0-2 (L), Amistosos y torneos cortos (Torneo Vendimia) | 16/2/1977, página 14 | «AS “E ganó Gimnasia 2 a 0 )» |  |
+| [1977-02-20-los-andes-deportivo-maipu.webp](1977-02-20-los-andes-deportivo-maipu.webp) | 19/2/1977, Deportivo Maipú 0-2 (V), Amistosos y torneos cortos (Torneo Zonal del Vino) | 20/2/1977, página 20 | «Independient» |  |
+| [1977-02-27-los-andes-san-martin-de-tucuman.webp](1977-02-27-los-andes-san-martin-de-tucuman.webp) | 26/2/1977, San Martín de Tucumán 2-0 (L), Amistosos y torneos cortos (Torneo Hermandad) | 27/2/1977, página 38 | «sees (EN SAN MARTIN  GALPON Ea» |  |
+| [1977-03-01-los-andes-sportivo-desamparados-de-san-juan.webp](1977-03-01-los-andes-sportivo-desamparados-de-san-juan.webp) | 28/2/1977, Sportivo Desamparados de San Juan 1-0 (L), Amistosos y torneos cortos (Torneo Hermandad) | 1/3/1977, página 14 | «Independiente venció 1 a 0» | la edición dice 19/3/1977 |
+| [1977-03-03-los-andes-gimnasia-y-esgrima.webp](1977-03-03-los-andes-gimnasia-y-esgrima.webp) | 2/3/1977, Gimnasia y Esgrima 1-0 (L), Amistosos y torneos cortos (Torneo Hermandad) | 3/3/1977, página 16 | «Independie» |  |
+| [1977-03-07-los-andes-gimnasia-y-esgrima-de-jujuy.webp](1977-03-07-los-andes-gimnasia-y-esgrima-de-jujuy.webp) | 6/3/1977, Gimnasia y Esgrima de Jujuy 1-0 (V), Amistosos y torneos cortos (Torneo Hermandad) | 7/3/1977, página 15 | «- Independiente es finalista» |  |
+| [1977-03-09-los-andes-talleres-de-cordoba.webp](1977-03-09-los-andes-talleres-de-cordoba.webp) | 8/3/1977, Talleres de Córdoba 0-2 (V), Amistosos y torneos cortos (Torneo Hermandad) | 9/3/1977, página 14 | «Talleres venció» |  |
+| [1977-04-04-los-andes-atletico-san-martin.webp](1977-04-04-los-andes-atletico-san-martin.webp) | 3/4/1977, Atlético San Martín 2-2 (V), Liga Mendocina 1977 (Fecha 2) | 4/4/1977, página 13 | «campeón “Azul”: 2-2» |  |
+| [1977-04-04-los-andes-atletico-san-martin-2.webp](1977-04-04-los-andes-atletico-san-martin-2.webp) | 3/4/1977, Atlético San Martín 2-2 (V), Liga Mendocina 1977 (Fecha 2) | 4/4/1977, página 20 | «Independiente se quedó» |  |
+| [1977-04-18-los-andes-deportivo-guaymallen.webp](1977-04-18-los-andes-deportivo-guaymallen.webp) | 17/4/1977, Deportivo Guaymallén 2-1 (V), Liga Mendocina 1977 (Fecha 4) | 18/4/1977, página 13 | «Guaymallén se llenó de “Azul”» |  |
+| [1977-04-24-los-andes-huracan-las-heras.webp](1977-04-24-los-andes-huracan-las-heras.webp) | 23/4/1977, Huracán Las Heras 4-0 (L), Liga Mendocina 1977 (Fecha 5) | 24/4/1977, página 20 | «¡Gracias, Independiente...» |  |
+| [1977-05-02-los-andes-lujan-sport-club.webp](1977-05-02-los-andes-lujan-sport-club.webp) | 1/5/1977, Luján Sport Club 2-0 (V), Liga Mendocina 1977 (Fecha 6) | 2/5/1977, página 33 | «gran triunfo en Luján» |  |
+| [1977-05-08-los-andes-gimnasia-y-esgrima.webp](1977-05-08-los-andes-gimnasia-y-esgrima.webp) | 7/5/1977, Gimnasia y Esgrima 0-0 (L), Liga Mendocina 1977 (Fecha 7) | 8/5/1977, página 17 | «Independiente y Gimnasia. '» |  |
+| [1977-05-26-los-andes-los-andes-de-san-juan.webp](1977-05-26-los-andes-los-andes-de-san-juan.webp) | 25/5/1977, Los Andes de San Juan 1-5 (V), Amistosos y torneos cortos (Amistoso) | 26/5/1977, página 16 | «Azul en San Juan: 5-1» |  |
+| [1977-05-29-los-andes-deportivo-maipu.webp](1977-05-29-los-andes-deportivo-maipu.webp) | 28/5/1977, Deportivo Maipú 0-0 (L), Liga Mendocina 1977 (Fecha 9) | 29/5/1977, página 20 | «Vibrante empate de Maipú ante Independient» |  |
+| [1977-06-05-los-andes-atletico-argentino.webp](1977-06-05-los-andes-atletico-argentino.webp) | 4/6/1977, Atlético Argentino 0-1 (V), Liga Mendocina 1977 (Fecha 10) | 5/6/1977, página 24 | «invicto de Independiente R.» |  |
+| [1977-06-12-los-andes-godoy-cruz.webp](1977-06-12-los-andes-godoy-cruz.webp) | 11/6/1977, Godoy Cruz 2-1 (L), Liga Mendocina 1977 (Fecha 11) | 12/6/1977, página 24 | «Independiente» |  |
 | [1980-06-26-los-andes-gimnasia-y-esgrima.webp](1980-06-26-los-andes-gimnasia-y-esgrima.webp) | 25/6/1980, Gimnasia y Esgrima 0-2 (L), Torneo Clausura 1980 (Fecha 6) | 26/6/1980, página 12 | «Independiente: 2 a 0» |  |
 | [1987-06-01-los-andes-huracan-las-heras.webp](1987-06-01-los-andes-huracan-las-heras.webp) | 31/5/1987, Huracán Las Heras 1-3 (L), Torneo Apertura 1987 (Fecha 7) | 1/6/1987, página 19 | «Volvió Huracán con» |  |
 | [1991-06-17-los-andes-deportivo-algarrobal.webp](1991-06-17-los-andes-deportivo-algarrobal.webp) | 16/6/1991, Deportivo Algarrobal 5-0 (L), Torneo Oficial 1991 (Fecha 4) | 17/6/1991, página 18 | «Independiente sustentó» |  |
@@ -98,6 +119,9 @@ Partidos con edición del día siguiente en los que el OCR no encontró un títu
 | 1/5/1976, Atlético San Martín 1-0 (L), Liga Mendocina 1976 (Fecha 7) | LA19760502.pdf |  |
 | 16/5/1976, Luján Sport Club 0-0 (V), Liga Mendocina 1976 (Fecha 9) | LA19760517.pdf |  |
 | 21/11/1976, Pacífico 1-3 (V), Campeonato Provincial 1976 (Fecha 5) | LA19761122.pdf |  |
+| 9/4/1977, Gutiérrez Sport Club 4-0 (L), Liga Mendocina 1977 (Fecha 3) | LA19770410.pdf |  |
+| 22/5/1977, Atlético Palmira 3-1 (V), Liga Mendocina 1977 (Fecha 8) | LA19770523.pdf |  |
+| 25/6/1977, Atlético San Martín 2-0 (L), Liga Mendocina 1977 (Fecha 13) | LA19770626.pdf |  |
 
 ## Ediciones con otra fecha
 
@@ -115,3 +139,4 @@ En estas, la fecha impresa en la página no es la del archivo de la biblioteca (
 | LA19760621.pdf | 21/6/1976 | 21/6/1978 |
 | LA19760801.pdf | 1/8/1976 | 19/8/1978 |
 | LA19761101.pdf | 1/11/1976 | 19/11/1976 |
+| LA19770301.pdf | 1/3/1977 | 19/3/1977 |
