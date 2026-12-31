@@ -775,7 +775,7 @@
 ["Final","Gimnasia y Esgrima",0,1,"V","","En la cancha de Andes Talleres. En el alargue.",0,"6/9/1981"]
 ]},
 {"n":"Desempate por el Regional 1982","p":[
-["Desempate","Deportivo Guaymallén",0,0,"L","","En la cancha de Godoy Cruz. Ganó 4 a 1 por penales y el lugar en el Regional.",0,"13/9/1981"]
+["Desempate","Deportivo Guaymallén",1,0,"L","Torres","En la cancha de Godoy Cruz. Ganó 3 a 1 por penales y el lugar en el Regional.",0,"13/9/1981"]
 ]},
 {"n":"Amistosos y torneos cortos","p":[
 ["Torneo Vendimia","Godoy Cruz",2,2,"L",null,"En el Malvinas Argentinas.",1,"17/2/1981"],
@@ -802,7 +802,7 @@
 ["","Sarmiento de Junín",3,2,"L","Ereros (2) y Suárez","En el Malvinas Argentinas.",0,"21/3/1982"],
 ["","River Plate",2,1,"V","Ereros y Rodríguez",null,0,"28/3/1982"],
 ["","Newell's Old Boys",0,8,"V","",null,0,"4/4/1982"],
-["","Quilmes",1,2,"L","Soto","En el Malvinas Argentinas.",0,"7/4/1982"],
+["","Quilmes",1,2,"L","Soto","En el Malvinas Argentinas.",0,"8/4/1982"],
 ["","Instituto",2,5,"V","Mazza y Baigorria",null,0,"11/4/1982"],
 ["","Gimnasia de Jujuy",0,0,"V","",null,0,"18/4/1982"],
 ["","Gimnasia de Mendoza",2,0,"L","Ereros (2)","En el Malvinas Argentinas.",0,"25/4/1982"],
@@ -998,14 +998,14 @@
 ["Zona","Defensores de Esquiú de Valle Viejo",5,1,"V","Coria (3), Arce y Mariani",null,0,"15/2/1987"],
 ["Zona","Defensores de Las Paredes",3,2,"L","Vaporacki (2) y Arce",null,0,"22/2/1987"],
 ["Zona","Gimnasia y Esgrima",0,0,"V","",null,0,"1/3/1987"],
-["Zona","Atlético de la Juventud Alianza",1,1,"V","Loria",null,0,"8/3/1987"],
+["Zona","Atlético de la Juventud Alianza",1,1,"V","Loria",null,0,"6/3/1987"],
 ["Zona","Unión de La Rioja",2,1,"L","Juárez y Herrera",null,0,"11/3/1987"],
 ["Zona","San Lorenzo de Alem",1,0,"V","Toledo",null,0,"15/3/1987"],
 ["Zona","Atlético San Martín",1,0,"L","Arce",null,0,"29/3/1987"],
 ["Zona","Deportivo Aberastain",0,1,"V","",null,0,"5/4/1987"],
 ["Zona","Defensores de Esquiú de Valle Viejo",4,0,"L","Herrera (2), Vaporacki y Soto",null,0,"12/4/1987"],
 ["Zona","Defensores de Las Paredes",3,0,"V","Coria (3)",null,0,"26/4/1987"],
-["Zona","Gimnasia y Esgrima",1,1,"L","Báez",null,0,"3/5/1987"],
+["Zona","Gimnasia y Esgrima",1,1,"L","Báez",null,0,"2/5/1987"],
 ["Zonal Noroeste, cuartos, ida","Atlético Sauce de Colón",4,3,"L","Herrera (2) y Coria (2)",null,0,"10/5/1987"],
 ["Zonal Noroeste, cuartos, vuelta","Atlético Sauce de Colón",0,2,"V","",null,0,"17/5/1987"]
 ]},
@@ -1025,7 +1025,7 @@
 ]},
 {"n":"Torneo Oficial 1987","tablas":[["",[["Atlético Argentino",19],["Huracán Las Heras",18],["Gutiérrez Sport Club",18],["Independiente Rivadavia",17],["Gimnasia y Esgrima",15],["Atlético San Martín",15],["Luján Sport Club",15],["Deportivo Guaymallén",13],["Deportivo Maipú",13],["Centro Deportivo Rivadavia",10],["Atlético Palmira",10],["Godoy Cruz",9],["Jorge Newbery",5],["Tiro Club Tunuyán",5]]]],"p":[
 ["Fecha 1","Atlético Palmira",3,2,"V",null,null,0,"2/8/1987"],
-["Fecha 2","Luján Sport Club",0,0,"L","",null,0,"9/8/1987"],
+["Fecha 2","Luján Sport Club",0,0,"L","",null,0,"8/8/1987"],
 ["Fecha 3","Gimnasia y Esgrima",0,2,"V","",null,0,"15/8/1987"],
 ["Fecha 4","Deportivo Guaymallén",1,1,"L",null,null,0,"17/8/1987"],
 ["Fecha 5","Centro Deportivo Rivadavia",1,0,"V",null,null,0,"23/8/1987"],
@@ -1167,7 +1167,7 @@
 ["Ronda final","Sportivo Estudiantes de San Luis",1,2,"V","Minotto",null,0,"4/2/1990"],
 ["Ronda final","San Martín de San Juan",0,0,"L","",null,0,"11/2/1990"],
 ["Ronda final","Colegiales de Villa Mercedes",2,2,"L","Naves (2)",null,0,"18/2/1990"],
-["Ronda final","Sportivo Estudiantes de San Luis",5,0,"L","Villarruel, Naves (2), Juárez y Juncos",null,0,"25/2/1990"],
+["Ronda final","Sportivo Estudiantes de San Luis",5,0,"L","Villarruel, Naves (2), Juárez y Juncos",null,0,"24/2/1990"],
 ["Ronda final","San Martín de San Juan",1,1,"V","Beigbeder",null,0,"4/3/1990"],
 ["Ronda final","Colegiales de Villa Mercedes",1,2,"V","Minotto",null,0,"11/3/1990"]
 ]},
@@ -1239,7 +1239,7 @@
 ["Fecha 6","Luján Sport Club",1,0,"L",null,null,0,"29/6/1991"],
 ["Fecha 7","Atlético Argentino",0,0,"V","",null,0,"7/7/1991"],
 ["Fecha 8","Centro Deportivo Rivadavia",2,0,"L",null,null,0,"13/7/1991"],
-["Fecha 9","Gimnasia y Esgrima",1,1,"V",null,null,0,"21/7/1991"],
+["Fecha 9","Gimnasia y Esgrima",1,1,"V",null,null,0,"20/7/1991"],
 ["Fecha 10","Andes Talleres",1,0,"L",null,null,0,"25/7/1991"],
 ["Fecha 11","Deportivo Maipú",0,1,"V","",null,0,"28/7/1991"],
 ["Fecha 12","Deportivo Guaymallén",1,1,"V",null,null,0,"4/8/1991"],
