@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 38 recortados (53 imágenes),
-0 sin nota y 571 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 59 recortados (90 imágenes),
+5 sin nota y 545 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -33,6 +33,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 38 recor
 | [1969-08-31-mendoza-atletico-argentino.webp](con-marca/1969-08-31-mendoza-atletico-argentino.webp) | 30/8/1969, Atlético Argentino 1-1 (L), Liga Mendocina 1969 (Fecha 23) | 31/8/1969, imagen 8 | «Independiente perdió un valioso punto con Argentino en su carrera al título» |
 | [1969-09-15-mendoza-huracan-las-heras.webp](con-marca/1969-09-15-mendoza-huracan-las-heras.webp) · [2](con-marca/1969-09-15-mendoza-huracan-las-heras-2.webp) | 14/9/1969, Huracán Las Heras 1-1 (V), Liga Mendocina 1969 (Fecha 25) | 15/9/1969, imagen 9 | «Empate agónico. Los "azules" consiguieron un punto sobre la hora» |
 | [1969-09-19-mendoza-santiago-wanderers-de-chile.webp](con-marca/1969-09-19-mendoza-santiago-wanderers-de-chile.webp) | 18/9/1969, Santiago Wanderers de Chile 1-2 (L), Amistosos y torneos cortos (Amistoso) | 19/9/1969, imagen 20 | «Venció Wanderers. Superó a Independiente en buen partido: 2 a 1» |
+| [1969-09-29-mendoza-deportivo-guaymallen.webp](con-marca/1969-09-29-mendoza-deportivo-guaymallen.webp) | 28/9/1969, Deportivo Guaymallén 4-2 (L), Liga Mendocina 1969 (Fecha 27) | 29/9/1969, imagen 10 | «"Azules" en apuros doblegan a Guaymallén» |
 | [1969-11-29-mendoza-sportivo-banda-norte-de-rio-cuarto.webp](con-marca/1969-11-29-mendoza-sportivo-banda-norte-de-rio-cuarto.webp) | 28/11/1969, Sportivo Banda Norte de Río Cuarto 0-0 (V), Amistosos y torneos cortos (Torneo Amistad) | 29/11/1969, imagen 20 | «Empate azul» |
 | [1969-12-08-mendoza-san-martin-de-san-juan.webp](con-marca/1969-12-08-mendoza-san-martin-de-san-juan.webp) | 7/12/1969, San Martín de San Juan 4-0 (L), Amistosos y torneos cortos (Amistoso) | 8/12/1969, imagen 12 | «"Azules": fútbol, goles y nuevo triunfo» |
 | [1969-12-15-mendoza-newell-s.webp](con-marca/1969-12-15-mendoza-newell-s.webp) · [2](con-marca/1969-12-15-mendoza-newell-s-2.webp) | 14/12/1969, Newell's 1-1 (L), Amistosos y torneos cortos (Torneo Amistad) | 15/12/1969, imagen 20 | «Independiente y N. O. Boys 1-1 y en deuda» |
@@ -47,13 +48,37 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 38 recor
 | [1970-02-23-mendoza-godoy-cruz.webp](con-marca/1970-02-23-mendoza-godoy-cruz.webp) | 22/2/1970, Godoy Cruz 0-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 23/2/1970, imagen 18 | «Con un gol dudoso venció Godoy Cruz» |
 | [1970-02-26-mendoza-gimnasia-y-esgrima.webp](con-marca/1970-02-26-mendoza-gimnasia-y-esgrima.webp) | 25/2/1970, Gimnasia y Esgrima 3-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 26/2/1970, imagen 20 | «Brazos "azules" en alto. Independiente batió en el clásico a Gimnasia 3 a 1» |
 | [1970-02-28-mendoza-estudiantes-de-rio-cuarto.webp](con-marca/1970-02-28-mendoza-estudiantes-de-rio-cuarto.webp) | 27/2/1970, Estudiantes de Río Cuarto 2-4 (V), Amistosos y torneos cortos (Torneo Amistad) | 28/2/1970, imagen 18 | «Derrota "azul"» |
+| [1970-03-02-mendoza-sportivo-banda-norte-de-rio-cuarto.webp](con-marca/1970-03-02-mendoza-sportivo-banda-norte-de-rio-cuarto.webp) | 1/3/1970, Sportivo Banda Norte de Río Cuarto 1-4 (V), Amistosos y torneos cortos (Torneo Amistad) | 2/3/1970, imagen 10 | «Otra derrota "azul". Esta vez fue 4 a 1» |
 | [1970-03-30-mendoza-atletico-palmira.webp](con-marca/1970-03-30-mendoza-atletico-palmira.webp) | 29/3/1970, Atlético Palmira 2-0 (L), Liga Mendocina 1970, Zona B (Fecha 2) | 30/3/1970, imagen 9 | «Excesivo premio para los "azules" el 2 a 0» |
 | [1970-04-05-mendoza-gimnasia-y-esgrima.webp](con-marca/1970-04-05-mendoza-gimnasia-y-esgrima.webp) | 4/4/1970, Gimnasia y Esgrima 2-2 (L), Liga Mendocina 1970, Zona B (Fecha 3) | 5/4/1970, imagen 11 | «Quedó sin dueño el clásico mendocino» |
+| [1970-04-13-mendoza-deportivo-guaymallen.webp](con-marca/1970-04-13-mendoza-deportivo-guaymallen.webp) · [2](con-marca/1970-04-13-mendoza-deportivo-guaymallen-2.webp) | 12/4/1970, Deportivo Guaymallén 2-1 (V), Liga Mendocina 1970, Zona B (Fecha 4) | 13/4/1970, imagen 8 | «Los azules con lo justo: 2-1» |
 | [1970-04-19-mendoza-atletico-argentino.webp](con-marca/1970-04-19-mendoza-atletico-argentino.webp) · [2](con-marca/1970-04-19-mendoza-atletico-argentino-2.webp) | 18/4/1970, Atlético Argentino 3-1 (L), Liga Mendocina 1970, Zona B (Fecha 5) | 19/4/1970, imagen 11 | «Independiente ganó por 3 a 1 y sigue puntero de la zona B» |
 | [1970-04-27-mendoza-deportivo-maipu.webp](con-marca/1970-04-27-mendoza-deportivo-maipu.webp) | 26/4/1970, Deportivo Maipú 1-1 (V), Liga Mendocina 1970, Zona B (Fecha 6) | 27/4/1970, imagen 8 | «Meritorio empate de los "azules" en Maipú» |
+| [1970-05-04-mendoza-andes-talleres.webp](con-marca/1970-05-04-mendoza-andes-talleres.webp) · [2](con-marca/1970-05-04-mendoza-andes-talleres-2.webp) | 3/5/1970, Andes Talleres 2-0 (L), Liga Mendocina 1970, Zona B (Fecha 7) | 4/5/1970, imagen 11 | «Continúa la racha "azul"» |
+| [1970-05-11-mendoza-mayor-drummond.webp](con-marca/1970-05-11-mendoza-mayor-drummond.webp) · [2](con-marca/1970-05-11-mendoza-mayor-drummond-2.webp) | 10/5/1970, Mayor Drummond 1-3 (L), Liga Mendocina 1970, Zona B (Fecha 8) | 11/5/1970, imagen 9 | «Hazaña de Drummond» |
+| [1970-05-25-mendoza-atletico-palmira.webp](con-marca/1970-05-25-mendoza-atletico-palmira.webp) · [2](con-marca/1970-05-25-mendoza-atletico-palmira-2.webp) | 24/5/1970, Atlético Palmira 3-2 (V), Liga Mendocina 1970, Zona B (Fecha 9) | 25/5/1970, imagen 10 | «Valiosa victoria logró Independiente» |
+| [1970-05-31-mendoza-gimnasia-y-esgrima.webp](con-marca/1970-05-31-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1970-05-31-mendoza-gimnasia-y-esgrima-2.webp) | 30/5/1970, Gimnasia y Esgrima 0-1 (V), Liga Mendocina 1970, Zona B (Fecha 10) | 31/5/1970, imagen 12 | «Justo triunfo gimnasista. Independiente careció de peso ofensivo» |
+| [1970-06-14-mendoza-atletico-argentino.webp](con-marca/1970-06-14-mendoza-atletico-argentino.webp) · [2](con-marca/1970-06-14-mendoza-atletico-argentino-2.webp) | 13/6/1970, Atlético Argentino 2-0 (V), Liga Mendocina 1970, Zona B (Fecha 12) | 14/6/1970, imagen 12 | «"Azules" clasificados. Ganaron a Argentino 2-0, goles de Esclavo y de Soto» |
+| [1970-06-22-mendoza-deportivo-maipu.webp](con-marca/1970-06-22-mendoza-deportivo-maipu.webp) | 21/6/1970, Deportivo Maipú 0-0 (L), Liga Mendocina 1970, Zona B (Fecha 13) | 22/6/1970, imagen 7 | «Independiente y Maipú igualaron» |
+| [1970-06-28-mendoza-andes-talleres.webp](con-marca/1970-06-28-mendoza-andes-talleres.webp) · [2](con-marca/1970-06-28-mendoza-andes-talleres-2.webp) | 27/6/1970, Andes Talleres 3-1 (V), Liga Mendocina 1970, Zona B (Fecha 14) | 28/6/1970, imagen 22 | «Independiente cumpliendo excelente tarea venció 3-1» |
+| [1970-07-06-mendoza-atletico-san-martin.webp](con-marca/1970-07-06-mendoza-atletico-san-martin.webp) · [2](con-marca/1970-07-06-mendoza-atletico-san-martin-2.webp) | 5/7/1970, Atlético San Martín 2-3 (V), Torneo de los 4 (1970) (Fecha 2) | 6/7/1970, imagen 9 | «Sí, la calidad de San Martín venció a Independiente: 3 a 2» |
+| [1970-07-12-mendoza-godoy-cruz.webp](con-marca/1970-07-12-mendoza-godoy-cruz.webp) · [2](con-marca/1970-07-12-mendoza-godoy-cruz-2.webp) | 11/7/1970, Godoy Cruz 1-1 (L), Liga Mendocina 1970, Grupo Campeonato (Fecha 1) | 12/7/1970, imagen 20 | «Independiente Rivadavia igualó con Godoy Cruz: 1-1» |
+| [1970-07-26-mendoza-gimnasia-y-esgrima.webp](con-marca/1970-07-26-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1970-07-26-mendoza-gimnasia-y-esgrima-2.webp) | 25/7/1970, Gimnasia y Esgrima 3-3 (V), Liga Mendocina 1970, Grupo Campeonato (Fecha 2) | 26/7/1970, imagen 20 | «Gimnasia e Independiente "revivieron" el clásico» |
+| [1970-08-02-mendoza-deportivo-maipu.webp](con-marca/1970-08-02-mendoza-deportivo-maipu.webp) · [2](con-marca/1970-08-02-mendoza-deportivo-maipu-2.webp) | 1/8/1970, Deportivo Maipú 2-1 (L), Liga Mendocina 1970, Grupo Campeonato (Fecha 3) | 2/8/1970, imagen 20 | «Primera victoria "azul"» |
+| [1970-08-10-mendoza-atletico-san-martin.webp](con-marca/1970-08-10-mendoza-atletico-san-martin.webp) | 9/8/1970, Atlético San Martín 1-3 (V), Liga Mendocina 1970, Grupo Campeonato (Fecha 4) | 10/8/1970, imagen 7 | «Triunfo San Martín en encuentro accidentado» |
+| [1970-08-16-mendoza-andes-talleres.webp](con-marca/1970-08-16-mendoza-andes-talleres.webp) · [2](con-marca/1970-08-16-mendoza-andes-talleres-2.webp) | 15/8/1970, Andes Talleres 1-0 (L), Liga Mendocina 1970, Grupo Campeonato (Fecha 5) | 16/8/1970, imagen 20 | «Independiente se impuso a Talleres por 1 a 0» |
+| [1970-08-24-mendoza-lujan-sport-club.webp](con-marca/1970-08-24-mendoza-lujan-sport-club.webp) · [2](con-marca/1970-08-24-mendoza-lujan-sport-club-2.webp) · [3](con-marca/1970-08-24-mendoza-lujan-sport-club-3.webp) | 23/8/1970, Luján Sport Club 2-0 (L), Liga Mendocina 1970, Grupo Campeonato (Fecha 6) | 24/8/1970, imagen 9 | «Independiente, superior a Luján, lo batió por 2-0» |
+| [1970-08-31-mendoza-atletico-palmira.webp](con-marca/1970-08-31-mendoza-atletico-palmira.webp) · [2](con-marca/1970-08-31-mendoza-atletico-palmira-2.webp) | 30/8/1970, Atlético Palmira 1-0 (V), Liga Mendocina 1970, Grupo Campeonato (Fecha 7) | 31/8/1970, imagen 11 | «Con "susto" venció Independiente 1 a 0» |
+| [1970-09-06-mendoza-godoy-cruz.webp](con-marca/1970-09-06-mendoza-godoy-cruz.webp) · [2](con-marca/1970-09-06-mendoza-godoy-cruz-2.webp) | 5/9/1970, Godoy Cruz 2-0 (V), Liga Mendocina 1970, Grupo Campeonato (Fecha 8) | 6/9/1970, imagen 15 | «Independiente único puntero» |
+| [1970-09-16-mendoza-gimnasia-y-esgrima.webp](con-marca/1970-09-16-mendoza-gimnasia-y-esgrima.webp) | 15/9/1970, Gimnasia y Esgrima 4-0 (L), Liga Mendocina 1970, Grupo Campeonato (Fecha 9) | 16/9/1970, imagen 20 | «Independiente venció 4-0» |
+| [1970-09-21-mendoza-deportivo-maipu.webp](con-marca/1970-09-21-mendoza-deportivo-maipu.webp) | 20/9/1970, Deportivo Maipú 2-1 (V), Liga Mendocina 1970, Grupo Campeonato (Fecha 10) | 21/9/1970, imagen 10 | «Pese a su empeño Maipú cayó en su propio campo» |
 
 ## Sin nota
 
 | Partido | Edición | Qué se vio |
 |---|---|---|
-
+| 3/8/1969, Godoy Cruz 1-1 (V), Liga Mendocina 1969 (Fecha 19) | 4/8/1969 | sólo la síntesis de la fecha y la tabla (página 15): la crónica no está |
+| 7/9/1969, Atlético Palmira 2-1 (L), Liga Mendocina 1969 (Fecha 24) | 8/9/1969 | la edición trae el Nacional y la B; de la Liga no hay nada |
+| 21/9/1969, Andes Talleres 2-1 (L), Liga Mendocina 1969 (Fecha 26) | 22/9/1969 | la edición trae el Nacional; de la Liga no hay nada |
+| 30/11/1969, Sportivo Belgrano de San Francisco 1-0 (V), Amistosos y torneos cortos (Torneo Amistad) | 1/12/1969 | la edición trae el Nacional y el Zonal; del partido no hay nada |
+| 4/7/1970, Atlético Palmira 1-2 (L), Torneo de los 4 (1970) (Fecha 1) | 5/7/1970 | la edición digitalizada tiene 12 páginas y no trae la Liga |
