@@ -8,7 +8,7 @@ const grupo = t => /^Titular/.test(t) ? 'titular' : /^Suplente/.test(t) ? 'suple
 const nombre = t => t.replace(/^Precalentamiento( \d)?$/, 'Camiseta de precalentamiento$1').replace(/^Entrenamiento$/, 'Camiseta de entrenamiento').replace(/^Arquero$/, 'Camiseta de arquero').replace(/^Especial · /, 'Especial, ').replace(/^Tercera$/, 'Tercera camiseta');
 
 // Las de 1909 a 1967 (camisetas/historicas.json) salen de los libros de Cristian Minich, que dio permiso para usar las fotos
-// (historia/, con su epígrafe en pie). También van ahí la de 1976 y las de 1986 (Cerutti Deportes y el arquero, Nautilus), 1988 (Xerox, la titular y la del arquero) y 1989 (Farmacia del Águila), dibujadas con fotos de esas temporadas. No entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
+// (historia/, con su epígrafe en pie). También van ahí la de 1976, las de adidas de 1977 a 1982 (y el arquero de 1982), las de 1986 (Cerutti Deportes y el arquero, Nautilus), 1988 (Xerox, la titular y la del arquero) y 1989 (Farmacia del Águila), 1987 y 1990 (Guerreiro Deportes) y 1992 (Frigorífico Mancuso), dibujadas con fotos de esas temporadas. No entran en el juego. La de Belgrano, que fue otro club, sólo va en historia.html.
 export const historicas = async () => (await (await fetch('camisetas/historicas.json')).json()).camisetas.map(k => ({
   ...k, id: String(k.id), ficha: DISENOS[k.id], grupo: grupo(k.tipo), foto: `camisetas/3d/${k.id}.webp`,
   nombre: nombre(k.tipo), anio: k.t.slice(0, 4), color: DISENOS[k.id].base,

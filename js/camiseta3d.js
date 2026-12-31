@@ -518,9 +518,9 @@ const SPONSORS = {
   amaru(c, s){ const col = s.c || '#fff', w = s.ancho||0.36, a = ancla(s.x, s.y); T(c, a, 'a.m.a.r.u.', 0, w*0.05, w, {c:col, alto:w*0.25, peso:800, estirar:true});
     T(c, a, 'ASOCIACIÓN MUTUAL AYUDA RECÍPROCA UNIDOS', 0, -w*0.13, w*0.95, {c:col, alto:w*0.045, fuente:INTER, peso:600}); },
   centromed(c, s){ texto(c, 'CENTROMED', s.x, s.y, s.ancho||0.36, {c:s.c || '#fff', alto:(s.ancho||0.36)*0.17, fuente:INTER, peso:800, estirar:true}); },
-  guerreiro(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // GUERREIRO en arco y DEPORTES derecho (txt: CERUTTI, en 1986)
+  guerreiro(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // GUERREIRO en arco y DEPORTES derecho (txt: CERUTTI, en 1986; txt y txt2: FRIGORIFICO MANCUSO, en 1992)
     textoArco(c, s.txt || 'GUERREIRO', a.X(0), a.Y(w*0.13), U(w*1.1), {c:col, tam:U(w*0.17), fuente:'Rockwell, "Roboto Slab", Georgia, serif', peso:800, ajuste:0.92});
-    T(c, a, 'DEPORTES', 0, -w*0.11, w*0.82, {c:col, alto:w*0.17, fuente:'Rockwell, "Roboto Slab", Georgia, serif', peso:800, estirar:true}); },
+    T(c, a, s.txt2 || 'DEPORTES', 0, -w*0.11, w*0.82, {c:col, alto:w*0.17, fuente:'Rockwell, "Roboto Slab", Georgia, serif', peso:800, estirar:true}); },
   farmacias(c, s){ const col = s.c || '#fff', w = s.ancho||0.4, a = ancla(s.x, s.y); // Mitre, cadena de farmacias
     T(c, a, 'mitre', 0, w*0.05, w*0.8, {c:col, alto:w*0.3, fuente:SCRIPT, peso:700, inclinar:0.1});
     c.save(); c.fillStyle = col; estrella(c, a.X(-w*0.02), a.Y(w*0.24), U(w*0.05)); c.restore();

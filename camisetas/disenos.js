@@ -198,6 +198,15 @@ const D = {
   537043: {base:'#ebe9e4', cuello:{tipo:'polo', c:'#2a5fd0'}, escudo:{v:'color', c:'#2a3f8f', h:0.15}, sponsor:{n:'yasta', c:'#e0262c', y:0.74, ancho:0.36}, numero:{c:'#2a3f8f'}},
   537042: {base:'#2f6fd0', capas:[{t:'rayas', c:'#3a7ce0', n:9, w:0.5}], cuello:{tipo:'polo', c:'#efe6cc'}, punos:'#efe6cc', escudo:{v:'blanco', h:0.15},
     sponsor:{n:'yasta', c:'#e0262c', fondo:'#fff', y:0.74, ancho:0.34}, numero:{c:'#fff'}},
+  // ---- 1992 / 1990 / 1987 · Guerreiro Deportes y Frigorífico Mancuso, dibujadas con las fotos de Los Andes (van en camisetas/historicas.json):
+  // 19921, del 1 a 0 a Maipú (19/4/1992) y el 2 a 2 con Guaymallén (12/4/1992); 19901, del 1 a 0 a Argentino (28/4/1990) y del 2 a 1 a Luján (29/7/1990);
+  // 19871, del 1 a 0 a Godoy Cruz (20/9/1987)
+  19921: {base:'#1c2350', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#1c2350',
+    escudo:{v:'blanco', x:0.18, y:1.0, h:0.12}, sponsor:{n:'guerreiro', txt:'FRIGORIFICO', txt2:'MANCUSO', c:'#f2f2f2', y:0.8, ancho:0.46}, numero:{c:'#f2f2f2'}},
+  19901: {larga:true, base:'#1c2350', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#1c2350', anchoPuno:0.06,
+    escudo:{v:'blanco', x:-0.18, y:1.0, h:0.12}, sponsor:{n:'guerreiro', c:'#f2f2f2', y:0.8, ancho:0.46}, numero:{c:'#f2f2f2'}},
+  19871: {larga:true, base:'#1a2148', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#1a2148', anchoPuno:0.06, escudo:{v:'no'},
+    sponsor:{n:'guerreiro', c:'#f2f2f2', y:0.82, ancho:0.46}, numero:{c:'#f2f2f2'}},
   // ---- 1989 / 1988 / 1986
   // 19891 y 19881 no están en Football Kit Archive: van en camisetas/historicas.json, dibujadas con las fotos del 0 a 2 con Deportivo Maipú
   // (8/10/1989) y del equipo de 1988; 19882 es el buzo verde del arquero de 1988
@@ -216,6 +225,19 @@ const D = {
   19861: {larga:true, base:'#1a2148', cuello:{tipo:'redondo', c:'#e8e8e8', w:0.04}, punos:'#e8e8e8', anchoPuno:0.07, escudo:{v:'no'},
     sponsor:{n:'guerreiro', txt:'CERUTTI', c:'#e8e8e8', y:0.82, ancho:0.44}, numero:false},
   455642: {base:'#465170', cuello:{tipo:'redondo', c:'#f0f0f0'}, punos:'#f0f0f0', escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', tiras:false, x:-0.2, y:1.0}, numero:false},
+  // ---- 1982 / 1981 / 1979 / 1978 / 1977 · adidas, sin publicidad: no están en Football Kit Archive, van en camisetas/historicas.json, dibujadas
+  // con las fotos del 4 a 2 a River en el Malvinas (1982, con el buzo naranja del arquero), del equipo de 1981 (El Gráfico), del 0 a 0 con Racing
+  // (1979), del equipo de 1978 y del 2 a 1 a Banfield (1977, El Gráfico)
+  19822: {larga:true, base:'#ec6a2c', cuello:{tipo:'v', c:'#ec6a2c', w:0.03}, punos:'#ec6a2c', escudo:{v:'no'}, numero:false},
+  19821: {base:'#241f4c', cuello:{tipo:'redondo', c:'#f2f2f2', w:0.045}, punos:'#f2f2f2', anchoPuno:0.05,
+    escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:{c:'#f2f2f2'}},
+  19811: {base:'#262f66', cuello:{tipo:'redondo', c:'#f2f2f2', w:0.03}, punos:'#262f66',
+    escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:{c:'#f2f2f2'}},
+  19791: {larga:true, base:'#1c2148', cuello:{tipo:'redondo', c:'#1c2148', w:0.05}, punos:'#1c2148', anchoPuno:0.06,
+    escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:false},
+  19781: {larga:true, base:'#1e2652', cuello:{tipo:'redondo', c:'#1e2652', w:0.04}, punos:'#1e2652', anchoPuno:0.06, escudo:{v:'no'}, numero:{c:'#f2f2f2'}},
+  19771: {base:'#34457e', cuello:{tipo:'redondo', c:'#f2f2f2', w:0.03}, punos:'#34457e',
+    escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:{c:'#f2f2f2'}},
   // ---- 1980 / 1975 / 1913
   455660: {larga:true, base:'#3a4a80', cuello:{tipo:'redondo', c:'#1c2550', w:0.05}, punos:'#1c2550', anchoPuno:0.06,
     escudo:{v:'no'}, marca:{n:'adidas', c:'#fff', x:0.2, y:1.0}, numero:false},
@@ -318,8 +340,8 @@ const D = {
 const EPOCAS = [
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [232626, 236442, 455659]], // 1913 y 1975, de camisa
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671, 19761]],
-  [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624, 19861, 19862]],
-  [{corte:'ancha', tela:'brillo'}, [19891, 19881, 19882, 232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
+  [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624, 19861, 19862, 19771, 19781, 19791, 19811, 19821, 19822, 19871]],
+  [{corte:'ancha', tela:'brillo'}, [19921, 19901, 19891, 19881, 19882, 232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
   [{corte:'ancha', tela:'malla'}, [235130, 463496, 467185, 487812, 487813, 487814, 463495, 535319, 535320, 463494, 535316, 235131, 168078, 544336, 53164, 53165]],
 ];
 for(const [id, f] of Object.entries(D)){
