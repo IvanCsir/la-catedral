@@ -24,6 +24,11 @@ FUERA = {
     462888: 'la remera dice «2023 Campeones»',
 }
 
+# camisetas que el archivo tiene y no existieron: no entran en camisetas.json (en js/camiseta-dias.js, SACADAS las deja en la mezcla de los días)
+QUITAR = {
+    341454: 'la «Titular alternativa» de 2025 es la titular de 2024 (227590)',
+}
+
 # lo que viene después de la temporada en el nombre de la camiseta -> cómo lo decimos acá
 TIPOS = {
     'Local': 'Titular', 'Local 2': 'Titular alternativa', 'Visitante': 'Suplente', 'Visitante 2': 'Suplente alternativa',
@@ -88,6 +93,7 @@ def main(src):
                 img = 'camisetas/%d.webp' % kid
                 im.save(os.path.join(RAIZ, img), 'WEBP', quality=82, method=6)
             kit = {'id': kid, 't': temp, 'tipo': tipo(resto), 'marca': marca, 'torneo': torneo, 'img': img, 'url': k.group(1)}
+            if kid in QUITAR: continue
             if kid in FUERA: kit['fuera'] = FUERA[kid]
             kits.append(kit)
 

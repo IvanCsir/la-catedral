@@ -16,6 +16,9 @@ export const dayNum = k => Math.round((keyUTC(k) - keyUTC(DAY0))/864e5) + 1;
 // ---------- las camisetas y su orden ----------
 // entran las que tienen foto y ficha 3D, y no están marcadas fuera
 export const jugables = (DATA, DISENOS) => DATA.camisetas.filter(k=>k.img && !k.fuera && DISENOS[k.id]);
+// las que se sacaron con el juego empezado (QUITAR en scripts/camisetas.py): siguen en la mezcla, así no cambian los días de antes, y su día y
+// los que siguen pasan a la camiseta que venía después. 341454, la «Titular alternativa» de 2025, que es la titular de 2024: salía el 31/12/2026
+export const SACADAS = [341454];
 // todas mezcladas una vez, así no se repite ninguna hasta dar la vuelta
-export const ordenDias = KITS => shuffle(KITS.map(k=>k.id).sort((a,b)=>a-b), seeded('CAMISETAS-1'));
+export const ordenDias = KITS => shuffle([...KITS.map(k=>k.id), ...SACADAS.filter(id=>!KITS.some(k=>k.id===id))].sort((a,b)=>a-b), seeded('CAMISETAS-1')).filter(id=>!SACADAS.includes(id));
 export const idDelDia = (ORDEN, k) => ORDEN[((dayNum(k)-1) % ORDEN.length + ORDEN.length) % ORDEN.length];
