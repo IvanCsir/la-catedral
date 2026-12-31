@@ -205,6 +205,9 @@ const D = {
     escudo:{v:'blanco', x:0.18, y:1.0, h:0.12}, sponsor:{n:'guerreiro', txt:'FRIGORIFICO', txt2:'MANCUSO', c:'#f2f2f2', y:0.8, ancho:0.46}, numero:{c:'#f2f2f2'}},
   19901: {larga:true, base:'#1c2350', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#1c2350', anchoPuno:0.06,
     escudo:{v:'blanco', x:-0.18, y:1.0, h:0.12}, sponsor:{n:'guerreiro', c:'#f2f2f2', y:0.8, ancho:0.46}, numero:{c:'#f2f2f2'}},
+  // 19872, la de la franja, del 2 a 0 a San Martín (7/6/1987) y el 1 a 1 con Jorge Newbery (11/7/1987)
+  19872: {larga:true, base:'#1a2148', cuello:{tipo:'redondo', c:'#f2f2f2', w:0.04}, punos:'#1a2148', anchoPuno:0.06, escudo:{v:'no'},
+    sponsor:{n:'franja', c:'#f2f2f2', c2:'#1a2148', y:0.8, ancho:0.42}, numero:{c:'#f2f2f2'}},
   19871: {larga:true, base:'#1a2148', cuello:{tipo:'polo', c:'#f2f2f2'}, punos:'#1a2148', anchoPuno:0.06, escudo:{v:'no'},
     sponsor:{n:'guerreiro', c:'#f2f2f2', y:0.82, ancho:0.46}, numero:{c:'#f2f2f2'}},
   // ---- 1989 / 1988 / 1986
@@ -340,7 +343,7 @@ const D = {
 const EPOCAS = [
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [232626, 236442, 455659]], // 1913 y 1975, de camisa
   [{corte:'ochentas', tela:'algodon', etiqueta:null}, [19091, 19191, 19321, 19322, 19351, 19381, 19421, 19441, 19442, 19501, 19531, 19541, 19571, 19601, 19651, 19671, 19761]],
-  [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624, 19861, 19862, 19771, 19781, 19791, 19811, 19821, 19822, 19871]],
+  [{corte:'ochentas', tela:'punto'}, [455660, 455642, 232624, 19861, 19862, 19771, 19781, 19791, 19811, 19821, 19822, 19871, 19872]],
   [{corte:'ancha', tela:'brillo'}, [19921, 19901, 19891, 19881, 19882, 232625, 537042, 537043, 537480, 536601, 536570, 536597, 536598, 537046, 537044, 537045, 310304, 310305, 310306, 536572, 536573]],
   [{corte:'ancha', tela:'malla'}, [235130, 463496, 467185, 487812, 487813, 487814, 463495, 535319, 535320, 463494, 535316, 235131, 168078, 544336, 53164, 53165]],
 ];
