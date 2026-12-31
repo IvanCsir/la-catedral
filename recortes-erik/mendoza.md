@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 recortados (195 imágenes),
-12 sin nota y 473 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 143 recortados (226 imágenes),
+13 sin nota y 453 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -137,6 +137,25 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 reco
 | [1972-06-12-mendoza-andes-talleres.webp](con-marca/1972-06-12-mendoza-andes-talleres.webp) | 11/6/1972, Andes Talleres 0-0 (L), Liga Mendocina 1972 (Fecha 14) | 12/6/1972, imagen 7 | «Independiente-Talleres: un empate (0 a 0) y el saldo de tres expulsados» |
 | [1972-06-19-mendoza-deportivo-maipu.webp](con-marca/1972-06-19-mendoza-deportivo-maipu.webp) | 18/6/1972, Deportivo Maipú 2-0 (V), Liga Mendocina 1972 (Fecha 15) | 19/6/1972, imagen 7 | «Independiente funcionó y ganó (2), Maipú sólo decepcionó y perdió (0)» |
 | [1972-06-21-mendoza-gimnasia-y-esgrima.webp](con-marca/1972-06-21-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1972-06-21-mendoza-gimnasia-y-esgrima-2.webp) | 20/6/1972, Gimnasia y Esgrima 2-2 (L), Liga Mendocina 1972 (Fecha 16) | 21/6/1972, imagen 20 | «El clásico terminó empatado: Independiente y el "Lobo" no pudieron vencerse, 2 a 2» |
+| [1972-06-26-mendoza-atletico-san-martin.webp](con-marca/1972-06-26-mendoza-atletico-san-martin.webp) | 25/6/1972, Atlético San Martín 1-0 (V), Liga Mendocina 1972 (Fecha 17) | 26/6/1972, imagen 9 | «Independiente ganó en el Este» |
+| [1972-07-02-mendoza-leonardo-murialdo.webp](con-marca/1972-07-02-mendoza-leonardo-murialdo.webp) | 1/7/1972, Leonardo Murialdo 1-0 (L), Liga Mendocina 1972 (Fecha 18) | 2/7/1972, imagen 20 | «Independiente 1 - Murialdo 0» |
+| [1972-07-16-mendoza-godoy-cruz.webp](con-marca/1972-07-16-mendoza-godoy-cruz.webp) · [2](con-marca/1972-07-16-mendoza-godoy-cruz-2.webp) | 15/7/1972, Godoy Cruz 3-1 (L), Liga Mendocina 1972 (Fecha 20) | 16/7/1972, imagen 20 | «Independiente, ganador por 3-1» |
+| [1972-07-24-mendoza-gutierrez-sport-club.webp](con-marca/1972-07-24-mendoza-gutierrez-sport-club.webp) | 23/7/1972, Gutiérrez Sport Club 3-0 (V), Liga Mendocina 1972 (Fecha 21) | 24/7/1972, imagen 9 | «Independiente venció 3 a 0: Gutiérrez fue rival sólo un tiempo, después apareció Eusebio Ibáñez» |
+| [1972-07-30-mendoza-lujan-sport-club.webp](con-marca/1972-07-30-mendoza-lujan-sport-club.webp) · [2](con-marca/1972-07-30-mendoza-lujan-sport-club-2.webp) | 29/7/1972, Luján Sport Club 3-2 (L), Liga Mendocina 1972 (Fecha 22) | 30/7/1972, imagen 20 | «Independiente sigue su serie: superó a Luján S.C. por 3-2» |
+| [1972-08-07-mendoza-atletico-palmira.webp](con-marca/1972-08-07-mendoza-atletico-palmira.webp) | 6/8/1972, Atlético Palmira 0-0 (L), Liga Mendocina 1972 (Fecha 23) | 7/8/1972, imagen 13 | «Palmira fue a buscar el cero y lo logró: empató con Independiente» |
+| [1972-08-14-mendoza-huracan-las-heras.webp](con-marca/1972-08-14-mendoza-huracan-las-heras.webp) · [2](con-marca/1972-08-14-mendoza-huracan-las-heras-2.webp) | 13/8/1972, Huracán Las Heras 3-1 (V), Liga Mendocina 1972 (Fecha 24) | 14/8/1972, imagen 9 | «Independiente doblegó a Huracán: triunfo justo dentro de un trámite de juego desagradable y accidentado» |
+| [1972-08-18-mendoza-atletico-argentino.webp](con-marca/1972-08-18-mendoza-atletico-argentino.webp) · [2](con-marca/1972-08-18-mendoza-atletico-argentino-2.webp) | 17/8/1972, Atlético Argentino 2-0 (L), Liga Mendocina 1972 (Fecha 25) | 18/8/1972, imagen 16 | «Independiente es virtual campeón» |
+| [1972-08-21-mendoza-fray-luis-beltran.webp](con-marca/1972-08-21-mendoza-fray-luis-beltran.webp) | 20/8/1972, Fray Luis Beltrán 6-1 (V), Liga Mendocina 1972 (Fecha 26) | 21/8/1972, imagen 7 | «Independiente logró fácil victoria ante Beltrán: 6-1. El partido no concluyó por invasión de cancha» |
+| [1972-09-16-mendoza-san-lorenzo.webp](con-marca/1972-09-16-mendoza-san-lorenzo.webp) | 15/9/1972, San Lorenzo 1-2 (L), Amistosos y torneos cortos (Amistoso) | 16/9/1972, imagen 16 | «San Lorenzo ganó a Independiente» |
+| [1972-09-23-mendoza-racing.webp](con-marca/1972-09-23-mendoza-racing.webp) | 22/9/1972, Racing 3-3 (L), Amistosos y torneos cortos (Amistoso) | 23/9/1972, imagen 18 | «Independiente-Racing empataron: el intenso y brillante encuentro finalizó 3-3» |
+| [1972-10-01-mendoza-atletico-argentino.webp](con-marca/1972-10-01-mendoza-atletico-argentino.webp) | 30/9/1972, Atlético Argentino 1-1 (V), Final por el Nacional 1973 (Ida) | 1/10/1972, imagen 19 | «Independiente y Argentino: 1 a 1. El primer partido por la final no alcanzó a conformar» |
+| [1972-10-02-mendoza-atletico-argentino.webp](con-marca/1972-10-02-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-02-mendoza-atletico-argentino-2.webp) · [3](con-marca/1972-10-02-mendoza-atletico-argentino-3.webp) | 1/10/1972, Atlético Argentino 0-0 (V), Final por el Nacional 1973 (Vuelta) | 2/10/1972, imagen 9, 10, 11 | «Intenso final en blanco» |
+| [1972-10-08-mendoza-atletico-argentino.webp](con-marca/1972-10-08-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-08-mendoza-atletico-argentino-2.webp) · [3](con-marca/1972-10-08-mendoza-atletico-argentino-3.webp) | 7/10/1972, Atlético Argentino 2-0 (V), Final por el Nacional 1973 (Primer desempate, ida) | 8/10/1972, imagen 20, 19 | «Independiente con medio pasaje al Nacional 1973» |
+| [1972-10-09-mendoza-atletico-argentino.webp](con-marca/1972-10-09-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-09-mendoza-atletico-argentino-2.webp) · [3](con-marca/1972-10-09-mendoza-atletico-argentino-3.webp) | 8/10/1972, Atlético Argentino 0-1 (V), Final por el Nacional 1973 (Primer desempate, vuelta) | 9/10/1972, imagen 9, 10, 11 | «Argentino derrotó a Independiente 1 a 0» |
+| [1972-10-13-mendoza-atletico-argentino.webp](con-marca/1972-10-13-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-13-mendoza-atletico-argentino-2.webp) | 12/10/1972, Atlético Argentino 1-1 (V), Final por el Nacional 1973 (Segundo desempate, ida) | 13/10/1972, imagen 17, 18 | «Quinta final sin definición: 1-1» |
+| [1972-10-19-mendoza-atletico-argentino.webp](con-marca/1972-10-19-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-19-mendoza-atletico-argentino-2.webp) | 18/10/1972, Atlético Argentino 2-0 (V), Final por el Nacional 1973 (Segundo desempate, vuelta) | 19/10/1972, imagen 14, 13 | «Independiente al Nacional 1973» |
+| [1973-02-03-mendoza-andes-talleres.webp](con-marca/1973-02-03-mendoza-andes-talleres.webp) | 2/2/1973, Andes Talleres 1-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 3/2/1973, imagen 16 | «Independiente venció a Talleres» |
+| [1973-02-07-mendoza-gimnasia-y-esgrima.webp](con-marca/1973-02-07-mendoza-gimnasia-y-esgrima.webp) | 6/2/1973, Gimnasia y Esgrima 3-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 7/2/1973, imagen 16 | «Independiente es único puntero: "los Azules" superaron con amplitud a Gimnasia, 3 a 0» |
 
 ## Sin nota
 
@@ -154,3 +173,4 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 reco
 | 2/5/1971, Luján Sport Club 1-0 (V), Liga Mendocina 1971 (Fecha 8) | 3/5/1971 | de esa edición sólo hay 4 páginas digitalizadas, sin los deportes |
 | 12/2/1972, Estudiantes de San Luis 2-1 (V), Amistosos y torneos cortos (Amistoso) | 13/2/1972 | la edición sólo menciona el partido al pasar, sin crónica |
 | 3/3/1972, Gimnasia y Esgrima 0-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 4/3/1972 | la edición digitalizada no trae la crónica del partido (le faltan páginas de deportes) |
+| 10/9/1972, Sportivo Desamparados de San Juan 1-1 (V), Amistosos y torneos cortos (Amistoso) | 11/9/1972 | la edición no trae la crónica de ese amistoso |
