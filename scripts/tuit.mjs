@@ -20,6 +20,8 @@ const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buen
 // X cuenta doble lo que no es alfabeto latino ni puntuación común (los emojis, por ejemplo), y cada link, 23
 const largo = t => [...t.replace(/https:\/\/\S+/g, '·'.repeat(23))].reduce((n, c) => { const k = c.codePointAt(0); return n + (k <= 4351 || (k >= 8192 && k <= 8205) || (k >= 8208 && k <= 8223) || (k >= 8242 && k <= 8247) ? 1 : 2); }, 0);
 const imagen = e => e.foto ?? `camisetas/tuit/${e.ropa}.jpg`;
+// «Los Andes, 3 de mayo de 1976.» y, si la nota salió en los dos, «Los Andes y Diario Mendoza, 3 de mayo de 1976.»
+const creditos = pie => { const v = [...pie.matchAll(/». ((?:Los Andes|Diario Mendoza)), (\d+ de \S+ de \d{4})\./g)].map(x => x.slice(1)); return v.length < 2 ? pie.slice(pie.lastIndexOf('». ') + 3) : v[0][1] === v[1][1] ? `${v[0][0]} y ${v[1][0]}, ${v[0][1]}.` : `${v.map(x => x.join(', ')).join('; ')}.`; };
 // `otras`: más fotos sólo para el tuit (X muestra hasta cuatro), y `pie_tuit`, el epígrafe que las nombra a todas; el almanaque usa `foto` y `pie`
 const imagenes = e => [imagen(e), ...(e.otras ?? [])], epigrafe = e => e.pie_tuit ?? e.pie;
 // el mismo destino que el botón del almanaque de la portada (js/almanaque.js)
@@ -52,7 +54,7 @@ function temporada(e) {
 // De lo que se puede sumar, va lo que más llena el tuit: primero que entre el título de la nota y, con eso, lo más largo. El crédito y el link van siempre.
 function textoPartido(e) {
   const arma = (x, pie, d, link, fin) => `🔵 Un día como hoy de ${e.a}, ${CLUB} ${e.abre}.\n\n${x}\n\n📰 ${pie}${d && `\n\n${d}`}\n\n${link}${fin ? `\n\n${CIERRE}` : ''}`;
-  const tit = `${e.t}${/[.!?]$/.test(e.t) ? '' : '.'}`, credito = e.pie.slice(e.pie.lastIndexOf('». ') + 3), link = enlace(e), solo = link.slice(link.indexOf('https:')), prueba = [];
+  const tit = `${e.t}${/[.!?]$/.test(e.t) ? '' : '.'}`, credito = creditos(e.pie), link = enlace(e), solo = link.slice(link.indexOf('https:')), prueba = [];
   for (const x of e.diario ? [e.x] : [`${tit} ${e.x}`, `${tit} ${e.res}`, e.x, e.res]) for (const pie of [e.pie, credito]) prueba.push(...[...temporada(e), ''].flatMap(d => [1, 0].map(fin => arma(x, pie, d, enlace(e, d), fin))).concat(arma(x, pie, '', solo, 0)).sort((p, q) => largo(q) - largo(p)));
   const v = (e.res ?? e.x).split(/(?<=\.) (?=\p{Lu})/u); for (let k = v.length - 1; k; k--) prueba.push(arma(v.slice(0, k).join(' '), credito, '', solo, 0)); // si ni así entra, se sacan las últimas oraciones
   const t = prueba.find(q => largo(q) <= LARGO); if (!t) throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`); return t;

@@ -1,4 +1,4 @@
-// Suma a datos/efemerides.json los partidos que tienen la nota de Los Andes (datos/recortes.json): una efeméride por partido, con diario: 1, que se rehace entera cada vez.
+// Suma a datos/efemerides.json los partidos que tienen la nota del diario, Los Andes o Mendoza (datos/recortes.json): una efeméride por partido, con diario: 1, que se rehace entera cada vez.
 // Si ese partido ya tenía su efeméride escrita a mano, quedan el título y el texto, y la foto pasa a ser la nota del diario. No toca las que ya usan un recorte de recortes/.
 //   node scripts/efemerides-recortes.mjs            muestra cómo quedan las frases
 //   node scripts/efemerides-recortes.mjs --escribir lo guarda
@@ -39,8 +39,8 @@ function contar(rival, gf, gc, donde, goles, nota) {
 const sale = [], mano = []; let n = 0;
 for (const [y, t] of Object.entries(T)) for (const q of t.torneos) for (const [etapa, rival, gf, gc, donde, goles, nota, , dia] of q.p) {
   const c = dia && R[`${dia} ${rival}`]; if (!c) continue; n++;
-  const [d, m, a] = dia.split('/').map(Number), [titulo, edicion, ...f] = c, fs = f.map(x => `recortes-erik/con-marca/${x}.webp`), [w, h] = medida(fs[0]);
-  const abre = `enfrentaba a ${quien(rival)} ${torneo(q.n, etapa, a)}`, foto = { foto: fs[0], w, h, pie: `«${titulo}». Los Andes, ${fecha(edicion)}.`, ...(fs.length > 1 && { otras: fs.slice(1, 4) }) }; // X muestra hasta cuatro
+  const [d, m, a] = dia.split('/').map(Number), fs = [...c.map(v => v[2]), ...c.flatMap(v => v.slice(3))].map(x => `recortes-erik/con-marca/${x}.webp`), [w, h] = medida(fs[0]);
+  const abre = `enfrentaba a ${quien(rival)} ${torneo(q.n, etapa, a)}`, foto = { foto: fs[0], w, h, pie: c.map(([titulo, edicion, x]) => `«${titulo}». ${x.includes('-mendoza-') ? 'Diario Mendoza' : 'Los Andes'}, ${fecha(edicion)}.`).join(' '), ...(fs.length > 1 && { otras: fs.slice(1, 4) }) }; // X muestra hasta cuatro
   const [tt, x] = contar(rival, gf, gc, donde, goles, nota);
   // una escrita a mano de ese día y ese año habla siempre del partido: se controló con las 54 que coinciden
   const ya = E.find(e => e.d === d && e.m === m && e.a === a);
