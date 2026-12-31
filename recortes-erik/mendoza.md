@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 143 recortados (226 imágenes),
-13 sin nota y 453 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 163 recortados (257 imágenes),
+14 sin nota y 432 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -156,6 +156,26 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 143 reco
 | [1972-10-19-mendoza-atletico-argentino.webp](con-marca/1972-10-19-mendoza-atletico-argentino.webp) · [2](con-marca/1972-10-19-mendoza-atletico-argentino-2.webp) | 18/10/1972, Atlético Argentino 2-0 (V), Final por el Nacional 1973 (Segundo desempate, vuelta) | 19/10/1972, imagen 14, 13 | «Independiente al Nacional 1973» |
 | [1973-02-03-mendoza-andes-talleres.webp](con-marca/1973-02-03-mendoza-andes-talleres.webp) | 2/2/1973, Andes Talleres 1-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 3/2/1973, imagen 16 | «Independiente venció a Talleres» |
 | [1973-02-07-mendoza-gimnasia-y-esgrima.webp](con-marca/1973-02-07-mendoza-gimnasia-y-esgrima.webp) | 6/2/1973, Gimnasia y Esgrima 3-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 7/2/1973, imagen 16 | «Independiente es único puntero: "los Azules" superaron con amplitud a Gimnasia, 3 a 0» |
+| [1973-02-11-mendoza-godoy-cruz.webp](con-marca/1973-02-11-mendoza-godoy-cruz.webp) | 10/2/1973, Godoy Cruz 0-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 11/2/1973, imagen 16 | «Ganaron Godoy Cruz y Gimnasia. Independiente sigue puntero» |
+| [1973-02-14-mendoza-andes-talleres.webp](con-marca/1973-02-14-mendoza-andes-talleres.webp) | 13/2/1973, Andes Talleres 6-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 14/2/1973, imagen 16 | «Inaudito: fútbol en la madrugada. Independiente venció a Talleres por 6 a 1» |
+| [1973-02-17-mendoza-gimnasia-y-esgrima.webp](con-marca/1973-02-17-mendoza-gimnasia-y-esgrima.webp) | 16/2/1973, Gimnasia y Esgrima 1-2 (L), Amistosos y torneos cortos (Torneo Vendimia) | 17/2/1973, imagen 16 | «Gimnasia único puntero al derrotar a Independiente» |
+| [1973-02-21-mendoza-godoy-cruz.webp](con-marca/1973-02-21-mendoza-godoy-cruz.webp) | 20/2/1973, Godoy Cruz 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 21/2/1973, imagen 16 | «Torneo Vendimia: Gimnasia y Esgrima, el campeón» |
+| [1973-03-19-mendoza-atletico-argentino.webp](con-marca/1973-03-19-mendoza-atletico-argentino.webp) | 18/3/1973, Atlético Argentino 1-1 (L), Liga Mendocina 1973 (Fecha 2) | 19/3/1973, imagen 9 | «Argentino se llevó un valioso punto del reducto "azul"» |
+| [1973-03-26-mendoza-huracan-las-heras.webp](con-marca/1973-03-26-mendoza-huracan-las-heras.webp) · [2](con-marca/1973-03-26-mendoza-huracan-las-heras-2.webp) | 25/3/1973, Huracán Las Heras 2-0 (V), Liga Mendocina 1973 (Fecha 3) | 26/3/1973, imagen 20 | «Justa victoria de Independiente» |
+| [1973-04-01-mendoza-deportivo-maipu.webp](con-marca/1973-04-01-mendoza-deportivo-maipu.webp) · [2](con-marca/1973-04-01-mendoza-deportivo-maipu-2.webp) | 31/3/1973, Deportivo Maipú 1-0 (L), Liga Mendocina 1973 (Fecha 4) | 1/4/1973, imagen 20 | «Independiente venció a Maipú 1-0» |
+| [1973-04-09-mendoza-andes-talleres.webp](con-marca/1973-04-09-mendoza-andes-talleres.webp) · [2](con-marca/1973-04-09-mendoza-andes-talleres-2.webp) | 8/4/1973, Andes Talleres 3-4 (V), Liga Mendocina 1973 (Fecha 5) | 9/4/1973, imagen 11 | «...Y al final ganó Talleres: 4-3» |
+| [1973-04-15-mendoza-atletico-palmira.webp](con-marca/1973-04-15-mendoza-atletico-palmira.webp) · [2](con-marca/1973-04-15-mendoza-atletico-palmira-2.webp) | 14/4/1973, Atlético Palmira 3-1 (V), Liga Mendocina 1973 (Fecha 6) | 15/4/1973, imagen 17 | «Independiente: historia del 3 a 1» |
+| [1973-04-23-mendoza-boca-de-bermejo.webp](con-marca/1973-04-23-mendoza-boca-de-bermejo.webp) | 22/4/1973, Boca de Bermejo 3-0 (L), Liga Mendocina 1973 (Fecha 7) | 23/4/1973, imagen 9 | «Dos puntos más para Independiente» |
+| [1973-04-30-mendoza-godoy-cruz.webp](con-marca/1973-04-30-mendoza-godoy-cruz.webp) · [2](con-marca/1973-04-30-mendoza-godoy-cruz-2.webp) | 2/5/1973, Godoy Cruz 2-1 (V), Liga Mendocina 1973 (Fecha 8) | 30/4/1973, imagen 16 | «Justo triunfo de Independiente: ganó a Godoy Cruz en match en el que se malograron 2 penales» |
+| [1973-05-06-mendoza-lujan-sport-club.webp](con-marca/1973-05-06-mendoza-lujan-sport-club.webp) | 6/5/1973, Luján Sport Club 0-0 (L), Liga Mendocina 1973 (Fecha 9) | 6/5/1973, imagen 15 | «Independiente-Luján: justo 0-0» |
+| [1973-05-14-mendoza-gutierrez-sport-club.webp](con-marca/1973-05-14-mendoza-gutierrez-sport-club.webp) | 13/5/1973, Gutiérrez Sport Club 1-1 (V), Liga Mendocina 1973 (Fecha 10) | 14/5/1973, imagen 8 | «En Gutiérrez, ni vencedores ni vencidos: 1 a 1» |
+| [1973-05-20-mendoza-gimnasia-y-esgrima.webp](con-marca/1973-05-20-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1973-05-20-mendoza-gimnasia-y-esgrima-2.webp) · [3](con-marca/1973-05-20-mendoza-gimnasia-y-esgrima-3.webp) · [4](con-marca/1973-05-20-mendoza-gimnasia-y-esgrima-4.webp) | 19/5/1973, Gimnasia y Esgrima 3-0 (L), Liga Mendocina 1973 (Fecha 11) | 20/5/1973, imagen 32, 31 | «Independiente ganó el clásico: el 3-0 marcó superioridad ante Gimnasia» |
+| [1973-05-27-mendoza-atletico-san-martin.webp](con-marca/1973-05-27-mendoza-atletico-san-martin.webp) | 26/5/1973, Atlético San Martín 1-3 (L), Liga Mendocina 1973 (Fecha 12) | 27/5/1973, imagen 34 | «Gran triunfo de A.C. San Martín: batió a Independiente Rivadavia por 3 a 1» |
+| [1973-06-03-mendoza-atletico-argentino.webp](con-marca/1973-06-03-mendoza-atletico-argentino.webp) · [2](con-marca/1973-06-03-mendoza-atletico-argentino-2.webp) | 2/6/1973, Atlético Argentino 1-1 (V), Liga Mendocina 1973 (Fecha 13) | 3/6/1973, imagen 15 | «Argentino-Independiente: 1 a 1» |
+| [1973-06-10-mendoza-huracan-las-heras.webp](con-marca/1973-06-10-mendoza-huracan-las-heras.webp) · [2](con-marca/1973-06-10-mendoza-huracan-las-heras-2.webp) | 9/6/1973, Huracán Las Heras 3-2 (L), Liga Mendocina 1973 (Fecha 14) | 10/6/1973, imagen 18 | «Independiente venció a Huracán» |
+| [1973-07-02-mendoza-andes-talleres.webp](con-marca/1973-07-02-mendoza-andes-talleres.webp) · [2](con-marca/1973-07-02-mendoza-andes-talleres-2.webp) | 1/7/1973, Andes Talleres 3-3 (L), Liga Mendocina 1973 (Fecha 16) | 2/7/1973, imagen 20 | «Independiente y A. Talleres: 3-3» |
+| [1973-07-08-mendoza-atletico-palmira.webp](con-marca/1973-07-08-mendoza-atletico-palmira.webp) | 7/7/1973, Atlético Palmira 3-2 (L), Liga Mendocina 1973 (Fecha 17) | 8/7/1973, imagen 14 | «Independiente ganó tres a dos» |
+| [1973-07-13-mendoza-deportivo-maipu.webp](con-marca/1973-07-13-mendoza-deportivo-maipu.webp) | 12/7/1973, Deportivo Maipú 1-2 (V), Liga Mendocina 1973 (Fecha 15) | 13/7/1973, imagen 16 | «Maipú le ganó a Independiente 2-1» |
 
 ## Sin nota
 
@@ -174,3 +194,4 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 143 reco
 | 12/2/1972, Estudiantes de San Luis 2-1 (V), Amistosos y torneos cortos (Amistoso) | 13/2/1972 | la edición sólo menciona el partido al pasar, sin crónica |
 | 3/3/1972, Gimnasia y Esgrima 0-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 4/3/1972 | la edición digitalizada no trae la crónica del partido (le faltan páginas de deportes) |
 | 10/9/1972, Sportivo Desamparados de San Juan 1-1 (V), Amistosos y torneos cortos (Amistoso) | 11/9/1972 | la edición no trae la crónica de ese amistoso |
+| 24/2/1973, Sportivo Desamparados de San Juan 1-2 (V), Amistosos y torneos cortos (Amistoso) | 25/2/1973 | las ediciones del 25 y del 26 sólo anuncian el partido, sin crónica |
