@@ -8,7 +8,7 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 recortados (194 imágenes),
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 recortados (195 imágenes),
 12 sin nota y 473 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
@@ -123,7 +123,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 124 reco
 | [1972-02-26-mendoza-godoy-cruz.webp](con-marca/1972-02-26-mendoza-godoy-cruz.webp) | 25/2/1972, Godoy Cruz 1-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 26/2/1972, imagen 12 | «Independiente volvió a la victoria ganando 1-0» |
 | [1972-02-28-mendoza-andes-talleres.webp](con-marca/1972-02-28-mendoza-andes-talleres.webp) | 27/2/1972, Andes Talleres 0-4 (L), Amistosos y torneos cortos (Torneo Vendimia) | 28/2/1972, imagen 10 | «Talleres sin atenuantes batió a Independiente» |
 | [1972-03-08-mendoza-godoy-cruz.webp](con-marca/1972-03-08-mendoza-godoy-cruz.webp) | 7/3/1972, Godoy Cruz 2-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 8/3/1972, imagen 14 | «Independiente, subcampeón al ganar a Godoy Cruz 2-0» |
-| [1972-03-12-mendoza-andes-talleres.webp](con-marca/1972-03-12-mendoza-andes-talleres.webp) · [2](con-marca/1972-03-12-mendoza-andes-talleres-2.webp) · [3](con-marca/1972-03-12-mendoza-andes-talleres-3.webp) · [4](con-marca/1972-03-12-mendoza-andes-talleres-4.webp) | 11/3/1972, Andes Talleres 1-0 (V), Liga Mendocina 1972 (Fecha 1) | 12/3/1972, imagen 20, 19 | «Independiente batió a Talleres 1-0» |
+| [1972-03-12-mendoza-andes-talleres.webp](con-marca/1972-03-12-mendoza-andes-talleres.webp) · [2](con-marca/1972-03-12-mendoza-andes-talleres-2.webp) · [3](con-marca/1972-03-12-mendoza-andes-talleres-3.webp) · [4](con-marca/1972-03-12-mendoza-andes-talleres-4.webp) · [5](con-marca/1972-03-12-mendoza-andes-talleres-5.webp) | 11/3/1972, Andes Talleres 1-0 (V), Liga Mendocina 1972 (Fecha 1) | 12/3/1972, imagen 20, 19 | «Independiente batió a Talleres 1-0» |
 | [1972-03-19-mendoza-deportivo-maipu.webp](con-marca/1972-03-19-mendoza-deportivo-maipu.webp) · [2](con-marca/1972-03-19-mendoza-deportivo-maipu-2.webp) | 18/3/1972, Deportivo Maipú 1-2 (L), Liga Mendocina 1972 (Fecha 2) | 19/3/1972, imagen 20 | «Maipú logró un triunfo de gran mérito ante Independiente: 2-1» |
 | [1972-03-26-mendoza-gimnasia-y-esgrima.webp](con-marca/1972-03-26-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1972-03-26-mendoza-gimnasia-y-esgrima-2.webp) | 25/3/1972, Gimnasia y Esgrima 0-0 (V), Liga Mendocina 1972 (Fecha 3) | 26/3/1972, imagen 19 | «Independiente y Gimnasia sin goles» |
 | [1972-04-03-mendoza-atletico-san-martin.webp](con-marca/1972-04-03-mendoza-atletico-san-martin.webp) · [2](con-marca/1972-04-03-mendoza-atletico-san-martin-2.webp) | 2/4/1972, Atlético San Martín 4-2 (L), Liga Mendocina 1972 (Fecha 4) | 3/4/1972, imagen 11 | «Independiente 4, San Martín 2» |
