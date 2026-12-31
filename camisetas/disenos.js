@@ -35,8 +35,6 @@ const D = {
     escudo:{v:'actual'}, marca:{n:'lyon', c:'#1b2a5c', cabeza:true}, sponsor:{n:'macro', c:'#1b2a5c', ancho:0.4}, sponsors:[{n:'uno', manga:true, ancho:0.21, c:'#1b2a5c'}], numero:{c:'#1b2a5c'}},
   362792: {base:'#36446d', capas:[{t:'rombos', c:'#3f4e7a', tam:0.07, alfa:0.5}], cuello:{tipo:'v', c:'#2c385e', interior:'#eeeeee', w:0.02},
     escudo:{v:'actual'}, marca:{n:'lyon', c:'#fff', cabeza:true}, sponsor:{n:'macro', c:'#fff', ancho:0.4}, sponsors:[{n:'uno', manga:true, ancho:0.21, c:'#fff'}]},
-  341454: {base:'#1a2349', capas:[{t:'degradado', c:'#2f6fd6', desde:'abajo', hasta:0.8}, {t:'marcaAgua', c:'#3b7fe0', x:-0.08, y:0.3, r:0.55, alfa:0.55, soloFrente:true}], cuello:{tipo:'redondo', c:'#1a2349'},
-    escudo:{v:'actual'}, marca:{n:'lyon', c:'#fff', cabeza:true}, sponsor:{n:'macro', c:'#fff', ancho:0.4}, sponsors:[{n:'uno', manga:true, ancho:0.21, c:'#4a8ff0'}]},
   // ---- 2024 · Lyon (cabeza de león) · Macro
   329133: {base:'#203c8c', cuello:{tipo:'redondo', c:'#203c8c', ribete:'#18306f'},
     capas:[{t:'poligono', c:'#f4f4f4', p:[[-0.414,1.3],[-1,1.3],[-1,0.6],[-0.414,0.6]], zona:'mangas'}, {t:'puntos', c:'#203c8c', r:0.007, paso:0.035, zona:'mangas', alfa:0.9}],
