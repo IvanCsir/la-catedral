@@ -5,7 +5,7 @@ Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene el dia
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
 
 De los partidos con fecha de las hojas, 561 tienen la edición del día siguiente en la biblioteca.
-Van 535 partidos recortados (890 imágenes), 16 sin nota y 1 a la espera de que se marque el recuadro.
+Van 543 partidos recortados (901 imágenes), 18 sin nota y 0 a la espera de que se marque el recuadro.
 
 Un programa baja la edición, la lee con OCR y propone la página; el recuadro se marca mirando la página
 entera (lo hace Claude). Son rectángulos: cuando la nota dobla en L entra algo de la nota de al lado o de un aviso, y
@@ -542,6 +542,7 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | [1991-10-17-los-andes-centro-deportivo-rivadavia.webp](1991-10-17-los-andes-centro-deportivo-rivadavia.webp) | 16/10/1991, Centro Deportivo Rivadavia 0-0 (V), Desempate por el segundo puesto (Desempate) | 17/10/1991, imagen 17 | «Rivadavia será el adversario de Huracán» |
 | [1992-02-09-los-andes-boca-de-bermejo.webp](1992-02-09-los-andes-boca-de-bermejo.webp) | 8/2/1992, Boca de Bermejo 3-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 9/2/1992, imagen 27 | «Independiente gana y busca su fisonomía» |
 | [1992-02-15-los-andes-lausanne-sport-de-suiza.webp](1992-02-15-los-andes-lausanne-sport-de-suiza.webp) | 14/2/1992, Lausanne-Sport de Suiza 1-0 (L), Amistosos y torneos cortos (Amistoso) | 15/2/1992, imagen 17 | «Independiente venció a Lausanne de Suiza» |
+| [1992-02-16-los-andes-leonardo-murialdo.webp](1992-02-16-los-andes-leonardo-murialdo.webp) | 15/2/1992, Leonardo Murialdo 1-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 16/2/1992, imagen 27 | «Murialdo, por penales, ganó el "Vendimia"» |
 | [1992-03-01-los-andes-atletico-argentino.webp](1992-03-01-los-andes-atletico-argentino.webp) · [2](1992-03-01-los-andes-atletico-argentino-2.webp) | 29/2/1992, Atlético Argentino 2-0 (L), Torneo Transitorio 1992 (Fecha 1) | 1/3/1992, imagen 35 | «Un convincente triunfo "azul"» |
 | [1992-03-08-los-andes-godoy-cruz.webp](1992-03-08-los-andes-godoy-cruz.webp) · [2](1992-03-08-los-andes-godoy-cruz-2.webp) | 7/3/1992, Godoy Cruz 1-1 (V), Torneo Transitorio 1992 (Fecha 2) | 8/3/1992, imagen 27 | «Independiente, en el final, logró empatar» |
 | [1992-03-15-los-andes-gutierrez-sport-club.webp](1992-03-15-los-andes-gutierrez-sport-club.webp) | 14/3/1992, Gutiérrez Sport Club 1-0 (L), Torneo Transitorio 1992 (Fecha 3) | 15/3/1992, imagen 35 | «Con gol de Naves, se impuso Independiente» |
@@ -551,6 +552,13 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | [1992-04-20-los-andes-deportivo-maipu.webp](1992-04-20-los-andes-deportivo-maipu.webp) | 19/4/1992, Deportivo Maipú 1-0 (L), Torneo Transitorio 1992 (Fecha 8) | 20/4/1992, imagen 24 | «Independiente es el único líder» |
 | [1992-04-27-los-andes-gimnasia-y-esgrima.webp](1992-04-27-los-andes-gimnasia-y-esgrima.webp) | 26/4/1992, Gimnasia y Esgrima 2-2 (V), Torneo Transitorio 1992 (Fecha 9) | 27/4/1992, imagen 22 | «El superclásico tuvo gran nivel» |
 | [1992-05-03-los-andes-huracan-las-heras.webp](1992-05-03-los-andes-huracan-las-heras.webp) | 2/5/1992, Huracán Las Heras 0-1 (L), Torneo Transitorio 1992 (Fecha 10) | 3/5/1992, imagen 33 | «Huracán jugó mejor y logró un gran triunfo» |
+| [1992-05-11-los-andes-atletico-san-martin.webp](1992-05-11-los-andes-atletico-san-martin.webp) · [2](1992-05-11-los-andes-atletico-san-martin-2.webp) | 10/5/1992, Atlético San Martín 0-1 (V), Torneo Transitorio 1992 (Fecha 11) | 11/5/1992, imagen 38 | «Intenso partido entre "Albirrojos" y "Azules"» |
+| [1992-05-18-los-andes-atletico-argentino.webp](1992-05-18-los-andes-atletico-argentino.webp) · [2](1992-05-18-los-andes-atletico-argentino-2.webp) | 17/5/1992, Atlético Argentino 1-1 (V), Torneo Transitorio 1992 (Fecha 12) | 18/5/1992, imagen 21, 23 | «Argentino con Independiente: 1-1» |
+| [1992-05-24-los-andes-godoy-cruz.webp](1992-05-24-los-andes-godoy-cruz.webp) · [2](1992-05-24-los-andes-godoy-cruz-2.webp) | 23/5/1992, Godoy Cruz 0-0 (L), Torneo Transitorio 1992 (Fecha 13) | 24/5/1992, imagen 28 | «Independiente y Godoy Cruz, con juego confuso» |
+| [1992-05-26-los-andes-gutierrez-sport-club.webp](1992-05-26-los-andes-gutierrez-sport-club.webp) | 25/5/1992, Gutiérrez Sport Club 3-3 (V), Torneo Transitorio 1992 (Fecha 14) | 26/5/1992, imagen 16 | «Gutiérrez empató con los "Azules" 3 a 3» |
+| [1992-06-07-los-andes-lujan-sport-club.webp](1992-06-07-los-andes-lujan-sport-club.webp) | 6/6/1992, Luján Sport Club 1-1 (L), Torneo Transitorio 1992 (Fecha 16) | 7/6/1992, imagen 33 | «Opaco empate entre Independiente y Luján» |
+| [1992-06-09-los-andes-centro-deportivo-rivadavia.webp](1992-06-09-los-andes-centro-deportivo-rivadavia.webp) | 8/6/1992, Centro Deportivo Rivadavia 2-2 (V), Torneo Transitorio 1992 (Fecha 17) | 9/6/1992, imagen 18 | «Independiente igualó frente a Rivadavia: 2-2» |
+| [1992-06-22-los-andes-deportivo-maipu.webp](1992-06-22-los-andes-deportivo-maipu.webp) | 21/6/1992, Deportivo Maipú 0-0 (V), Torneo Transitorio 1992 (Fecha 19) | 22/6/1992, imagen 23 | «Independiente ahora sólo busca ser segundo» |
 
 ## Sin nota
 
@@ -572,3 +580,5 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | 24/8/1980, Atlético Argentino 2-1 (L), Torneo Clausura 1980 (Fecha 16) | 25/8/1980 | la edición digitalizada no trae el suplemento deportivo, donde estaba el fútbol |
 | 7/9/1980, River Plate 0-2 (V), Campeonato Nacional 1980 | 8/9/1980 | la edición digitalizada no trae el suplemento deportivo, donde estaba el fútbol |
 | 4/10/1987, Atlético Argentino 0-1 (L), Torneo Oficial 1987 (Fecha 11) | 5/10/1987 | A la edición digitalizada del 5/10/1987 le falta el suplemento deportivo |
+| 13/6/1992, Deportivo Guaymallén 1-0 (L), Torneo Transitorio 1992 (Fecha 18) | 14/6/1992 | la biblioteca tiene cargado el diario del 14/5/1992 en lugar del 14/6/1992 |
+| 27/6/1992, Gimnasia y Esgrima 5-0 (L), Torneo Transitorio 1992 (Fecha 20) | 28/6/1992 | la biblioteca tiene cargado el diario del 28/5/1992 en lugar del 28/6/1992 |
