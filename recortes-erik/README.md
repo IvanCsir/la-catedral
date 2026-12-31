@@ -4,8 +4,8 @@ Las notas de los partidos en la edición de Los Andes del día siguiente, recort
 Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene el diario de 1899 a 1905,
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
 
-De los partidos con fecha de las hojas, 561 tienen la edición del día siguiente en la biblioteca.
-Van 543 partidos recortados (901 imágenes), 18 sin nota y 0 a la espera de que se marque el recuadro.
+De los partidos con fecha de las hojas, 562 tienen la edición del día siguiente en la biblioteca.
+Van 544 partidos recortados (903 imágenes), 18 sin nota y 0 a la espera de que se marque el recuadro.
 
 Un programa baja la edición, la lee con OCR y propone la página; el recuadro se marca mirando la página
 entera (lo hace Claude). Son rectángulos: cuando la nota dobla en L entra algo de la nota de al lado o de un aviso, y
@@ -274,6 +274,7 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | [1981-09-03-los-andes-atletico-argentino.webp](1981-09-03-los-andes-atletico-argentino.webp) · [2](1981-09-03-los-andes-atletico-argentino-2.webp) · [3](1981-09-03-los-andes-atletico-argentino-3.webp) | 2/9/1981, Atlético Argentino 1-0 (V), Torneo Clausura 1981 (Fecha 9) | 3/9/1981, imagen 20 | «Independiente clasificado» |
 | [1981-09-05-los-andes-lujan-sport-club.webp](1981-09-05-los-andes-lujan-sport-club.webp) · [2](1981-09-05-los-andes-lujan-sport-club-2.webp) · [3](1981-09-05-los-andes-lujan-sport-club-3.webp) | 4/9/1981, Luján Sport Club 1-1 (V), Final del Clausura (Semifinal) | 5/9/1981, imagen 18 | «Victoria "Azul" ante Luján S. C.» |
 | [1981-09-07-los-andes-gimnasia-y-esgrima.webp](1981-09-07-los-andes-gimnasia-y-esgrima.webp) · [2](1981-09-07-los-andes-gimnasia-y-esgrima-2.webp) · [3](1981-09-07-los-andes-gimnasia-y-esgrima-3.webp) · [4](1981-09-07-los-andes-gimnasia-y-esgrima-4.webp) | 6/9/1981, Gimnasia y Esgrima 0-1 (V), Final del Clausura (Final) | 7/9/1981, imagen 17, 20, 21, 23 | «Lo dejaron a Méndez y adiós» |
+| [1981-09-11-los-andes-deportivo-guaymallen.webp](1981-09-11-los-andes-deportivo-guaymallen.webp) · [2](1981-09-11-los-andes-deportivo-guaymallen-2.webp) | 10/9/1981, Deportivo Guaymallén 1-2 (V), Desempate por el Regional 1982 (Primera final) | 11/9/1981, imagen 18 | «Guaymallén venció a Independiente: 2 a 1» |
 | [1981-09-14-los-andes-deportivo-guaymallen.webp](1981-09-14-los-andes-deportivo-guaymallen.webp) · [2](1981-09-14-los-andes-deportivo-guaymallen-2.webp) | 13/9/1981, Deportivo Guaymallén 1-0 (L), Desempate por el Regional 1982 (Desempate) | 14/9/1981, imagen 17, 23 | «Los "Azules" por penales» |
 | [1981-11-01-los-andes-union-de-villa-krause.webp](1981-11-01-los-andes-union-de-villa-krause.webp) · [2](1981-11-01-los-andes-union-de-villa-krause-2.webp) | 31/10/1981, Unión de Villa Krause 2-2 (L), Torneo Regional 1981/82 (Cuartos de final, ida) | 1/11/1981, imagen 22 | «Independiente y Unión igualaron en dos goles» |
 | [1981-11-09-los-andes-union-de-villa-krause.webp](1981-11-09-los-andes-union-de-villa-krause.webp) · [2](1981-11-09-los-andes-union-de-villa-krause-2.webp) · [3](1981-11-09-los-andes-union-de-villa-krause-3.webp) | 8/11/1981, Unión de Villa Krause 2-1 (V), Torneo Regional 1981/82 (Cuartos de final, vuelta) | 9/11/1981, imagen 17, 23 | «El Regional. Independiente se impuso a Unión» |
