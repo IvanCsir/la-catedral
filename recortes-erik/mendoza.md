@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 81 recortados (123 imágenes),
-8 sin nota y 520 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 102 recortados (161 imágenes),
+10 sin nota y 497 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -94,6 +94,27 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 81 recor
 | [1971-03-29-mendoza-jorge-newbery.webp](con-marca/1971-03-29-mendoza-jorge-newbery.webp) | 28/3/1971, Jorge Newbery 8-0 (L), Liga Mendocina 1971 (Fecha 2) | 29/3/1971, imagen 15 | «Independiente Rivadavia desnudó con goles la endeblez de Newbery» |
 | [1971-04-05-mendoza-atletico-palmira.webp](con-marca/1971-04-05-mendoza-atletico-palmira.webp) · [2](con-marca/1971-04-05-mendoza-atletico-palmira-2.webp) | 4/4/1971, Atlético Palmira 0-1 (V), Liga Mendocina 1971 (Fecha 3) | 5/4/1971, imagen 15 | «Palmira con lo indispensable. El golazo de González provocó una nueva caída de los Azules» |
 | [1971-04-11-mendoza-andes-talleres.webp](con-marca/1971-04-11-mendoza-andes-talleres.webp) · [2](con-marca/1971-04-11-mendoza-andes-talleres-2.webp) | 10/4/1971, Andes Talleres 1-2 (V), Liga Mendocina 1971 (Fecha 5) | 11/4/1971, imagen 20 | «Talleres con su "libreto" sigue la racha ganadora» |
+| [1971-04-19-mendoza-huracan-las-heras.webp](con-marca/1971-04-19-mendoza-huracan-las-heras.webp) | 18/4/1971, Huracán Las Heras 1-0 (L), Liga Mendocina 1971 (Fecha 6) | 19/4/1971, imagen 19 | «Ganó Independiente y el cielo del Parque se despejó de nubarrones» |
+| [1971-05-10-mendoza-atletico-san-martin.webp](con-marca/1971-05-10-mendoza-atletico-san-martin.webp) · [2](con-marca/1971-05-10-mendoza-atletico-san-martin-2.webp) | 9/5/1971, Atlético San Martín 3-0 (L), Liga Mendocina 1971 (Fecha 9) | 10/5/1971, imagen 20 | «Independiente logró clara victoria sobre San Martín» |
+| [1971-05-17-mendoza-gutierrez-sport-club.webp](con-marca/1971-05-17-mendoza-gutierrez-sport-club.webp) · [2](con-marca/1971-05-17-mendoza-gutierrez-sport-club-2.webp) | 16/5/1971, Gutiérrez Sport Club 3-0 (V), Liga Mendocina 1971 (Fecha 10) | 17/5/1971, imagen 15 | «Independiente quebró la racha de Gutiérrez: 3-0» |
+| [1971-05-23-mendoza-deportivo-guaymallen.webp](con-marca/1971-05-23-mendoza-deportivo-guaymallen.webp) · [2](con-marca/1971-05-23-mendoza-deportivo-guaymallen-2.webp) · [3](con-marca/1971-05-23-mendoza-deportivo-guaymallen-3.webp) | 22/5/1971, Deportivo Guaymallén 4-0 (L), Liga Mendocina 1971 (Fecha 11) | 23/5/1971, imagen 20 | «Independiente se impuso a Guaymallén por 4 a 0» |
+| [1971-05-26-mendoza-godoy-cruz.webp](con-marca/1971-05-26-mendoza-godoy-cruz.webp) · [2](con-marca/1971-05-26-mendoza-godoy-cruz-2.webp) | 25/5/1971, Godoy Cruz 1-2 (V), Liga Mendocina 1971 (Fecha 12) | 26/5/1971, imagen 19 | «Godoy Cruz cortó la racha de triunfos de Independiente: 2-1» |
+| [1971-05-30-mendoza-atletico-argentino.webp](con-marca/1971-05-30-mendoza-atletico-argentino.webp) · [2](con-marca/1971-05-30-mendoza-atletico-argentino-2.webp) · [3](con-marca/1971-05-30-mendoza-atletico-argentino-3.webp) | 29/5/1971, Atlético Argentino 1-0 (L), Liga Mendocina 1971 (Fecha 13) | 30/5/1971, imagen 20 | «Ganó Independiente 1 a 0» |
+| [1971-06-06-mendoza-gimnasia-y-esgrima.webp](con-marca/1971-06-06-mendoza-gimnasia-y-esgrima.webp) | 5/6/1971, Gimnasia y Esgrima 1-0 (L), Liga Mendocina 1971 (Fecha 14) | 6/6/1971, imagen 19 | «Los "azules" en la cúspide del triunfo» |
+| [1971-06-11-mendoza-jorge-newbery.webp](con-marca/1971-06-11-mendoza-jorge-newbery.webp) · [2](con-marca/1971-06-11-mendoza-jorge-newbery-2.webp) | 10/6/1971, Jorge Newbery 1-0 (V), Liga Mendocina 1971 (Fecha 15) | 11/6/1971, imagen 15 | «Independiente sigue ganando» |
+| [1971-06-21-mendoza-leonardo-murialdo.webp](con-marca/1971-06-21-mendoza-leonardo-murialdo.webp) | 20/6/1971, Leonardo Murialdo 1-0 (V), Liga Mendocina 1971 (Fecha 17) | 21/6/1971, imagen 9 | «Independiente es inamovible» |
+| [1971-06-27-mendoza-andes-talleres.webp](con-marca/1971-06-27-mendoza-andes-talleres.webp) · [2](con-marca/1971-06-27-mendoza-andes-talleres-2.webp) | 26/6/1971, Andes Talleres 0-3 (L), Liga Mendocina 1971 (Fecha 18) | 27/6/1971, imagen 20 | «Andes Talleres derrotó a Independiente por 3 a 0» |
+| [1971-07-18-mendoza-atletico-san-martin.webp](con-marca/1971-07-18-mendoza-atletico-san-martin.webp) · [2](con-marca/1971-07-18-mendoza-atletico-san-martin-2.webp) | 17/7/1971, Atlético San Martín 0-0 (V), Final por el Regional 1971 (Ida) | 18/7/1971, imagen 20 | «San Martín e Independiente no lograron vencerse: 0 a 0» |
+| [1971-07-19-mendoza-atletico-san-martin.webp](con-marca/1971-07-19-mendoza-atletico-san-martin.webp) · [2](con-marca/1971-07-19-mendoza-atletico-san-martin-2.webp) · [3](con-marca/1971-07-19-mendoza-atletico-san-martin-3.webp) | 18/7/1971, Atlético San Martín 1-2 (V), Final por el Regional 1971 (Vuelta) | 19/7/1971, imagen 10, 9, 12 | «Los "Albirrojos" en la gloria: derrotaron a Independiente 2-1» |
+| [1971-07-26-mendoza-huracan-las-heras.webp](con-marca/1971-07-26-mendoza-huracan-las-heras.webp) · [2](con-marca/1971-07-26-mendoza-huracan-las-heras-2.webp) | 25/7/1971, Huracán Las Heras 0-3 (V), Liga Mendocina 1971 (Fecha 19) | 26/7/1971, imagen 13 | «Huracán, fuerte y positivo, batió a Independiente 3 a 0» |
+| [1971-08-01-mendoza-deportivo-maipu.webp](con-marca/1971-08-01-mendoza-deportivo-maipu.webp) · [2](con-marca/1971-08-01-mendoza-deportivo-maipu-2.webp) | 31/7/1971, Deportivo Maipú 2-1 (L), Liga Mendocina 1971 (Fecha 20) | 1/8/1971, imagen 19 | «Independiente fue exigido. Venció a Maipú 2 a 1 con goles de A. Real» |
+| [1971-08-16-mendoza-lujan-sport-club.webp](con-marca/1971-08-16-mendoza-lujan-sport-club.webp) | 15/8/1971, Luján Sport Club 2-0 (L), Liga Mendocina 1971 (Fecha 21) | 16/8/1971, imagen 9 | «Independiente venció sin brillar a Luján» |
+| [1971-08-18-mendoza-atletico-san-martin.webp](con-marca/1971-08-18-mendoza-atletico-san-martin.webp) · [2](con-marca/1971-08-18-mendoza-atletico-san-martin-2.webp) | 17/8/1971, Atlético San Martín 0-1 (V), Liga Mendocina 1971 (Fecha 22) | 18/8/1971, imagen 20 | «San Martín inexpugnable en su reducto del Este: 1 a 0» |
+| [1971-08-23-mendoza-gutierrez-sport-club.webp](con-marca/1971-08-23-mendoza-gutierrez-sport-club.webp) · [2](con-marca/1971-08-23-mendoza-gutierrez-sport-club-2.webp) | 22/8/1971, Gutiérrez Sport Club 1-1 (L), Liga Mendocina 1971 (Fecha 23) | 23/8/1971, imagen 9 | «Independiente y Gutiérrez no lograron vencerse: 1-1» |
+| [1971-08-30-mendoza-deportivo-guaymallen.webp](con-marca/1971-08-30-mendoza-deportivo-guaymallen.webp) | 29/8/1971, Deportivo Guaymallén 3-2 (V), Liga Mendocina 1971 (Fecha 24) | 30/8/1971, imagen 24 | «Un herido grave: el fútbol. Hechos lamentables en el field de Guaymallén» |
+| [1971-09-09-mendoza-godoy-cruz.webp](con-marca/1971-09-09-mendoza-godoy-cruz.webp) · [2](con-marca/1971-09-09-mendoza-godoy-cruz-2.webp) | 8/9/1971, Godoy Cruz 2-0 (L), Liga Mendocina 1971 (Fecha 25) | 9/9/1971, imagen 15 | «Independiente ganó fácil» |
+| [1971-09-13-mendoza-atletico-argentino.webp](con-marca/1971-09-13-mendoza-atletico-argentino.webp) | 12/9/1971, Atlético Argentino 2-1 (V), Liga Mendocina 1971 (Fecha 26) | 13/9/1971, imagen 12 | «Independiente hizo goles, Argentino corrió sin jugar» |
+| [1971-09-17-mendoza-atletico-san-martin.webp](con-marca/1971-09-17-mendoza-atletico-san-martin.webp) | 16/9/1971, Atlético San Martín 0-2 (L), Torneo de los 4 (1971) (Fecha 1) | 17/9/1971, imagen 16 | «San Martín superó bien a Independiente por 2 a 0» |
 
 ## Sin nota
 
@@ -107,3 +128,5 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 81 recor
 | 5/11/1970, Gutiérrez Sport Club 0-0 (L), Torneo de los 6 (1970) (Fecha 1) | 6/11/1970 | de esa edición sólo está digitalizado un suplemento de 4 páginas |
 | 22/11/1970, Deportivo Guaymallén 4-2 (V), Torneo de los 6 (1970) (Fecha 5) | 23/11/1970 | de esa edición sólo está digitalizado un suplemento de 4 páginas |
 | 16/2/1971, Gimnasia y Esgrima 0-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 17/2/1971 | la edición trae sólo el otro partido del «Vendimia», Andes Talleres-Godoy Cruz |
+| 25/4/1971, Deportivo Maipú 1-1 (V), Liga Mendocina 1971 (Fecha 7) | 26/4/1971 | de esa edición sólo hay 5 páginas digitalizadas, sin los deportes |
+| 2/5/1971, Luján Sport Club 1-0 (V), Liga Mendocina 1971 (Fecha 8) | 3/5/1971 | de esa edición sólo hay 4 páginas digitalizadas, sin los deportes |
