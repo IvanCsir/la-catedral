@@ -1,7 +1,8 @@
 {
 "fuente":"RSSSF, Argentina 1968 a 2026 (Pablo Ciullini, Osvaldo José Gorgazzi, Juan Pablo Andrés, Javier Roimiser y otros autores; rsssf.org), con su reconocimiento. Las páginas de Mendoza las armó Pablo Ciullini con el diario Los Andes, y las de la Liga de 1997 a 2009, con Diario Uno. La Libertadores 2026 y las tablas de los Nacionales de 1973 y 1980, de Wikipedia; los goleadores de 2026, de Promiedos, Wikipedia y las crónicas de los diarios. Los partidos del Argentino A 2004/05 y los goleadores del Argentino A que RSSSF no trae, del diario La Nueva de Bahía Blanca; los de 1999, de Los Andes; los de la final de 2007, de Canal 26, y los que faltaban del Argentino A 1995 a 2007, del Clasificatorio de 1986, de los Regionales de 1968 y 1985/86, del Torneo del Interior y de los Nacionales, del blog historiayfutbol, de José Carluccio. Las formaciones contra equipos de Mar del Plata, del blog Historia del Fútbol Marplatense. Los pocos nombres de 1983 y 1984, de «Fútbol Argentino: Crónicas y Estadísticas», de Colussi, Guris y Kurhy (historical-lineups.com). Los planteles, de La Copa (Transfermarkt, los libros de la AFA, RSSSF, Wikipedia y los diarios). Los textos son propios.",
-"fechas":{"8/7/2007": "5/7/2007", "1/11/1921": "30/10/1921", "25/7/1923": "25/8/1923", "9/12/1945": "10/12/1944", "25/5/1950": "26/5/1950", "4/11/1961": "5/11/1961", "10/3/1964": "19/6/1964", "29/5/1919": "28/5/1919", "25/5/1927": "26/5/1927"},
+"fechas":{"8/7/2007": "5/7/2007", "1/11/1921": "30/10/1921", "25/7/1923": "25/8/1923", "9/12/1945": "10/12/1944", "25/5/1950": "26/5/1950", "4/11/1961": "5/11/1961", "10/3/1964": "19/6/1964", "29/5/1919": "28/5/1919", "25/5/1927": "26/5/1927", "8/3/1987": "6/3/1987", "3/5/1987": "2/5/1987", "9/8/1987": "8/8/1987", "25/2/1990": "24/2/1990", "21/7/1991": "20/7/1991"},
 "goles":{
+ "13/9/1981": "Torres",
  "12/9/1999": "C. García, Del Bosco y Canedo (de penal)",
  "20/2/2000": "H. García",
  "2/3/2000": "Del Bosco y H. García (de penal)",
@@ -448,6 +449,7 @@
  ["Copa Vendimia, final", "Godoy Cruz", 0, 1, "N", "", "En el Malvinas Argentinas.", 1, "9/2/2016"]
 ],
 "partidos":[
+ [1981, "Desempate por el Regional 1982", "Primera final", "Deportivo Guaymallén", 1, 2, "V", "Figueroa", "En la cancha de Godoy Cruz.", 0, "10/9/1981"],
  [2005, "Argentino A 2004/05, Apertura", "Fecha 1", "Luján de Cuyo", 3, 0, "L", "Del Bosco (2) y Bogado", null, 0, "12/9/2004"],
  [2005, "Argentino A 2004/05, Apertura", "Fecha 2", "General Paz Juniors", 1, 0, "V", "L. Gómez", null, 0, "19/9/2004"],
  [2005, "Argentino A 2004/05, Apertura", "Fecha 3", "Juventud Unida Universitario", 1, 2, "L", "L. Gómez", null, 0, "26/9/2004"],
@@ -545,7 +547,7 @@
  "2025": {"titulo": "Campeones de la Copa Argentina", "res": "Ganó la Copa Argentina sin perder un partido, con tres series por penales. En el Apertura llegó a octavos.", "puesto": "Campeón de la Copa Argentina", "ganados": ["copa"], "notas": ["La final con Argentinos Juniors fue en Córdoba."], "foto": {"foto": "historia/club/copa-2025.webp", "w": 1440, "h": 960, "pie": "La Copa Argentina, en Córdoba."}, "fotos": [{"foto": "historia/club/centenario-2025.webp", "w": 1440, "h": 962, "pie": "Los cien años del Gargantini, con las camisetas de los hinchas colgadas en la pared."}]},
  "2026": {"titulo": "La primera Libertadores", "res": "Ganó el grupo sin perder y le ganó a Fluminense en el Maracaná. En octavos lo sacó Fluminense, por penales. En los dos torneos de Primera llegó a octavos.", "puesto": "Octavos de la Libertadores", "ganados": [], "foto": {"foto": "historia/club/libertadores-2026.webp", "w": 1440, "h": 960, "pie": "El equipo, en la Libertadores."}, "fotos": [{"foto": "historia/club/maracana-2026.webp", "w": 1440, "h": 960, "pie": "El festejo en el Maracaná, después del 2 a 1 a Fluminense por la Libertadores."}, {"foto": "historia/club/clasico-2026.webp", "w": 1440, "h": 960, "pie": "El 5 a 1 a Gimnasia, en el Gargantini."}]}
 },
-"resultados":{"1/12/2002": [1, 4]},
+"resultados":{"1/12/2002": [1, 4], "15/11/1975": [0, 1, "L"], "13/9/1981": [1, 0]},
 "nombres":{
  "1985": {"W. Báez": "Walter Báez", "J. A. Cabrera": "Jorge Cabrera", "J. C. Cabrera": "Juan Carlos Cabrera", "M. Rosende": "Marcelo Rosende"},
  "1986": {"W. Báez": "Walter Báez", "J. Cabrera": "Jorge Cabrera", "J. C. Cabrera": "Juan Carlos Cabrera", "M. Rosende": "Marcelo Rosende", "R. León": "Rafael León", "P. Ucha": "Pablo Ucha", "E. Storani": "Enzo Storani", "Molina": "W. Molina"},

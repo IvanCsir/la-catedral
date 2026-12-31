@@ -16,7 +16,7 @@ const LIGA = {
   78: [[10, 'Liga Mendocina 1978', [14, 11, 2, 37, 20]], [236, 'Desempate por el Nacional 1979', 0, ['Desempate']], [241, 'Liga Mendocina 1978']],
   79: [[20, 'Liga Mendocina 1979', [14, 7, 6, 51, 35]]],
   80: [[22, 'Torneo Apertura 1980', [3, 4, 2, 10, 8]], [191, 'Final del Apertura', 0, [...SEMI, 'Final, ida', 'Final, vuelta']], [265, 'Torneo Clausura 1980', [6, 7, 5, 20, 20]], [523, 'Final del Clausura', 0, [...SEMI, 'Final, ida', 'Final, vuelta']], [583, 'Final de la Liga', 0, IDA]],
-  81: [[25, 'Torneo Apertura 1981', [7, 8, 3, 25, 20]], [246, 'Final del Apertura', 0, ['Semifinal', 'Tercer puesto']], [274, 'Torneo Clausura 1981', [7, 0, 2, 17, 8]], [396, 'Final del Clausura', 0, ['Semifinal', 'Final']], [444, 'Desempate por el Regional 1982', 0, ['Desempate']]],
+  81: [[25, 'Torneo Apertura 1981', [7, 8, 3, 25, 20]], [246, 'Final del Apertura', 0, ['Semifinal', 'Tercer puesto']], [274, 'Torneo Clausura 1981', [7, 0, 2, 17, 8]], [396, 'Final del Clausura', 0, ['Semifinal', 'Final']], [444, 'Desempate por el Regional 1982', 0, ['Segunda final']]],
   82: [[27, 'Torneo Apertura 1982', [3, 2, 5, 15, 23]], [239, 'Torneo Clausura 1982', [6, 1, 3, 16, 10]], [405, 'Final del Clausura', 0, [...SEMI, 'Tercer puesto, ida', 'Tercer puesto, vuelta']]],
   83: [[27, 'Torneo Apertura 1983', [4, 2, 4, 13, 12]], [224, 'Torneo Clausura 1983', [3, 5, 2, 9, 7]]],
   84: [[24, 'Torneo Apertura 1984', [2, 5, 4, 14, 17]], [243, 'Torneo Clausura 1984', [3, 3, 5, 12, 18]]],
