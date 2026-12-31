@@ -72,7 +72,7 @@ function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
 }
 // los recortes del año, en el orden en que se jugaron, uno atrás del otro para hojearlos con las flechas
 const fecha = d => { const [a, b, c] = d.split('/').map(Number); return c * 1e4 + b * 100 + a; };
-const papel = x => x.includes('-mendoza-') ? 'Diario Mendoza' : 'Los Andes';
+const papel = x => /^[\d-]+-mendoza-/.test(x) ? 'Diario Mendoza' : 'Los Andes';
 const recortes = t => t.torneos.flatMap(q => q.p).filter(p => p[8] && RECORTES[`${p[8]} ${p[1]}`]).sort((p, q) => fecha(p[8]) - fecha(q[8])).flatMap(([, rival, gf, gc, , , , , dia]) => {
   const k = `${dia} ${rival}`; return RECORTES[k].flatMap(([titulo, edicion, ...f]) => f.map((x, i) => ({ k, papel: papel(x), foto: `recortes-erik/con-marca/${x}.webp`, pie: `«${titulo}». ${rival}, ${gf} a ${gc}. ${papel(x)}, ${edicion}${f.length > 1 ? ` (${i + 1} de ${f.length})` : ''}.` })));
 });
