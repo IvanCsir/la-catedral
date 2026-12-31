@@ -21,7 +21,7 @@ const C = ctx.window.COPA_DATOS;
 const A = await leer('fotos-album/jugadores.json');
 const T = { ...(await leer('datos/temporadas-1913-1967.json')).temporadas, ...(await leer('datos/temporadas-1968-2026.json')).temporadas };
 const EQ = await leer('fotos-album/equipos/equipos.json');
-const EF = await leer('datos/efemerides.json');
+const EF = (await leer('datos/efemerides.json')).filter(e => !e.diario).map(e => e.abre ? { ...e, foto: undefined, ...e.antes } : e); // sin las notas de Los Andes: las que ya estaban siguen con la foto de antes
 const ropa = [...(await leer('camisetas/camisetas.json')).camisetas, ...(await leer('camisetas/historicas.json')).camisetas];
 
 const conFoto = Object.fromEntries(A.jugadores.filter(j => j.foto).map(j => [j.id, j]));

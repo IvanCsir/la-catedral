@@ -1,4 +1,4 @@
-# Deja programadas en Buffer las efemérides de hoy y mañana, hasta cuatro por día, y Buffer las publica en X a las 10:17, 12:17, 14:17 y 16:17 (HORAS, en scripts/tuit.mjs). Cómo se prende: README, «El tuit de Un día como hoy».
+# Deja programadas en Buffer todas las efemérides de hoy y mañana, y Buffer las publica en X desde las 10:17, cada dos horas; si son más de seis, también en el medio (HORAS, en scripts/tuit.mjs). Cómo se prende: README, «El tuit de Un día como hoy».
 name: Tuit del día
 on:
   schedule:

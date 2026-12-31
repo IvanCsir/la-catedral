@@ -19,11 +19,11 @@ function cuando(e) {
 }
 function mostrar(e) {
   $('almMes').textContent = MES[e.m - 1]; $('almDia').textContent = e.d; $('almAnio').textContent = e.a;
-  $('almTitulo').textContent = e.t; $('almTexto').textContent = e.x;
+  $('almTitulo').textContent = e.t; $('almTexto').textContent = e.diario ? `La Lepra ${e.abre}. ${e.x}` : e.x; // diario: un partido con la nota de Los Andes (scripts/efemerides-recortes.mjs)
   const enHoy = i === inicio; $('almCuando').textContent = enHoy ? cuando(e) : ''; $('almHoy').hidden = enHoy;
   const f = $('almFoto'); f.classList.toggle('prenda', !!e.ropa); f.width = e.w ?? 585; f.height = e.h ?? 640; f.src = e.foto ?? `camisetas/3d/${e.ropa}.webp`; $('almPie').textContent = e.pie;
   const v = $('almVer'); v.href = e.y ? `temporadas.html#${e.y}` : e.cap ? `historia.html#e${e.cap}` : `camisetas.html#c${e.ropa}`; v.textContent = e.y ? `Ver la temporada ${nombreTemporada(e.y)}` : e.cap ? `Ver la historia de ${parseInt(e.cap) === e.a ? e.a : 'esos años'}` : 'Ver la camiseta';
-  const otros = dias[i].filter(o => o !== e); $('almOtros').hidden = !otros.length; $('almOtros').replaceChildren(...otros.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${o.a}: ${o.t}`; b.onclick = () => { mostrar(o); $('almTitulo').focus({ preventScroll: true }); }; return b; }));
+  const otros = dias[i].filter(o => o !== e).sort((p, q) => p.a - q.a); $('almOtros').hidden = !otros.length; $('almOtros').replaceChildren(...otros.map(o => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${o.a}: ${o.t}`; b.onclick = () => { mostrar(o); $('almTitulo').focus({ preventScroll: true }); }; return b; }));
 }
 // para adelante, la hoja se arranca y cae; para atrás, vuelve a su lugar
 function pasar(d) {

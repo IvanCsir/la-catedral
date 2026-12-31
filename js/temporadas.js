@@ -13,7 +13,7 @@ const cuantos = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 const lista = v => v.length < 2 ? v.join('') : v.slice(0, -1).join(', ') + ' y ' + v.at(-1);
 
 const traer = f => fetch(`datos/${f}.json`).then(r => r.json());
-const [libros, nuevas, ropa] = await Promise.all([traer('temporadas-1913-1967'), traer('temporadas-1968-2026'), catalogo().catch(() => [])]);
+const [libros, nuevas, ropa, RECORTES] = await Promise.all([traer('temporadas-1913-1967'), traer('temporadas-1968-2026'), catalogo().catch(() => []), traer('recortes').catch(() => ({}))]); // recortes: la nota de Los Andes de cada partido, por «día rival» (scripts/recortes.mjs)
 const T = { ...libros.antes, ...libros.temporadas }; // antes: 1909, la hoja de Belgrano (belgrano: 1), que ninguna otra página cuenta
 for (const [a, p] of Object.entries(nuevas.amistosos)) T[a]?.torneos.push({ n: 'Amistosos y torneos cortos', p, tabla: [] });
 for (const [a, t] of Object.entries(nuevas.temporadas)) T[a] = { ...t, nueva: 1 };
@@ -67,8 +67,14 @@ function numeros(t) {
 function partido([etapa, rival, gf, gc, donde, goles, nota, fuera, dia]) {
   const hubo = gf !== null, c = !hubo || fuera ? 'n' : gf > gc ? 'g' : gf < gc ? 'p' : 'e0', q = [];
   if (goles) q.push(esc(goles)); else if (goles === null && gf && !dia) q.push('Sin registro de los goles'); if (nota) q.push(`<em>${esc(nota)}</em>`);
-  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r">${T[anio].belgrano ? esc(rival) : `<a href="rivales.html#${idRival(rival, anio)}">${esc(rival)}</a>`}${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span></li>`;
+  const nota1 = diario.findIndex(x => x.k === `${dia} ${rival}`);
+  return `<li class="${c}"><span class="e">${[etapa, dia].filter(Boolean).map(esc).join('<br>')}</span><span class="m">${hubo ? `<span class="oculto">${c === 'g' ? 'Ganó' : c === 'p' ? 'Perdió' : c === 'n' ? '' : 'Empató'} </span>${gf} a ${gc}` : '<span aria-hidden="true">–</span>'}</span><span class="r">${T[anio].belgrano ? esc(rival) : `<a href="rivales.html#${idRival(rival, anio)}">${esc(rival)}</a>`}${donde ? ` <small>${DONDE[donde]}</small>` : ''}</span><span class="q">${q.join(' ')}</span>${nota1 < 0 ? '' : `<a class="diario" href="${diario[nota1].foto}" data-r="${nota1}">Ver el diario<span class="oculto"> del partido con ${esc(rival)}, ${esc(dia)}</span></a>`}</li>`;
 }
+// los recortes del año, en el orden en que se jugaron, uno atrás del otro para hojearlos con las flechas
+const fecha = d => { const [a, b, c] = d.split('/').map(Number); return c * 1e4 + b * 100 + a; };
+const recortes = t => t.torneos.flatMap(q => q.p).filter(p => p[8] && RECORTES[`${p[8]} ${p[1]}`]).sort((p, q) => fecha(p[8]) - fecha(q[8])).flatMap(([, rival, gf, gc, , , , , dia]) => {
+  const k = `${dia} ${rival}`, [titulo, edicion, ...f] = RECORTES[k]; return f.map((x, i) => ({ k, foto: `recortes-erik/con-marca/${x}.webp`, pie: `«${titulo}». ${rival}, ${gf} a ${gc}. Los Andes, ${edicion}${f.length > 1 ? ` (${i + 1} de ${f.length})` : ''}.` }));
+});
 const tabla = v => `<table><thead><tr><th scope="col"><span class="oculto">Puesto</span></th><th scope="col">Equipo</th><th scope="col">Puntos</th></tr></thead><tbody>${v.map(([n, p], i) => `<tr${n === 'Independiente Rivadavia' ? ' class="azul"' : ''}><td>${i + 1}</td><th scope="row">${esc(n)}</th><td>${p ?? '–'}</td></tr>`).join('')}</tbody></table>`;
 
 const cancha = $('cancha');
@@ -118,7 +124,8 @@ function pintar() {
   $('gira').hidden = !gira; if (gira) { $('gira').innerHTML = `<h3>El equipo de la gira</h3><figure><img src="${gira.foto}" width="${gira.w}" height="${gira.h}" alt="El equipo con camiseta de franjas celestes y blancas" loading="lazy"><figcaption>${pieFoto(gira)}</figcaption></figure><figure><ul class="cancha" style="--remera:#6fb3e0"></ul><figcaption>${esc(formacion(gira))}</figcaption></figure>`; once($('gira').querySelector('.cancha'), gira.once); }
   $('videos').hidden = !t.videos; $('videos').innerHTML = t.videos ? `<h3>${t.videos.length > 1 ? 'Videos' : 'Video'} de ${nom(anio)}</h3><div class="lista">${t.videos.map(v => `<figure><button class="yt" type="button" data-yt="${esc(v.yt)}" aria-label="Ver el video: ${esc(v.pie)}"><img src="https://i.ytimg.com/vi/${esc(v.yt)}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy"></button><figcaption>${pieFoto(v)}</figcaption></figure>`).join('')}</div>` : '';
   $('derecha')[t.videoAbajo ? 'append' : 'prepend']($('videos')); // el video va arriba de la foto, salvo en los años que piden la foto primero
-  $('partidos').innerHTML = t.torneos.map(q => `<section><h3>${esc(q.n)}</h3>${q.juveniles ? '<p class="juveniles">La jugó un equipo de juveniles: estos partidos no se cuentan.</p>' : ''}<ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
+  diario = recortes(t); const conNota = new Set(diario.map(x => x.k)).size;
+  $('partidos').innerHTML = (conNota ? `<div class="hojear"><p><strong>${cuantos(conNota, 'partido', 'partidos')}</strong> con la nota que salió en el diario Los Andes</p><button class="boton" type="button" data-r="0">Hojear el diario</button></div>` : '') + t.torneos.map(q => `<section><h3>${esc(q.n)}</h3>${q.juveniles ? '<p class="juveniles">La jugó un equipo de juveniles: estos partidos no se cuentan.</p>' : ''}<ol class="fechas">${q.p.map(partido).join('')}</ol></section>`).join('');
   const propios = t.goles.filter(g => !g[2]), contra = t.goles.filter(g => g[2]);
   $('goleadores').hidden = !propios.length; $('goleadores').innerHTML = `<h3>Goleadores${t.golesDe ? ` en ${esc(t.golesDe)}` : ''}</h3><table><thead><tr><th scope="col">Jugador</th><th scope="col">Goles</th></tr></thead><tbody>${propios.map(([n, c]) => `<tr><th scope="row">${esc(alReves(n))}</th><td>${c}</td></tr>`).join('')}</tbody></table>${contra.length ? `<p class="contra">En contra: ${lista(contra.map(([n, c, q]) => `${esc(alReves(n))} (${esc(q)})${c > 1 ? `, ${c}` : ''}`))}.</p>` : ''}`;
   const con = t.torneos.flatMap(q => (q.tablas ?? (q.tabla?.length ? [['', q.tabla]] : [])).map(([z, v]) => [q.n + (z && `, ${z}`), v])); $('tabla').hidden = !con.length;
@@ -129,17 +136,24 @@ function pintar() {
   for (const [id, d, n] of [['abajoAntes', -1, 'Volver a'], ['abajoDespues', 1, 'Seguir con']]) { const a = vecino(anio, d); $(id).hidden = !a; $(id).textContent = `${n} ${a && nom(a)}`; }
   marcar();
 }
-// ---------- las fotos en grande: la de arriba y las de «Más fotos», con flechas (como en historia.html) ----------
-let fotos = [], cual = 0;
-const lupa = $('lupa'), grande = $('lupaFoto');
-function mostrar(i) { cual = (i + fotos.length) % fotos.length; const x = fotos[cual]; grande.src = x.foto; grande.alt = x.pie; $('lupaPie').textContent = x.pie + (x.cr ? ` ${x.cr}.` : ''); $('lupaAntes').hidden = $('lupaDespues').hidden = fotos.length < 2; }
-function ampliar(i) { mostrar(i); lupa.showModal(); document.documentElement.style.overflow = 'hidden'; }
+// ---------- las fotos en grande: la de arriba y las de «Más fotos», con flechas (como en historia.html), y los recortes del diario, que además se acercan para leerlos ----------
+let fotos = [], diario = [], serie = [], cual = 0;
+const lupa = $('lupa'), grande = $('lupaFoto'), marco = grande.closest('figure'), zoom = $('lupaZoom');
+function mostrar(i) { cual = (i + serie.length) % serie.length; const x = serie[cual]; acercar(false); grande.src = x.foto; grande.alt = x.pie; $('lupaPie').textContent = x.pie + (x.cr ? ` ${x.cr}.` : ''); $('lupaAntes').hidden = $('lupaDespues').hidden = serie.length < 2; if (serie === diario) new Image().src = serie[(cual + 1) % serie.length].foto; } // el recorte que sigue se va bajando
+function ampliar(i, v = fotos) { serie = v; lupa.classList.toggle('lee', v === diario); zoom.hidden = v !== diario; mostrar(i); lupa.showModal(); document.documentElement.style.overflow = 'hidden'; }
+function acercar(si, x = .5, y = 0) { // x, y: el punto de la imagen que se tocó, de 0 a 1
+  const w = Math.max(grande.naturalWidth * (innerWidth < 640 ? .75 : 1), grande.clientWidth * 1.6); lupa.classList.toggle('cerca', si); grande.style.width = si ? `${w}px` : ''; zoom.setAttribute('aria-pressed', si); zoom.setAttribute('aria-label', si ? 'Ver entero' : 'Acercar para leer');
+  if (si) { marco.tabIndex = 0; marco.scrollTo(x * grande.clientWidth - marco.clientWidth / 2, y * grande.clientHeight - marco.clientHeight / 2); } else marco.removeAttribute('tabindex');
+}
+zoom.onclick = () => acercar(!lupa.classList.contains('cerca'));
+grande.onclick = ev => { if (serie !== diario) return; const r = grande.getBoundingClientRect(); acercar(!lupa.classList.contains('cerca'), (ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height); };
+$('partidos').addEventListener('click', ev => { const a = ev.target.closest('[data-r]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); ampliar(+a.dataset.r, diario); });
 $('mas').addEventListener('click', ev => { const a = ev.target.closest('a[data-i]'); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return; ev.preventDefault(); ampliar(+a.dataset.i); });
 // los videos: al tocar la miniatura entra el reproductor de YouTube (sin cookies hasta que se da play)
 $('videos').addEventListener('click', ev => { const b = ev.target.closest('button[data-yt]'); if (!b) return; const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`; f.title = b.getAttribute('aria-label').replace(/^Ver el video: /, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; b.replaceWith(f); });
 $('lupaAntes').onclick = () => mostrar(cual - 1); $('lupaDespues').onclick = () => mostrar(cual + 1); $('lupaCerrar').onclick = () => lupa.close();
 lupa.onclick = ev => { if (!ev.target.closest('button, img, figcaption')) lupa.close(); };
-lupa.onkeydown = ev => { if (ev.key === 'ArrowLeft') mostrar(cual - 1); else if (ev.key === 'ArrowRight') mostrar(cual + 1); };
+lupa.onkeydown = ev => { if (document.activeElement === marco) return; if (ev.key === 'ArrowLeft') mostrar(cual - 1); else if (ev.key === 'ArrowRight') mostrar(cual + 1); };
 lupa.onclose = () => { document.documentElement.style.overflow = ''; };
 
 function ir(a, { suave = true, url = true } = {}) { if (a === anio) return; anio = a; pintar(); centrar(suave); if (url) history.replaceState(null, '', `#${nom(a)}`); }

@@ -3,7 +3,7 @@
 //   node scripts/tuit.mjs --fecha 2027-11-10  muestra los de otro día
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
 //   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy y mañana, cada uno a su hora (hace falta BUFFER_CLAVE)
-// Sale una efeméride en cada horario de HORAS; si el día tiene más que horarios, cuál queda afuera rota con el año. La hora la cumple Buffer, no GitHub:
+// Salen todas las del día, una en cada horario de HORAS: primero las escritas a mano y después las de los partidos con la nota de Los Andes (diario: 1, de scripts/efemerides-recortes.mjs). La hora la cumple Buffer, no GitHub:
 // el workflow corre varias veces por día porque GitHub a veces saltea corridas, y alcanza con que llegue una entre hoy y ayer. Lo que ya está en Buffer no se repite.
 // BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
@@ -12,8 +12,8 @@ import { nombreTemporada } from '../js/nombre-temporada.js';
 const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.com.ar/', API = process.env.BUFFER_API || 'https://api.buffer.com', LARGO = 280, CIERRE = '#IndependienteRivadavia', CLUB = 'Independiente Rivadavia';
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
 const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
-// en Argentina, que no cambia la hora en verano. Si se cambian, cambiar también el README
-const HORAS = ['10:17', '12:17', '14:17', '16:17'], ZONA = '-03:00';
+// en Argentina, que no cambia la hora en verano. Se usan en este orden: con cuatro o menos en el día salen cada dos horas, hasta las 16:17, y los demás se suman sólo si hacen falta. Si se cambian, cambiar también el README
+const HORAS = ['10:17', '12:17', '14:17', '16:17', '18:17', '20:17', '11:17', '13:17', '15:17', '17:17'], ZONA = '-03:00';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -48,7 +48,17 @@ function temporada(e) {
   return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, `${cab.slice(0, -1)}, con ${n.replace(/.*partidos?: |\. Hizo .*/g, '')}.`, cab] : [cab];
 }
 
+// Los partidos con la nota de Los Andes: «Un día como hoy de 1980, Independiente Rivadavia enfrentaba a … por la fecha …», cómo salió, el título del diario, la temporada y el link.
+// De lo que se puede sumar, va lo que más llena el tuit: primero que entre el título de la nota y, con eso, lo más largo. El crédito y el link van siempre.
+function textoPartido(e) {
+  const arma = (x, pie, d, link, fin) => `🔵 Un día como hoy de ${e.a}, ${CLUB} ${e.abre}.\n\n${x}\n\n📰 ${pie}${d && `\n\n${d}`}\n\n${link}${fin ? `\n\n${CIERRE}` : ''}`;
+  const tit = `${e.t}${/[.!?]$/.test(e.t) ? '' : '.'}`, credito = e.pie.slice(e.pie.lastIndexOf('». ') + 3), link = enlace(e), solo = link.slice(link.indexOf('https:')), prueba = [];
+  for (const x of e.diario ? [e.x] : [`${tit} ${e.x}`, `${tit} ${e.res}`, e.x, e.res]) for (const pie of [e.pie, credito]) prueba.push(...[...temporada(e), ''].flatMap(d => [1, 0].map(fin => arma(x, pie, d, enlace(e, d), fin))).concat(arma(x, pie, '', solo, 0)).sort((p, q) => largo(q) - largo(p)));
+  const v = (e.res ?? e.x).split(/(?<=\.) (?=\p{Lu})/u); for (let k = v.length - 1; k; k--) prueba.push(arma(v.slice(0, k).join(' '), credito, '', solo, 0)); // si ni así entra, se sacan las últimas oraciones
+  const t = prueba.find(q => largo(q) <= LARGO); if (!t) throw new Error(`No entra en ${LARGO}: ${e.d}/${e.m}/${e.a}`); return t;
+}
 function texto(e) {
+  if (e.abre) return textoPartido(e);
   // el nombre del club va siempre, arriba, para que el tuit salga al buscarlo en X (el hashtag solo no alcanza y a veces no entra)
   const base = `🔵 ${CLUB} · Un día como hoy, en ${e.a}\n\n${e.t}${/[.!?]$/.test(e.t) ? '' : '.'} ${e.x}`;
   // el epígrafe va siempre, porque la camiseta puede ser de otro año y hay fotos que piden el crédito, y el link también. Si no entra todo,
@@ -97,9 +107,11 @@ function respuesta(e) {
   const r = prueba.find(x => largo(x) <= LARGO); if (!r) throw new Error(`No entra la respuesta en ${LARGO}: ${e.d}/${e.m}/${e.a}`);
   return r;
 }
-function elegir(todas, fecha, n) { // la del horario n (desde 1): cada año empieza por otra, así las que sobran no son siempre las mismas
-  const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y);
-  return n <= v.length ? v[(y + n - 1) % v.length] : null;
+function delDia(todas, fecha) { // todas las del día, cada una con su hora. Cuál va primero cambia con el año
+  const [y, m, d] = fecha.split('-').map(Number), v = todas.filter(e => e.d === d && e.m === m && e.a < y), rotar = q => q.map((_, i) => q[(y + i) % q.length]);
+  const orden = [...rotar(v.filter(e => !e.diario)), ...rotar(v.filter(e => e.diario))], horas = HORAS.slice(0, orden.length).sort();
+  if (orden.length > HORAS.length) throw new Error(`El ${fecha} tiene ${orden.length} efemérides y hay ${HORAS.length} horarios: sumar en HORAS`);
+  return orden.map((e, i) => ({ fecha, h: horas[i], e }));
 }
 
 const q = JSON.stringify; // un texto de JSON también vale como texto de GraphQL
@@ -129,7 +141,7 @@ async function main() {
   if (publicar && !clave) throw new Error('Falta BUFFER_CLAVE');
   const manana = new Date(Date.parse(`${hoy}T12:00:00Z`) + 864e5).toISOString().slice(0, 10), fechas = pedida ? [pedida] : [hoy, manana], tuits = [];
   for (const fecha of fechas) {
-    const v = HORAS.map((h, i) => ({ fecha, h, e: elegir(todas, fecha, i + 1) })).filter(x => x.e);
+    const v = delDia(todas, fecha);
     if (!v.length) decir(`No hay ninguna efeméride para el ${fecha}: ese día no sale ningún tuit.`);
     tuits.push(...v);
   }
@@ -155,6 +167,8 @@ async function main() {
     if (r?.post) decir(`Programado en Buffer para el ${hora.replace(', ', ' a las ')}, en ${c.name}.`);
     // si el workflow corre dos veces el mismo día, Buffer no acepta el repetido: ya estaba programado
     else if (/same content/i.test(r?.message ?? '')) decir(`El del ${fecha} a las ${h} ya estaba en Buffer: no se programó de nuevo.`);
+    // el plan gratis guarda diez por cuenta: lo que no entra (el 25 de mayo y pocos días más) lo programa otra corrida, cuando ya salieron algunos
+    else if (/limit/i.test(r?.message ?? '') && !/character/i.test(r.message)) decir(`Buffer tiene la cola llena: el del ${fecha} a las ${h}, si no estaba, lo programa la próxima corrida (${r.message}).`);
     else { decir(`Error: Buffer no aceptó el del ${fecha} a las ${h}: ${r?.message ?? r?.__typename ?? 'sin detalle'}`); mal++; }
   }
   if (mal) process.exitCode = 1;

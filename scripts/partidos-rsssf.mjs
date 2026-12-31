@@ -159,10 +159,11 @@ for (const t of Object.values(T).flat()) t.p.forEach((p, i, v) => { if (num(p) =
 for (const a of [2025, 2026]) for (const t of T[a]) if (/^Torneo (Apertura|Clausura)/.test(t.n) && t.p[16]) t.p[16][0] = 'Octavos de final';
 const deLaPrimera = () => Object.values(T).flat().filter(t => !t.juveniles).flatMap(t => t.p); // las correcciones van por el día, y ese día pudieron jugar también los juveniles
 for (const [fecha, goles] of Object.entries(aparte.goles)) { const v = [...deLaPrimera(), ...Object.values(mza.amistosos).flat()].filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Goles del ${fecha}: ${v.length} partidos`); v[0][5] = goles; }
+for (const [f, buena] of Object.entries(aparte.fechas)) for (const p of deLaPrimera()) if (p[8] === f) p[8] = buena; // los de Mendoza, que entran después de los de arriba
 for (const [f, buena] of Object.entries(aparte.fechas)) for (const [a, v] of Object.entries(mza.amistosos)) for (const p of v.filter(q => q[8] === f)) { // después de los goles, que van con la fecha de RSSSF; puede cambiar de año
   p[8] = buena; const b = buena.split('/')[2]; if (b !== a) { v.splice(v.indexOf(p), 1); (mza.amistosos[b] ??= []).push(p); }
 }
-for (const [fecha, r] of Object.entries(aparte.resultados)) { const v = deLaPrimera().filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Resultado del ${fecha}: ${v.length} partidos`); [v[0][2], v[0][3]] = r; } // los que RSSSF tiene al revés
+for (const [fecha, r] of Object.entries(aparte.resultados)) { const v = deLaPrimera().filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Resultado del ${fecha}: ${v.length} partidos`); const p = v[0]; [p[2], p[3], p[4] = p[4]] = r; if (!r[0]) p[5] = ''; } // los que RSSSF tiene al revés o distintos del diario; el tercero, si está, es la cancha
 for (const [fecha, nota] of Object.entries(aparte.notas)) { const v = deLaPrimera().filter(p => p[8] === fecha); if (v.length !== 1) throw new Error(`Nota del ${fecha}: ${v.length} partidos`); v[0][6] = nota; }
 
 let mal = 0, malJuveniles = 0; const suma = v => { const r = [0, 0, 0, 0, 0]; for (const [, , f, c, , , n, fuera] of v) if (f === null) r[/^Ganó/.test(n) ? 0 : 2]++; else if (!fuera) { r[f > c ? 0 : f === c ? 1 : 2]++; r[3] += f; r[4] += c; } return r; };
