@@ -1,5 +1,9 @@
 # Recortes de Los Andes
 
+En esta carpeta están los recortes originales, sin marca. En `con-marca/` están los mismos, con el mismo
+nombre y la marca «lacatedralazul.com.ar»: son los que se usan en el sitio y en las efemérides
+(`"foto": "recortes-erik/con-marca/…"`), así el tuit sale con la marca.
+
 Las notas de los partidos en la edición de Los Andes del día siguiente, recortadas de los PDF de la
 Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene el diario de 1899 a 1905,
 de abril de 1975 a abril de 1982 y de enero de 1986 a junio de 1992, con huecos.
