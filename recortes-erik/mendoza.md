@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 339 recortados (552 imágenes),
-29 sin nota y 241 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 340 recortados (553 imágenes),
+29 sin nota y 240 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -277,6 +277,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 339 reco
 | [1975-09-01-mendoza-lujan-sport-club.webp](con-marca/1975-09-01-mendoza-lujan-sport-club.webp) | 31/8/1975, Luján Sport Club 0-1 (L), Torneo de los 4 (1975) (Fecha 2) | 1/9/1975, imagen 11 | «Importante triunfo obtuvo Luján ante Independiente» |
 | [1975-09-08-mendoza-atletico-argentino.webp](con-marca/1975-09-08-mendoza-atletico-argentino.webp) · [2](con-marca/1975-09-08-mendoza-atletico-argentino-2.webp) | 7/9/1975, Atlético Argentino 1-1 (V), Torneo de los 4 (1975) (Fecha 3) | 8/9/1975, imagen 9 | «Los "Albicelestes", pese a dominar, no lograron vencer (1-1)» |
 | [1975-10-26-mendoza-social-tupungato.webp](con-marca/1975-10-26-mendoza-social-tupungato.webp) | 25/10/1975, Social Tupungato 2-1 (V), Campeonato Provincial 1975 (Fecha 2) | 26/10/1975, imagen 20 | «Importante triunfo "azul": le ganó a Social Tupungato 2-1» |
+| [1975-10-30-mendoza-huracan-de-san-rafael.webp](con-marca/1975-10-30-mendoza-huracan-de-san-rafael.webp) | 30/10/1975, Huracán de San Rafael 1-0 (V), Campeonato Provincial 1975 (Fecha 3) | 30/10/1975, imagen 14 | «En accidentado encuentro Independiente se impuso a Huracán (en Pedal): 1-0» |
 | [1975-11-16-mendoza-atletico-bowen.webp](con-marca/1975-11-16-mendoza-atletico-bowen.webp) · [2](con-marca/1975-11-16-mendoza-atletico-bowen-2.webp) | 15/11/1975, Atlético Bowen 0-1 (L), Campeonato Provincial 1975 (Fecha 4) | 16/11/1975, imagen 18 | «Atlético Bowen sorpresivamente derrotó a Independiente: 1 a 0» |
 | [1975-11-20-mendoza-sportivo-pedal.webp](con-marca/1975-11-20-mendoza-sportivo-pedal.webp) · [2](con-marca/1975-11-20-mendoza-sportivo-pedal-2.webp) | 19/11/1975, Sportivo Pedal 1-3 (V), Campeonato Provincial 1975 (Fecha 5) | 20/11/1975, imagen 18 | «Pedal mucho mejor que Independiente: 3 a 1» |
 | [1975-12-08-mendoza-deportivo-la-central.webp](con-marca/1975-12-08-mendoza-deportivo-la-central.webp) · [2](con-marca/1975-12-08-mendoza-deportivo-la-central-2.webp) | 7/12/1975, Deportivo La Central 1-0 (V), Campeonato Provincial 1975 (Fecha 7) | 8/12/1975, imagen 18 | «Independiente con lo justo ganó a La Central por 1 a 0» |
