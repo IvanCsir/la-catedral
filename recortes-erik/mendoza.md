@@ -8,7 +8,7 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 recortados (419 imágenes),
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 recortados (418 imágenes),
 15 sin nota y 336 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
@@ -266,7 +266,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 reco
 | [1979-06-21-mendoza-godoy-cruz.webp](con-marca/1979-06-21-mendoza-godoy-cruz.webp) | 20/6/1979, Godoy Cruz 1-1 (V), Liga Mendocina 1979 (Fecha 17) | 21/6/1979, imagen 22 | «¿Ganaron o perdieron un punto? Dividir es negocio» |
 | [1979-08-12-mendoza-godoy-cruz.webp](con-marca/1979-08-12-mendoza-godoy-cruz.webp) · [2](con-marca/1979-08-12-mendoza-godoy-cruz-2.webp) | 11/8/1979, Godoy Cruz 3-2 (L), Liga Mendocina 1979 (Fecha 24) | 12/8/1979, imagen 20 | «Godoy Cruz fue rival más difícil de lo esperado, pero Independiente ganó, porque quiso ganar» |
 | [1979-08-18-mendoza-atletico-san-martin.webp](con-marca/1979-08-18-mendoza-atletico-san-martin.webp) · [2](con-marca/1979-08-18-mendoza-atletico-san-martin-2.webp) | 17/8/1979, Atlético San Martín 0-1 (V), Liga Mendocina 1979 (Fecha 25) | 18/8/1979, imagen 13, 20 | «San Martín ganó y es el puntero. La gran decepción azul» |
-| [1979-09-30-mendoza-racing.webp](con-marca/1979-09-30-mendoza-racing.webp) · [2](con-marca/1979-09-30-mendoza-racing-2.webp) | 30/9/1979, Racing 0-0 (L), Campeonato Nacional 1979 | 30/9/1979, imagen 19 | «Independiente y Rácing terminaron 0 a 0: a falta de triunfos valen los empates» |
+| [1979-09-30-mendoza-racing.webp](con-marca/1979-09-30-mendoza-racing.webp) | 30/9/1979, Racing 0-0 (L), Campeonato Nacional 1979 | 30/9/1979, imagen 19 | «Independiente y Rácing terminaron 0 a 0: a falta de triunfos valen los empates» |
 | [1979-10-29-mendoza-alianza-juventud-pringles.webp](con-marca/1979-10-29-mendoza-alianza-juventud-pringles.webp) | 28/10/1979, Alianza Juventud Pringles 1-1 (L), Campeonato Nacional 1979 | 29/10/1979, imagen 1 | «Independiente y Alianza 1-1» |
 | [1979-12-03-mendoza-argentinos-juniors.webp](con-marca/1979-12-03-mendoza-argentinos-juniors.webp) · [2](con-marca/1979-12-03-mendoza-argentinos-juniors-2.webp) | 2/12/1979, Argentinos Juniors 1-5 (V), Campeonato Nacional 1979 | 3/12/1979, imagen 19 | «En Buenos Aires sufrieron los Azules una categórica derrota: 5-1. Neta superioridad de Argentinos» |
 | [1980-08-25-mendoza-atletico-argentino.webp](con-marca/1980-08-25-mendoza-atletico-argentino.webp) | 24/8/1980, Atlético Argentino 2-1 (L), Torneo Clausura 1980 (Fecha 16) | 25/8/1980, imagen 19 | «Ganó Independiente y pasó a ser escolta de Gimnasia» |
