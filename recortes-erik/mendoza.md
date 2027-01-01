@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 316 recortados (510 imágenes),
-26 sin nota y 267 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 316 recortados (511 imágenes),
+29 sin nota y 264 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -259,7 +259,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 316 reco
 | [1975-04-13-mendoza-sportivo-desamparados-de-san-juan.webp](con-marca/1975-04-13-mendoza-sportivo-desamparados-de-san-juan.webp) | 12/4/1975, Sportivo Desamparados de San Juan 2-2 (V), Amistosos y torneos cortos (Amistoso) | 13/4/1975, imagen 20 | «Independiente y Sportivo empataron» |
 | [1975-04-16-mendoza-atletico-san-martin.webp](con-marca/1975-04-16-mendoza-atletico-san-martin.webp) · [2](con-marca/1975-04-16-mendoza-atletico-san-martin-2.webp) | 15/4/1975, Atlético San Martín 0-1 (L), Liga Mendocina 1975 (Fecha 4) | 16/4/1975, imagen 16 | «San Martín logró imponerse 1 a 0» |
 | [1975-04-20-mendoza-huracan-las-heras.webp](con-marca/1975-04-20-mendoza-huracan-las-heras.webp) · [2](con-marca/1975-04-20-mendoza-huracan-las-heras-2.webp) | 19/4/1975, Huracán Las Heras 0-0 (V), Liga Mendocina 1975 (Fecha 5) | 20/4/1975, imagen 18 | «Huracán e Independiente 0 a 0» |
-| [1975-04-27-mendoza-andes-talleres.webp](con-marca/1975-04-27-mendoza-andes-talleres.webp) · [2](con-marca/1975-04-27-mendoza-andes-talleres-2.webp) · [3](con-marca/1975-04-27-mendoza-andes-talleres-3.webp) | 26/4/1975, Andes Talleres 4-1 (L), Liga Mendocina 1975 (Fecha 6) | 27/4/1975, imagen 20 | «Independiente venció a Talleres 4 a 1» |
+| [1975-04-27-mendoza-andes-talleres.webp](con-marca/1975-04-27-mendoza-andes-talleres.webp) · [2](con-marca/1975-04-27-mendoza-andes-talleres-2.webp) · [3](con-marca/1975-04-27-mendoza-andes-talleres-3.webp) · [4](con-marca/1975-04-27-mendoza-andes-talleres-4.webp) | 26/4/1975, Andes Talleres 4-1 (L), Liga Mendocina 1975 (Fecha 6) | 27/4/1975, imagen 20 | «Independiente venció a Talleres 4 a 1» |
 | [1975-05-05-mendoza-deportivo-maipu.webp](con-marca/1975-05-05-mendoza-deportivo-maipu.webp) · [2](con-marca/1975-05-05-mendoza-deportivo-maipu-2.webp) | 4/5/1975, Deportivo Maipú 1-2 (V), Liga Mendocina 1975 (Fecha 7) | 5/5/1975, imagen 9 | «Maipú derrotó a Independiente: 2-1» |
 | [1975-05-12-mendoza-boca-de-bermejo.webp](con-marca/1975-05-12-mendoza-boca-de-bermejo.webp) | 11/5/1975, Boca de Bermejo 3-2 (L), Liga Mendocina 1975 (Fecha 8) | 12/5/1975, imagen 20 | «Independiente le ganó a Boca 3 a 2» |
 | [1975-05-18-mendoza-gimnasia-y-esgrima.webp](con-marca/1975-05-18-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1975-05-18-mendoza-gimnasia-y-esgrima-2.webp) | 17/5/1975, Gimnasia y Esgrima 1-1 (V), Liga Mendocina 1975 (Fecha 9) | 18/5/1975, imagen 16 | «Gimnasia 1 - Independiente 1. No alcanzó mayor relevancia el clásico» |
@@ -351,12 +351,15 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 316 reco
 | 10/9/1972, Sportivo Desamparados de San Juan 1-1 (V), Amistosos y torneos cortos (Amistoso) | 11/9/1972 | la edición no trae la crónica de ese amistoso |
 | 24/2/1973, Sportivo Desamparados de San Juan 1-2 (V), Amistosos y torneos cortos (Amistoso) | 25/2/1973 | las ediciones del 25 y del 26 sólo anuncian el partido, sin crónica |
 | 8/2/1974, Gimnasia y Esgrima 4-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 10/2/1974 | La edición del sábado 9 de febrero no está en la biblioteca |
+| 30/11/1975, Deportivo Sarmiento 1-0 (V), Campeonato Provincial 1975 (Fecha 6) | 2/12/1975 | La edición del lunes 1 de diciembre no está en la biblioteca |
 | 27/3/1976, Gimnasia y Esgrima 5-2 (V), Liga Mendocina 1976 (Fecha 2) | 29/3/1976 | La edición del domingo 28 de marzo no está en la biblioteca; el lunes solo trae el resultado |
 | 12/12/1976, San Carlos Chapanay 2-1 (V), Campeonato Provincial 1976 (Fecha 8) | 13/12/1976 | El diario solo trae el resultado en la tabla |
 | 2/7/1977, Gutiérrez Sport Club 3-1 (V), Liga Mendocina 1977 (Fecha 14) | 4/7/1977 | La edición del domingo 3 de julio no está en la biblioteca |
+| 2/4/1978, Deportivo Guaymallén 1-0 (V), Liga Mendocina 1978 (Fecha 3) | 4/4/1978 | La edición del lunes 3 de abril no está en la biblioteca |
 | 24/6/1979, Luján Sport Club 2-0 (L), Liga Mendocina 1979 (Fecha 18) | 26/6/1979 | La edición del lunes 25 de junio no está en la biblioteca |
 | 26/7/1979, Luján Sport Club 3-0 (V), Liga Mendocina 1979 (Fecha 20) | 28/7/1979 | La edición del viernes 27 de julio no está en la biblioteca |
 | 26/8/1979, Deportivo Maipú 0-2 (V), Liga Mendocina 1979 (Fecha 27) | 28/8/1979 | La edición del lunes 27 de agosto no está en la biblioteca |
 | 20/2/1981, Andes Talleres 1-4 (L), Amistosos y torneos cortos (Torneo Vendimia) | 22/2/1981 | La edición del sábado 21 de febrero no está en la biblioteca |
+| 24/5/1981, Deportivo Guaymallén 1-2 (V), Torneo Apertura 1981 (Fecha 13) | 26/5/1981 | La edición del lunes 25 de mayo no está en la biblioteca |
 | 12/9/1982, Atlético Argentino 1-1 (V), Torneo Clausura 1982 (Fecha 8) | 13/9/1982 | Falta el suplemento deportivo en el ejemplar de la biblioteca |
 | 24/10/1982, Deportivo Maipú 7-2 (L), Final del Clausura (Tercer puesto, ida) | 25/10/1982 | Falta el suplemento deportivo en el ejemplar de la biblioteca |
