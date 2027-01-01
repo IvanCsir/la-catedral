@@ -8,7 +8,7 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 387 recortados (633 imágenes),
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 387 recortados (631 imágenes),
 30 sin nota y 192 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
@@ -322,8 +322,8 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 387 reco
 | [1976-11-08-mendoza-la-pampa-de-tupungato.webp](con-marca/1976-11-08-mendoza-la-pampa-de-tupungato.webp) | 7/11/1976, La Pampa de Tupungato 4-1 (V), Campeonato Provincial 1976 (Fecha 3) | 8/11/1976, imagen 18 | «El oficio de Independiente pudo más que la voluntad de La Pampa» |
 | [1976-11-11-mendoza-combinado-de-san-juan.webp](con-marca/1976-11-11-mendoza-combinado-de-san-juan.webp) | 10/11/1976, Combinado de San Juan 2-1 (L), Amistosos y torneos cortos (Amistoso) | 11/11/1976, imagen 16 | «Independiente venció a la selección de San Juan, 2-1» |
 | [1976-11-13-mendoza-lujan-sport-club.webp](con-marca/1976-11-13-mendoza-lujan-sport-club.webp) · [2](con-marca/1976-11-13-mendoza-lujan-sport-club-2.webp) | 12/11/1976, Luján Sport Club 1-1 (L), Campeonato Provincial 1976 (Fecha 4) | 13/11/1976, imagen 14 | «Independiente y Luján empataron 1 a 1. El partido no satisfizo. Se jugó muy reciamente» |
-| [1976-11-22-mendoza-pacifico.webp](con-marca/1976-11-22-mendoza-pacifico.webp) · [2](con-marca/1976-11-22-mendoza-pacifico-2.webp) | 21/11/1976, Pacífico 1-3 (V), Campeonato Provincial 1976 (Fecha 5) | 22/11/1976, imagen 15 | «Merecido triunfo de Pacífico: venció a Independiente por 3-1» |
-| [1976-11-26-mendoza-river-plate.webp](con-marca/1976-11-26-mendoza-river-plate.webp) · [2](con-marca/1976-11-26-mendoza-river-plate-2.webp) | 25/11/1976, River Plate 0-0 (L), Amistosos y torneos cortos (Amistoso) | 26/11/1976, imagen 16 | «Independiente empató con River 0 a 0» |
+| [1976-11-22-mendoza-pacifico.webp](con-marca/1976-11-22-mendoza-pacifico.webp) | 21/11/1976, Pacífico 1-3 (V), Campeonato Provincial 1976 (Fecha 5) | 22/11/1976, imagen 15 | «Merecido triunfo de Pacífico: venció a Independiente por 3-1» |
+| [1976-11-26-mendoza-river-plate.webp](con-marca/1976-11-26-mendoza-river-plate.webp) | 25/11/1976, River Plate 0-0 (L), Amistosos y torneos cortos (Amistoso) | 26/11/1976, imagen 16 | «Independiente empató con River 0 a 0» |
 | [1976-11-28-mendoza-godoy-cruz.webp](con-marca/1976-11-28-mendoza-godoy-cruz.webp) · [2](con-marca/1976-11-28-mendoza-godoy-cruz-2.webp) | 27/11/1976, Godoy Cruz 2-1 (L), Campeonato Provincial 1976 (Fecha 6) | 28/11/1976, imagen 20 | «Independiente derrotó a Godoy Cruz 2 a 1» |
 | [1976-12-06-mendoza-deportivo-sarmiento-de-tunuyan.webp](con-marca/1976-12-06-mendoza-deportivo-sarmiento-de-tunuyan.webp) · [2](con-marca/1976-12-06-mendoza-deportivo-sarmiento-de-tunuyan-2.webp) | 5/12/1976, Deportivo Sarmiento de Tunuyán 3-3 (V), Campeonato Provincial 1976 (Fecha 7) | 6/12/1976, imagen 12 | «Sarmiento jugó un gran partido frente a Independiente: 3-3» |
 | [1977-02-05-mendoza-huracan-las-heras.webp](con-marca/1977-02-05-mendoza-huracan-las-heras.webp) | 4/2/1977, Huracán Las Heras 1-2 (L), Amistosos y torneos cortos (Torneo Vendimia) | 5/2/1977, imagen 12 | «Copa de Oro Vendimia: ganaron en la apertura Huracán y Godoy Cruz» |
