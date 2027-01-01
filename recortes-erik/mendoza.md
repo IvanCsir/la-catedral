@@ -8,8 +8,8 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 recortados (418 imágenes),
-15 sin nota y 336 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 281 recortados (451 imágenes),
+16 sin nota y 312 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
 |---|---|---|---|
@@ -271,6 +271,29 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 reco
 | [1979-12-03-mendoza-argentinos-juniors.webp](con-marca/1979-12-03-mendoza-argentinos-juniors.webp) · [2](con-marca/1979-12-03-mendoza-argentinos-juniors-2.webp) | 2/12/1979, Argentinos Juniors 1-5 (V), Campeonato Nacional 1979 | 3/12/1979, imagen 19 | «En Buenos Aires sufrieron los Azules una categórica derrota: 5-1. Neta superioridad de Argentinos» |
 | [1980-08-25-mendoza-atletico-argentino.webp](con-marca/1980-08-25-mendoza-atletico-argentino.webp) | 24/8/1980, Atlético Argentino 2-1 (L), Torneo Clausura 1980 (Fecha 16) | 25/8/1980, imagen 19 | «Ganó Independiente y pasó a ser escolta de Gimnasia» |
 | [1980-09-08-mendoza-river-plate.webp](con-marca/1980-09-08-mendoza-river-plate.webp) · [2](con-marca/1980-09-08-mendoza-river-plate-2.webp) · [3](con-marca/1980-09-08-mendoza-river-plate-3.webp) | 7/9/1980, River Plate 0-2 (V), Campeonato Nacional 1980 | 8/9/1980, imagen 21 | «Independiente no pudo con River y fue derrotado en el Monumental, 2-0» |
+| [1981-05-04-mendoza-atletico-palmira.webp](con-marca/1981-05-04-mendoza-atletico-palmira.webp) · [2](con-marca/1981-05-04-mendoza-atletico-palmira-2.webp) | 3/5/1981, Atlético Palmira 3-1 (V), Torneo Apertura 1981 (Fecha 10) | 4/5/1981, imagen 17 | «Palmira 1, Independiente 3. Por querer siempre más» |
+| [1982-04-19-mendoza-gimnasia-de-jujuy.webp](con-marca/1982-04-19-mendoza-gimnasia-de-jujuy.webp) | 18/4/1982, Gimnasia de Jujuy 0-0 (V), Campeonato Nacional 1982 | 19/4/1982, imagen 18 | «Independiente rompió la serie de derrotas y vuelve con un punto. Empate Azul en Jujuy» |
+| [1982-04-25-mendoza-gimnasia-y-esgrima.webp](con-marca/1982-04-25-mendoza-gimnasia-y-esgrima.webp) | 24/4/1982, Gimnasia y Esgrima 0-1 (L), Torneo Apertura 1982 (Fecha 5) | 25/4/1982, imagen 18 | «Un "mini-clásico" sin espectadores» |
+| [1982-04-27-mendoza-gimnasia-de-mendoza.webp](con-marca/1982-04-27-mendoza-gimnasia-de-mendoza.webp) · [2](con-marca/1982-04-27-mendoza-gimnasia-de-mendoza-2.webp) | 25/4/1982, Gimnasia de Mendoza 2-0 (L), Campeonato Nacional 1982 | 27/4/1982, imagen 16 | «La clasificación no es una utopía (comentario del martes: falta el suplemento del lunes)» |
+| [1982-05-02-mendoza-atletico-argentino.webp](con-marca/1982-05-02-mendoza-atletico-argentino.webp) | 1/5/1982, Atlético Argentino 1-5 (L), Torneo Apertura 1982 (Fecha 6) | 2/5/1982, imagen 18 | «Argentino y Talleres puntean el "Apertura". La "Academia" goleó a Independiente, 5-1» |
+| [1982-05-03-mendoza-nueva-chicago.webp](con-marca/1982-05-03-mendoza-nueva-chicago.webp) | 2/5/1982, Nueva Chicago 2-1 (L), Campeonato Nacional 1982 | 3/5/1982, imagen 20 | «Angustioso triunfo "azul"» |
+| [1982-05-09-mendoza-huracan-las-heras.webp](con-marca/1982-05-09-mendoza-huracan-las-heras.webp) | 8/5/1982, Huracán Las Heras 0-4 (V), Torneo Apertura 1982 (Fecha 7) | 9/5/1982, imagen 18 | «Huracán derrotó con facilidad a Independiente» |
+| [1982-05-10-mendoza-sarmiento-de-junin.webp](con-marca/1982-05-10-mendoza-sarmiento-de-junin.webp) | 9/5/1982, Sarmiento de Junín 1-0 (V), Campeonato Nacional 1982 | 10/5/1982, imagen 20 | «Valioso triunfo de los Azules» |
+| [1982-05-16-mendoza-atletico-san-martin.webp](con-marca/1982-05-16-mendoza-atletico-san-martin.webp) | 15/5/1982, Atlético San Martín 2-2 (L), Torneo Apertura 1982 (Fecha 8) | 16/5/1982, imagen 18 | «Independiente y San Martín, de acuerdo» |
+| [1982-05-17-mendoza-river-plate.webp](con-marca/1982-05-17-mendoza-river-plate.webp) · [2](con-marca/1982-05-17-mendoza-river-plate-2.webp) · [3](con-marca/1982-05-17-mendoza-river-plate-3.webp) | 16/5/1982, River Plate 4-2 (L), Campeonato Nacional 1982 | 17/5/1982, imagen 20, 19 | «Clasificación con goleada. Los Azules le ganaron a River, 4-2, y jugarán la ronda final» |
+| [1982-05-23-mendoza-godoy-cruz.webp](con-marca/1982-05-23-mendoza-godoy-cruz.webp) | 22/5/1982, Godoy Cruz 2-1 (V), Torneo Apertura 1982 (Fecha 9) | 23/5/1982, imagen 18 | «A pesar del triunfo, Independiente último» |
+| [1982-05-24-mendoza-ferro-carril-oeste.webp](con-marca/1982-05-24-mendoza-ferro-carril-oeste.webp) · [2](con-marca/1982-05-24-mendoza-ferro-carril-oeste-2.webp) · [3](con-marca/1982-05-24-mendoza-ferro-carril-oeste-3.webp) | 23/5/1982, Ferro Carril Oeste 0-1 (L), Campeonato Nacional 1982 | 24/5/1982, imagen 20, 19 | «Independiente aportó las intenciones. Ferro, el gol» |
+| [1982-05-31-mendoza-gimnasia-y-esgrima.webp](con-marca/1982-05-31-mendoza-gimnasia-y-esgrima.webp) | 29/5/1982, Gimnasia y Esgrima 2-0 (V), Torneo Apertura 1982 (Fecha 10) | 31/5/1982, imagen 17 | «El clásico fue para los Azules» |
+| [1982-05-31-mendoza-ferro-carril-oeste.webp](con-marca/1982-05-31-mendoza-ferro-carril-oeste.webp) · [2](con-marca/1982-05-31-mendoza-ferro-carril-oeste-2.webp) · [3](con-marca/1982-05-31-mendoza-ferro-carril-oeste-3.webp) | 30/5/1982, Ferro Carril Oeste 0-0 (V), Campeonato Nacional 1982 | 31/5/1982, imagen 19 | «Independiente empató y fue eliminado» |
+| [1982-08-09-mendoza-godoy-cruz.webp](con-marca/1982-08-09-mendoza-godoy-cruz.webp) · [2](con-marca/1982-08-09-mendoza-godoy-cruz-2.webp) | 7/8/1982, Godoy Cruz 3-2 (V), Torneo Clausura 1982 (Fecha 1) | 9/8/1982, imagen 14, 15 | «Independiente 3, Godoy Cruz 2. Emoción y goles» |
+| [1982-08-15-mendoza-deportivo-guaymallen.webp](con-marca/1982-08-15-mendoza-deportivo-guaymallen.webp) | 13/8/1982, Deportivo Guaymallén 0-2 (L), Torneo Clausura 1982 (Fecha 2) | 15/8/1982, imagen 18 | «Dos goles de contragolpe» |
+| [1982-08-23-mendoza-atletico-palmira.webp](con-marca/1982-08-23-mendoza-atletico-palmira.webp) | 22/8/1982, Atlético Palmira 2-0 (V), Torneo Clausura 1982 (Fecha 4) | 23/8/1982, imagen 16 | «Excesiva diferencia para los Azules» |
+| [1982-08-30-mendoza-lujan-sport-club.webp](con-marca/1982-08-30-mendoza-lujan-sport-club.webp) | 29/8/1982, Luján Sport Club 2-0 (L), Torneo Clausura 1982 (Fecha 5) | 30/8/1982, imagen 16 | «Independiente 2, Luján 0. El que busca encuentra» |
+| [1982-09-06-mendoza-andes-talleres.webp](con-marca/1982-09-06-mendoza-andes-talleres.webp) | 5/9/1982, Andes Talleres 0-1 (V), Torneo Clausura 1982 (Fecha 6) | 6/9/1982, imagen 16 | «Se cortó la serie de derrotas: ¡Talleres ganó!» |
+| [1982-09-09-mendoza-deportivo-maipu.webp](con-marca/1982-09-09-mendoza-deportivo-maipu.webp) | 8/9/1982, Deportivo Maipú 2-1 (L), Torneo Clausura 1982 (Fecha 7) | 9/9/1982, imagen 17 | «Se aclaró el panorama en el grupo "B". Ganó el que mereció ganar» |
+| [1982-09-19-mendoza-gimnasia-y-esgrima.webp](con-marca/1982-09-19-mendoza-gimnasia-y-esgrima.webp) | 18/9/1982, Gimnasia y Esgrima 1-2 (L), Torneo Clausura 1982 (Fecha 9) | 19/9/1982, imagen 16 | «Merecido triunfo blanquinegro» |
+| [1982-09-27-mendoza-atletico-san-martin.webp](con-marca/1982-09-27-mendoza-atletico-san-martin.webp) | 26/9/1982, Atlético San Martín 1-0 (V), Torneo Clausura 1982 (Fecha 10) | 27/9/1982, imagen 16 | «Independiente hizo un gol y eliminó a San Martín. Importante triunfo» |
+| [1982-10-04-mendoza-huracan-las-heras.webp](con-marca/1982-10-04-mendoza-huracan-las-heras.webp) · [2](con-marca/1982-10-04-mendoza-huracan-las-heras-2.webp) | 3/10/1982, Huracán Las Heras 4-1 (L), Torneo Clausura 1982 (Fecha 11) | 4/10/1982, imagen 18 | «Goleada Azul y clasificación» |
 
 ## Sin nota
 
@@ -291,3 +314,4 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 258 reco
 | 10/9/1972, Sportivo Desamparados de San Juan 1-1 (V), Amistosos y torneos cortos (Amistoso) | 11/9/1972 | la edición no trae la crónica de ese amistoso |
 | 24/2/1973, Sportivo Desamparados de San Juan 1-2 (V), Amistosos y torneos cortos (Amistoso) | 25/2/1973 | las ediciones del 25 y del 26 sólo anuncian el partido, sin crónica |
 | 12/12/1976, San Carlos Chapanay 2-1 (V), Campeonato Provincial 1976 (Fecha 8) | 13/12/1976 | El diario solo trae el resultado en la tabla |
+| 12/9/1982, Atlético Argentino 1-1 (V), Torneo Clausura 1982 (Fecha 8) | 13/9/1982 | Falta el suplemento deportivo en el ejemplar de la biblioteca |
