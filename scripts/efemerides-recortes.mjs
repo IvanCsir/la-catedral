@@ -16,13 +16,15 @@ function medida(f) { // el ancho y el alto de un webp
   if (t === 'VP8L') { const n = b.readUInt32LE(21); return [(n & 0x3fff) + 1, (n >> 14 & 0x3fff) + 1]; } throw Error(`No se pudo medir ${f}`);
 }
 // «la fecha 3 del Torneo Oficial», «la final de ida del Regional». El año del torneo va sólo si no es el del partido
-const ETAPA = { Final: 'la final', 'Final, ida': 'la final de ida', 'Final, vuelta': 'la final de vuelta', Ida: 'la final de ida', Vuelta: 'la final de vuelta', Semifinal: 'la semifinal', 'Semifinal, ida': 'la semifinal de ida', 'Semifinal, vuelta': 'la semifinal de vuelta', 'Tercer puesto': 'el tercer puesto', Zona: 'la zona', 'Ronda final': 'la ronda final', 'Primera ronda': 'la primera ronda', 'Segunda ronda': 'la segunda ronda', 'Cuartos de final, ida': 'la ida de los cuartos de final', 'Cuartos de final, vuelta': 'la vuelta de los cuartos de final', 'Tercera etapa, ida': 'la ida de la tercera etapa', 'Tercera etapa, vuelta': 'la vuelta de la tercera etapa', 'Reducido, final': 'la final del reducido', 'Reducido, semifinal': 'la semifinal del reducido', 'Zonal Noroeste, cuartos, ida': 'la ida de los cuartos del Zonal Noroeste', 'Zonal Noroeste, cuartos, vuelta': 'la vuelta de los cuartos del Zonal Noroeste', 'Primera final': 'la primera final', 'Segunda final': 'la segunda final', Desempate: 'el desempate' };
+const ETAPA = { Final: 'la final', 'Final, ida': 'la final de ida', 'Final, vuelta': 'la final de vuelta', Ida: 'la final de ida', Vuelta: 'la final de vuelta', Semifinal: 'la semifinal', 'Semifinal, ida': 'la semifinal de ida', 'Semifinal, vuelta': 'la semifinal de vuelta', 'Tercer puesto': 'el tercer puesto', Zona: 'la zona', 'Ronda final': 'la ronda final', 'Primera ronda': 'la primera ronda', 'Segunda ronda': 'la segunda ronda', 'Cuartos de final, ida': 'la ida de los cuartos de final', 'Cuartos de final, vuelta': 'la vuelta de los cuartos de final', 'Tercera etapa, ida': 'la ida de la tercera etapa', 'Tercera etapa, vuelta': 'la vuelta de la tercera etapa', 'Reducido, final': 'la final del reducido', 'Reducido, semifinal': 'la semifinal del reducido', 'Zonal Noroeste, cuartos, ida': 'la ida de los cuartos del Zonal Noroeste', 'Zonal Noroeste, cuartos, vuelta': 'la vuelta de los cuartos del Zonal Noroeste', 'Primera final': 'la primera final', 'Segunda final': 'la segunda final', Desempate: 'el desempate', 'Primer desempate, ida': 'la ida del primer desempate', 'Primer desempate, vuelta': 'la vuelta del primer desempate', 'Segundo desempate, ida': 'la ida del segundo desempate', 'Segundo desempate, vuelta': 'la vuelta del segundo desempate', 'Tercer puesto, vuelta': 'la vuelta del tercer puesto' };
 function torneo(n, etapa, a) {
-  if (n === 'Amistosos y torneos cortos') return etapa === 'Amistoso' ? 'en un amistoso' : `por ${/^Copa/.test(etapa) ? 'la' : 'el'} ${etapa}`;
+  if (n === 'Amistosos y torneos cortos') return etapa === 'Amistoso' ? 'en un amistoso' : /, desempate$/.test(etapa) ? `por el desempate del ${etapa.slice(0, -11)}` : `por ${/^Copa/.test(etapa) ? 'la' : 'el'} ${etapa}`;
   let t = n.replace(/ \((\d{4})\)$/, ' $1'); t = t.replace(new RegExp(` ${a}$`), '');
   if (n === 'Desempate por el segundo puesto') return `por el ${min(n)}`;
+  if (/^Final por /.test(t) && ETAPA[etapa]) return `por ${ETAPA[etapa]} ${t.slice(6)}`; // «por la final de ida por el Nacional 1973»
   t = t.replace(/^Final (del|de la) /, ''); // «Final del Apertura» junta semifinales y finales
   if (/^(Desempate|Ronda final|Clasificación)/.test(t)) t = min(t).replace('al Interior', 'al Torneo del Interior');
+  if (etapa === 'Desempate' && /^desempate/.test(t)) return `por el ${t}`;
   const la = /^(Liga|clasificación|ronda final)/.test(t), de = la ? `de la ${t}` : `del ${t}`, f = etapa.match(/^Fecha (\d+)$/);
   if (!etapa) return `por ${la ? 'la' : 'el'} ${t}`; if (f) return `por la fecha ${f[1]} ${de}`;
   if (!ETAPA[etapa]) throw Error(`Falta la etapa «${etapa}» de ${n}`); return `por ${ETAPA[etapa]} ${de}`;
@@ -42,7 +44,7 @@ for (const [y, t] of Object.entries(T)) for (const q of t.torneos) for (const [e
   const [d, m, a] = dia.split('/').map(Number), fs = [...c.map(v => v[2]), ...c.flatMap(v => v.slice(3))].map(x => `recortes-erik/con-marca/${x}.webp`), [w, h] = medida(fs[0]);
   const abre = `enfrentaba a ${quien(rival)} ${torneo(q.n, etapa, a)}`, foto = { foto: fs[0], w, h, pie: c.map(([titulo, edicion, x]) => `«${titulo}». ${/^[\d-]+-mendoza-/.test(x) ? 'Diario Mendoza' : 'Los Andes'}, ${fecha(edicion)}.`).join(' '), ...(fs.length > 1 && { otras: fs.slice(1, 4) }) }; // X muestra hasta cuatro
   const [tt, x] = contar(rival, gf, gc, donde, goles, nota);
-  // una escrita a mano de ese día y ese año habla siempre del partido: se controló con las 54 que coinciden
+  // una escrita a mano de ese día y ese año habla siempre del partido: se controló con las 84 que coinciden
   const ya = E.find(e => e.d === d && e.m === m && e.a === a);
   if (ya) { mano.push(`${dia}  ${ya.t}  <-  ${abre}`); if (!ya.foto?.startsWith('recortes/')) { if (ya.foto && !ya.abre) ya.antes = { foto: ya.foto, w: ya.w, h: ya.h, pie: ya.pie }; for (const k of ['foto', 'w', 'h', 'pie', 'pie_tuit', 'ropa', 'otras', 'abre', 'res']) delete ya[k]; Object.assign(ya, { y: +y, abre, res: x }, foto); } continue; }
   sale.push({ d, m, a, t: tt, x: `${x}`, y: +y, abre, ...foto, diario: 1 });

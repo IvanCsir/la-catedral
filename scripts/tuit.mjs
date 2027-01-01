@@ -3,7 +3,7 @@
 //   node scripts/tuit.mjs --fecha 2027-11-10  muestra los de otro día
 //   node scripts/tuit.mjs --todos             muestra los de todas las efemérides y controla el largo y la imagen
 //   node scripts/tuit.mjs --publicar          deja programados en Buffer los de hoy y mañana, cada uno a su hora (hace falta BUFFER_CLAVE)
-// Salen todas las del día, una en cada horario de HORAS: primero las escritas a mano y después las de los partidos con la nota de Los Andes (diario: 1, de scripts/efemerides-recortes.mjs). La hora la cumple Buffer, no GitHub:
+// Salen todas las del día, una en cada horario de HORAS: primero las escritas a mano y después las de los partidos con la nota de Los Andes o del diario Mendoza (diario: 1, de scripts/efemerides-recortes.mjs). La hora la cumple Buffer, no GitHub:
 // el workflow corre varias veces por día porque GitHub a veces saltea corridas, y alcanza con que llegue una entre hoy y ayer. Lo que ya está en Buffer no se repite.
 // BUFFER_CANAL (el id) sólo hace falta si en Buffer hay más de una cuenta de X.
 import fs from 'fs';
@@ -13,7 +13,7 @@ const RAIZ = new URL('../', import.meta.url), SITIO = 'https://lacatedralazul.co
 const { BUFFER_CLAVE: clave, BUFFER_CANAL: canalPedido, GITHUB_STEP_SUMMARY: resumen } = process.env;
 const args = process.argv.slice(2), publicar = args.includes('--publicar'), iF = args.indexOf('--fecha'), pedida = iF < 0 ? '' : args[iF + 1] ?? '';
 // en Argentina, que no cambia la hora en verano. Se usan en este orden: con cuatro o menos en el día salen cada dos horas, hasta las 16:17, y los demás se suman sólo si hacen falta. Si se cambian, cambiar también el README
-const HORAS = ['10:17', '12:17', '14:17', '16:17', '18:17', '20:17', '11:17', '13:17', '15:17', '17:17'], ZONA = '-03:00';
+const HORAS = ['10:17', '12:17', '14:17', '16:17', '18:17', '20:17', '11:17', '13:17', '15:17', '17:17', '19:17', '10:47', '12:47', '14:47', '16:47'], ZONA = '-03:00';
 const decir = t => { console.log(t); if (resumen) fs.appendFileSync(resumen, t + '\n\n'); };
 const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
@@ -50,7 +50,7 @@ function temporada(e) {
   return n ? [`${cab} ${n}`, `${cab} ${n.replace(/ Hizo .*/, '')}`, `${cab.slice(0, -1)}, con ${n.replace(/.*partidos?: |\. Hizo .*/g, '')}.`, cab] : [cab];
 }
 
-// Los partidos con la nota de Los Andes: «Un día como hoy de 1980, Independiente Rivadavia enfrentaba a … por la fecha …», cómo salió, el título del diario, la temporada y el link.
+// Los partidos con la nota del diario: «Un día como hoy de 1980, Independiente Rivadavia enfrentaba a … por la fecha …», cómo salió, el título del diario, la temporada y el link.
 // De lo que se puede sumar, va lo que más llena el tuit: primero que entre el título de la nota y, con eso, lo más largo. El crédito y el link van siempre.
 function textoPartido(e) {
   const arma = (x, pie, d, link, fin) => `🔵 Un día como hoy de ${e.a}, ${CLUB} ${e.abre}.\n\n${x}\n\n📰 ${pie}${d && `\n\n${d}`}\n\n${link}${fin ? `\n\n${CIERRE}` : ''}`;
