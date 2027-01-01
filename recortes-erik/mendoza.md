@@ -8,7 +8,7 @@ Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada
 «lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
 (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
-De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 435 recortados (708 imágenes),
+De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 435 recortados (707 imágenes),
 30 sin nota y 144 a la espera. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
 
 | Archivo | Partido | Edición | Título |
@@ -377,7 +377,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 435 reco
 | [1978-04-23-mendoza-gimnasia-y-esgrima.webp](con-marca/1978-04-23-mendoza-gimnasia-y-esgrima.webp) · [2](con-marca/1978-04-23-mendoza-gimnasia-y-esgrima-2.webp) · [3](con-marca/1978-04-23-mendoza-gimnasia-y-esgrima-3.webp) | 22/4/1978, Gimnasia y Esgrima 1-2 (L), Liga Mendocina 1978 (Fecha 6) | 23/4/1978, imagen 11, 1 | «El clásico para Gimnasia: 2-1. Derrotó a Independiente con goles de Méndez y Genolet» |
 | [1978-05-02-mendoza-atletico-san-martin.webp](con-marca/1978-05-02-mendoza-atletico-san-martin.webp) · [2](con-marca/1978-05-02-mendoza-atletico-san-martin-2.webp) | 30/4/1978, Atlético San Martín 2-2 (V), Liga Mendocina 1978 (Fecha 7) | 2/5/1978, imagen 11 | «Parecía fácil para San Martín cuando Independiente fijó el 2-2» |
 | [1978-05-07-mendoza-godoy-cruz.webp](con-marca/1978-05-07-mendoza-godoy-cruz.webp) | 6/5/1978, Godoy Cruz 1-1 (L), Liga Mendocina 1978 (Fecha 8) | 7/5/1978, imagen 14 | «¿Correr para llegar adonde? Independiente 1, Godoy Cruz 1» |
-| [1978-05-14-mendoza-deportivo-maipu.webp](con-marca/1978-05-14-mendoza-deportivo-maipu.webp) · [2](con-marca/1978-05-14-mendoza-deportivo-maipu-2.webp) | 13/5/1978, Deportivo Maipú 1-1 (V), Liga Mendocina 1978 (Fecha 9) | 14/5/1978, imagen 14 | «Llegó justo el repunte "azul" para igualar con Maipú 1 a 1» |
+| [1978-05-14-mendoza-deportivo-maipu.webp](con-marca/1978-05-14-mendoza-deportivo-maipu.webp) | 13/5/1978, Deportivo Maipú 1-1 (V), Liga Mendocina 1978 (Fecha 9) | 14/5/1978, imagen 14 | «Llegó justo el repunte "azul" para igualar con Maipú 1 a 1» |
 | [1978-05-21-mendoza-atletico-argentino.webp](con-marca/1978-05-21-mendoza-atletico-argentino.webp) | 20/5/1978, Atlético Argentino 0-0 (V), Liga Mendocina 1978 (Fecha 10) | 21/5/1978, imagen 13 | «Tras encuentro de imprecisiones, Argentino e Independiente 0 a 0» |
 | [1978-05-29-mendoza-boca-de-bermejo.webp](con-marca/1978-05-29-mendoza-boca-de-bermejo.webp) | 28/5/1978, Boca de Bermejo 1-0 (V), Liga Mendocina 1978 (Fecha 11) | 29/5/1978, imagen 13 | «Independiente, sin convencer, derrotó a Boca en Bermejo» |
 | [1978-07-03-mendoza-deportivo-guaymallen.webp](con-marca/1978-07-03-mendoza-deportivo-guaymallen.webp) | 2/7/1978, Deportivo Guaymallén 2-1 (L), Liga Mendocina 1978 (Fecha 12) | 3/7/1978, imagen 17 | «Independiente ganó 2 a 1 a Guaymallén» |
