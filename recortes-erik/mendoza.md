@@ -4,9 +4,9 @@ Las notas de los partidos en la edición del día siguiente de «Mendoza, diario
 recortadas de los PDF de la Biblioteca Pública General San Martín (bpgsm.mendoza.gov.ar), que tiene el diario
 de marzo de 1969 a julio de 1983. Cuando ese día no salió, se usa la edición de dos días después.
 
-Las páginas vienen con la marca de la biblioteca (BPGSM), y así quedan: a cada recorte se le suma la nuestra,
-«lacatedralazul.com.ar». Se guarda una sola copia, la que lleva las dos marcas, en `con-marca/`
-(`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
+Los PDF traen la marca de la biblioteca (BPGSM) en una capa aparte, arriba de la foto de la página: con permiso de
+la biblioteca, los recortes se hacen sin esa capa. Se guarda una sola copia, la que lleva nuestra marca,
+«lacatedralazul.com.ar», en `con-marca/` (`AAAA-MM-DD-mendoza-rival.webp`, con la fecha de la edición).
 
 De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 575 recortados (933 imágenes),
 34 sin nota. Se hicieron igual que los de Los Andes: ver [README.md](README.md).
@@ -608,7 +608,7 @@ De los partidos con fecha, 609 tienen la edición en la biblioteca. Van 575 reco
 | 12/2/1972, Estudiantes de San Luis 2-1 (V), Amistosos y torneos cortos (Amistoso) | 13/2/1972 | la edición sólo menciona el partido al pasar, sin crónica |
 | 3/3/1972, Gimnasia y Esgrima 0-1 (L), Amistosos y torneos cortos (Torneo Vendimia) | 4/3/1972 | la edición digitalizada no trae la crónica del partido (le faltan páginas de deportes) |
 | 10/9/1972, Sportivo Desamparados de San Juan 1-1 (V), Amistosos y torneos cortos (Amistoso) | 11/9/1972 | la edición no trae la crónica de ese amistoso |
-| 24/2/1973, Sportivo Desamparados de San Juan 1-2 (V), Amistosos y torneos cortos (Amistoso) | 25/2/1973 | las ediciones del 25 y del 26 sólo anuncian el partido, sin crónica |
+| 25/2/1973, Sportivo Desamparados de San Juan 1-2 (V), Amistosos y torneos cortos (Amistoso) | 25/2/1973 | las ediciones del 25 y del 26 sólo anuncian el partido, sin crónica |
 | 8/2/1974, Gimnasia y Esgrima 4-0 (L), Amistosos y torneos cortos (Torneo Vendimia) | 10/2/1974 | La edición del sábado 9 de febrero no está en la biblioteca |
 | 30/11/1975, Deportivo Sarmiento 1-0 (V), Campeonato Provincial 1975 (Fecha 6) | 2/12/1975 | La edición del lunes 1 de diciembre no está en la biblioteca |
 | 27/3/1976, Gimnasia y Esgrima 5-2 (V), Liga Mendocina 1976 (Fecha 2) | 29/3/1976 | La edición del domingo 28 de marzo no está en la biblioteca; el lunes solo trae el resultado |
