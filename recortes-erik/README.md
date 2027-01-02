@@ -42,7 +42,7 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | [1975-09-01-los-andes-lujan-sport-club.webp](1975-09-01-los-andes-lujan-sport-club.webp) · [2](1975-09-01-los-andes-lujan-sport-club-2.webp) | 31/8/1975, Luján Sport Club 0-1 (L), Torneo de los 4 (1975) (Fecha 2) | 1/9/1975, imagen 15 | «Un resonante triunfo de Luján ante Independiente» |
 | [1975-09-08-los-andes-atletico-argentino.webp](1975-09-08-los-andes-atletico-argentino.webp) | 7/9/1975, Atlético Argentino 1-1 (V), Torneo de los 4 (1975) (Fecha 3) | 8/9/1975, imagen 11 | «Argentino y Luján son finalistas. La “Academia” igualó con los “Azules” 1 a 1» |
 | [1975-10-26-los-andes-social-tupungato.webp](1975-10-26-los-andes-social-tupungato.webp) · [2](1975-10-26-los-andes-social-tupungato-2.webp) | 25/10/1975, Social Tupungato 2-1 (V), Campeonato Provincial 1975 (Fecha 2) | 26/10/1975, imagen 21 | «Independiente ganó a Social Tupungato 2 a 1» |
-| [1975-10-31-los-andes-huracan-de-san-rafael.webp](1975-10-31-los-andes-huracan-de-san-rafael.webp) | 30/10/1975, Huracán de San Rafael 1-0 (V), Campeonato Provincial 1975 (Fecha 3) | 31/10/1975, imagen 15 | «Importante triunfo de los “Azules” en el Sur» |
+| [1975-10-31-los-andes-huracan-de-san-rafael.webp](1975-10-31-los-andes-huracan-de-san-rafael.webp) | 29/10/1975, Huracán de San Rafael 1-0 (V), Campeonato Provincial 1975 (Fecha 3) | 31/10/1975, imagen 15 | «Importante triunfo de los “Azules” en el Sur» |
 | [1975-11-16-los-andes-atletico-bowen.webp](1975-11-16-los-andes-atletico-bowen.webp) | 15/11/1975, Atlético Bowen 0-1 (L), Campeonato Provincial 1975 (Fecha 4) | 16/11/1975, imagen 19 | «Gran triunfo de Bowen en cancha “Azul” 1 a 0» |
 | [1975-11-20-los-andes-sportivo-pedal.webp](1975-11-20-los-andes-sportivo-pedal.webp) | 19/11/1975, Sportivo Pedal 1-3 (V), Campeonato Provincial 1975 (Fecha 5) | 20/11/1975, imagen 18 | «Otorgaron los puntos a Deportivo La Central (con el resultado de Pedal)» |
 | [1975-12-08-los-andes-deportivo-la-central.webp](1975-12-08-los-andes-deportivo-la-central.webp) | 7/12/1975, Deportivo La Central 1-0 (V), Campeonato Provincial 1975 (Fecha 7) | 8/12/1975, imagen 11 | «Independiente ganó 1 a 0 en Rivadavia y alcanzó la punta» |
@@ -580,7 +580,7 @@ visitante y N en cancha neutral. El número de imagen es el del PDF, no el impre
 | 6/5/1979, Deportivo Guaymallén 4-1 (V), Liga Mendocina 1979 (Fecha 10) | 7/5/1979 | En la edición escaneada falta el suplemento deportivo |
 | 20/6/1979, Godoy Cruz 1-1 (V), Liga Mendocina 1979 (Fecha 17) | 21/6/1979 | La edición escaneada no trae fútbol: en la única página de deportes no está el partido |
 | 26/8/1979, Deportivo Maipú 0-2 (V), Liga Mendocina 1979 (Fecha 27) | 27/8/1979 | En la edición escaneada falta el suplemento deportivo |
-| 30/9/1979, Racing 0-0 (L), Campeonato Nacional 1979 | 1/10/1979 | Al suplemento deportivo escaneado le faltan páginas; las que hay no traen este partido |
+| 29/9/1979, Racing 0-0 (L), Campeonato Nacional 1979 | 1/10/1979 | Al suplemento deportivo escaneado le faltan páginas; las que hay no traen este partido |
 | 28/10/1979, Alianza Juventud Pringles 1-1 (L), Campeonato Nacional 1979 | 29/10/1979 | En la edición escaneada falta el suplemento deportivo |
 | 24/8/1980, Atlético Argentino 2-1 (L), Torneo Clausura 1980 (Fecha 16) | 25/8/1980 | la edición digitalizada no trae el suplemento deportivo, donde estaba el fútbol |
 | 7/9/1980, River Plate 0-2 (V), Campeonato Nacional 1980 | 8/9/1980 | la edición digitalizada no trae el suplemento deportivo, donde estaba el fútbol |

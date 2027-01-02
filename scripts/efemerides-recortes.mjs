@@ -38,14 +38,15 @@ function contar(rival, gf, gc, donde, goles, nota) {
   goles = goles?.replace(' og (en contra)', ' (en contra)').replace(/ y (?=(?:Hi|Hí|I|Í))/, ' e '); if (goles) x.push(/\(\d+\)|, | y /.test(goles) ? `Los goles azules fueron de ${goles}.` : `El gol azul fue de ${goles}.`);
   return [v[0], x.join(' ')];
 }
-const sale = [], mano = []; let n = 0;
+const sale = [], mano = [], veces = {}; let n = 0;
+for (const k of Object.keys(R)) { const dia = k.split(' ')[0]; veces[dia] = (veces[dia] ?? 0) + 1; }
 for (const [y, t] of Object.entries(T)) for (const q of t.torneos) for (const [etapa, rival, gf, gc, donde, goles, nota, , dia] of q.p) {
   const c = dia && R[`${dia} ${rival}`]; if (!c) continue; n++;
   const [d, m, a] = dia.split('/').map(Number), fs = [...c.map(v => v[2]), ...c.flatMap(v => v.slice(3))].map(x => `recortes-erik/con-marca/${x}.webp`), [w, h] = medida(fs[0]);
   const abre = `enfrentaba a ${quien(rival)} ${torneo(q.n, etapa, a)}`, foto = { foto: fs[0], w, h, pie: c.map(([titulo, edicion, x]) => `«${titulo}». ${/^[\d-]+-mendoza-/.test(x) ? 'Diario Mendoza' : 'Los Andes'}, ${fecha(edicion)}.`).join(' '), ...(fs.length > 1 && { otras: fs.slice(1, 4) }) }; // X muestra hasta cuatro
   const [tt, x] = contar(rival, gf, gc, donde, goles, nota);
   // una escrita a mano de ese día y ese año habla siempre del partido: se controló con las 84 que coinciden
-  const ya = E.find(e => e.d === d && e.m === m && e.a === a);
+  const ya = E.find(e => e.d === d && e.m === m && e.a === a && (veces[dia] < 2 || `${e.t} ${e.x}`.includes(rival.split(' ')[0]))); // el 30/5/1982 hubo dos partidos: la Primera por el Nacional y los juveniles por el Apertura
   if (ya) { mano.push(`${dia}  ${ya.t}  <-  ${abre}`); if (!ya.foto?.startsWith('recortes/')) { if (ya.foto && !ya.abre) ya.antes = { foto: ya.foto, w: ya.w, h: ya.h, pie: ya.pie }; for (const k of ['foto', 'w', 'h', 'pie', 'pie_tuit', 'ropa', 'otras', 'abre', 'res']) delete ya[k]; Object.assign(ya, { y: +y, abre, res: x }, foto); } continue; }
   sale.push({ d, m, a, t: tt, x: `${x}`, y: +y, abre, ...foto, diario: 1 });
 }
